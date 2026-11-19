@@ -67,6 +67,10 @@ View và list resolve `khuCode` qua cây org (`getTree` / `treeItems`). `REG-I` 
 | GAP-JOB-06 | ProfileTab out P1 |
 | GAP-F-USR-01 | Auth permission P2 |
 
+## Xác nhận tổ chức — danh sách nhân sự
+
+Danh sách nhân sự: `AppUserDto.OrgConfirmedAt` (không thêm migration) cho cột **Thời gian xác nhận quản lý**, format bằng `formatRouteConfirmedAt`, trống khi null. `OrgConfirmSlideout` bind `GET users/org-confirms?divergentOnly=true`, `GET users/{id}/org-confirms` và `POST users/{id}/org-confirms/apply` (lỗi 422 hiện message của API; thành công tải lại danh sách). `divergent` lấy từ API, cấm tính lại trên client. Nhãn `userDataAccess`: PhongBan, VanPhong, Khu, Org, System. Phone dùng `/toi/to-chuc` và `/toi/to-chuc/xac-nhan`. Hồ sơ nhân sự chỉ đổi khi admin áp dụng dòng lệch chưa ghi.
+
 ## Version meta
 
 | Field | Value |

@@ -165,6 +165,10 @@ Persona: Admin hạt/công ty.
 | BE | users + `jobTitleCode` · LKP `job-titles` · **cấm** ERP.* |
 | Next | design → sa → team-lead → dev → qa → review = **pending** |
 
+## Xác nhận tổ chức — danh sách nhân sự
+
+Người dùng xác nhận tổ chức và quản lý trên phone tại `/toi/to-chuc` và `/toi/to-chuc/xac-nhan`. Admin xem cột **Thời gian xác nhận quản lý** trên danh sách nhân sự và mở **Xác nhận tổ chức** (từ dòng, hoặc từ toolbar với **Chỉ lệch** đã bật) trong Slideout để so lần xác nhận mới nhất với các lần trước. Hồ sơ nhân sự chỉ đổi khi admin bấm **Ghi vào hồ sơ** trên dòng mới nhất đang lệch và chưa ghi. Xác nhận trên phone không tự sửa hồ sơ.
+
 ## Version meta (REQUIRED)
 
 | Field | Value |

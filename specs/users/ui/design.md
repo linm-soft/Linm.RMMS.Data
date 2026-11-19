@@ -254,6 +254,10 @@ Màn `Xem nhân sự` (`UsersFormPage` view `<dl>`): nhãn **Đoạn tuyến / l
 
 **Khu** trên view và trên ô sửa: tên cây tổ chức, không mã. Danh sách: cột **Khu** rồi **Văn phòng**, cùng quy tắc tên.
 
+## Xác nhận tổ chức — danh sách nhân sự
+
+Phone có hai route: `/toi/to-chuc` xem tổ chức đang dùng và `/toi/to-chuc/xac-nhan` gửi xác nhận. Danh sách nhân sự thêm cột **Thời gian xác nhận quản lý** cạnh **Thời gian xác nhận**, đọc `orgConfirmedAt` từ payload danh sách và để trống khi chưa xác nhận. Mỗi dòng có hành động **Xác nhận tổ chức**, toolbar có nút cùng tên bật sẵn **Chỉ lệch**; cả hai mở Slideout duyệt (không phải form nhân sự). Slideout hiện lần xác nhận mới nhất trước, các lần cũ sau kèm thời gian và trạng thái đã ghi. Nhãn **Lệch** lấy từ `divergent` của API, cấm tính lại trên client. Hồ sơ nhân sự chỉ đổi khi admin bấm **Ghi vào hồ sơ** trên dòng mới nhất đang lệch và chưa ghi.
+
 ## Version meta (REQUIRED)
 
 | Field | Value |

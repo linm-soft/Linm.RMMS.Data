@@ -191,6 +191,10 @@ View `/integration/users/:id`: **Đoạn tuyến / lý trình** — mỗi đoạ
 6. E2E / `yarn start:std` = **chỉ** QA role · **cấm** TL.
 7. Roles sau = **pending** đến lượt (chain ON · autoApprove ON).
 
+## Xác nhận tổ chức — danh sách nhân sự
+
+Task danh sách nhân sự: thêm cột **Thời gian xác nhận quản lý** (`orgConfirmedAt`), hành động dòng và nút toolbar **Xác nhận tổ chức** mở `OrgConfirmSlideout` (toolbar bật sẵn **Chỉ lệch**). Slideout liệt kê lần mới nhất trước, lần cũ sau, nhãn **Lệch** theo `divergent` của API. **Ghi vào hồ sơ** chỉ bật khi dòng mới nhất lệch và `appliedAt` rỗng; 422 hiện message API; thành công tải lại danh sách. Phone giữ `/toi/to-chuc` và `/toi/to-chuc/xac-nhan`. Hồ sơ nhân sự chỉ đổi khi admin áp dụng dòng lệch chưa ghi.
+
 ## Version meta (REQUIRED)
 
 | Field | Value |
