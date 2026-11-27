@@ -1,4 +1,4 @@
-# Báo cáo nạp dữ liệu RAG — 2026-11-27T20:27:02.978Z
+# Báo cáo nạp dữ liệu RAG — 2026-11-27T20:35:16.299Z
 
 ## Tổng
 
@@ -7,7 +7,7 @@
 | image | 3415 |
 | office | 119 |
 | other | 474 |
-| text | 8414 |
+| text | 8415 |
 
 ## Chất lượng chữ PDF/office
 

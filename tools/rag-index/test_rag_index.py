@@ -91,6 +91,8 @@ class RagIndexTest(unittest.TestCase):
         self.assertEqual(ri.feature_of(rel), "patrol")
         self.assertEqual(ri.feature_of("ky-hop-bo/2026-11-19-trao-doi-rmms/tinh-nang/pctt/a.pdf"), "pctt")
         self.assertEqual(ri.feature_of("ky-hop-bo/2026-11-19-trao-doi-rmms/dau-vao/a.pdf"), "")
+        self.assertEqual(ri.feature_of("docs/tinh-nang/03c-camera-connect/camera.md"), "camera-connect")
+        self.assertEqual(ri.feature_of("docs/tinh-nang/fpt-app.jpg"), "")
 
 
 if __name__ == "__main__":

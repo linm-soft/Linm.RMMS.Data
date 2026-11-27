@@ -1,4 +1,4 @@
-# Archive / ingest plan — 2026-11-27T20:25:49.288Z
+# Archive / ingest plan — 2026-11-27T20:35:07.020Z
 
 Chuẩn hoá: PDF/office gom về `docs/tai-lieu/<nhóm>/` (nguồn chính). Bản trùng → `_archive/dup/`.
 Chạy `python tools/rag-index/rag_index.py apply` (hoặc `apply-archive.cmd`) sau khi user confirm.
@@ -66,8 +66,8 @@ Chạy `python tools/rag-index/rag_index.py apply` (hoặc `apply-archive.cmd`) 
 | `archive_raw/tinh-nang/Cung cấp thông tin phần mềm.doc` | `docs/tai-lieu/03-tinh-nang-de-cuong/Cung cấp thông tin phần mềm.doc` | đang được tham chiếu: D:\AI-QLBD\Linm.RMMS.Data\docs\plan\feature-gap-2026-11-01\GAP.md |
 | `archive_raw/tinh-nang/Nhat Ky Tuan duong.pdf` | `docs/tai-lieu/02-so-sach-bieu-mau/Nhat Ky Tuan duong.pdf` | đang được tham chiếu: D:\AI-QLBD\Linm.RMMS.Data\specs\_cr\nktd-pdf-20260917\review.md |
 | `archive_raw/tinh-nang/To_trinh_phe_duyet_nhiem_vu_khao_sat_tram_dem_xe_tu_dong_QL1_Ha_Noi_Ca_Mau_bo_sung_giai_phap_phan_mem.docx` | `docs/tai-lieu/03-tinh-nang-de-cuong/To_trinh_phe_duyet_nhiem_vu_khao_sat_tram_dem_xe_tu_dong_QL1_Ha_Noi_Ca_Mau_bo_sung_giai_phap_phan_mem.docx` | đang được tham chiếu: D:\AI-QLBD\Linm.RMMS.Data\local-script\scan-20261101-extract.py |
-| `archive_raw/tinh-nang/camera-dem-xe/Giai-phap-dem-xe-RMMS-Hikvision.docx` | `docs/tai-lieu/03-tinh-nang-de-cuong/Giai-phap-dem-xe-RMMS-Hikvision.docx` | đang được tham chiếu: D:\AI-QLBD\Linm.RMMS.Data\docs\tinh-nang\camera-dem-xe\giai-phap-dem-xe-RMMS-Hikvision.md |
-| `archive_raw/tinh-nang/camera-dem-xe/Giai-phap-phan-mem-dem-xe-tu-dong-QL1.docx` | `docs/tai-lieu/03-tinh-nang-de-cuong/Giai-phap-phan-mem-dem-xe-tu-dong-QL1.docx` | đang được tham chiếu: D:\AI-QLBD\Linm.RMMS.Data\docs\tinh-nang\camera-dem-xe\giai-phap-phan-mem-dem-xe-QL1.md |
+| `archive_raw/tinh-nang/camera-dem-xe/Giai-phap-dem-xe-RMMS-Hikvision.docx` | `docs/tai-lieu/03-tinh-nang-de-cuong/Giai-phap-dem-xe-RMMS-Hikvision.docx` | đang được tham chiếu: D:\AI-QLBD\Linm.RMMS.Data\docs\tinh-nang\03c-camera-connect\giai-phap-dem-xe-RMMS-Hikvision.md |
+| `archive_raw/tinh-nang/camera-dem-xe/Giai-phap-phan-mem-dem-xe-tu-dong-QL1.docx` | `docs/tai-lieu/03-tinh-nang-de-cuong/Giai-phap-phan-mem-dem-xe-tu-dong-QL1.docx` | đang được tham chiếu: D:\AI-QLBD\Linm.RMMS.Data\docs\tinh-nang\03c-camera-connect\giai-phap-phan-mem-dem-xe-QL1.md |
 | `archive_raw/tinh-nang/camera-dem-xe/Yeu-cau-phan-cung-RMMS-58-tu-camera.docx` | `docs/tai-lieu/03-tinh-nang-de-cuong/Yeu-cau-phan-cung-RMMS-58-tu-camera.docx` | đang được tham chiếu: D:\AI-QLBD\Linm.RMMS.Data\local-script\scan-20261101-extract.py |
 | `archive_raw/tinh-nang/form/Nhat Ky Tuan duong.pdf` | `_archive/dup/archive_raw/tinh-nang/form/Nhat Ky Tuan duong.pdf` | đang được tham chiếu: D:\AI-QLBD\Linm.RMMS.Data\specs\_cr\nktd-pdf-20260917\review.md |
 | `archive_raw/tinh-nang/tuan-duong-tuan-kiem/2025 Thông tư 72-BXD .pdf` | `docs/tai-lieu/01-van-ban-phap-ly/2025 Thông tư 72-BXD .pdf` | đang được tham chiếu: D:\AI-QLBD\Linm.RMMS.Data\docs\plan\web-rmms-mobile\GAP-TUAN-DUONG-TUAN-KIEM.md |
@@ -81,7 +81,6 @@ Chạy `python tools/rag-index/rag_index.py apply` (hoặc `apply-archive.cmd`) 
 | `archive_raw/trainning-ai/CV gui Cuc ĐBVN ve viec CC hinh anh su co.docx` | `docs/tai-lieu/00-chua-phan-loai/CV gui Cuc ĐBVN ve viec CC hinh anh su co.docx` | đang được tham chiếu: D:\AI-QLBD\Linm.RMMS.Data\local-script\scan-20261101-extract.py |
 | `archive_raw/trainning-ai/CV gui Cuc ĐBVN ve viec CC so lieu so hoa.docx` | `docs/tai-lieu/00-chua-phan-loai/CV gui Cuc ĐBVN ve viec CC so lieu so hoa.docx` | đang được tham chiếu: D:\AI-QLBD\Linm.RMMS.Data\local-script\scan-20261101-extract.py |
 | `data-import/Sổ sách, biểu mãu trình LĐ Cục/2026.08.20_P BT. Tổng hợp góp ý.docx` | `_archive/dup/data-import/Sổ sách, biểu mãu trình LĐ Cục/2026.08.20_P BT. Tổng hợp góp ý.docx` | đang được tham chiếu: D:\AI-QLBD\Linm.RMMS.Data\specs\_data-analy\csdl-cuc-2026\ANALYSIS-AND-TASKS.md |
-| `docs/features/ref/1-ban-do.png` | `_archive/dup/docs/features/ref/1-ban-do.png` | đang được tham chiếu: D:\AI-QLBD\Linm.RMMS.Data\docs\context\README.md |
 | `docs/hdsd/TRÌNH TỰ RMMS TRÊN ĐIỆN THOẠI.docx` | `docs/tai-lieu/04-huong-dan-su-dung/TRÌNH TỰ RMMS TRÊN ĐIỆN THOẠI.docx` | thư mục protect |
 | `docs/hdsd/ai-its/bb-ct/captures/03-ai-its-bb-ct-tao-moi-375.png` | `_archive/dup/docs/hdsd/ai-its/bb-ct/captures/03-ai-its-bb-ct-tao-moi-375.png` | thư mục protect |
 | `docs/hdsd/ai-kd/phat-hien-ts/captures/03-ai-kd-phat-hien-ts-tao-moi-375.png` | `_archive/dup/docs/hdsd/ai-kd/phat-hien-ts/captures/03-ai-kd-phat-hien-ts-tao-moi-375.png` | thư mục protect |
@@ -98,6 +97,7 @@ Chạy `python tools/rag-index/rag_index.py apply` (hoặc `apply-archive.cmd`) 
 | `docs/hdsd/tuan-duong/captures/04-tuan-duong-lich-su.png` | `_archive/dup/docs/hdsd/tuan-duong/captures/04-tuan-duong-lich-su.png` | thư mục protect |
 | `docs/hdsd/tuan-kiem/captures/05-tuan-kiem.png` | `_archive/dup/docs/hdsd/tuan-kiem/captures/05-tuan-kiem.png` | thư mục protect |
 | `docs/hdsd/tuan-kiem/captures/06-tuan-kiem-mo-dot.png` | `_archive/dup/docs/hdsd/tuan-kiem/captures/06-tuan-kiem-mo-dot.png` | thư mục protect |
+| `docs/tinh-nang/02-gis/1-ban-do.png` | `_archive/dup/docs/tinh-nang/02-gis/1-ban-do.png` | đang được tham chiếu: D:\AI-QLBD\Linm.RMMS.Data\docs\context\README.md |
 | `docs/user-doc/ai-kd/captures/01-login.png` | `_archive/dup/docs/user-doc/ai-kd/captures/01-login.png` | thư mục protect |
 | `docs/user-doc/ai-kd/captures/09-login-375.png` | `_archive/dup/docs/user-doc/ai-kd/captures/09-login-375.png` | thư mục protect |
 | `ky-hop-bo/2026-11-06-trao-doi-rmms/bao-cao/bao-cao-danh-gia-rmms-20261001-20261105.pptx` | `docs/tai-lieu/05-bao-cao-ky-hop/bao-cao-danh-gia-rmms-20261001-20261105.pptx` | thư mục protect |

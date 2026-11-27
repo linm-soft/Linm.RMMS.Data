@@ -1,5 +1,5 @@
 {
-  "createdAt": "2026-11-27T20:25:49.288Z",
+  "createdAt": "2026-11-27T20:35:07.020Z",
   "ingest": [
     {
       "op": "ingest",
@@ -379,7 +379,7 @@
       "dst": "docs/tai-lieu/03-tinh-nang-de-cuong/Giai-phap-dem-xe-RMMS-Hikvision.docx",
       "sha256": "386efcf9271912c6f8311eb91bc6d0daab1d5673c62c750abafec8fc1d25ae05",
       "category": "03-tinh-nang-de-cuong",
-      "reason": "đang được tham chiếu: D:\\AI-QLBD\\Linm.RMMS.Data\\docs\\tinh-nang\\camera-dem-xe\\giai-phap-dem-xe-RMMS-Hikvision.md"
+      "reason": "đang được tham chiếu: D:\\AI-QLBD\\Linm.RMMS.Data\\docs\\tinh-nang\\03c-camera-connect\\giai-phap-dem-xe-RMMS-Hikvision.md"
     },
     {
       "op": "ingest",
@@ -387,7 +387,7 @@
       "dst": "docs/tai-lieu/03-tinh-nang-de-cuong/Giai-phap-phan-mem-dem-xe-tu-dong-QL1.docx",
       "sha256": "5daa2372bc550b93fad8140cbb5017d9e05ab0703ab29fdc0103181cbcc84e5e",
       "category": "03-tinh-nang-de-cuong",
-      "reason": "đang được tham chiếu: D:\\AI-QLBD\\Linm.RMMS.Data\\docs\\tinh-nang\\camera-dem-xe\\giai-phap-phan-mem-dem-xe-QL1.md"
+      "reason": "đang được tham chiếu: D:\\AI-QLBD\\Linm.RMMS.Data\\docs\\tinh-nang\\03c-camera-connect\\giai-phap-phan-mem-dem-xe-QL1.md"
     },
     {
       "op": "ingest",
@@ -492,14 +492,6 @@
       "sha256": "6b141c6b7dff71013c7c987a84c4d2d259e251b70a49b32e82ce40d17bb20892",
       "dupOf": "ref-repo/khu-2-app/Ban hành QĐ/Sổ sách, biểu mãu trình LĐ Cục/2026.08.20_P BT. Tổng hợp góp ý.docx",
       "reason": "đang được tham chiếu: D:\\AI-QLBD\\Linm.RMMS.Data\\specs\\_data-analy\\csdl-cuc-2026\\ANALYSIS-AND-TASKS.md"
-    },
-    {
-      "op": "dup",
-      "src": "docs/features/ref/1-ban-do.png",
-      "dst": "_archive/dup/docs/features/ref/1-ban-do.png",
-      "sha256": "579e79663a3b6b246d09e75e8a6e9908557d0107b3c9ce4375e53838844869c4",
-      "dupOf": "docs/tai-lieu/1-ban-do.png",
-      "reason": "đang được tham chiếu: D:\\AI-QLBD\\Linm.RMMS.Data\\docs\\context\\README.md"
     },
     {
       "op": "ingest",
@@ -628,6 +620,14 @@
       "sha256": "e62405586e68ec361c76bfe1d637756f904a3966f182b3ab4fc21036b1cc8187",
       "dupOf": "docs/hdsd/_live-tdtk/06-tuan-kiem-mo-dot.png",
       "reason": "thư mục protect"
+    },
+    {
+      "op": "dup",
+      "src": "docs/tinh-nang/02-gis/1-ban-do.png",
+      "dst": "_archive/dup/docs/tinh-nang/02-gis/1-ban-do.png",
+      "sha256": "579e79663a3b6b246d09e75e8a6e9908557d0107b3c9ce4375e53838844869c4",
+      "dupOf": "docs/features/ref/1-ban-do.png",
+      "reason": "đang được tham chiếu: D:\\AI-QLBD\\Linm.RMMS.Data\\docs\\context\\README.md"
     },
     {
       "op": "dup",

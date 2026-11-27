@@ -2,7 +2,7 @@
   "schema": "docs-rag-pack-v1",
   "dataRoot": "D:\\AI-QLBD\\Linm.RMMS.Data",
   "createdAt": "2026-11-13T20:50:55.456Z",
-  "updatedAt": "2026-11-27T20:27:42.723Z",
+  "updatedAt": "2026-11-27T20:35:16.534Z",
   "files": {
     "archive_raw/camera-anninh/YC cac tinh nang phan mem.docx": {
       "sha256": "e5e644939664ff5369d263988cdce3230c69e0e769146f012670ce854d1cc34d",
@@ -18413,6 +18413,6 @@
     }
   },
   "counts": {
-    "total": 1382
+    "total": 1372
   }
 }
