@@ -2,17 +2,29 @@
   "schemaVersion": "2",
   "skillId": "gen-feature-harness",
   "alias": "gop-y",
+  "slug": "feedback",
   "title": "Góp ý hệ thống",
   "lane": "web",
   "formType": "ai",
   "domain": "Integration",
   "layers": {
-    "L1_context": { "exist": true, "path": "docs/context/features/feedback.md" },
-    "L2_demo": { "exist": true, "path": "D:/AI-QLBD/Linm.RMMS.Demo/src/demo/features/feedback-demo.html" },
-    "L3_specs": { "exist": true, "path": "specs/feedback", "status": "done", "prototype": "specs/feedback/ui/prototype/feedback-list-prototype.html" },
+    "L1_context": {
+      "exist": true,
+      "path": "docs/context/features/feedback.md"
+    },
+    "L2_demo": {
+      "exist": true,
+      "path": "Linm.RMMS.Demo/src/demo/features/feedback-demo.html"
+    },
+    "L3_specs": {
+      "exist": true,
+      "path": "specs/feedback",
+      "status": "done",
+      "prototype": "specs/feedback/ui/prototype/feedback-list-prototype.html"
+    },
     "L4_app": {
       "exist": true,
-      "mfe": "D:/AI-QLBD/MFE-Source/Linm.Web.RMMS.Mobile",
+      "mfe": "Linm.Web.RMMS.Mobile",
       "pages": [
         "src/pages/WebRmmsFeedback/FeedbackListPage.tsx",
         "src/pages/WebRmmsFeedback/FeedbackFormPage.tsx",
@@ -24,102 +36,480 @@
         "src/services/feedback/types.ts"
       ]
     },
-    "L5_state": { "exist": true, "statusMd": "specs/feedback/STATUS.md", "store": "sessionStorage rmms.feedback.fileCache (FeedbackDetailPage.tsx:32)" },
+    "L5_state": {
+      "exist": true,
+      "statusMd": "specs/feedback/STATUS.md",
+      "store": "sessionStorage rmms.feedback.fileCache (FeedbackDetailPage.tsx:32)"
+    },
     "L6_api": {
       "exist": true,
-      "backend": "D:/AI-QLBD/Linm.RMMS.WebService",
+      "backend": "Linm.RMMS.WebService",
       "prefix": "api/v1/",
       "controller": "api/src/RMMS.Service.Api/Domains/Integration/Controllers/AppFeedbacksController.cs",
       "bff": "bff/domains/integration/LINM.RMMS.Integration.Bff/Controllers/AppFeedbacksBffController.cs"
     }
   },
-  "urls": { "mfeStdUrl": null, "reviewUrl": null, "mfeStdRoute": "/toi/gop-y" },
+  "urls": {
+    "mfeStdUrl": null,
+    "reviewUrl": null,
+    "mfeStdRoute": "/toi/gop-y"
+  },
   "integrate": [
-    { "uiCallSite": "src/pages/WebRmmsFeedback/FeedbackListPage.tsx:42", "apiRoute": "api/v1/integration/feedbacks", "method": "GET" },
-    { "uiCallSite": "src/pages/WebRmmsFeedback/FeedbackFormPage.tsx:83", "apiRoute": "api/v1/files/commit", "method": "POST" },
-    { "uiCallSite": "src/pages/WebRmmsFeedback/FeedbackFormPage.tsx:87", "apiRoute": "api/v1/integration/feedbacks", "method": "POST" },
-    { "uiCallSite": "src/pages/WebRmmsFeedback/FeedbackFormPage.tsx:92", "apiRoute": "api/v1/incident/image-marks", "method": "POST" },
-    { "uiCallSite": "src/pages/WebRmmsFeedback/FeedbackDetailPage.tsx:163", "apiRoute": "api/v1/integration/feedbacks/{id}", "method": "GET" },
-    { "uiCallSite": "src/pages/WebRmmsFeedback/FeedbackDetailPage.tsx:187", "apiRoute": "api/v1/incident/image-marks", "method": "GET" },
-    { "uiCallSite": "src/pages/WebRmmsFeedback/FeedbackDetailPage.tsx:250", "apiRoute": "api/v1/integration/feedbacks/{id}/status", "method": "POST" },
-    { "uiCallSite": "src/pages/WebRmmsFeedback/DevThreadPanel.tsx:30", "apiRoute": "api/v1/integration/feedbacks/{id}/messages", "method": "GET" },
-    { "uiCallSite": "src/pages/WebRmmsFeedback/DevThreadPanel.tsx:65", "apiRoute": "api/v1/integration/feedbacks/{id}/messages", "method": "POST" }
+    {
+      "uiCallSite": "src/pages/WebRmmsFeedback/FeedbackListPage.tsx:42",
+      "apiRoute": "api/v1/integration/feedbacks",
+      "method": "GET"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsFeedback/FeedbackFormPage.tsx:83",
+      "apiRoute": "api/v1/files/commit",
+      "method": "POST"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsFeedback/FeedbackFormPage.tsx:87",
+      "apiRoute": "api/v1/integration/feedbacks",
+      "method": "POST"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsFeedback/FeedbackFormPage.tsx:92",
+      "apiRoute": "api/v1/incident/image-marks",
+      "method": "POST"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsFeedback/FeedbackDetailPage.tsx:163",
+      "apiRoute": "api/v1/integration/feedbacks/{id}",
+      "method": "GET"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsFeedback/FeedbackDetailPage.tsx:187",
+      "apiRoute": "api/v1/incident/image-marks",
+      "method": "GET"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsFeedback/FeedbackDetailPage.tsx:250",
+      "apiRoute": "api/v1/integration/feedbacks/{id}/status",
+      "method": "POST"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsFeedback/DevThreadPanel.tsx:30",
+      "apiRoute": "api/v1/integration/feedbacks/{id}/messages",
+      "method": "GET"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsFeedback/DevThreadPanel.tsx:65",
+      "apiRoute": "api/v1/integration/feedbacks/{id}/messages",
+      "method": "POST"
+    }
   ],
   "card": {
     "summary": "Màn Góp ý hệ thống (tab Tôi) trong web mobile RMMS: người dùng gửi góp ý kèm ảnh chụp màn hình có ghim, xem danh sách góp ý của mình. Phiên quản trị (Linm) thấy mọi góp ý, chuyển trạng thái từng bước, phản hồi khi hoàn thành, và trao đổi với Dev qua luồng tin nhắn riêng (filter Dev hỏi, cờ devPending).",
     "routes": [
-      { "route": "/toi/gop-y", "page": "src/pages/WebRmmsFeedback/FeedbackListPage.tsx:27", "children": ["src/index.tsx:1268", "src/pages/WebRmmsFeedback/devList.ts:24"] },
-      { "route": "/toi/gop-y/moi", "page": "src/pages/WebRmmsFeedback/FeedbackFormPage.tsx:46", "children": ["src/index.tsx:1269", "src/pages/WebRmmsFeedback/FeedbackMentionImage.tsx:19"] },
-      { "route": "/toi/gop-y/:id", "page": "src/pages/WebRmmsFeedback/FeedbackDetailPage.tsx:132", "children": ["src/index.tsx:1270", "src/pages/WebRmmsFeedback/DevThreadPanel.tsx:17"] }
+      {
+        "route": "/toi/gop-y",
+        "page": "src/pages/WebRmmsFeedback/FeedbackListPage.tsx:27",
+        "children": [
+          "src/index.tsx:1268",
+          "src/pages/WebRmmsFeedback/devList.ts:24"
+        ]
+      },
+      {
+        "route": "/toi/gop-y/moi",
+        "page": "src/pages/WebRmmsFeedback/FeedbackFormPage.tsx:46",
+        "children": [
+          "src/index.tsx:1269",
+          "src/pages/WebRmmsFeedback/FeedbackMentionImage.tsx:19"
+        ]
+      },
+      {
+        "route": "/toi/gop-y/:id",
+        "page": "src/pages/WebRmmsFeedback/FeedbackDetailPage.tsx:132",
+        "children": [
+          "src/index.tsx:1270",
+          "src/pages/WebRmmsFeedback/DevThreadPanel.tsx:17"
+        ]
+      }
     ],
     "dataFlow": [
-      { "step": 1, "trigger": "open list / đổi chip", "apiRoute": "api/v1/integration/feedbacks?page=1&pageSize=50[&status][&devPending=true]", "method": "GET", "evidence": "src/services/feedback/endpoint.ts:81" },
-      { "step": 2, "trigger": "admin mở list: đếm badge Dev hỏi", "apiRoute": "api/v1/integration/feedbacks?devPending=true", "method": "GET", "evidence": "src/pages/WebRmmsFeedback/FeedbackListPage.tsx:60" },
-      { "step": 3, "trigger": "gửi form: commit ảnh", "apiRoute": "api/v1/files/commit", "method": "POST", "evidence": "src/services/feedback/endpoint.ts:104" },
-      { "step": 4, "trigger": "gửi form: tạo góp ý", "apiRoute": "api/v1/integration/feedbacks", "method": "POST", "evidence": "src/services/feedback/endpoint.ts:114" },
-      { "step": 5, "trigger": "gửi form: lưu ghim ảnh", "apiRoute": "api/v1/incident/image-marks", "method": "POST", "evidence": "src/services/incident/endpoint.ts:366" },
-      { "step": 6, "trigger": "open detail", "apiRoute": "api/v1/integration/feedbacks/{id}", "method": "GET", "evidence": "src/services/feedback/endpoint.ts:98" },
-      { "step": 7, "trigger": "detail: đọc ghim ảnh", "apiRoute": "api/v1/incident/image-marks?photoId=", "method": "GET", "evidence": "src/services/incident/endpoint.ts:356" },
-      { "step": 8, "trigger": "admin: Loại bỏ / bước kế / xác nhận ticket / phản hồi", "apiRoute": "api/v1/integration/feedbacks/{id}/status", "method": "POST", "evidence": "src/services/feedback/endpoint.ts:123" },
-      { "step": 9, "trigger": "admin: tab Trao đổi với Dev", "apiRoute": "api/v1/integration/feedbacks/{id}/messages", "method": "GET", "evidence": "src/services/feedback/endpoint.ts:150" },
-      { "step": 10, "trigger": "admin: trả lời / gửi tin Dev thread", "apiRoute": "api/v1/integration/feedbacks/{id}/messages", "method": "POST", "evidence": "src/services/feedback/endpoint.ts:157" }
+      {
+        "step": 1,
+        "trigger": "open list / đổi chip",
+        "apiRoute": "api/v1/integration/feedbacks?page=1&pageSize=50[&status][&devPending=true]",
+        "method": "GET",
+        "evidence": "src/services/feedback/endpoint.ts:81"
+      },
+      {
+        "step": 2,
+        "trigger": "admin mở list: đếm badge Dev hỏi",
+        "apiRoute": "api/v1/integration/feedbacks?devPending=true",
+        "method": "GET",
+        "evidence": "src/pages/WebRmmsFeedback/FeedbackListPage.tsx:60"
+      },
+      {
+        "step": 3,
+        "trigger": "gửi form: commit ảnh",
+        "apiRoute": "api/v1/files/commit",
+        "method": "POST",
+        "evidence": "src/services/feedback/endpoint.ts:104"
+      },
+      {
+        "step": 4,
+        "trigger": "gửi form: tạo góp ý",
+        "apiRoute": "api/v1/integration/feedbacks",
+        "method": "POST",
+        "evidence": "src/services/feedback/endpoint.ts:114"
+      },
+      {
+        "step": 5,
+        "trigger": "gửi form: lưu ghim ảnh",
+        "apiRoute": "api/v1/incident/image-marks",
+        "method": "POST",
+        "evidence": "src/services/incident/endpoint.ts:366"
+      },
+      {
+        "step": 6,
+        "trigger": "open detail",
+        "apiRoute": "api/v1/integration/feedbacks/{id}",
+        "method": "GET",
+        "evidence": "src/services/feedback/endpoint.ts:98"
+      },
+      {
+        "step": 7,
+        "trigger": "detail: đọc ghim ảnh",
+        "apiRoute": "api/v1/incident/image-marks?photoId=",
+        "method": "GET",
+        "evidence": "src/services/incident/endpoint.ts:356"
+      },
+      {
+        "step": 8,
+        "trigger": "admin: Loại bỏ / bước kế / xác nhận ticket / phản hồi",
+        "apiRoute": "api/v1/integration/feedbacks/{id}/status",
+        "method": "POST",
+        "evidence": "src/services/feedback/endpoint.ts:123"
+      },
+      {
+        "step": 9,
+        "trigger": "admin: tab Trao đổi với Dev",
+        "apiRoute": "api/v1/integration/feedbacks/{id}/messages",
+        "method": "GET",
+        "evidence": "src/services/feedback/endpoint.ts:150"
+      },
+      {
+        "step": 10,
+        "trigger": "admin: trả lời / gửi tin Dev thread",
+        "apiRoute": "api/v1/integration/feedbacks/{id}/messages",
+        "method": "POST",
+        "evidence": "src/services/feedback/endpoint.ts:157"
+      }
     ],
     "rules": [
-      { "kind": "permission", "text": "FE admin = isLinmSoftSession() (host flag, không đang mimic)", "evidence": "src/services/auth/mimicUser.ts:144" },
-      { "kind": "permission", "text": "BE admin = AppFeedbackAdmin.IsPlatformAdmin(claim employee_id)", "evidence": "api/src/RMMS.Service.Api/Domains/Integration/Services/AppFeedbackAdmin.cs:6" },
-      { "kind": "permission", "text": "List: non-admin chỉ thấy góp ý có UserId = employee_id", "evidence": "api/src/RMMS.Service.Api/Domains/Integration/Services/AppFeedbackService.cs:69" },
-      { "kind": "permission", "text": "Detail: non-admin xem góp ý người khác → 403", "evidence": "api/src/RMMS.Service.Api/Domains/Integration/Services/AppFeedbackService.cs:428" },
-      { "kind": "permission", "text": "Đổi trạng thái chỉ admin → 403", "evidence": "api/src/RMMS.Service.Api/Domains/Integration/Services/AppFeedbackService.cs:268" },
-      { "kind": "permission", "text": "Dev thread (messages, messages/dev, dev-sync) chỉ admin → 403", "evidence": "api/src/RMMS.Service.Api/Domains/Integration/Services/AppFeedbackMessageService.cs:165" },
-      { "kind": "permission", "text": "devPending chỉ lọc cho admin; cờ DevPending trên DTO chỉ set cho admin", "evidence": "api/src/RMMS.Service.Api/Domains/Integration/Services/AppFeedbackService.cs:81" },
-      { "kind": "state", "text": "Trạng thái 1 bước: sent/pending→confirmed→doing→done; rejected từ sent/pending/confirmed/doing", "evidence": "api/src/RMMS.Service.Api/Domains/Integration/Services/AppFeedbackStatusRules.cs:9" },
-      { "kind": "state", "text": "FE mirror nextStatus/canReject", "evidence": "src/pages/WebRmmsFeedback/lookupStatic.ts:112" },
-      { "kind": "state", "text": "Dev message question/approval/error → state open; admin trả lời đúng decision/choice → answered", "evidence": "api/src/RMMS.Service.Api/Domains/Integration/Services/AppFeedbackMessageRules.cs:54" },
-      { "kind": "state", "text": "Nút theo kind: approval→approve/revise · error→retry/skip · question→options + Khác", "evidence": "src/pages/WebRmmsFeedback/devThread.ts:21" },
-      { "kind": "required", "text": "Form: màn hình + nội dung bắt buộc; chặn gửi khi ảnh đang tải", "evidence": "src/pages/WebRmmsFeedback/FeedbackFormPage.tsx:64" },
-      { "kind": "required", "text": "Xác nhận cần tên ticket (FE); BE fallback screenName→body", "evidence": "src/pages/WebRmmsFeedback/FeedbackDetailPage.tsx:291" },
-      { "kind": "required", "text": "Hoàn thành cần nội dung phản hồi", "evidence": "api/src/RMMS.Service.Api/Domains/Integration/Services/AppFeedbackService.cs:312" },
-      { "kind": "required", "text": "Revise trong Dev thread cần ghi chú", "evidence": "src/pages/WebRmmsFeedback/devThread.ts:14" },
-      { "kind": "validation", "text": "Ảnh JPEG/PNG/WebP ≤10MB, 0–10 ảnh (FE); BE tối đa 10", "evidence": "src/pages/WebRmmsFeedback/FeedbackFormPage.tsx:156" },
-      { "kind": "validation", "text": "screenName ≤256, body ≤4000, ticketName ≤128", "evidence": "src/pages/WebRmmsFeedback/FeedbackFormPage.tsx:123" }
+      {
+        "kind": "permission",
+        "text": "FE admin = isLinmSoftSession() (host flag, không đang mimic)",
+        "evidence": "src/services/auth/mimicUser.ts:144"
+      },
+      {
+        "kind": "permission",
+        "text": "BE admin = AppFeedbackAdmin.IsPlatformAdmin(claim employee_id)",
+        "evidence": "api/src/RMMS.Service.Api/Domains/Integration/Services/AppFeedbackAdmin.cs:6"
+      },
+      {
+        "kind": "permission",
+        "text": "List: non-admin chỉ thấy góp ý có UserId = employee_id",
+        "evidence": "api/src/RMMS.Service.Api/Domains/Integration/Services/AppFeedbackService.cs:69"
+      },
+      {
+        "kind": "permission",
+        "text": "Detail: non-admin xem góp ý người khác → 403",
+        "evidence": "api/src/RMMS.Service.Api/Domains/Integration/Services/AppFeedbackService.cs:428"
+      },
+      {
+        "kind": "permission",
+        "text": "Đổi trạng thái chỉ admin → 403",
+        "evidence": "api/src/RMMS.Service.Api/Domains/Integration/Services/AppFeedbackService.cs:268"
+      },
+      {
+        "kind": "permission",
+        "text": "Dev thread (messages, messages/dev, dev-sync) chỉ admin → 403",
+        "evidence": "api/src/RMMS.Service.Api/Domains/Integration/Services/AppFeedbackMessageService.cs:165"
+      },
+      {
+        "kind": "permission",
+        "text": "devPending chỉ lọc cho admin; cờ DevPending trên DTO chỉ set cho admin",
+        "evidence": "api/src/RMMS.Service.Api/Domains/Integration/Services/AppFeedbackService.cs:81"
+      },
+      {
+        "kind": "state",
+        "text": "Trạng thái 1 bước: sent/pending→confirmed→doing→done; rejected từ sent/pending/confirmed/doing",
+        "evidence": "api/src/RMMS.Service.Api/Domains/Integration/Services/AppFeedbackStatusRules.cs:9"
+      },
+      {
+        "kind": "state",
+        "text": "FE mirror nextStatus/canReject",
+        "evidence": "src/pages/WebRmmsFeedback/lookupStatic.ts:112"
+      },
+      {
+        "kind": "state",
+        "text": "Dev message question/approval/error → state open; admin trả lời đúng decision/choice → answered",
+        "evidence": "api/src/RMMS.Service.Api/Domains/Integration/Services/AppFeedbackMessageRules.cs:54"
+      },
+      {
+        "kind": "state",
+        "text": "Nút theo kind: approval→approve/revise · error→retry/skip · question→options + Khác",
+        "evidence": "src/pages/WebRmmsFeedback/devThread.ts:21"
+      },
+      {
+        "kind": "required",
+        "text": "Form: màn hình + nội dung bắt buộc; chặn gửi khi ảnh đang tải",
+        "evidence": "src/pages/WebRmmsFeedback/FeedbackFormPage.tsx:64"
+      },
+      {
+        "kind": "required",
+        "text": "Xác nhận cần tên ticket (FE); BE fallback screenName→body",
+        "evidence": "src/pages/WebRmmsFeedback/FeedbackDetailPage.tsx:291"
+      },
+      {
+        "kind": "required",
+        "text": "Hoàn thành cần nội dung phản hồi",
+        "evidence": "api/src/RMMS.Service.Api/Domains/Integration/Services/AppFeedbackService.cs:312"
+      },
+      {
+        "kind": "required",
+        "text": "Revise trong Dev thread cần ghi chú",
+        "evidence": "src/pages/WebRmmsFeedback/devThread.ts:14"
+      },
+      {
+        "kind": "validation",
+        "text": "Ảnh JPEG/PNG/WebP ≤10MB, 0–10 ảnh (FE); BE tối đa 10",
+        "evidence": "src/pages/WebRmmsFeedback/FeedbackFormPage.tsx:156"
+      },
+      {
+        "kind": "validation",
+        "text": "screenName ≤256, body ≤4000, ticketName ≤128",
+        "evidence": "src/pages/WebRmmsFeedback/FeedbackFormPage.tsx:123"
+      }
     ],
     "native": {
       "screens": [
-        { "screen": "FeedbackListPage", "blocks": ["TopBar", "PrimaryButton Gửi góp ý mới", "Chip row (status + Dev hỏi badge)", "ListRow/Card + Badge trạng thái + red dot devPending"], "mapRef": "docs/html-to-native-map.md" },
-        { "screen": "FeedbackFormPage", "blocks": ["TopBar", "Input màn hình", "TextArea nội dung", "Image upload + ảnh ghim (tap pin)", "PrimaryButton isBusy", "Toast"], "mapRef": "docs/html-to-native-map.md" },
-        { "screen": "FeedbackDetailPage", "blocks": ["TopBar", "Segment Chi tiết | Trao đổi với Dev (admin)", "Card nội dung + ảnh ghim", "Badge trạng thái", "Ticket card + timeline", "Phản hồi card", "Admin actions: Secondary Copy/Loại bỏ + Primary bước kế", "Sheet xác nhận ticket / phản hồi"], "mapRef": "docs/html-to-native-map.md" },
-        { "screen": "DevThreadPanel", "blocks": ["Bubble list (admin/dev)", "Collapsible attachment", "Action buttons theo kind", "Composer TextArea + Gửi"], "mapRef": "docs/html-to-native-map.md" }
+        {
+          "screen": "FeedbackListPage",
+          "blocks": [
+            "TopBar",
+            "PrimaryButton Gửi góp ý mới",
+            "Chip row (status + Dev hỏi badge)",
+            "ListRow/Card + Badge trạng thái + red dot devPending"
+          ],
+          "mapRef": "docs/html-to-native-map.md"
+        },
+        {
+          "screen": "FeedbackFormPage",
+          "blocks": [
+            "TopBar",
+            "Input màn hình",
+            "TextArea nội dung",
+            "Image upload + ảnh ghim (tap pin)",
+            "PrimaryButton isBusy",
+            "Toast"
+          ],
+          "mapRef": "docs/html-to-native-map.md"
+        },
+        {
+          "screen": "FeedbackDetailPage",
+          "blocks": [
+            "TopBar",
+            "Segment Chi tiết | Trao đổi với Dev (admin)",
+            "Card nội dung + ảnh ghim",
+            "Badge trạng thái",
+            "Ticket card + timeline",
+            "Phản hồi card",
+            "Admin actions: Secondary Copy/Loại bỏ + Primary bước kế",
+            "Sheet xác nhận ticket / phản hồi"
+          ],
+          "mapRef": "docs/html-to-native-map.md"
+        },
+        {
+          "screen": "DevThreadPanel",
+          "blocks": [
+            "Bubble list (admin/dev)",
+            "Collapsible attachment",
+            "Action buttons theo kind",
+            "Composer TextArea + Gửi"
+          ],
+          "mapRef": "docs/html-to-native-map.md"
+        }
       ],
-      "nativeOnly": ["camera/photo library (ảnh chụp màn hình)", "clipboard (Copy)"]
+      "nativeOnly": [
+        "camera/photo library (ảnh chụp màn hình)",
+        "clipboard (Copy)"
+      ]
     }
   },
   "sources": [
-    { "repo": "D:/AI-QLBD/MFE-Source/Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsShell/paths.ts", "sha1": "682c50a86e265ddb1cad8dc8832d632bedbc91a3" },
-    { "repo": "D:/AI-QLBD/MFE-Source/Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/index.tsx", "sha1": "8b4445973096e361c3ab550c085d2f64a7faedd1" },
-    { "repo": "D:/AI-QLBD/MFE-Source/Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsShell/MeTabPage.tsx", "sha1": "3c7ab30adfa4da588e35c032ac096d2cdc7d90a7" },
-    { "repo": "D:/AI-QLBD/MFE-Source/Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsFeedback/FeedbackListPage.tsx", "sha1": "1406734f61c28b4dfdfcd80f99a3745645adf7b2" },
-    { "repo": "D:/AI-QLBD/MFE-Source/Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsFeedback/FeedbackFormPage.tsx", "sha1": "0cd5ea84fcede565be9a2b99af8b7ed6c3f2fa38" },
-    { "repo": "D:/AI-QLBD/MFE-Source/Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsFeedback/FeedbackDetailPage.tsx", "sha1": "b446cecf6a1a6b4574510d99efa65513a828e3c1" },
-    { "repo": "D:/AI-QLBD/MFE-Source/Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsFeedback/DevThreadPanel.tsx", "sha1": "9ccafc51e10c5359456c42c92a0b317ad02c263c" },
-    { "repo": "D:/AI-QLBD/MFE-Source/Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsFeedback/FeedbackMentionImage.tsx", "sha1": "b9b0d2cb6ce4ad76a8671dcdffe69dbf3bd14a88" },
-    { "repo": "D:/AI-QLBD/MFE-Source/Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsFeedback/devList.ts", "sha1": "46dc138035778dfc15d1e995f0d5566d00a78b9a" },
-    { "repo": "D:/AI-QLBD/MFE-Source/Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsFeedback/devThread.ts", "sha1": "5097fbfe9570b7029450f9438065e1de6b7ddce5" },
-    { "repo": "D:/AI-QLBD/MFE-Source/Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsFeedback/lookupStatic.ts", "sha1": "0733157c9d867df25f9f11c4e9ab1b9169e23d2d" },
-    { "repo": "D:/AI-QLBD/MFE-Source/Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/feedback/endpoint.ts", "sha1": "76c833ca233537c41100a53610c459dfba0cfa84" },
-    { "repo": "D:/AI-QLBD/MFE-Source/Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/feedback/types.ts", "sha1": "c156613e77f45236159719da68d902aae3e00ed3" },
-    { "repo": "D:/AI-QLBD/MFE-Source/Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/auth/mimicUser.ts", "sha1": "f9530012191c8785dd051eb8bb6586dc449a1b22" },
-    { "repo": "D:/AI-QLBD/MFE-Source/Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/incident/endpoint.ts", "sha1": "74ce4d5a2868e2ff45e78e70f6341c99e47faddf" },
-    { "repo": "D:/AI-QLBD/Linm.RMMS.WebService", "branch": "main", "path": "api/src/RMMS.Service.Api/Domains/Integration/Controllers/AppFeedbacksController.cs", "sha1": "b077d65eaade74a7c603dbe1a884fa9c81b36cb5" },
-    { "repo": "D:/AI-QLBD/Linm.RMMS.WebService", "branch": "main", "path": "api/src/RMMS.Service.Api/Domains/Integration/Services/AppFeedbackMessageService.cs", "sha1": "a6b1dd15e528970b6407a995d571388d4abe806d" },
-    { "repo": "D:/AI-QLBD/Linm.RMMS.WebService", "branch": "main", "path": "api/src/RMMS.Service.Api/Domains/Integration/Services/AppFeedbackService.cs", "sha1": "d0da8a536bbce9cc15850fa20939703f667b5bd2" },
-    { "repo": "D:/AI-QLBD/Linm.RMMS.WebService", "branch": "main", "path": "api/src/RMMS.Service.Api/Domains/Integration/Services/AppFeedbackAdmin.cs", "sha1": "44ee9067b62b4d0c22375dda9e0c8d972bf99c66" },
-    { "repo": "D:/AI-QLBD/Linm.RMMS.WebService", "branch": "main", "path": "api/src/RMMS.Service.Api/Domains/Integration/Services/AppFeedbackMessageRules.cs", "sha1": "61e67ada207c1fcf15a7a1def53b230357eef535" },
-    { "repo": "D:/AI-QLBD/Linm.RMMS.WebService", "branch": "main", "path": "api/src/RMMS.Service.Api/Domains/Integration/Services/AppFeedbackStatusRules.cs", "sha1": "fc8beacdf2ecc9a951effb79dc0814acfac106ad" },
-    { "repo": "D:/AI-QLBD/Linm.RMMS.WebService", "branch": "main", "path": "bff/domains/integration/LINM.RMMS.Integration.Bff/Controllers/AppFeedbacksBffController.cs", "sha1": "5df7478d99b1a82dc04d316d695284760e68b948" }
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsShell/paths.ts",
+      "sha1": "682c50a86e265ddb1cad8dc8832d632bedbc91a3"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/index.tsx",
+      "sha1": "8b4445973096e361c3ab550c085d2f64a7faedd1"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsShell/MeTabPage.tsx",
+      "sha1": "3c7ab30adfa4da588e35c032ac096d2cdc7d90a7"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsFeedback/FeedbackListPage.tsx",
+      "sha1": "1406734f61c28b4dfdfcd80f99a3745645adf7b2"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsFeedback/FeedbackFormPage.tsx",
+      "sha1": "0cd5ea84fcede565be9a2b99af8b7ed6c3f2fa38"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsFeedback/FeedbackDetailPage.tsx",
+      "sha1": "b446cecf6a1a6b4574510d99efa65513a828e3c1"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsFeedback/DevThreadPanel.tsx",
+      "sha1": "9ccafc51e10c5359456c42c92a0b317ad02c263c"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsFeedback/FeedbackMentionImage.tsx",
+      "sha1": "b9b0d2cb6ce4ad76a8671dcdffe69dbf3bd14a88"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsFeedback/devList.ts",
+      "sha1": "46dc138035778dfc15d1e995f0d5566d00a78b9a"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsFeedback/devThread.ts",
+      "sha1": "5097fbfe9570b7029450f9438065e1de6b7ddce5"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsFeedback/lookupStatic.ts",
+      "sha1": "0733157c9d867df25f9f11c4e9ab1b9169e23d2d"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/services/feedback/endpoint.ts",
+      "sha1": "76c833ca233537c41100a53610c459dfba0cfa84"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/services/feedback/types.ts",
+      "sha1": "c156613e77f45236159719da68d902aae3e00ed3"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/services/auth/mimicUser.ts",
+      "sha1": "f9530012191c8785dd051eb8bb6586dc449a1b22"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/services/incident/endpoint.ts",
+      "sha1": "74ce4d5a2868e2ff45e78e70f6341c99e47faddf"
+    },
+    {
+      "repo": "Linm.RMMS.WebService",
+      "branch": "main",
+      "path": "api/src/RMMS.Service.Api/Domains/Integration/Controllers/AppFeedbacksController.cs",
+      "sha1": "b077d65eaade74a7c603dbe1a884fa9c81b36cb5"
+    },
+    {
+      "repo": "Linm.RMMS.WebService",
+      "branch": "main",
+      "path": "api/src/RMMS.Service.Api/Domains/Integration/Services/AppFeedbackMessageService.cs",
+      "sha1": "a6b1dd15e528970b6407a995d571388d4abe806d"
+    },
+    {
+      "repo": "Linm.RMMS.WebService",
+      "branch": "main",
+      "path": "api/src/RMMS.Service.Api/Domains/Integration/Services/AppFeedbackService.cs",
+      "sha1": "d0da8a536bbce9cc15850fa20939703f667b5bd2"
+    },
+    {
+      "repo": "Linm.RMMS.WebService",
+      "branch": "main",
+      "path": "api/src/RMMS.Service.Api/Domains/Integration/Services/AppFeedbackAdmin.cs",
+      "sha1": "44ee9067b62b4d0c22375dda9e0c8d972bf99c66"
+    },
+    {
+      "repo": "Linm.RMMS.WebService",
+      "branch": "main",
+      "path": "api/src/RMMS.Service.Api/Domains/Integration/Services/AppFeedbackMessageRules.cs",
+      "sha1": "61e67ada207c1fcf15a7a1def53b230357eef535"
+    },
+    {
+      "repo": "Linm.RMMS.WebService",
+      "branch": "main",
+      "path": "api/src/RMMS.Service.Api/Domains/Integration/Services/AppFeedbackStatusRules.cs",
+      "sha1": "fc8beacdf2ecc9a951effb79dc0814acfac106ad"
+    },
+    {
+      "repo": "Linm.RMMS.WebService",
+      "branch": "main",
+      "path": "bff/domains/integration/LINM.RMMS.Integration.Bff/Controllers/AppFeedbacksBffController.cs",
+      "sha1": "5df7478d99b1a82dc04d316d695284760e68b948"
+    }
+  ],
+  "watchDirs": [
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsFeedback",
+      "files": [
+        "DevThreadPanel.tsx",
+        "FeedbackDetailPage.tsx",
+        "FeedbackFormPage.tsx",
+        "FeedbackListPage.tsx",
+        "FeedbackMentionImage.tsx",
+        "devList.test.ts",
+        "devList.ts",
+        "devThread.test.ts",
+        "devThread.ts",
+        "lookupStatic.test.ts",
+        "lookupStatic.ts",
+        "styles.module.css"
+      ]
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/services/feedback",
+      "files": [
+        "endpoint.ts",
+        "types.ts"
+      ]
+    }
   ],
   "sourceCommit": {
-    "D:/AI-QLBD/MFE-Source/Linm.Web.RMMS.Mobile": "936b6b3b6dfd69cb1ded101b86b6130284e02694",
-    "D:/AI-QLBD/Linm.RMMS.WebService": "88684c306edb862e77fc37cb3470e6a940c19404"
+    "Linm.Web.RMMS.Mobile": "936b6b3b6dfd69cb1ded101b86b6130284e02694",
+    "Linm.RMMS.WebService": "88684c306edb862e77fc37cb3470e6a940c19404"
   },
   "fresh": true,
   "skillVersion": "gen-feature-harness R1",

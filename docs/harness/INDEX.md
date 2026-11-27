@@ -1,6 +1,10 @@
 # Harness INDEX — RMMS
 
-1 dòng / alias. Card chi tiết: `{specsDir}/HARNESS.md`. Alias SSOT: `docs/harness/features.json`.
+1 dòng / alias. Card chi tiết: `docs/harness/cards/{alias}.md`. Alias SSOT: `docs/harness/features.json` (kèm `slug` · `hangMucCode`).
+
+Cột `status` là trạng thái **lúc dựng card**. Trạng thái hiện tại: `harness-check --json --detail`.
+
+Tài liệu của tính năng: `docs/tinh-nang/{mã}-{slug}/` (`docs/tinh-nang/README.md`) · trao đổi theo kỳ: `ky-hop-bo/README.md` · context: `docs/context/features/{slug}.md`.
 
 | alias | routes | title | roles | apis | status | updatedAt |
 |-------|--------|-------|-------|------|--------|-----------|
