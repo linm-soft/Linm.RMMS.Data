@@ -1,13 +1,13 @@
-# Báo cáo nạp dữ liệu RAG — 2026-11-27T20:35:16.299Z
+# Báo cáo nạp dữ liệu RAG — 2026-11-27T20:44:38.004Z
 
 ## Tổng
 
 | Loại | Số file |
 |---|---|
-| image | 3415 |
-| office | 119 |
-| other | 474 |
-| text | 8415 |
+| image | 3420 |
+| office | 123 |
+| other | 475 |
+| text | 8414 |
 
 ## Chất lượng chữ PDF/office
 
@@ -15,10 +15,10 @@
 |---|---|
 | Không đọc được | 3 |
 | Lỗi font / OCR kém | 2 |
-| OK | 103 |
+| OK | 107 |
 | PDF scan — cần OCR | 11 |
 
-Ảnh: pending 3415
+Ảnh: pending 3420
 
 ## Từng tài liệu
 
@@ -129,6 +129,10 @@
 | `docs/hdsd/TRÌNH TỰ RMMS TRÊN ĐIỆN THOẠI.docx` | 04-huong-dan-su-dung |  | 1042 | OK | giữ chỗ cũ |
 | `docs/tai-lieu/05-bao-cao-ky-hop/Văn bản số 596 ngày 13.11.2026 KHCN.pdf` | 05-bao-cao-ky-hop | 4 | 3 | PDF scan — cần OCR | đã chuẩn |
 | `ky-hop-bo/2026-11-06-trao-doi-rmms/bao-cao/bao-cao-danh-gia-rmms-20261001-20261105.pptx` | 05-bao-cao-ky-hop | 17 | 8029 | OK | giữ chỗ cũ |
+| `ky-hop-bo/2026-11-06-trao-doi-rmms/bao-cao/nguon/_bk/bao-cao-danh-gia-rmms-20261001-20261105 copy.pptx` | 05-bao-cao-ky-hop | 12 | 6319 | OK | giữ chỗ cũ |
+| `ky-hop-bo/2026-11-06-trao-doi-rmms/bao-cao/nguon/_bk/daff-1-bao-cao-danh-gia-rmms-20261001-20261105.pptx` | 05-bao-cao-ky-hop | 15 | 7708 | OK | giữ chỗ cũ |
+| `ky-hop-bo/2026-11-06-trao-doi-rmms/bao-cao/nguon/_bk/daff-2-bao-cao-danh-gia-rmms-20261001-20261105.pptx` | 05-bao-cao-ky-hop | 15 | 7765 | OK | giữ chỗ cũ |
+| `ky-hop-bo/2026-11-06-trao-doi-rmms/bao-cao/nguon/bao-cao-danh-gia-rmms-20261001-20261105.pptx` | 05-bao-cao-ky-hop | 16 | 7931 | OK | giữ chỗ cũ |
 | `ky-hop-bo/2026-11-19-trao-doi-rmms/dau-vao/khu-I-2026.11.13_Khu I. 257- Báo cáo tình hình triển khai phần mềm RMMS.pdf` | 05-bao-cao-ky-hop | 6 | 15883 | OK | giữ chỗ cũ |
 | `ky-hop-bo/2026-11-19-trao-doi-rmms/dau-vao/khu-II-2026.11.19 Báo cáo phục vụ họp phần mềm RMMS (S).docx` | 05-bao-cao-ky-hop |  | 7727 | OK | giữ chỗ cũ |
 | `archive_raw/tai-lieu/2026.11.02 Hạ tầng giao thông - Khu QLĐB II.pdf` | 06-ha-tang-du-lieu |  | 18474 | OK | → `docs/tai-lieu/06-ha-tang-du-lieu/2026.11.02 Hạ tầng giao thông - Khu QLĐB II.pdf` |

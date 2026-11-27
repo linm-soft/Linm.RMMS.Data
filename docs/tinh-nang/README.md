@@ -30,9 +30,9 @@ Sau khi thêm, đổi tên hoặc di chuyển file, chạy lại `python -W igno
 | Thư mục | Hạng mục | Nội dung |
 |---------|----------|----------|
 | `01-asset/` | Quản lý tài sản đường bộ | Dữ liệu cột km · mô tả kết cấu cầu cần kiểm tra |
-| `02-gis/` | GIS — bản đồ số 2D | Ảnh bản đồ hệ thống cũ · thông tin bản đồ ứng dụng |
+| `02-gis/` | GIS — bản đồ số 2D | Ảnh bản đồ hệ thống cũ · thông tin bản đồ ứng dụng · dữ liệu tuyến Khu 2 · `defect/` ghi chú lỗi GIS Live |
 | `03-ai-vision/` | AI kiểm định mặt đường | Ghi chú AI vision · các bước train · script xuất model |
-| `03c-camera-connect/` | Kết nối Camera GTVT | Giải pháp đếm xe bằng camera · ảnh tham chiếu dự án camera |
+| `03c-camera-connect/` | Kết nối Camera GTVT | Giải pháp đếm xe bằng camera · giới thiệu phần mềm camera AI · `camera-info/` thuyết minh và cấu hình camera · `camera-anninh/` yêu cầu tính năng phần mềm camera |
 | `04-patrol/` | Tuần đường / tuần kiểm | Ảnh màn hoạt động tuần đường, tuần kiểm |
 | `05-attendance/` | Chấm công / định vị | Ảnh màn chấm công tuần đường |
 | `07-maintenance/` | Bảo trì | Ảnh màn quản lý bảo dưỡng, sửa chữa định kỳ, tổng hợp bảo trì · `form/` các form công việc |

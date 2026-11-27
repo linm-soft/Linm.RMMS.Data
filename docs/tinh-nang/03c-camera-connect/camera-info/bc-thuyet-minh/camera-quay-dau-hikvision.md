@@ -3,7 +3,7 @@
 > Ngày tra: 2026-10-07  
 > Trạng thái: **chưa chốt**. Tài liệu này chỉ gom trang hãng, không đổi model đang chạy trong RMMS.  
 > Bối cảnh: thuyết minh QL.5 (`Thuyet minh BCKTKT - A4 - 18.9.docx`) cần «phát hiện phương tiện quay đầu» tại lối mở.  
-> Peer: [`tra-loi-yeu-cau-hikvision.md`](tra-loi-yeu-cau-hikvision.md) · catalog [`../../context/camera-model.md`](../../context/camera-model.md)
+> Peer: [`tra-loi-yeu-cau-hikvision.md`](tra-loi-yeu-cau-hikvision.md) · catalog [`../../context/camera-model.md`](../../../../context/camera-model.md)
 
 ## Kết luận để đọc trước khi chọn
 
@@ -39,7 +39,7 @@ Nguồn: [iDS-TCM403-BI Global](https://www.hikvision.com/en/products/ITS-Produc
 |-------|-------------|--------------|
 | Giữ TCM403 | Cần đếm lưu lượng và bằng chứng ảnh ANPR tại lối mở, chấp nhận không có sự kiện tên «quay đầu» | Ca trực xem ảnh bắt xe hoặc live. Đã ghi trong bản trả lời yêu cầu |
 | Thêm một checkpoint HI hoặc HER, chỉ camera nhìn lối mở | Cần sự kiện U-Turn đúng tên hãng, và chấp nhận thử lắp E-Police tại một lối mở | Chọn đúng hậu tố. Thử 1 nút trước 14 nút. Catalog RMMS chưa có các mã TCV |
-| Tự train | Hikvision không nhận lối mở thành sự kiện U-Turn sau khi thử | Album nhãn riêng, không trộn với hư mặt đường. Hướng dẫn tập sự: [`../../trainning-ai/huong-dan-trainning.html`](../../trainning-ai/huong-dan-trainning.html) |
+| Tự train | Hikvision không nhận lối mở thành sự kiện U-Turn sau khi thử | Album nhãn riêng, không trộn với hư mặt đường. Hướng dẫn tập sự: [`../../trainning-ai/huong-dan-trainning.html`](../../../../trainning-ai/huong-dan-trainning.html) |
 
 Chưa chọn hướng nào trong file này.
 

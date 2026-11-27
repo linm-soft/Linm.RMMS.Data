@@ -5,7 +5,7 @@
 > **Status:** Demo (confirm page #1) · **train/gim/mất + mobile OTA** locked 2026-08-19 (`/hey-linm`)  
 > **Kind:** **B** list + **D** slideout + **F** map — Confirmed shell: `/erp-form-context` + `/ai-form-context`  
 > **SSOT kiến trúc:** [`../16-ITS-TRAFFIC-OBJECT-DETECTION-DESIGN.md`](../16-ITS-TRAFFIC-OBJECT-DETECTION-DESIGN.md) · P2 license [`../14-P2-AI-VISION-STANDARD.md`](../14-P2-AI-VISION-STANDARD.md)  
-> **GPU / chi phí:** [`../17-GPU-VNSO-COST-STANDARD.md`](../17-GPU-VNSO-COST-STANDARD.md) · [`../10-YOLO-SERVER-REQUIREMENTS.md`](../10-YOLO-SERVER-REQUIREMENTS.md) · [`../../gpu-model/gpu.md`](../../gpu-model/gpu.md)  
+> **GPU / chi phí:** [`../17-GPU-VNSO-COST-STANDARD.md`](../17-GPU-VNSO-COST-STANDARD.md) · [`../10-YOLO-SERVER-REQUIREMENTS.md`](../10-YOLO-SERVER-REQUIREMENTS.md) · [`../../tai-lieu/07-thiet-bi/gpu.md`](../../tai-lieu/07-thiet-bi/gpu.md)  
 > **Train + export (arch):** [`../../tinh-nang/its-traffic-detect/Tai_lieu_Nhan_dien_Bien_bao_Giao_thong.md`](../../tinh-nang/its-traffic-detect/Tai_lieu_Nhan_dien_Bien_bao_Giao_thong.md)  
 > **Host:** [`ai-vision-service.md`](ai-vision-service.md) — **`Linm.RMMS.Vision`** (P2 ONNX **chỉ** đây)  
 > **Peer:** [`ai-asset-detect.md`](ai-asset-detect.md) (candidate rộng) · [`camera-connect.md`](camera-connect.md) (IP · JPEG) · [`incident.md`](incident.md) (sự cố mất) · [`ai-vision.md`](ai-vision.md) (10 class mặt đường — **cấm trộn**)  
@@ -100,7 +100,7 @@ hoặc path đầy đủ `/demo/ai-its/bb-ct.html` khi webpack.
 
 ## 9. Train online (GPU đã confirm) + bảo mật data
 
-**Chốt:** Train **cloud/VPC / PAYG** → export ONNX → pin worker infer. Máy infer 24/7 (M1) **không** train (`gpu-model/gpu.md`).
+**Chốt:** Train **cloud/VPC / PAYG** → export ONNX → pin worker infer. Máy infer 24/7 (M1) **không** train (`docs/tai-lieu/07-thiet-bi/gpu.md`).
 
 | Bước | Việc | Pass |
 |------|------|------|

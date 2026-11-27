@@ -1,4 +1,4 @@
-# Archive / ingest plan — 2026-11-27T20:35:07.020Z
+# Archive / ingest plan — 2026-11-27T20:44:28.932Z
 
 Chuẩn hoá: PDF/office gom về `docs/tai-lieu/<nhóm>/` (nguồn chính). Bản trùng → `_archive/dup/`.
 Chạy `python tools/rag-index/rag_index.py apply` (hoặc `apply-archive.cmd`) sau khi user confirm.
@@ -36,7 +36,7 @@ Chạy `python tools/rag-index/rag_index.py apply` (hoặc `apply-archive.cmd`) 
 | Nguồn | Đích | Ghi chú |
 |---|---|---|
 
-## Giữ lại (protect / đang dùng) (863)
+## Giữ lại (protect / đang dùng) (872)
 
 | Nguồn | Đích | Ghi chú |
 |---|---|---|
@@ -48,7 +48,7 @@ Chạy `python tools/rag-index/rag_index.py apply` (hoặc `apply-archive.cmd`) 
 | `archive_raw/Hồ sơ xin ý kiến chuẩn hóa sổ sách/7_Khu II. So hoa cac so QLBDTX.pdf` | `docs/tai-lieu/02-so-sach-bieu-mau/7_Khu II. So hoa cac so QLBDTX.pdf` | đang được tham chiếu: D:\AI-QLBD\Linm.RMMS.Data\local-script\scan-20261101-extract.py |
 | `archive_raw/Hồ sơ xin ý kiến chuẩn hóa sổ sách/8_Khu III. 1462- Báo cáo rà soát số sách.pdf` | `docs/tai-lieu/02-so-sach-bieu-mau/8_Khu III. 1462- Báo cáo rà soát số sách.pdf` | đang được tham chiếu: D:\AI-QLBD\Linm.RMMS.Data\local-script\scan-20261101-extract.py |
 | `archive_raw/Hồ sơ xin ý kiến chuẩn hóa sổ sách/9_Khu IV. 1862- Báo cáo rà soát sổ ghi chép và số hóa.pdf` | `docs/tai-lieu/02-so-sach-bieu-mau/9_Khu IV. 1862- Báo cáo rà soát sổ ghi chép và số hóa.pdf` | đang được tham chiếu: D:\AI-QLBD\Linm.RMMS.Data\local-script\scan-20261101-extract.py |
-| `archive_raw/camera-info/bc-thuyet-minh/Thuyet minh BCKTKT - A4 - 18.9.docx` | `docs/tai-lieu/07-thiet-bi/Thuyet minh BCKTKT - A4 - 18.9.docx` | đang được tham chiếu: D:\AI-QLBD\Linm.RMMS.Data\docs\camera-info\bc-thuyet-minh\camera-quay-dau-hikvision.md |
+| `archive_raw/camera-info/bc-thuyet-minh/Thuyet minh BCKTKT - A4 - 18.9.docx` | `docs/tai-lieu/07-thiet-bi/Thuyet minh BCKTKT - A4 - 18.9.docx` | đang được tham chiếu: D:\AI-QLBD\Linm.RMMS.Data\docs\tinh-nang\03c-camera-connect\camera-info\bc-thuyet-minh\camera-quay-dau-hikvision.md |
 | `archive_raw/camera-info/bc-thuyet-minh/yeu-cau/bk/Thong-so-may-chu-camera-RMMS.docx` | `docs/tai-lieu/07-thiet-bi/Thong-so-may-chu-camera-RMMS.docx` | đang được tham chiếu: D:\AI-QLBD\Linm.RMMS.Data\local-script\scan-20261101-extract.py |
 | `archive_raw/camera-info/bc-thuyet-minh/yeu-cau/final/Lua chon cau hinh may chu NAS va the nho.docx` | `docs/tai-lieu/07-thiet-bi/Lua chon cau hinh may chu NAS va the nho.docx` | đang được tham chiếu: D:\AI-QLBD\Linm.RMMS.Data\local-script\scan-20261101-extract.py |
 | `archive_raw/camera-info/bc-thuyet-minh/yeu-cau/final/Tinh toan thong so may chu ao hoa, AI, SAN, NAS.docx` | `docs/tai-lieu/07-thiet-bi/Tinh toan thong so may chu ao hoa, AI, SAN, NAS.docx` | đang được tham chiếu: D:\AI-QLBD\Linm.RMMS.Data\local-script\scan-20261101-extract.py |
@@ -97,10 +97,19 @@ Chạy `python tools/rag-index/rag_index.py apply` (hoặc `apply-archive.cmd`) 
 | `docs/hdsd/tuan-duong/captures/04-tuan-duong-lich-su.png` | `_archive/dup/docs/hdsd/tuan-duong/captures/04-tuan-duong-lich-su.png` | thư mục protect |
 | `docs/hdsd/tuan-kiem/captures/05-tuan-kiem.png` | `_archive/dup/docs/hdsd/tuan-kiem/captures/05-tuan-kiem.png` | thư mục protect |
 | `docs/hdsd/tuan-kiem/captures/06-tuan-kiem-mo-dot.png` | `_archive/dup/docs/hdsd/tuan-kiem/captures/06-tuan-kiem-mo-dot.png` | thư mục protect |
+| `docs/hdsd/web-m/img/android-1.jpg` | `_archive/dup/docs/hdsd/web-m/img/android-1.jpg` | thư mục protect |
+| `docs/hdsd/web-m/img/android-2.jpg` | `_archive/dup/docs/hdsd/web-m/img/android-2.jpg` | thư mục protect |
+| `docs/hdsd/web-m/img/android-3.jpg` | `_archive/dup/docs/hdsd/web-m/img/android-3.jpg` | thư mục protect |
+| `docs/hdsd/web-m/img/ios-1.jpg` | `_archive/dup/docs/hdsd/web-m/img/ios-1.jpg` | thư mục protect |
+| `docs/hdsd/web-m/img/ios-2.jpg` | `_archive/dup/docs/hdsd/web-m/img/ios-2.jpg` | thư mục protect |
 | `docs/tinh-nang/02-gis/1-ban-do.png` | `_archive/dup/docs/tinh-nang/02-gis/1-ban-do.png` | đang được tham chiếu: D:\AI-QLBD\Linm.RMMS.Data\docs\context\README.md |
 | `docs/user-doc/ai-kd/captures/01-login.png` | `_archive/dup/docs/user-doc/ai-kd/captures/01-login.png` | thư mục protect |
 | `docs/user-doc/ai-kd/captures/09-login-375.png` | `_archive/dup/docs/user-doc/ai-kd/captures/09-login-375.png` | thư mục protect |
 | `ky-hop-bo/2026-11-06-trao-doi-rmms/bao-cao/bao-cao-danh-gia-rmms-20261001-20261105.pptx` | `docs/tai-lieu/05-bao-cao-ky-hop/bao-cao-danh-gia-rmms-20261001-20261105.pptx` | thư mục protect |
+| `ky-hop-bo/2026-11-06-trao-doi-rmms/bao-cao/nguon/_bk/bao-cao-danh-gia-rmms-20261001-20261105 copy.pptx` | `docs/tai-lieu/05-bao-cao-ky-hop/bao-cao-danh-gia-rmms-20261001-20261105 copy.pptx` | thư mục protect |
+| `ky-hop-bo/2026-11-06-trao-doi-rmms/bao-cao/nguon/_bk/daff-1-bao-cao-danh-gia-rmms-20261001-20261105.pptx` | `docs/tai-lieu/05-bao-cao-ky-hop/daff-1-bao-cao-danh-gia-rmms-20261001-20261105.pptx` | thư mục protect |
+| `ky-hop-bo/2026-11-06-trao-doi-rmms/bao-cao/nguon/_bk/daff-2-bao-cao-danh-gia-rmms-20261001-20261105.pptx` | `docs/tai-lieu/05-bao-cao-ky-hop/daff-2-bao-cao-danh-gia-rmms-20261001-20261105.pptx` | thư mục protect |
+| `ky-hop-bo/2026-11-06-trao-doi-rmms/bao-cao/nguon/bao-cao-danh-gia-rmms-20261001-20261105.pptx` | `docs/tai-lieu/05-bao-cao-ky-hop/bao-cao-danh-gia-rmms-20261001-20261105.pptx` | thư mục protect |
 | `ky-hop-bo/2026-11-06-trao-doi-rmms/tinh-nang/04-patrol/2025 Thông tư 72-BXD .pdf` | `_archive/dup/ky-hop-bo/2026-11-06-trao-doi-rmms/tinh-nang/04-patrol/2025 Thông tư 72-BXD .pdf` | thư mục protect |
 | `ky-hop-bo/2026-11-06-trao-doi-rmms/tinh-nang/04-patrol/Bao_cao_chuc_nang_nhiem_vu_cong_tac_tuan_kiem.docx` | `_archive/dup/ky-hop-bo/2026-11-06-trao-doi-rmms/tinh-nang/04-patrol/Bao_cao_chuc_nang_nhiem_vu_cong_tac_tuan_kiem.docx` | thư mục protect |
 | `ky-hop-bo/2026-11-06-trao-doi-rmms/tinh-nang/04-patrol/Bao_cao_nhiem_vu_cong_tac_tuan_duong_Khu_QLDB_I.docx` | `_archive/dup/ky-hop-bo/2026-11-06-trao-doi-rmms/tinh-nang/04-patrol/Bao_cao_nhiem_vu_cong_tac_tuan_duong_Khu_QLDB_I.docx` | thư mục protect |

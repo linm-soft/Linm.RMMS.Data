@@ -75,7 +75,7 @@ Kết quả trên RMMS là sự kiện ANPR (số lượng, loại xe, biển). 
 
 Đặc điểm:
 
-`iDS-TCM403-BI(G)/G` gửi event ANPR (biển, 9 loại xe, màu ban ngày, ảnh). Model này không có event quay đầu, hướng, đổi làn, ngược chiều, vượt tốc, tốc độ thấp, ùn, dừng, mũ bảo hiểm. RMMS lưu ảnh để người xem. Quyết định camera quay đầu chưa chốt: `docs/camera-info/bc-thuyet-minh/camera-quay-dau-hikvision.md`.
+`iDS-TCM403-BI(G)/G` gửi event ANPR (biển, 9 loại xe, màu ban ngày, ảnh). Model này không có event quay đầu, hướng, đổi làn, ngược chiều, vượt tốc, tốc độ thấp, ùn, dừng, mũ bảo hiểm. RMMS lưu ảnh để người xem. Quyết định camera quay đầu chưa chốt: `docs/tinh-nang/03c-camera-connect/camera-info/bc-thuyet-minh/camera-quay-dau-hikvision.md`.
 
 Đoạn mô tả phần mềm quay đầu bên dưới là phạm vi mong muốn, không phải event của model đang chọn.
 

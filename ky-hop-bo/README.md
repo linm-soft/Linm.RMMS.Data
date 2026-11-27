@@ -34,5 +34,7 @@ Sau khi thêm, đổi tên hoặc di chuyển file ở đây, chạy lại `pyth
 
 | Kỳ | Tính năng | Ghi chú |
 |----|-----------|---------|
-| [2026-11-06](2026-11-06-trao-doi-rmms/README.md) | `04-patrol` · `03-ai-vision` | Báo cáo Cục kỳ 01/10–05/11/2026 |
+| [2026-08-24](2026-08-24-trao-doi-rmms/README.md) | `02-gis` | Trao đổi pháp lý về dữ liệu bản đồ và điều kiện đưa ứng dụng lên store |
+| [2026-09-04](2026-09-04-trao-doi-rmms/README.md) | nhiều tính năng | Ghi chú buổi demo và trao đổi |
+| [2026-11-06](2026-11-06-trao-doi-rmms/README.md) | `04-patrol` · `03-ai-vision` | Báo cáo Cục kỳ 01/10–05/11/2026 · bản nguồn dựng báo cáo ở `bao-cao/nguon/` |
 | [2026-11-19](2026-11-19-trao-doi-rmms/README.md) | `pctt` | Báo cáo Khu I, Khu II · Sổ tay và Đề án App PCTT |

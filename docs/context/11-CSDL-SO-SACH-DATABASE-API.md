@@ -4,7 +4,7 @@
 >
 > **Hai lớp (2026-09-05):** Sổ TS / hang-muc (`rmms_road_assets`) ≠ biểu/sổ Cục (`csdl-records`) — LOOKUP `road-route` chung · **cấm** merge row (`GAP-CSDL-CUC-11`).
 >
-> **Nguồn cũ:** `docs/Hồ sơ xin ý kiến chuẩn hóa sổ sách/`  
+> **Nguồn cũ:** `docs/tai-lieu/02-so-sach-bieu-mau/`  
 > **SSOT biểu mẫu CSDL (cũ):** `4.1. In_Mẫu biểu_Cơ sở dữ liệu.xlsx` (12 biểu)  
 > **SSOT mẫu sổ (cũ):** `3. Mẫu sổ.docx` (8 sổ)  
 > **SSOT Cục 08/2026:** `data-import/Sổ sách, biểu mẫu trình LĐ Cục`  

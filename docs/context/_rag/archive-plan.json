@@ -1,5 +1,5 @@
 {
-  "createdAt": "2026-11-27T20:35:07.020Z",
+  "createdAt": "2026-11-27T20:44:28.932Z",
   "ingest": [
     {
       "op": "ingest",
@@ -235,7 +235,7 @@
       "dst": "docs/tai-lieu/07-thiet-bi/Thuyet minh BCKTKT - A4 - 18.9.docx",
       "sha256": "659f58541d213d94684bd7a50a6fbe7ffaf962d3229f5f1917ce43e492e33031",
       "category": "07-thiet-bi",
-      "reason": "đang được tham chiếu: D:\\AI-QLBD\\Linm.RMMS.Data\\docs\\camera-info\\bc-thuyet-minh\\camera-quay-dau-hikvision.md"
+      "reason": "đang được tham chiếu: D:\\AI-QLBD\\Linm.RMMS.Data\\docs\\tinh-nang\\03c-camera-connect\\camera-info\\bc-thuyet-minh\\camera-quay-dau-hikvision.md"
     },
     {
       "op": "ingest",
@@ -522,7 +522,7 @@
       "src": "docs/hdsd/cai-dat/captures/android-1.jpg",
       "dst": "_archive/dup/docs/hdsd/cai-dat/captures/android-1.jpg",
       "sha256": "4c0a3939a8ff2aba81ac566c47a7cbef4611231115bf57a4a2639144f7ee822c",
-      "dupOf": "docs/hdsd/web-m/img/android-1.jpg",
+      "dupOf": "docs/tai-lieu/04-huong-dan-su-dung/cai-dat-app/android/android-install-1.jpg",
       "reason": "thư mục protect"
     },
     {
@@ -530,7 +530,7 @@
       "src": "docs/hdsd/cai-dat/captures/android-2.jpg",
       "dst": "_archive/dup/docs/hdsd/cai-dat/captures/android-2.jpg",
       "sha256": "07b1da83e5fa49f12bf42fe47ec035375183eee899c71433a6ee34c4d8766ae6",
-      "dupOf": "docs/hdsd/web-m/img/android-2.jpg",
+      "dupOf": "docs/tai-lieu/04-huong-dan-su-dung/cai-dat-app/android/android-install-2.jpg",
       "reason": "thư mục protect"
     },
     {
@@ -538,7 +538,7 @@
       "src": "docs/hdsd/cai-dat/captures/android-3.jpg",
       "dst": "_archive/dup/docs/hdsd/cai-dat/captures/android-3.jpg",
       "sha256": "2849a1a70b7d8d9c527ca4d3af85f81e280c6acea3ee36b3734097d3e54065f5",
-      "dupOf": "docs/hdsd/web-m/img/android-3.jpg",
+      "dupOf": "docs/tai-lieu/04-huong-dan-su-dung/cai-dat-app/android/android-install-3.jpg",
       "reason": "thư mục protect"
     },
     {
@@ -546,7 +546,7 @@
       "src": "docs/hdsd/cai-dat/captures/ios-1.jpg",
       "dst": "_archive/dup/docs/hdsd/cai-dat/captures/ios-1.jpg",
       "sha256": "8aaa915ebd10ad42ef5d4b443b759b7717c4d0256e11a5d97e1958937946404f",
-      "dupOf": "docs/hdsd/web-m/img/ios-1.jpg",
+      "dupOf": "docs/tai-lieu/04-huong-dan-su-dung/cai-dat-app/ios-install-1.jpg",
       "reason": "thư mục protect"
     },
     {
@@ -554,7 +554,7 @@
       "src": "docs/hdsd/cai-dat/captures/ios-2.jpg",
       "dst": "_archive/dup/docs/hdsd/cai-dat/captures/ios-2.jpg",
       "sha256": "65c46beb3bb9a8e6983bcee2c20a9ccf509161412a5935c23da3a5fa409c3a60",
-      "dupOf": "docs/hdsd/web-m/img/ios-2.jpg",
+      "dupOf": "docs/tai-lieu/04-huong-dan-su-dung/cai-dat-app/ios-install-2.jpg",
       "reason": "thư mục protect"
     },
     {
@@ -623,6 +623,46 @@
     },
     {
       "op": "dup",
+      "src": "docs/hdsd/web-m/img/android-1.jpg",
+      "dst": "_archive/dup/docs/hdsd/web-m/img/android-1.jpg",
+      "sha256": "4c0a3939a8ff2aba81ac566c47a7cbef4611231115bf57a4a2639144f7ee822c",
+      "dupOf": "docs/tai-lieu/04-huong-dan-su-dung/cai-dat-app/android/android-install-1.jpg",
+      "reason": "thư mục protect"
+    },
+    {
+      "op": "dup",
+      "src": "docs/hdsd/web-m/img/android-2.jpg",
+      "dst": "_archive/dup/docs/hdsd/web-m/img/android-2.jpg",
+      "sha256": "07b1da83e5fa49f12bf42fe47ec035375183eee899c71433a6ee34c4d8766ae6",
+      "dupOf": "docs/tai-lieu/04-huong-dan-su-dung/cai-dat-app/android/android-install-2.jpg",
+      "reason": "thư mục protect"
+    },
+    {
+      "op": "dup",
+      "src": "docs/hdsd/web-m/img/android-3.jpg",
+      "dst": "_archive/dup/docs/hdsd/web-m/img/android-3.jpg",
+      "sha256": "2849a1a70b7d8d9c527ca4d3af85f81e280c6acea3ee36b3734097d3e54065f5",
+      "dupOf": "docs/tai-lieu/04-huong-dan-su-dung/cai-dat-app/android/android-install-3.jpg",
+      "reason": "thư mục protect"
+    },
+    {
+      "op": "dup",
+      "src": "docs/hdsd/web-m/img/ios-1.jpg",
+      "dst": "_archive/dup/docs/hdsd/web-m/img/ios-1.jpg",
+      "sha256": "8aaa915ebd10ad42ef5d4b443b759b7717c4d0256e11a5d97e1958937946404f",
+      "dupOf": "docs/tai-lieu/04-huong-dan-su-dung/cai-dat-app/ios-install-1.jpg",
+      "reason": "thư mục protect"
+    },
+    {
+      "op": "dup",
+      "src": "docs/hdsd/web-m/img/ios-2.jpg",
+      "dst": "_archive/dup/docs/hdsd/web-m/img/ios-2.jpg",
+      "sha256": "65c46beb3bb9a8e6983bcee2c20a9ccf509161412a5935c23da3a5fa409c3a60",
+      "dupOf": "docs/tai-lieu/04-huong-dan-su-dung/cai-dat-app/ios-install-2.jpg",
+      "reason": "thư mục protect"
+    },
+    {
+      "op": "dup",
       "src": "docs/tinh-nang/02-gis/1-ban-do.png",
       "dst": "_archive/dup/docs/tinh-nang/02-gis/1-ban-do.png",
       "sha256": "579e79663a3b6b246d09e75e8a6e9908557d0107b3c9ce4375e53838844869c4",
@@ -650,6 +690,38 @@
       "src": "ky-hop-bo/2026-11-06-trao-doi-rmms/bao-cao/bao-cao-danh-gia-rmms-20261001-20261105.pptx",
       "dst": "docs/tai-lieu/05-bao-cao-ky-hop/bao-cao-danh-gia-rmms-20261001-20261105.pptx",
       "sha256": "84df4009ac72a9b070bc24c81f50fc5d01cda01449cd9671b49f18146b43838d",
+      "category": "05-bao-cao-ky-hop",
+      "reason": "thư mục protect"
+    },
+    {
+      "op": "ingest",
+      "src": "ky-hop-bo/2026-11-06-trao-doi-rmms/bao-cao/nguon/_bk/bao-cao-danh-gia-rmms-20261001-20261105 copy.pptx",
+      "dst": "docs/tai-lieu/05-bao-cao-ky-hop/bao-cao-danh-gia-rmms-20261001-20261105 copy.pptx",
+      "sha256": "d8d9f3b37834f6945543a5a00d0e53a9725964a5ef8db654062f287c4e4752b6",
+      "category": "05-bao-cao-ky-hop",
+      "reason": "thư mục protect"
+    },
+    {
+      "op": "ingest",
+      "src": "ky-hop-bo/2026-11-06-trao-doi-rmms/bao-cao/nguon/_bk/daff-1-bao-cao-danh-gia-rmms-20261001-20261105.pptx",
+      "dst": "docs/tai-lieu/05-bao-cao-ky-hop/daff-1-bao-cao-danh-gia-rmms-20261001-20261105.pptx",
+      "sha256": "aaad35736c6ee1baa68d4b38b368364dab8665dccc24819bd6849b4a7a3de53e",
+      "category": "05-bao-cao-ky-hop",
+      "reason": "thư mục protect"
+    },
+    {
+      "op": "ingest",
+      "src": "ky-hop-bo/2026-11-06-trao-doi-rmms/bao-cao/nguon/_bk/daff-2-bao-cao-danh-gia-rmms-20261001-20261105.pptx",
+      "dst": "docs/tai-lieu/05-bao-cao-ky-hop/daff-2-bao-cao-danh-gia-rmms-20261001-20261105.pptx",
+      "sha256": "bbe2529dbe9617ff32def5c80cb7af82ecd721f834f03fee1880685b1c2d7f7d",
+      "category": "05-bao-cao-ky-hop",
+      "reason": "thư mục protect"
+    },
+    {
+      "op": "ingest",
+      "src": "ky-hop-bo/2026-11-06-trao-doi-rmms/bao-cao/nguon/bao-cao-danh-gia-rmms-20261001-20261105.pptx",
+      "dst": "docs/tai-lieu/05-bao-cao-ky-hop/bao-cao-danh-gia-rmms-20261001-20261105.pptx",
+      "sha256": "bd1cb4b24bc946cfb55f5cc2c35ea24398f133f5e10a45df834784514bb7e55f",
       "category": "05-bao-cao-ky-hop",
       "reason": "thư mục protect"
     },

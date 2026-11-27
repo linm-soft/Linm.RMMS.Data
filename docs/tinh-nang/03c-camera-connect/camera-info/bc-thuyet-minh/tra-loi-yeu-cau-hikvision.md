@@ -3,7 +3,7 @@
 > Ngày: 2026-10-07  
 > Hồ sơ: `Thuyet minh BCKTKT - A4 - 18.9.docx`  
 > Góp ý: thư mục `yeu-cau/`  
-> SSOT model: `[../../context/camera-model.md](../../context/camera-model.md)` · map loại xe `[../../context/features/camera-vehicle-type.md](../../context/features/camera-vehicle-type.md)` · kết nối `[../../context/features/camera-connect.md](../../context/features/camera-connect.md)`
+> SSOT model: `[../../context/camera-model.md](../../../../context/camera-model.md)` · map loại xe `[../../context/features/camera-vehicle-type.md](../../../../context/features/camera-vehicle-type.md)` · kết nối `[../../context/features/camera-connect.md](../../../../context/features/camera-connect.md)`
 
 Phần mềm trung tâm là RMMS (lập trình và đặt máy chủ tại Việt Nam). Camera là hàng ITS Hikvision, xử lý tại biên, gửi sự kiện về RMMS. Máy tính nhúng trong tủ chỉ lưu video biên và đẩy luồng khi trung tâm yêu cầu xem — không chạy thêm một model AI hư hỏng hay lấn chiếm.
 
@@ -144,7 +144,7 @@ Cách tính khi đủ đầu vào: số camera × bitrate × giờ ghi × số n
 | Rà xử phạt                                    | Bỏ mọi câu xử phạt, phạt nguội, tích hợp xử phạt. Đầu ra là cảnh báo và bằng chứng cho vận hành.                                                                                                                                                                  |
 | Mô tả phần mềm điều khiển trung tâm           | Xem mục 11. Phần đèn tín hiệu Anco là hệ khác, không gộp vào camera.                                                                                                                                                                                              |
 | Kiểm định camera                              | Camera ITS không tự thành thiết bị đo tốc độ pháp lý khi bản đã chọn không có radar. Không ghi kiểm định tốc độ cho `BI(G)/G`.                                                                                                                                    |
-| An toàn thông tin                             | Máy chủ và phần mềm tại Việt Nam. Camera không ra Internet công cộng: LAN tủ → máy nhúng → 4G. Sự kiện vào RMMS bằng API key + IP/DDNS, mật khẩu camera mã hóa tại server. Chi tiết `[../../context/28-CAMERA-SECURITY.md](../../context/28-CAMERA-SECURITY.md)`. |
+| An toàn thông tin                             | Máy chủ và phần mềm tại Việt Nam. Camera không ra Internet công cộng: LAN tủ → máy nhúng → 4G. Sự kiện vào RMMS bằng API key + IP/DDNS, mật khẩu camera mã hóa tại server. Chi tiết `[../../context/28-CAMERA-SECURITY.md](../../../../context/28-CAMERA-SECURITY.md)`. |
 
 
 ## 11. Phần mềm trung tâm RMMS đang có

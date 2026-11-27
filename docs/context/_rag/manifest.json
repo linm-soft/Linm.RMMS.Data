@@ -2,7 +2,7 @@
   "schema": "docs-rag-pack-v1",
   "dataRoot": "D:\\AI-QLBD\\Linm.RMMS.Data",
   "createdAt": "2026-11-13T20:50:55.456Z",
-  "updatedAt": "2026-11-27T20:35:16.534Z",
+  "updatedAt": "2026-11-27T20:44:50.351Z",
   "files": {
     "archive_raw/camera-anninh/YC cac tinh nang phan mem.docx": {
       "sha256": "e5e644939664ff5369d263988cdce3230c69e0e769146f012670ce854d1cc34d",
@@ -153,20 +153,6 @@
       "status": "archived",
       "quality": "ok",
       "category": "07-thiet-bi"
-    },
-    "docs/camera-info/bc-thuyet-minh/yeu-cau/final/~$a chon cau hinh may chu NAS va the nho.docx": {
-      "sha256": "337d93dae55f5304be246ea0a0289f31af69e5a795277f602304ffe29f671202",
-      "mtimeMs": 1793689206628.4214,
-      "size": 162,
-      "version": 1,
-      "versionDate": "2026-11-03",
-      "scannedAt": "2026-11-13T20:50:56.171Z",
-      "part": "docs/camera-info/bc-thuyet-minh",
-      "role": "source",
-      "extract": "pending",
-      "rawPath": null,
-      "status": "missing",
-      "missingAt": "2026-11-13T20:53:03.528Z"
     },
     "archive_raw/camera-info/DS-2DF6C632IWG1-ELW(B)_Datasheet_20260730.pdf": {
       "sha256": "7ec0e84efebced10d78436fe5355612f6a62a47dfe92be3c6525185567d0a7a9",
@@ -18410,9 +18396,69 @@
       "rawPath": "docs/context/_rag/files/ky-hop-bo__2026-11-19-trao-doi-rmms__tinh-nang__pctt__n__nh__h__ng__x__y__d__ng__App__PCTT__ng__b__t__d39b0ba80a.pdf.v1.2026-11-28.txt",
       "quality": "ok",
       "category": "03-tinh-nang-de-cuong"
+    },
+    "ky-hop-bo/2026-11-06-trao-doi-rmms/bao-cao/nguon/_bk/bao-cao-danh-gia-rmms-20261001-20261105 copy.pptx": {
+      "sha256": "d8d9f3b37834f6945543a5a00d0e53a9725964a5ef8db654062f287c4e4752b6",
+      "mtimeMs": 1793861282904.219,
+      "size": 511995,
+      "version": 1,
+      "versionDate": "2026-11-28",
+      "scannedAt": "2026-11-27T20:44:28.262Z",
+      "part": "ky-hop-bo/2026-11-06-trao-doi-rmms/bao-cao/nguon/_bk/bao-cao-danh-gia-rmms-20261001-20261105 copy.pptx",
+      "role": "source",
+      "extract": "text",
+      "pages": 12,
+      "rawPath": "docs/context/_rag/files/ky-hop-bo__2026-11-06-trao-doi-rmms__bao-cao__nguon___bk__bao-cao-danh-gia-rmms-20261001-20261105__copy.pptx.v1.2026-11-28.txt",
+      "quality": "ok",
+      "category": "05-bao-cao-ky-hop"
+    },
+    "ky-hop-bo/2026-11-06-trao-doi-rmms/bao-cao/nguon/_bk/daff-1-bao-cao-danh-gia-rmms-20261001-20261105.pptx": {
+      "sha256": "aaad35736c6ee1baa68d4b38b368364dab8665dccc24819bd6849b4a7a3de53e",
+      "mtimeMs": 1793861848623.1985,
+      "size": 72170,
+      "version": 1,
+      "versionDate": "2026-11-28",
+      "scannedAt": "2026-11-27T20:44:28.271Z",
+      "part": "ky-hop-bo/2026-11-06-trao-doi-rmms/bao-cao/nguon/_bk/daff-1-bao-cao-danh-gia-rmms-20261001-20261105.pptx",
+      "role": "source",
+      "extract": "text",
+      "pages": 15,
+      "rawPath": "docs/context/_rag/files/ky-hop-bo__2026-11-06-trao-doi-rmms__bao-cao__nguon___bk__daff-1-bao-cao-danh-gia-rmms-20261001-20261105.pptx.v1.2026-11-28.txt",
+      "quality": "ok",
+      "category": "05-bao-cao-ky-hop"
+    },
+    "ky-hop-bo/2026-11-06-trao-doi-rmms/bao-cao/nguon/_bk/daff-2-bao-cao-danh-gia-rmms-20261001-20261105.pptx": {
+      "sha256": "bbe2529dbe9617ff32def5c80cb7af82ecd721f834f03fee1880685b1c2d7f7d",
+      "mtimeMs": 1793863521987.99,
+      "size": 825115,
+      "version": 1,
+      "versionDate": "2026-11-28",
+      "scannedAt": "2026-11-27T20:44:28.278Z",
+      "part": "ky-hop-bo/2026-11-06-trao-doi-rmms/bao-cao/nguon/_bk/daff-2-bao-cao-danh-gia-rmms-20261001-20261105.pptx",
+      "role": "source",
+      "extract": "text",
+      "pages": 15,
+      "rawPath": "docs/context/_rag/files/ky-hop-bo__2026-11-06-trao-doi-rmms__bao-cao__nguon___bk__daff-2-bao-cao-danh-gia-rmms-20261001-20261105.pptx.v1.2026-11-28.txt",
+      "quality": "ok",
+      "category": "05-bao-cao-ky-hop"
+    },
+    "ky-hop-bo/2026-11-06-trao-doi-rmms/bao-cao/nguon/bao-cao-danh-gia-rmms-20261001-20261105.pptx": {
+      "sha256": "bd1cb4b24bc946cfb55f5cc2c35ea24398f133f5e10a45df834784514bb7e55f",
+      "mtimeMs": 1793866998520.971,
+      "size": 951041,
+      "version": 1,
+      "versionDate": "2026-11-28",
+      "scannedAt": "2026-11-27T20:44:28.284Z",
+      "part": "ky-hop-bo/2026-11-06-trao-doi-rmms/bao-cao/nguon/bao-cao-danh-gia-rmms-20261001-20261105.pptx",
+      "role": "source",
+      "extract": "text",
+      "pages": 16,
+      "rawPath": "docs/context/_rag/files/ky-hop-bo__2026-11-06-trao-doi-rmms__bao-cao__nguon__bao-cao-danh-gia-rmms-20261001-20261105.pptx.v1.2026-11-28.txt",
+      "quality": "ok",
+      "category": "05-bao-cao-ky-hop"
     }
   },
   "counts": {
-    "total": 1372
+    "total": 1376
   }
 }

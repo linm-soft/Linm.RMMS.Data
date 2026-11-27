@@ -14,7 +14,7 @@
 | Model lab / seed | **iDS-TCM403-GIR** (kể cả `/POE/2812`) |
 | Trang sản phẩm | [ids-tcm403-gir](https://www.hikvision.com/en/products/ITS-Products/traffic-cameras/urban-road-anpr-cameras/ids-tcm403-gir/) |
 | Datasheet | [iDS-TCM403-GIR_Datasheet_20240801.pdf](https://www.hikvision.com/content/dam/hikvision/products/S000000001/S000000177/S000000188/S000000209/OFR000286/M000073503/Data_Sheet/iDS-TCM403-GIR_Datasheet_20240801.pdf) |
-| Tra cứu nội bộ | [`../camera-model.md`](../camera-model.md) · [`hikvision-document-research.md`](../../gioi-thieu-ung-dung/tai-lieu-ky-thuat/hikvision-document-research.md) |
+| Tra cứu nội bộ | [`../camera-model.md`](../camera-model.md) · [`hikvision-document-research.md`](../../tai-lieu/07-thiet-bi/hikvision-document-research.md) |
 | Ngày tra mapping | 2026-09-12 · **BI(G)/G** 2026-09-23 |
 | Model lựa chọn QL1 | **iDS-TCM403-BI(G)/G** — chi tiết nhận diện §1b |
 
@@ -164,7 +164,7 @@ Word Cục: `docs/tai-lieu/Đếm xe tự động.docx`. Quy đổi PCU **không
 | GAP-CAM-VT-COLOR | Màu raw, chưa nhãn VN | DEFER |
 | GAP-CAM-VT-MAKE | Manufacturer datasheet | DEFER parse |
 | GAP-CAM-COUNTS | `GET /cameras/{id}/counts` mock | Report `rpt-dem-xe` đọc **event** theo `DisplayKey` khi ship — **cấm** 16 class |
-| GAP-CAM-QL5 | Thuyết minh QL.5 ghi hư hỏng, lấn chiếm, phân loại 98%, sự cố 90% | Ngoài datasheet TCM403. SSOT [`../../camera-info/bc-thuyet-minh/tra-loi-yeu-cau-hikvision.md`](../../camera-info/bc-thuyet-minh/tra-loi-yeu-cau-hikvision.md) |
+| GAP-CAM-QL5 | Thuyết minh QL.5 ghi hư hỏng, lấn chiếm, phân loại 98%, sự cố 90% | Ngoài datasheet TCM403. SSOT [`../../tinh-nang/03c-camera-connect/camera-info/bc-thuyet-minh/tra-loi-yeu-cau-hikvision.md`](../../tinh-nang/03c-camera-connect/camera-info/bc-thuyet-minh/tra-loi-yeu-cau-hikvision.md) |
 
 ## 8. Ownership
 
