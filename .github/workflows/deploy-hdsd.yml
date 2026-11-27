@@ -8,11 +8,11 @@ name: Deploy HDSD
 
 on:
   push:
-    branches: [main]
-    paths:
-      - 'docs/hdsd/web-m/**'
-      - '.github/workflows/deploy-hdsd.yml'
-      - '.github/scripts/deploy-hdsd-ftp.cjs'
+    # branches: [main]
+    # paths:
+    #   - 'docs/hdsd/web-m/**'
+    #   - '.github/workflows/deploy-hdsd.yml'
+    #   - '.github/scripts/deploy-hdsd-ftp.cjs'
   workflow_dispatch:
     inputs:
       dry_run:

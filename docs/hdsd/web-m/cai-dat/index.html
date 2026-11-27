@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cài RMMS lên điện thoại</title>
+<style>
+:root{--ink:#14202e;--mute:#5b6b7c;--brand:#1479c4;--brand-d:#0d5a96;--line:#dbe6f1;--bg:#f4f8fc;--warn:#f39a1e}
+*{box-sizing:border-box}
+body{font-family:"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg);margin:0;padding:20px;line-height:1.5}
+main{max-width:940px;margin:0 auto}
+h1{font-size:28px;margin:0 0 12px}
+h2{font-size:21px;margin:28px 0 10px}
+video{width:100%;border-radius:16px;background:#000;display:block}
+details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 14px;margin-bottom:16px}
+summary{cursor:pointer;font-weight:600;color:var(--brand-d)}
+details[open] summary{margin-bottom:10px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.seg{display:inline-flex;background:#e3ecf6;border-radius:999px;padding:4px}
+.seg button{font:inherit;font-weight:600;border:0;background:transparent;color:var(--mute);padding:8px 18px;border-radius:999px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.seg button[aria-selected=true]{background:#fff;color:var(--brand-d);box-shadow:0 1px 4px rgba(20,60,110,.18)}
+.seg svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.s{display:grid;grid-template-columns:250px 1fr;gap:24px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;break-inside:avoid}
+.s img{width:100%;display:block;border-radius:14px}
+.n{display:inline-grid;place-items:center;min-width:32px;height:32px;padding:0 6px;border-radius:999px;background:var(--brand);color:#fff;font-weight:700;margin-right:8px}
+.v{display:inline-block;background:#fff6e8;border:1px solid var(--warn);color:#8a5200;font-size:13.5px;font-weight:700;padding:3px 10px;border-radius:999px}
+.s b{font-size:18px;display:block;margin-top:10px}
+.s p{margin:6px 0 0;color:var(--mute)}
+/* trình chiếu */
+.deck{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;display:none}
+.deck .g{font-weight:700;color:var(--brand-d);margin-bottom:6px}
+.stage{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;gap:10px;align-items:center}
+.slide{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:26px;align-items:center;min-height:420px}
+.slide img{display:block;width:auto;max-width:100%;max-height:68vh;margin:0 auto;border-radius:14px}
+.slide b{font-size:22px;display:block;margin-top:12px;line-height:1.35}
+.slide p{font-size:17px;color:var(--mute);margin:8px 0 0}
+.nav{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center;color:var(--brand-d)}
+.nav:disabled{opacity:.3;cursor:default}
+.nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.foot{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:14px;color:var(--mute);font-weight:600}
+.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.dots i{width:9px;height:9px;border-radius:50%;background:#cfdbe8;cursor:pointer}
+.dots i.on{background:var(--brand);transform:scale(1.25)}
+body.slide-mode .list{display:none}
+body.slide-mode .deck{display:block}
+@media(max-width:680px){
+  body{padding:12px}
+  .s{grid-template-columns:1fr}.s img{max-width:260px;margin:0 auto}
+  .stage{grid-template-columns:1fr 1fr}.slide{grid-column:1/-1;grid-template-columns:1fr;min-height:0;gap:10px}.slide img{max-height:52vh}
+  .nav{width:100%;border-radius:14px;order:2}
+}
+@media print{body{background:#fff;padding:0}.bar,details,.deck{display:none!important}.list{display:block!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>Cài RMMS lên điện thoại</h1>
+<details><summary>Xem video hướng dẫn</summary><video controls preload="none" src="cai-dat-va-trang-chu.webm"></video></details>
+<div class="bar">
+  <div class="seg" id="tabs" role="tablist" aria-label="Loại máy"></div>
+  <div class="seg" role="tablist" aria-label="Kiểu xem">
+    <button id="vList" role="tab"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Danh sách</button>
+    <button id="vSlide" role="tab"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10 9.5l4 2.5-4 2.5z"/></svg>Trình chiếu</button>
+  </div>
+</div>
+<div class="list" id="list"></div>
+<div class="deck" id="deck">
+  <div class="g" id="dGroup"></div>
+  <div class="stage">
+    <button class="nav" id="prev" aria-label="Bước trước"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="slide" id="slide"></div>
+    <button class="nav" id="next" aria-label="Bước sau"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <div class="foot"><span id="count"></span><div class="dots" id="dots"></div></div>
+</div>
+</main>
+<script>
+const DATA = {"tabs":[{"id":"ios","label":"iPhone (iOS)"},{"id":"android","label":"Android"}],"steps":[{"tab":"ios","group":"Cài lên iPhone","num":"1","title":"Mở trang rmms.vn bằng Safari hoặc Chrome","variant":"","text":"","img":"02-s-ios-1.png"},{"tab":"ios","group":"Cài lên iPhone","num":"2","title":"Tìm và bấm nút Chia sẻ","variant":"Safari · iOS 26","text":"Bấm ba chấm, rồi chọn Chia sẻ","img":"03-s-ios-2-1.png"},{"tab":"ios","group":"Cài lên iPhone","num":"2","title":"Tìm và bấm nút Chia sẻ","variant":"Safari · iOS 18 trở về trước","text":"Giữa thanh dưới cùng","img":"04-s-ios-2-2.png"},{"tab":"ios","group":"Cài lên iPhone","num":"2","title":"Tìm và bấm nút Chia sẻ","variant":"Chrome trên iPhone","text":"Góc phải, trên cùng","img":"05-s-ios-2-3.png"},{"tab":"ios","group":"Cài lên iPhone","num":"3","title":"Chọn “Thêm vào Màn hình chính” Chưa thấy thì bấm Xem thêm hoặc kéo danh sách xuống","variant":"","text":"","img":"06-s-ios-3.png"},{"tab":"ios","group":"Cài lên iPhone","num":"4","title":"Bấm Thêm. Xong! Biểu tượng RMMS hiện trên màn hình chính","variant":"","text":"","img":"07-s-ios-4-1.png"},{"tab":"ios","group":"Cài lên iPhone","num":"4","title":"Bấm Thêm. Xong! Biểu tượng RMMS hiện trên màn hình chính","variant":"","text":"","img":"08-s-ios-4-2.png"},{"tab":"android","group":"Cài lên Android","num":"1","title":"Mở trang rmms.vn bằng Chrome","variant":"","text":"","img":"09-s-android-1.png"},{"tab":"android","group":"Cài lên Android","num":"2","title":"Bấm nút menu của trình duyệt","variant":"Chrome","text":"Ba chấm, góc trên bên phải","img":"10-s-android-2-1.png"},{"tab":"android","group":"Cài lên Android","num":"2","title":"Bấm nút menu của trình duyệt","variant":"Chrome · thanh địa chỉ ở dưới","text":"Ba chấm, góc dưới bên phải","img":"11-s-android-2-2.png"},{"tab":"android","group":"Cài lên Android","num":"2","title":"Bấm nút menu của trình duyệt","variant":"Samsung Internet","text":"Ba gạch, góc dưới bên phải","img":"12-s-android-2-3.png"},{"tab":"android","group":"Cài lên Android","num":"3","title":"Chọn mục cài đặt ra màn hình chính","variant":"Chrome bản mới","text":"Cài đặt và tạo lối tắt","img":"13-s-android-3-1.png"},{"tab":"android","group":"Cài lên Android","num":"3","title":"Chọn mục cài đặt ra màn hình chính","variant":"Chrome bản cũ","text":"Thêm vào màn hình chính","img":"14-s-android-3-2.png"},{"tab":"android","group":"Cài lên Android","num":"3","title":"Chọn mục cài đặt ra màn hình chính","variant":"Samsung Internet","text":"Thêm trang vào, rồi Màn hình chờ","img":"15-s-android-3-3.png"},{"tab":"android","group":"Cài lên Android","num":"4","title":"Chọn Cài đặt, rồi bấm Cài đặt lần nữa. Xong!","variant":"","text":"","img":"16-s-android-4-1.png"},{"tab":"android","group":"Cài lên Android","num":"4","title":"Chọn Cài đặt, rồi bấm Cài đặt lần nữa. Xong!","variant":"","text":"","img":"17-s-android-4-2.png"},{"tab":"android","group":"Cấp quyền vị trí, máy ảnh","num":"1","title":"Ấn và giữ biểu tượng RMMS trên màn hình đến khi hiện bảng chọn","variant":"","text":"","img":"18-s-perm-1.png"},{"tab":"android","group":"Cấp quyền vị trí, máy ảnh","num":"2","title":"Bấm “Cài đặt trang web”","variant":"","text":"","img":"19-s-perm-2.png"},{"tab":"android","group":"Cấp quyền vị trí, máy ảnh","num":"3","title":"Bật các nút cấp quyền: Vị trí và Máy ảnh","variant":"","text":"","img":"20-s-perm-3.png"},{"tab":"","group":"Mở ứng dụng và đăng nhập","num":"1","title":"Bấm biểu tượng RMMS trên màn hình chính","text":"Ứng dụng mở toàn màn hình, không còn thanh địa chỉ","img":"21-home-icon.png"},{"tab":"","group":"Mở ứng dụng và đăng nhập","num":"2","title":"Đăng nhập bằng tài khoản được cấp","text":"Tài khoản và mật khẩu do quản trị đơn vị cung cấp","img":"22-login-filled.png"},{"tab":"","group":"Mở ứng dụng và đăng nhập","num":"3","title":"Vào màn làm việc: Tuần đường","text":"Thanh dưới cùng để chuyển sang Trang Chủ, Vấn đề, Công việc, Tôi","img":"23-home.png"}]};
+const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const $ = (id) => document.getElementById(id);
+const tabs = DATA.tabs || [];
+const isAndroid = /android/i.test(navigator.userAgent);
+const st = { tab: tabs.length ? ((tabs.find((t) => (isAndroid ? /android/i : /ios|iphone/i).test(t.id)) || tabs[0]).id) : '', view: 'list', i: 0 };
+// #android/slide/3 — mở lại đúng chỗ, gửi link đúng bước
+const h = location.hash.slice(1).split('/');
+if (tabs.some((t) => t.id === h[0])) st.tab = h[0];
+if (h[1] === 'slide' || h[1] === 'list') st.view = h[1];
+if (Number(h[2]) > 0) st.i = Number(h[2]) - 1;
+
+const cur = () => DATA.steps.filter((s) => !s.tab || !tabs.length || s.tab === st.tab);
+const body = (s) => '<div><span class="n">' + esc(s.num) + '</span>' + (s.variant ? '<span class="v">' + esc(s.variant) + '</span>' : '') + '<b>' + esc(s.title) + '</b>' + (s.text ? '<p>' + esc(s.text) + '</p>' : '') + '</div>';
+
+function render() {
+  const steps = cur();
+  st.i = Math.max(0, Math.min(st.i, steps.length - 1));
+  $('tabs').style.display = tabs.length ? '' : 'none';
+  $('tabs').innerHTML = tabs.map((t) => '<button role="tab" data-tab="' + esc(t.id) + '" aria-selected="' + (t.id === st.tab) + '">' + esc(t.label) + '</button>').join('');
+  $('vList').setAttribute('aria-selected', st.view === 'list');
+  $('vSlide').setAttribute('aria-selected', st.view === 'slide');
+  document.body.classList.toggle('slide-mode', st.view === 'slide');
+  let html = '', g = null;
+  steps.forEach((s) => { if (s.group !== g) { g = s.group; html += '<h2>' + esc(g) + '</h2>'; } html += '<section class="s"><img loading="lazy" src="' + esc(s.img) + '" alt="">' + body(s) + '</section>'; });
+  $('list').innerHTML = html;
+  const s = steps[st.i];
+  if (s) {
+    $('dGroup').textContent = s.group;
+    $('slide').innerHTML = '<img src="' + esc(s.img) + '" alt="">' + body(s);
+    $('count').textContent = (st.i + 1) + ' / ' + steps.length;
+    $('dots').innerHTML = steps.map((_, k) => '<i data-i="' + k + '" class="' + (k === st.i ? 'on' : '') + '"></i>').join('');
+    $('prev').disabled = st.i === 0;
+    $('next').disabled = st.i === steps.length - 1;
+  }
+  history.replaceState(null, '', '#' + [st.tab, st.view, st.i + 1].join('/'));
+}
+const go = (d) => { st.i += d; render(); };
+$('tabs').onclick = (e) => { const b = e.target.closest('button'); if (b) { st.tab = b.dataset.tab; st.i = 0; render(); } };
+$('vList').onclick = () => { st.view = 'list'; render(); };
+$('vSlide').onclick = () => { st.view = 'slide'; render(); };
+$('prev').onclick = () => go(-1);
+$('next').onclick = () => go(1);
+$('dots').onclick = (e) => { if (e.target.dataset.i) { st.i = Number(e.target.dataset.i); render(); } };
+document.addEventListener('keydown', (e) => { if (st.view !== 'slide') return; if (e.key === 'ArrowLeft') go(-1); if (e.key === 'ArrowRight') go(1); });
+let x0 = null;
+$('deck').addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+$('deck').addEventListener('touchend', (e) => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 45) go(dx < 0 ? 1 : -1); });
+render();
+</script>
+</body>
+</html>
