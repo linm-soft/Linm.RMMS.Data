@@ -14,7 +14,7 @@
 | e2eQa | **ON** (queued `/agent-qa*`) |
 | taskId | `task_8149b4c8` |
 | prior | data_analy `confirmed` · PO `confirmed` · Design `confirmed` · SA `confirmed` |
-| title | Users — chức vụ lookup (job-title) |
+| title | Users — chức vụ lookup (job-title) · toolbar Đổi phòng ban |
 | cite | `job-title.md` §5b · GAP-F-USR-05 |
 | updatedAt | `2026-09-18T16:25:00.000Z` |
 
@@ -181,6 +181,14 @@ View `/integration/users/:id`: **Đoạn tuyến / lý trình** — mỗi đoạ
 
 **Khu** view + list: tên org, cấm mã. List title và thứ tự: **Khu**, **Văn phòng** (Khu đứng trước).
 
+## Nhập danh sách
+
+Trang import: xác nhận tổ chức, khu, văn phòng trước khi tạo. Không ghi mã `VP` vào `OrgCode`.
+
+## Duyệt yêu cầu đăng ký
+
+Modal yêu cầu: **Duyệt** mở form nhân sự full-page đã điền yêu cầu. Sửa được tổ chức, khu, văn phòng, quản lý và các ô xem. Mật khẩu mặc định `RMMS@2026`. `POST …/approve` nhận `password` cùng các ô đó. **Từ chối** mở ô lý do rồi `POST …/reject` nhận `reason`. Cấm Slideout cho form nhân sự.
+
 ## Handoff → Dev
 
 1. **Không** rewrite list shell A–D / grid / pagination / tree / route filter đã DONE.
@@ -190,6 +198,18 @@ View `/integration/users/:id`: **Đoạn tuyến / lý trình** — mỗi đoạ
 5. VERIFY (Dev role): MFE `yarn build` PASS · BE `dotnet build` API+BFF PASS — ghi implement § Build. Fail → **cấm** `completed` / handoff QA.
 6. E2E / `yarn start:std` = **chỉ** QA role · **cấm** TL.
 7. Roles sau = **pending** đến lượt (chain ON · autoApprove ON).
+
+## UI notes — Đổi khu, văn phòng
+
+Modal danh sách nhân sự: **Đổi khu** hoặc **Đổi văn phòng**, không bắt cả hai. UI bind preview/replace `api/v1/integration/users/org-placements/*?scope=khu|office` (BFF cùng path). Cấm tự lọc người lệch cây trên client. Phạm vi xem khu / văn phòng / tổ chức do API đối chiếu `rmms_org_units` active.
+
+## UI notes — Đổi mã
+
+View toolbar **Đổi mã** → modal. Next code và preview/replace là API `api/v1/integration/users` (+ BFF cùng path). UI bind `lines` và `message`. Cấm tính `IMP.` trên client.
+
+## Xác nhận tổ chức — danh sách nhân sự
+
+Task danh sách nhân sự: thêm cột **Thời gian xác nhận quản lý** (`orgConfirmedAt`), hành động dòng và nút toolbar **Xác nhận tổ chức** mở `OrgConfirmSlideout` (toolbar bật sẵn **Chỉ lệch**). Slideout liệt kê lần mới nhất trước, lần cũ sau, nhãn **Lệch** theo `divergent` của API. **Ghi vào hồ sơ** chỉ bật khi dòng mới nhất lệch và `appliedAt` rỗng; 422 hiện message API; thành công tải lại danh sách. Phone giữ `/toi/to-chuc` và `/toi/to-chuc/xac-nhan`. Hồ sơ nhân sự chỉ đổi khi admin áp dụng dòng lệch chưa ghi.
 
 ## Version meta (REQUIRED)
 

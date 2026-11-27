@@ -1,0 +1,44 @@
+# source: archive_raw/trainning-ai/CV gui Cuc ĐBVN ve viec CC hinh anh su co va bien bao hu.docx
+# part: archive_raw/trainning-ai/CV gui Cuc ĐBVN ve viec CC hinh anh su co va bien bao hu.docx
+# role: source
+# version: 1
+# versionDate: 2026-10-12
+# sha256: 09d71d21330d3f62fd0b19d7d6f1a8fa26ec3afc5ac9dd33666580e4f44144e7
+Căn cứ Bản thỏa thuận hợp tác đã ký ngày 28/7/2026 giữa Cục Đường bộ Việt Nam với Đại học Xây dựng Hà Nội và Công ty Cổ phần Công nghệ và Thương mại Miền Trung, về phối hợp nghiên cứu, thực hiện chuyển đổi số trong quản lý, vận hành, khai thác và bảo trì kết cấu hạ tầng đường bộ;
+Hệ thống quản lý bảo trì đường bộ dùng ảnh hiện trường để nhận diện sơ bộ hư hỏng mặt đường, sạt taluy và biển báo. Cán bộ xác nhận ảnh rồi mới lập sự cố. Hiện mới có bộ ảnh huấn luyện cho ổ gà. Các dạng hư mặt đường còn lại, và biển báo hư tách theo từng số hiệu, chưa đủ ảnh đã phân loại.
+Kính đề nghị Cục Đường bộ Việt Nam hỗ trợ cung cấp ảnh hiện trường để gắn nhãn. Mỗi loại nêu dưới đây cần tối thiểu 100 ảnh. Mỗi ảnh là một vị trí khác nhau trên tuyến, không cắt nhiều ảnh trùng từ cùng một khung hình, không dùng ảnh minh họa hoặc ảnh lấy trên mạng không rõ tuyến.
+1. Hư hỏng mặt đường và sạt taluy
+Ảnh chụp mặt đường, lề hoặc taluy, nhìn thấy rõ vùng hư. Với mỗi loại, nên có cả mức nhẹ, trung bình và nặng, ảnh nhìn gần và ảnh nhìn từ xe tuần đường.
+- Ổ gà: hố lõm trên mặt đường, miệng hố nhìn rõ, có thể đọng nước. Không tính vết vá đã thảm lại và không tính vệt lún dài theo bánh xe. Loại này đã có bộ ảnh ban đầu. Vẫn đề nghị bổ sung tối thiểu 100 ảnh trên các tuyến Cục đang quản lý.
+- Nứt dọc: một hoặc vài vết nứt chạy dọc theo hướng xe chạy. Không phải mạng nứt chia ô.
+- Nứt ngang: vết nứt cắt ngang mặt đường, gần vuông góc với hướng xe chạy.
+- Nứt mai rùa: mặt đường nứt thành nhiều ô nhỏ liền nhau, trên một diện rộng, không phải một vết nứt đơn.
+- Chảy nhựa: mặt đường bóng, dính, nhựa trồi thành vệt hoặc mảng, thường nằm trên vệt bánh xe.
+- Bong bật: cốt liệu lộ, mặt đường rời hoặc bong từng mảng nông. Không thành hố sâu như ổ gà.
+- Lún vệt bánh: mặt đường võng thành rãnh dọc theo vệt bánh xe. Không phải một hố đơn lẻ.
+- Vá đường: mảng đã đào và thảm lại, mép vá nhìn rõ, khác màu hoặc khác cao độ với mặt đường cũ.
+- Hư mép: mép phần xe chạy vỡ, sụt hoặc so le với lề. Không phải đất đá từ mái taluy trượt xuống.
+- Sạt lở, sạt taluy: đất đá mái taluy hoặc nền đường sạt, trượt xuống phần xe chạy hoặc taluy dương.
+- Mặt đường không hư: tối thiểu 100 ảnh mặt đường, lề và taluy đang khai thác bình thường, cùng điều kiện chụp với các ảnh sự cố. Nhóm này để máy không nhận nhầm chỗ không hư thành sự cố.
+2. Biển báo hư, theo từng số hiệu
+Kính đề nghị cung cấp ảnh biển báo đang hư trên tuyến, tách theo từng số hiệu trong Quy chuẩn kỹ thuật quốc gia về báo hiệu đường bộ (QCVN 41), đúng danh mục loại biển đang dùng trên hệ thống. Danh mục có 380 số hiệu, chia năm nhóm: biển báo cấm (60), biển báo nguy hiểm (82), biển hiệu lệnh (66), biển chỉ dẫn (138) và biển phụ (34). Phụ lục kê đủ số hiệu và tên biển.
+Mỗi số hiệu là một loại riêng. Không gộp các biến thể vào chung một nhóm. Ví dụ các biển cùng tên nhưng khác số hiệu, như các kiểu đường cụt, phải có ảnh riêng cho từng số hiệu. Mỗi số hiệu tối thiểu 100 ảnh.
+Ảnh tính vào loại biển báo hư khi biển đổ, nghiêng, gãy cột, mất mặt biển, mặt biển không còn đọc được số hiệu và ký hiệu, hoặc bị cây hay vật khác che khuất. Biển còn đứng vững, còn đọc được chữ và ký hiệu, không tính vào số 100 của số hiệu đó.
+Trên ảnh vẫn phải nhận ra đó là biển nào. Nếu mặt biển đã mất hẳn hoặc mờ đến mức không đối chiếu được số hiệu thì ghi vào danh mục là chưa xác định số hiệu, và không cộng vào đủ 100 ảnh của một mã đã biết.
+3. Cách chụp và ghi nhận để gắn nhãn
+Ảnh định dạng jpg hoặc png. Cạnh ngắn của ảnh không dưới 640 điểm ảnh. Mép vết nứt, miệng ổ gà, số hiệu và ký hiệu trên biển còn phân biệt được. Ảnh quá tối, quá mờ hoặc bị che gần hết thì không tính vào số 100.
+Mỗi ảnh ghi kèm tên tuyến, lý trình theo Km, ngày chụp và mức độ nhẹ, trung bình hoặc nặng. Với biển báo, ghi thêm số hiệu. Có tọa độ thì ghi vĩ độ và kinh độ theo hệ WGS84, độ thập phân, không đảo hai trị số. Hồ sơ đang ở hệ VN-2000 thì ghi rõ múi chiếu và kinh tuyến trục.
+Một ảnh chỉ xếp một loại khi vùng hư chính thuộc một dạng. Ảnh có hai dạng hư khác nhau thì để riêng và ghi đủ cả hai loại trong danh mục, không nhân bản tệp vào hai thư mục để cộng số lượng.
+Nếu đơn vị đã khoanh được vùng hư, khoanh một hình chữ nhật sát mép vùng hư hoặc sát mép biển, một vùng một loại. Không khoanh cả làn xe khi hư chỉ nằm ở một điểm. Nếu chưa khoanh, chỉ cần phân thư mục đúng loại và ghi danh mục. Đơn vị nhận sẽ khoanh vùng trên ảnh gốc.
+Không gộp nứt dọc với nứt ngang, không gộp ổ gà với vết vá, không gộp hư mép với sạt taluy, và không gộp các số hiệu biển khác nhau.
+4. Cách giao hồ sơ
+Kính đề nghị gửi cùng một đợt:
+- Thư mục ảnh mặt đường và sạt taluy, mỗi thư mục một loại ở mục 1.
+- Thư mục ảnh biển báo hư, mỗi thư mục một số hiệu ở phụ lục.
+- Một bảng danh mục. Mỗi dòng một ảnh, gồm tên tệp, loại sự cố hoặc số hiệu biển, tên tuyến, lý trình, ngày chụp, vĩ độ, kinh độ nếu có, mức độ và ghi chú ngắn.
+- Với ảnh đã khoanh vùng, gửi kèm tệp nhãn cùng tên với ảnh. Ảnh chưa khoanh thì không cần tệp nhãn.
+Số lượng tối thiểu là 100 ảnh cho từng loại mặt đường, cho sạt taluy, cho mặt đường không hư, và cho từng số hiệu biển trong phụ lục. Ảnh thêm, chụp khi mưa, lúc trời râm hoặc trên các cấp đường khác nhau, là phần bổ sung, không thay cho đủ 100 ảnh của loại còn thiếu.
+Rất mong Cục Đường bộ Việt Nam bố trí hỗ trợ, để ảnh gắn đúng loại hư hỏng và đúng số hiệu biển, dùng được cho việc huấn luyện nhận diện và cho cán bộ xác nhận sự cố trên hệ thống.
+Trân trọng cảm ơn./.
+Phụ lục. Danh mục biển báo hư theo số hiệu QCVN 41 (380 số hiệu)
+Mỗi dòng là một loại. Tối thiểu 100 ảnh biển hư cho đúng số hiệu đó.

@@ -1,0 +1,26 @@
+{
+  "feature": "web-rmms-ph-storm-forecast",
+  "status": "confirmed",
+  "review_confirm": "approve",
+  "autoApprove": true,
+  "packKind": "list",
+  "changeScope": "edit_page",
+  "contentHash": "sha256:46f8dd620f68075096fa67a3463c0eb1a5e4d75e642ab9dbce38416fe43e7032",
+  "skillVersion": "2026.09.05.03",
+  "taskId": "task_8b5a2bd2",
+  "writtenAt": "2026-11-14T18:45:00.000Z",
+  "gates": {
+    "hashSkip": "PASS",
+    "QUERY": "PASS",
+    "SEC": "PASS",
+    "UI-FN": "PASS",
+    "BE-FN": "PASS_WAIVE_LIVE_P1",
+    "DES-GRID": "N/A",
+    "qaEvidence": "PASS"
+  },
+  "open": [
+    "GAP-PH-STORM-FORECAST-API",
+    "GAP-QA-DEEPLINK-CUC"
+  ],
+  "verdict": "PASS"
+}

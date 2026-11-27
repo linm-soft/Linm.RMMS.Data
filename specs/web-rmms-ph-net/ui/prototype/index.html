@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>web-rmms-ph-net — PH mang-luoi prototype</title>
+  <style>
+    :root {
+      --primary: #0C84C0;
+      --header-start: #086A9A;
+      --header-end: #0C84C0;
+      --success: #3CB448;
+      --warning: #FCB43C;
+      --danger: #F03C30;
+      --surface: #F2F2F7;
+      --card: #FFFFFF;
+      --on-primary: #FFFFFF;
+      --on-surface: #1C1C1E;
+      --border: #C7C7CC;
+      --muted: #8E8E93;
+      --label: 13px;
+      --field: 16px;
+      --nav-title: 17px;
+      --control-h: 44px;
+      --phone-w: 430px;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: #1a1a1e;
+      color: var(--on-surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px 8px 32px;
+    }
+    .board-nav {
+      display: flex; flex-wrap: wrap; gap: 6px;
+      max-width: var(--phone-w); width: 100%; margin-bottom: 10px;
+    }
+    .board-nav button {
+      border: 1px solid var(--border); background: #2a2a2e; color: #eee;
+      border-radius: 8px; padding: 6px 10px; font-size: 12px; cursor: pointer;
+      min-height: 36px;
+    }
+    .board-nav button.active { background: var(--primary); border-color: var(--primary); }
+    .meta {
+      max-width: var(--phone-w); width: 100%; color: #aaa; font-size: 12px; margin-bottom: 8px;
+    }
+    .phone {
+      width: min(100%, var(--phone-w));
+      min-height: 780px;
+      background: var(--surface);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 12px 40px rgba(0,0,0,.45);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .topbar {
+      background: linear-gradient(135deg, var(--header-start), var(--header-end));
+      color: var(--on-primary);
+      min-height: 56px;
+      display: flex; align-items: center; gap: 8px;
+      padding: 10px 14px;
+    }
+    .topbar .back, .topbar .icon-btn {
+      width: 44px; height: 44px; border: 0; background: transparent;
+      color: inherit; font-size: 22px; cursor: pointer; border-radius: 12px;
+    }
+    .topbar .title { flex: 1; font-size: var(--nav-title); font-weight: 600; text-align: center; }
+    .topbar .spacer { width: 44px; }
+    .content { flex: 1; overflow: auto; padding: 12px 14px 24px; }
+    .screen { display: none; flex-direction: column; flex: 1; min-height: 0; }
+    .screen.active { display: flex; }
+    .hub-row {
+      width: 100%; border: 0; background: var(--card); border-radius: var(--radius);
+      padding: 14px; margin-bottom: 10px; text-align: left; cursor: pointer;
+      box-shadow: 0 1px 3px rgba(0,0,0,.08); display: flex; gap: 12px; align-items: center;
+      min-height: 72px;
+    }
+    .hub-row .ico {
+      width: 44px; height: 44px; border-radius: 12px; background: #E8F5FB; color: var(--primary);
+      display: grid; place-items: center; flex-shrink: 0; font-weight: 700;
+    }
+    .hub-row .label { font-size: var(--field); font-weight: 600; }
+    .hub-row .sub { display: block; font-size: var(--label); color: var(--muted); margin-top: 2px; }
+    .search {
+      display: flex; gap: 8px; margin-bottom: 12px;
+    }
+    .search input {
+      flex: 1; height: var(--control-h); border: 1px solid var(--border); border-radius: 12px;
+      padding: 0 12px; font-size: var(--field); background: var(--card);
+    }
+    .search button {
+      height: var(--control-h); min-width: 44px; border: 0; border-radius: 12px;
+      background: var(--primary); color: #fff; font-weight: 600; cursor: pointer; padding: 0 14px;
+    }
+    .card {
+      background: var(--card); border-radius: var(--radius); border: 1px solid var(--border);
+      padding: 14px; margin-bottom: 10px; cursor: pointer;
+    }
+    .card .code { font-size: 13px; color: var(--primary); font-weight: 600; }
+    .card .name { font-size: var(--field); font-weight: 600; margin-top: 2px; }
+    .card .meta-row { color: var(--muted); font-size: 13px; margin-top: 6px; display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip {
+      display: inline-block; font-size: 12px; padding: 3px 8px; border-radius: 6px;
+      background: #E8F6FC; color: var(--primary);
+    }
+    .empty {
+      text-align: center; padding: 40px 16px; color: var(--muted); font-size: 14px;
+      background: var(--card); border-radius: var(--radius); border: 1px dashed var(--border);
+    }
+    .empty .btn {
+      margin-top: 12px; height: var(--control-h); border: 0; border-radius: 12px;
+      background: var(--primary); color: #fff; padding: 0 16px; font-weight: 600; cursor: pointer;
+    }
+    .pager {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 8px; font-size: 13px; color: var(--muted);
+    }
+    .pager button {
+      height: 36px; min-width: 44px; border: 1px solid var(--border); border-radius: 10px;
+      background: var(--card); cursor: pointer;
+    }
+    .detail-field { margin-bottom: 12px; }
+    .detail-field .k { font-size: var(--label); color: var(--muted); }
+    .detail-field .v { font-size: var(--field); margin-top: 2px; font-weight: 500; }
+    .banner {
+      position: absolute; left: 12px; right: 12px; bottom: 16px;
+      background: #1C1C1E; color: #fff; border-radius: 12px; padding: 12px 14px;
+      font-size: 13px; display: none; z-index: 5;
+    }
+    .banner.show { display: block; }
+    .banner .actions { margin-top: 8px; display: flex; gap: 8px; }
+    .banner button {
+      height: 36px; border: 0; border-radius: 8px; padding: 0 12px; cursor: pointer; font-weight: 600;
+    }
+    .banner .ok { background: var(--primary); color: #fff; }
+    .banner .cancel { background: #3a3a3e; color: #eee; }
+    .note {
+      font-size: 12px; color: var(--muted); background: #E8F6FC; border-radius: 10px;
+      padding: 10px 12px; margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="meta">
+    feature=<code>web-rmms-ph-net</code> · product=<code>/cuc/mang-luoi</code> · alias=<code>/web-rmms-ph-net</code> · phone≤430 · RO Live · reviewUrl prototype
+  </div>
+  <div class="board-nav" id="boardNav">
+    <button type="button" data-screen="hub" class="active">PH-HUB</button>
+    <button type="button" data-screen="list">PH-01…05</button>
+    <button type="button" data-screen="empty">PH-04</button>
+    <button type="button" data-screen="detail">PH-10</button>
+    <button type="button" data-screen="auth">PH-AUTH</button>
+    <button type="button" data-screen="public">PH-PUBLIC</button>
+  </div>
+
+  <div class="phone" id="PH-00" data-zone="PH-00">
+    <!-- PH-HUB -->
+    <section class="screen active" id="screen-hub" data-zone="PH-HUB">
+      <div class="topbar">
+        <button type="button" class="back" aria-label="back">‹</button>
+        <div class="title">key:infoTitle</div>
+        <span class="spacer"></span>
+      </div>
+      <div class="content">
+        <div class="note">LOOKUP web-rmms-cuc-public · wire 1 nút only · bỏ wait</div>
+        <button type="button" class="hub-row" id="hubNet" data-zone="PH-HUB" data-field="hub.net" onclick="go('list')">
+          <span class="ico">NET</span>
+          <span>
+            <span class="label">key:net</span>
+            <span class="sub">key:netSub</span>
+          </span>
+        </button>
+        <button type="button" class="hub-row" disabled style="opacity:.55;cursor:default">
+          <span class="ico">…</span>
+          <span>
+            <span class="label">peer rows (out of scope)</span>
+            <span class="sub">không wire placeholder khác</span>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <!-- PH-01 / PH-02 / PH-03 / PH-05 -->
+    <section class="screen" id="screen-list" data-zone="PH-01">
+      <div class="topbar">
+        <button type="button" class="back" onclick="go('hub')" aria-label="back">‹</button>
+        <div class="title">key:net</div>
+        <span class="spacer"></span>
+      </div>
+      <div class="content">
+        <div class="search" data-zone="PH-02" data-field="list.search">
+          <input id="searchInput" type="search" placeholder="key:search" aria-label="search" />
+          <button type="button" onclick="doSearch()">⌕</button>
+        </div>
+        <div id="listBody" data-zone="PH-03">
+          <article class="card" data-field="list.row" onclick="go('detail')">
+            <div class="code">QL.1</div>
+            <div class="name">Quốc lộ 1</div>
+            <div class="meta-row">
+              <span class="chip">RouteKind</span>
+              <span class="chip">RoadClass</span>
+            </div>
+          </article>
+          <article class="card" data-field="list.row" onclick="go('detail')">
+            <div class="code">CT.01</div>
+            <div class="name">Cao tốc mẫu</div>
+            <div class="meta-row">
+              <span class="chip">RouteKind</span>
+              <span class="chip">RoadClass</span>
+            </div>
+          </article>
+        </div>
+        <div class="pager" data-field="list.pager">
+          <button type="button">‹</button>
+          <span>page / pageSize · Live GET search</span>
+          <button type="button">›</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PH-04 empty/error -->
+    <section class="screen" id="screen-empty" data-zone="PH-04">
+      <div class="topbar">
+        <button type="button" class="back" onclick="go('list')" aria-label="back">‹</button>
+        <div class="title">key:net</div>
+        <span class="spacer"></span>
+      </div>
+      <div class="content">
+        <div class="search">
+          <input type="search" placeholder="key:search" value="__no_match__" />
+          <button type="button">⌕</button>
+        </div>
+        <div class="empty" data-field="emptyState">
+          key:empty · Live empty
+          <div><button type="button" class="btn" data-field="errorRetry" onclick="toastRetry()">Retry GET</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PH-10 detail -->
+    <section class="screen" id="screen-detail" data-zone="PH-10">
+      <div class="topbar">
+        <button type="button" class="back" onclick="go('list')" aria-label="back">‹</button>
+        <div class="title">key:detail</div>
+        <span class="spacer"></span>
+      </div>
+      <div class="content">
+        <div class="note">GET …/road-routes/{id} RO · cấm write</div>
+        <div class="card" style="cursor:default">
+          <div class="detail-field" data-field="detail.code"><div class="k">Code</div><div class="v">QL.1</div></div>
+          <div class="detail-field" data-field="detail.name"><div class="k">Name</div><div class="v">Quốc lộ 1</div></div>
+          <div class="detail-field" data-field="detail.routeKind"><div class="k">RouteKind</div><div class="v">—</div></div>
+          <div class="detail-field" data-field="detail.roadClass"><div class="k">RoadClass</div><div class="v">—</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PH-AUTH -->
+    <section class="screen" id="screen-auth" data-zone="PH-AUTH">
+      <div class="topbar">
+        <button type="button" class="back" onclick="go('hub')" aria-label="back">‹</button>
+        <div class="title">key:login</div>
+        <span class="spacer"></span>
+      </div>
+      <div class="content">
+        <div class="note" data-field="auth.gate">chưa token → replace /dang-nhap?next=/cuc/mang-luoi</div>
+        <button type="button" class="hub-row" onclick="toastAuth()">
+          <span class="ico">IN</span>
+          <span>
+            <span class="label">key:infoLogin</span>
+            <span class="sub">next=/cuc/mang-luoi</span>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <!-- PH-PUBLIC -->
+    <section class="screen" id="screen-public" data-zone="PH-PUBLIC">
+      <div class="topbar">
+        <button type="button" class="back" onclick="go('hub')" aria-label="back">‹</button>
+        <div class="title">key:public</div>
+        <span class="spacer"></span>
+      </div>
+      <div class="content">
+        <div class="note" data-field="public.keep">giữ mở /cuc + /cuc/duong-day-nong · không đổi gate</div>
+        <div class="card" style="cursor:default">
+          <div class="name">/cuc</div>
+          <div class="meta-row">SkyLayout doors · cite layout peer</div>
+        </div>
+        <div class="card" style="cursor:default">
+          <div class="name">/cuc/duong-day-nong</div>
+          <div class="meta-row">hotline keep open</div>
+        </div>
+        <div class="note">/hoat-dong — không có nút PH-net (NOTE-HOAT-DONG no-op)</div>
+      </div>
+    </section>
+
+    <div class="banner" id="toast" role="status"></div>
+  </div>
+
+  <script>
+    const screens = {
+      hub: "screen-hub",
+      list: "screen-list",
+      empty: "screen-empty",
+      detail: "screen-detail",
+      auth: "screen-auth",
+      public: "screen-public"
+    };
+    function go(name) {
+      Object.values(screens).forEach((id) => {
+        document.getElementById(id).classList.remove("active");
+      });
+      document.getElementById(screens[name]).classList.add("active");
+      document.querySelectorAll("#boardNav button").forEach((b) => {
+        b.classList.toggle("active", b.dataset.screen === name);
+      });
+      hideToast();
+    }
+    document.querySelectorAll("#boardNav button").forEach((b) => {
+      b.addEventListener("click", () => go(b.dataset.screen));
+    });
+    function showToast(html) {
+      const el = document.getElementById("toast");
+      el.innerHTML = html;
+      el.classList.add("show");
+    }
+    function hideToast() {
+      const el = document.getElementById("toast");
+      el.classList.remove("show");
+      el.innerHTML = "";
+    }
+    function toastRetry() {
+      showToast('errorRetry · toast reload GET · <strong>cấm alert</strong><div class="actions"><button class="ok" type="button" onclick="go(\'list\');hideToast()">OK</button></div>');
+    }
+    function toastAuth() {
+      showToast('Navigate /dang-nhap?next=/cuc/mang-luoi<div class="actions"><button class="ok" type="button" onclick="hideToast()">OK</button><button class="cancel" type="button" onclick="hideToast()">Cancel</button></div>');
+    }
+    function doSearch() {
+      const q = (document.getElementById("searchInput").value || "").trim();
+      if (q === "__no_match__" || q.toLowerCase() === "empty") go("empty");
+      else go("list");
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "feature": "web-rmms-ph-report-period",
+  "status": "confirmed",
+  "role": "review",
+  "taskId": "task_a18f3512",
+  "packKind": "list",
+  "changeScope": "edit_page",
+  "contentHash": "sha256:ce9b74003fee09a7733f76bc565eaaf93c0c9c3481fcb5ed9191fca44f7c935b",
+  "review_confirm": "approve",
+  "autoApprove": true,
+  "e2eQa": "prior_pass",
+  "blocking": [],
+  "softDebt": [
+    "GAP-PH-REPORT-PERIOD-API",
+    "GAP-PH-SOURCE-FORM",
+    "GAP-QA-DEEPLINK-CUC"
+  ],
+  "gates": {
+    "QUERY": "PASS",
+    "SEC": "PASS",
+    "UI-FN": "PASS",
+    "BE-FN": "PASS"
+  },
+  "writtenAt": "2026-11-14T13:55:00.000Z"
+}

@@ -206,7 +206,7 @@ document.querySelector('[data-action="clear-filter"]').addEventListener("click",
   filterChecked=new Set(filterVals());render();
 });
 document.querySelector('[data-action="fit"]').addEventListener("click",()=>toast("Fit bounds mock"));
-document.querySelectorAll("[data-basemap]").forEach(btn=>btn.addEventListener("click",()=>{document.getElementById("mapMeta").textContent="Basemap: "+btn.getAttribute("data-basemap")+" · pin → View";}));
+(function(){const sel=document.getElementById("mapBasemap");if(!sel)return;sel.addEventListener("change",()=>{const lbl=sel.value==="sat"?"Vệ tinh":"Mặc định";document.getElementById("mapMeta").textContent="Nền: VN clip (BFF) · "+lbl+" · pin → View";});})();
 document.getElementById("btn-view").addEventListener("click",()=>selected&&openForm("view",Object.assign({},rowById(selected))));
 document.getElementById("btn-edit").addEventListener("click",()=>selected&&openForm("edit",Object.assign({},rowById(selected))));
 document.querySelectorAll("[data-close]").forEach(btn=>btn.addEventListener("click",()=>closeModal(btn.getAttribute("data-close"))));

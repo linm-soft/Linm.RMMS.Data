@@ -2,9 +2,9 @@
   "schema": "docs-scan-cache-v1",
   "docsRoot": "D:\\AI-QLBD\\Linm.RMMS.Data\\docs",
   "createdAt": "2026-08-01T09:05:15.384Z",
-  "updatedAt": "2026-10-27T16:10:00.000Z",
-  "lastConsumeAt": "2026-10-27T16:10:00.000Z",
-  "lastConsumeSkill": "hey-linm",
+  "updatedAt": "2026-11-24T04:52:06.000Z",
+  "lastConsumeAt": "2026-11-24T04:52:06.000Z",
+  "lastConsumeSkill": "docs-scan-cache",
   "files": {
     "context/01-PLATFORM-OVERVIEW.md": {
       "sha256": "147bf65cb07ca1fe0f71aa5c74494c716ff9a763501aacb2510e9f35cff2d5e2",
@@ -556,6 +556,26 @@
       "rawPath": "context/_raw/files/tinh-nang__Thuyet-minh-BCKTKT-A4-27-10.docx.v1.20261027T155558Z.txt",
       "hashMode": "sha256",
       "status": "active"
+    },
+    "ky-hop-bo/2026-11-19-trao-doi-rmms/tinh-nang/pctt/Báo cáo tóm tắt Sổ tay PCTT đường bộ ngày 11.11.2026.pdf": {
+      "sha256": "82bcf75b1b0eb5248f57835190e20d5dee4acb1e0e8e44212f1979cbc3e1b97e",
+      "mtimeMs": 1795248406215,
+      "size": 3515012,
+      "version": 1,
+      "scannedAt": "2026-11-21T08:16:09.000Z",
+      "rawPath": "context/_raw/files/ky-hop-bo__ky-11-19__Báo_cáo_tóm_tắt_Sổ_tay_PCTT_đường_bộ_ngày_11.11.2026.pdf.v1.20261121T081609Z.txt",
+      "status": "active",
+      "hashMode": "sha256"
+    },
+    "ky-hop-bo/2026-11-19-trao-doi-rmms/tinh-nang/pctt/Đề án định hướng xây dựng App PCTT Đường bộ trên cơ sở Sổ tay vận hành, khai thác ngày 11.11.2026.pdf": {
+      "sha256": "76c2c982989a73e25ac52d44c5cbca74f924200f29b204060b43ee89592467bc",
+      "mtimeMs": 1795495326940,
+      "size": 788624,
+      "version": 1,
+      "scannedAt": "2026-11-24T04:52:06.000Z",
+      "rawPath": "context/_raw/files/ky-hop-bo__ky-11-19__Đề_án_định_hướng_xây_dựng_App_PCTT_Đường_bộ_trên_cơ_sở_Sổ_tay_vận_hành__khai_thác_ngày_11.11.2026.pdf.v1.20261124T045206Z.txt",
+      "status": "active",
+      "hashMode": "sha256"
     }
   }
 }

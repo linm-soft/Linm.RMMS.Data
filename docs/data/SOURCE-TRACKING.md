@@ -1,8 +1,8 @@
 # SOURCE-TRACKING — tài liệu khách → feature (SSOT)
 
 > **Đọc file này trước** mọi `@` / `Read` binary trong `Linm.RMMS.Data/docs`.  
-> Gốc không move. Extract = `analyzed/`. Pipeline feature = [`FEATURE-TRACKING.md`](../context/FEATURE-TRACKING.md).  
-> **Cập nhật:** 2026-09-18 · SRC-ANCO-ITS Anco đèn tín hiệu · prior 2026-09-17 SRC-NKTD-PDF
+> Mọi file còn trong `docs/` được index. File đã có raw UTF-8 nằm ở `archive_raw/` (cùng cấp `docs/`, giữ path tương đối). Cursor bỏ qua `archive_raw/`; chỉ đọc lại khi lệch hash hoặc user yêu cầu. Extract = `analyzed/` và `context/_rag/`. Pipeline feature = [`FEATURE-TRACKING.md`](../context/FEATURE-TRACKING.md).  
+> **Cập nhật:** 2026-11-24 · gốc đã có raw → `archive_raw/` · prior 2026-09-18 SRC-ANCO-ITS
 
 ## Legend
 
@@ -21,18 +21,18 @@
 
 | ID | File gốc | Kind | Status | Feature slug | Extract / context |
 |----|----------|------|--------|--------------|-------------------|
-| SRC-KCT-CV | `docs/tinh-nang/Cung cấp thông tin phần mềm.doc` | customer | analyzed | `kcht-cong-trinh` | [Cung-cap-thong-tin-phan-mem.md](../tinh-nang/Cung-cap-thong-tin-phan-mem.md) · [kcht-cong-trinh.md](../context/features/kcht-cong-trinh.md) |
-| SRC-KCT-GN03 | `docs/Hồ sơ xin ý kiến chuẩn hóa sổ sách/Sổ chi tiết theo dõi từng dự án và biểu tổng hợp báo cáo giải ngân (03 sheet).xlsx` | customer | analyzed | `kcht-cong-trinh` PH4+PH5 | [kcht-giai-ngan-03-sheet.md](analyzed/kcht-giai-ngan-03-sheet.md) · wave [kcht-wave-ph2-ph4.md](analyzed/kcht-wave-ph2-ph4.md) |
-| SRC-CSDL-41 | `docs/Hồ sơ xin ý kiến chuẩn hóa sổ sách/4.1. In_Mẫu biểu_Cơ sở dữ liệu.xlsx` | customer | analyzed | `csdl-so-sach` · `pavement-section` | [11-CSDL-SO-SACH-DATABASE-API.md](../context/11-CSDL-SO-SACH-DATABASE-API.md) |
-| SRC-CSDL-SO | `docs/Hồ sơ xin ý kiến chuẩn hóa sổ sách/3. Mẫu sổ.docx` | customer | analyzed | `csdl-so-sach` · `patrol` | [11-CSDL…](../context/11-CSDL-SO-SACH-DATABASE-API.md) §3 |
-| SRC-CSDL-BIA | `docs/Hồ sơ xin ý kiến chuẩn hóa sổ sách/4. Bìa_Cơ sở dữ liệu.docx` | customer | pending | `csdl-so-sach` | — |
-| SRC-HDSD | `docs/tai-lieu/Hướng dẫn sử dụng phần mềm.docx` (copy `mobile-legacy/` · `_extract/`) | customer | partial | hub 18 phân hệ · `15-SCREEN-AI-MAP` | [15-SCREEN-AI-MAP.md](../context/15-SCREEN-AI-MAP.md) · features/* |
-| SRC-GIAI-PHAP | `docs/tai-lieu/RMMS_Giaiphap_tinhnang.docx` | customer | partial | backlog 18 PH | [features/README.md](../context/features/README.md) |
-| SRC-TUAN-DC | `docs/tinh-nang/Dự thảo Đề cương Thiết kế Web-App Tuần Đường.pdf` | customer | analyzed | `patrol` · `road-route` | [24-TUAN-DUONG-DUONG-BO.md](../context/24-TUAN-DUONG-DUONG-BO.md) |
-| SRC-NKTD-PDF | `docs/tinh-nang/Nhat Ky Tuan duong.pdf` (4 trang scan · 23MB) | customer | analyzed | `csdl-so-02` · `rpt-nhat-ky-tuan-duong` | [nhat-ky-tuan-duong-pdf.md](analyzed/nhat-ky-tuan-duong-pdf.md) · CR `specs/_cr/nktd-pdf-20260917/` |
-| SRC-PMC-66 | `docs/gioi-thieu-ung-dung/tai-lieu-ky-thuat/5. Danh mục phong may chu_03092026 v2.doc` | customer | analyzed | infra on-prem | [29-ONPREM-SERVER-STT66.md](../context/29-ONPREM-SERVER-STT66.md) · **gửi khách** [danh-gia-phong-may-chu-rmms-gui-khach.md](../gioi-thieu-ung-dung/tai-lieu-ky-thuat/danh-gia-phong-may-chu-rmms-gui-khach.md) |
-| SRC-DEM-XE | `docs/tinh-nang/Đếm xe tự động.docx` | customer | pending | `rpt-dem-xe` · `its-anpr-overload` | — |
-| SRC-ANCO-ITS | `docs/tai-lieu/Anco-6. Tài liệu tích hợp cho bên thứ 3.docx` | customer | analyzed | `its-anco-signal` | [anco-its-integrate.md](analyzed/anco-its-integrate.md) · [its-anco-signal.md](../context/features/its-anco-signal.md) |
+| SRC-KCT-CV | `archive_raw/tinh-nang/Cung cấp thông tin phần mềm.doc` | customer | analyzed | `kcht-cong-trinh` | [Cung-cap-thong-tin-phan-mem.md](../tinh-nang/Cung-cap-thong-tin-phan-mem.md) · [kcht-cong-trinh.md](../context/features/kcht-cong-trinh.md) |
+| SRC-KCT-GN03 | `docs/tai-lieu/02-so-sach-bieu-mau/Sổ chi tiết theo dõi từng dự án và biểu tổng hợp báo cáo giải ngân (03 sheet).xlsx` | customer | analyzed | `kcht-cong-trinh` PH4+PH5 | [kcht-giai-ngan-03-sheet.md](analyzed/kcht-giai-ngan-03-sheet.md) · wave [kcht-wave-ph2-ph4.md](analyzed/kcht-wave-ph2-ph4.md) |
+| SRC-CSDL-41 | `docs/tai-lieu/02-so-sach-bieu-mau/4.1. In_Mẫu biểu_Cơ sở dữ liệu.xlsx` | customer | analyzed | `csdl-so-sach` · `pavement-section` | [11-CSDL-SO-SACH-DATABASE-API.md](../context/11-CSDL-SO-SACH-DATABASE-API.md) |
+| SRC-CSDL-SO | `archive_raw/Hồ sơ xin ý kiến chuẩn hóa sổ sách/3. Mẫu sổ.docx` | customer | analyzed | `csdl-so-sach` · `patrol` | [11-CSDL…](../context/11-CSDL-SO-SACH-DATABASE-API.md) §3 |
+| SRC-CSDL-BIA | `archive_raw/Hồ sơ xin ý kiến chuẩn hóa sổ sách/4. Bìa_Cơ sở dữ liệu.docx` | customer | pending | `csdl-so-sach` | — |
+| SRC-HDSD | `archive_raw/tai-lieu/Hướng dẫn sử dụng phần mềm.docx` (copy `mobile-legacy/` · `_extract/`) | customer | partial | hub 18 phân hệ · `15-SCREEN-AI-MAP` | [15-SCREEN-AI-MAP.md](../context/15-SCREEN-AI-MAP.md) · features/* |
+| SRC-GIAI-PHAP | `archive_raw/tai-lieu/RMMS_Giaiphap_tinhnang.docx` | customer | partial | backlog 18 PH | [features/README.md](../context/features/README.md) |
+| SRC-TUAN-DC | `archive_raw/tinh-nang/Dự thảo Đề cương Thiết kế Web-App Tuần Đường.pdf` | customer | analyzed | `patrol` · `road-route` | [24-TUAN-DUONG-DUONG-BO.md](../context/24-TUAN-DUONG-DUONG-BO.md) |
+| SRC-NKTD-PDF | `archive_raw/tinh-nang/Nhat Ky Tuan duong.pdf` (4 trang scan · 23MB) | customer | analyzed | `csdl-so-02` · `rpt-nhat-ky-tuan-duong` | [nhat-ky-tuan-duong-pdf.md](analyzed/nhat-ky-tuan-duong-pdf.md) · CR `specs/_cr/nktd-pdf-20260917/` |
+| SRC-PMC-66 | `archive_raw/gioi-thieu-ung-dung/tai-lieu-ky-thuat/5. Danh mục phong may chu_03092026 v2.doc` | customer | analyzed | infra on-prem | [29-ONPREM-SERVER-STT66.md](../context/29-ONPREM-SERVER-STT66.md) · **gửi khách** [danh-gia-phong-may-chu-rmms-gui-khach.md](../tai-lieu/07-thiet-bi/danh-gia-phong-may-chu-rmms-gui-khach.md) |
+| SRC-DEM-XE | `archive_raw/tinh-nang/Đếm xe tự động.docx` | customer | pending | `rpt-dem-xe` · `its-anpr-overload` | — |
+| SRC-ANCO-ITS | `archive_raw/tai-lieu/Anco-6. Tài liệu tích hợp cho bên thứ 3.docx` | customer | analyzed | `its-anco-signal` | [anco-its-integrate.md](analyzed/anco-its-integrate.md) · [its-anco-signal.md](../context/features/its-anco-signal.md) |
 | SRC-HS-01 | `docs/Hồ sơ…/1_Phiếu trình Lãnh đạo Cục xin ý kiến góp ý.docx` | customer | pending | `csdl-so-sach` | — |
 | SRC-HS-02 | `docs/Hồ sơ…/2_Cục. 4930- Xin ý kiến chuẩn hóa mẫu sổ sách.pdf` | customer | pending | `csdl-so-sach` | — |
 | SRC-HS-05 | `docs/Hồ sơ…/5_P. BT (sửa 1)- Chuẩn hoá hồ sơ quản lý, bảo dưỡng.docx` | customer | pending | `csdl-so-sach` · `maintenance` | — |

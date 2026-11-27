@@ -1,0 +1,488 @@
+[
+  {
+    "src": "archive_raw/plan/incident-bdtx/BDTX-danh-sach-hang-muc.docx",
+    "dst": "docs/tai-lieu/02-so-sach-bieu-mau/BDTX-danh-sach-hang-muc.docx",
+    "sha256": "ead65e6f04053ac1c4046cef3a334ceac24b8a48ce9d5ce7721ac1f7212cc9ea",
+    "op": "ingest"
+  },
+  {
+    "src": "ky-hop-bo/bao-cao-cuc-11-06/so-nhat-ky-tuan-duong.pdf",
+    "dst": "docs/tai-lieu/02-so-sach-bieu-mau/so-nhat-ky-tuan-duong.pdf",
+    "sha256": "419fd99f628198d2f811535c7955bcab930935f3c995c6b1f10c89ea5c96c769",
+    "op": "ingest"
+  },
+  {
+    "src": "ky-hop-bo/ky-11-19/Văn bản số 596 ngày 13.11.2026 KHCN.pdf",
+    "dst": "docs/tai-lieu/05-bao-cao-ky-hop/Văn bản số 596 ngày 13.11.2026 KHCN.pdf",
+    "sha256": "7ecd85fba39c3b43489fdbf1c5d6b6fb6138be16d660155c2e387129f1cc1ac6",
+    "op": "ingest"
+  },
+  {
+    "src": "local-script/_cv-page1-backup.docx",
+    "dst": "docs/tai-lieu/00-chua-phan-loai/_cv-page1-backup.docx",
+    "sha256": "ac59fb24ca0702803e1573e3b4df89b8745eab56abc5e796e97e1d541ab1827e",
+    "op": "ingest"
+  },
+  {
+    "src": "ref-repo/khu-2-app/Ban hành QĐ/2026.08.14_Cục. 1044- QĐ thành lập tổ số hoá hồ sơ quản lý, bảo dưỡng thường xuyên đường bộ.pdf",
+    "dst": "docs/tai-lieu/02-so-sach-bieu-mau/2026.08.14_Cục. 1044- QĐ thành lập tổ số hoá hồ sơ quản lý, bảo dưỡng thường xuyên đường bộ.pdf",
+    "sha256": "0d2bef23d9fbafd6df1df164d7ecc616a6f56c5c7d13a29a4cc34bb2892bcad3",
+    "op": "ingest"
+  },
+  {
+    "src": "ref-repo/khu-2-app/Ban hành QĐ/2026.08.20_P. BT- BC số hoá hồ sơ quản lý, bảo dưỡng.docx",
+    "dst": "docs/tai-lieu/02-so-sach-bieu-mau/2026.08.20_P. BT- BC số hoá hồ sơ quản lý, bảo dưỡng.docx",
+    "sha256": "c81fd4acc0a14d364132b5f2ab0cd18ebc0c0cb79ce96b7df40c764f1629c4c5",
+    "op": "ingest"
+  },
+  {
+    "src": "ref-repo/khu-2-app/Ban hành QĐ/2026.08.20_Phiếu trình PCT Nguyễn Thanh Hoài.docx",
+    "dst": "docs/tai-lieu/02-so-sach-bieu-mau/2026.08.20_Phiếu trình PCT Nguyễn Thanh Hoài.docx",
+    "sha256": "ab8fc9b988af1943dbbfe28eeb80ca39b9aed7fcbaba457dbf0311cf8f4ad51f",
+    "op": "ingest"
+  },
+  {
+    "src": "ref-repo/khu-2-app/Ban hành QĐ/2026.08.20_QĐ BAN HÀNH THỐNG NHẤT MẪU HỒ SƠ BDTX.docx",
+    "dst": "docs/tai-lieu/02-so-sach-bieu-mau/2026.08.20_QĐ BAN HÀNH THỐNG NHẤT MẪU HỒ SƠ BDTX.docx",
+    "sha256": "9f4d8b26c53b5069b9e96c485491336a26f17c164bfcced4cd2f88bea9139dbd",
+    "op": "ingest"
+  },
+  {
+    "src": "ref-repo/khu-2-app/Ban hành QĐ/Mẫu sổ/1. Mẫu_Nhật ký tuần kiểm.docx",
+    "dst": "docs/tai-lieu/02-so-sach-bieu-mau/1. Mẫu_Nhật ký tuần kiểm.docx",
+    "sha256": "3540469ef2345197f1fa6d4eb58b72379410cd58209026716d2098d138452921",
+    "op": "ingest"
+  },
+  {
+    "src": "ref-repo/khu-2-app/Ban hành QĐ/Mẫu sổ/10. Mẫu_Bình đồ duỗi thẳng.docx",
+    "dst": "docs/tai-lieu/02-so-sach-bieu-mau/10. Mẫu_Bình đồ duỗi thẳng.docx",
+    "sha256": "54564d3887b5a0addd98d48aa60f2f32cb7dfb05eefe7148db1516703a630ab9",
+    "op": "ingest"
+  },
+  {
+    "src": "ref-repo/khu-2-app/Ban hành QĐ/Mẫu sổ/10.1. Mẫu_Bình đồ duỗi thẳng.docx",
+    "dst": "docs/tai-lieu/02-so-sach-bieu-mau/10.1. Mẫu_Bình đồ duỗi thẳng.docx",
+    "sha256": "a53526cdfa0c784c7a6103af16c27751666996d83a67f9145f9433842d8ec38d",
+    "op": "ingest"
+  },
+  {
+    "src": "ref-repo/khu-2-app/Ban hành QĐ/Mẫu sổ/2. Mẫu_Nhật ký tuần đường.docx",
+    "dst": "docs/tai-lieu/02-so-sach-bieu-mau/2. Mẫu_Nhật ký tuần đường.docx",
+    "sha256": "d78ed4eda328066303e0a66ea3e1c201a458857561d1332280859ff0d1a0e9bf",
+    "op": "ingest"
+  },
+  {
+    "src": "ref-repo/khu-2-app/Ban hành QĐ/Mẫu sổ/3. Mẫu_trực bảo đảm giao thông và xử lý sự cố.docx",
+    "dst": "docs/tai-lieu/02-so-sach-bieu-mau/3. Mẫu_trực bảo đảm giao thông và xử lý sự cố.docx",
+    "sha256": "e08472395603f04f0c6c181a2c3b4a15fdecb998044fa3404adc237bbf03c3fc",
+    "op": "ingest"
+  },
+  {
+    "src": "ref-repo/khu-2-app/Ban hành QĐ/Mẫu sổ/4. Mẫu_Tổng hợp theo dõi kết quả đếm xe.docx",
+    "dst": "docs/tai-lieu/02-so-sach-bieu-mau/4. Mẫu_Tổng hợp theo dõi kết quả đếm xe.docx",
+    "sha256": "11b528a50af9426e9730dd771027f2db284b2275aceed9e022fba4fcf3e2efec",
+    "op": "ingest"
+  },
+  {
+    "src": "ref-repo/khu-2-app/Ban hành QĐ/Mẫu sổ/5. Mẫu_Tổng hợp theo dõi tai nạn giao thông.docx",
+    "dst": "docs/tai-lieu/02-so-sach-bieu-mau/5. Mẫu_Tổng hợp theo dõi tai nạn giao thông.docx",
+    "sha256": "68503e8a99e74152a4bbe6cf5058736c840f9c480c94cc98b40fad0c4e1b9162",
+    "op": "ingest"
+  },
+  {
+    "src": "ref-repo/khu-2-app/Ban hành QĐ/Mẫu sổ/6. Mẫu_Quản lý cầu.docx",
+    "dst": "docs/tai-lieu/02-so-sach-bieu-mau/6. Mẫu_Quản lý cầu.docx",
+    "sha256": "ab2f994fc5138068fad0627e15fe757691bd20bb2488a7a830b9840fce9a1e2c",
+    "op": "ingest"
+  },
+  {
+    "src": "ref-repo/khu-2-app/Ban hành QĐ/Mẫu sổ/7. Mẫu_Quản lý hành lang + GPTC + Dự án.docx",
+    "dst": "docs/tai-lieu/02-so-sach-bieu-mau/7. Mẫu_Quản lý hành lang + GPTC + Dự án.docx",
+    "sha256": "be2c9f4dcb1bb28be1b1e95b8e0b5d1b210b399b13903107170f5770c35b01f1",
+    "op": "ingest"
+  },
+  {
+    "src": "ref-repo/khu-2-app/Ban hành QĐ/Mẫu sổ/7.1 Mẫu_Quản lý hành lang + GPTC + Dự án.docx",
+    "dst": "docs/tai-lieu/02-so-sach-bieu-mau/7.1 Mẫu_Quản lý hành lang + GPTC + Dự án.docx",
+    "sha256": "9cac30b603fe2f7661d6f032ceedd818d4375f2a9fa9ffb98eb36acc1ae7a5a0",
+    "op": "ingest"
+  },
+  {
+    "src": "ref-repo/khu-2-app/Ban hành QĐ/Mẫu sổ/8. Ghi chép kết quả bảo dưỡng thường xuyên.docx",
+    "dst": "docs/tai-lieu/02-so-sach-bieu-mau/8. Ghi chép kết quả bảo dưỡng thường xuyên.docx",
+    "sha256": "33f4e696b264ebed259902d71bf864930e1d3d0ed1c263a45e300accb42e4d51",
+    "op": "ingest"
+  },
+  {
+    "src": "ref-repo/khu-2-app/Ban hành QĐ/Mẫu sổ/9. Mẫu_Sổ quản lý ITS.docx",
+    "dst": "docs/tai-lieu/02-so-sach-bieu-mau/9. Mẫu_Sổ quản lý ITS.docx",
+    "sha256": "fd31a6a0a6d7a3cf1eee24048021963ac510cf9431a760f2cca8ed5d163454bc",
+    "op": "ingest"
+  },
+  {
+    "src": "ref-repo/khu-2-app/Ban hành QĐ/Sổ sách, biểu mãu trình LĐ Cục/1. Mẫu_Nhật ký tuần kiểm.docx",
+    "dst": "docs/tai-lieu/02-so-sach-bieu-mau/1. Mẫu_Nhật ký tuần kiểm (2).docx",
+    "sha256": "0cce318f8626d68d2dd1099e91728e4103b9abc6f83688ac05f6d7320777b651",
+    "op": "ingest"
+  },
+  {
+    "src": "ref-repo/khu-2-app/Ban hành QĐ/Sổ sách, biểu mãu trình LĐ Cục/10. Mẫu_Bình đồ duỗi thẳng.docx",
+    "dst": "docs/tai-lieu/02-so-sach-bieu-mau/10. Mẫu_Bình đồ duỗi thẳng (2).docx",
+    "sha256": "dc0357ddea7aaa7cf0ba6d5c371c795bd09c146f5336afb9782bb406fe7970f6",
+    "op": "ingest"
+  },
+  {
+    "src": "ref-repo/khu-2-app/Ban hành QĐ/Sổ sách, biểu mãu trình LĐ Cục/2. Mẫu_Nhật ký tuần đường.docx",
+    "dst": "docs/tai-lieu/02-so-sach-bieu-mau/2. Mẫu_Nhật ký tuần đường (2).docx",
+    "sha256": "87b2ab155b9a48efc713cccb8e10f1d40aec8aed6cd2a5250c58dcc4abc03e82",
+    "op": "ingest"
+  },
+  {
+    "src": "ref-repo/khu-2-app/Ban hành QĐ/Sổ sách, biểu mãu trình LĐ Cục/2026.08.20_P. BT- BC số hoá hồ sơ quản lý, bảo dưỡng.docx",
+    "dst": "docs/tai-lieu/02-so-sach-bieu-mau/2026.08.20_P. BT- BC số hoá hồ sơ quản lý, bảo dưỡng (2).docx",
+    "sha256": "3e0810724e659e925909ec2fb1e65df9cd0c23db8cc52c85f32b832d71beab3c",
+    "op": "ingest"
+  },
+  {
+    "src": "ref-repo/khu-2-app/Ban hành QĐ/Sổ sách, biểu mãu trình LĐ Cục/2026.08.20_QĐ BAN HÀNH THỐNG NHẤT MẪU HỒ SƠ BDTX.docx",
+    "dst": "docs/tai-lieu/02-so-sach-bieu-mau/2026.08.20_QĐ BAN HÀNH THỐNG NHẤT MẪU HỒ SƠ BDTX (2).docx",
+    "sha256": "ebf69afdaaba5435acdbadd475abb4ef037c085f9dd228f5d82ec67decd1613c",
+    "op": "ingest"
+  },
+  {
+    "src": "ref-repo/khu-2-app/Ban hành QĐ/Sổ sách, biểu mãu trình LĐ Cục/2026.08.21_Phiếu trình + Báo cáo mẫu sổ, cơ sở dữ liệu.docx",
+    "dst": "docs/tai-lieu/02-so-sach-bieu-mau/2026.08.21_Phiếu trình + Báo cáo mẫu sổ, cơ sở dữ liệu.docx",
+    "sha256": "812a642bc979c398b90d3fe5d1bc3163979121719e3b6b98756821aff5ad28d0",
+    "op": "ingest"
+  },
+  {
+    "src": "ref-repo/khu-2-app/Ban hành QĐ/Sổ sách, biểu mãu trình LĐ Cục/2026.08.21_QĐ BAN HÀNH THỐNG NHẤT MẪU HỒ SƠ BDTX.docx",
+    "dst": "docs/tai-lieu/02-so-sach-bieu-mau/2026.08.21_QĐ BAN HÀNH THỐNG NHẤT MẪU HỒ SƠ BDTX.docx",
+    "sha256": "80761e68740bbcdb3aec2ed2554a41314976fc93c1d531a6e05e3984899f0eae",
+    "op": "ingest"
+  },
+  {
+    "src": "ref-repo/khu-2-app/Ban hành QĐ/Sổ sách, biểu mãu trình LĐ Cục/2026.08.24_Cục. 1072- QĐ ban hành mẫu sổ sách, cơ sở dữ liệu QL, BDTX đường bộ.pdf",
+    "dst": "docs/tai-lieu/02-so-sach-bieu-mau/2026.08.24_Cục. 1072- QĐ ban hành mẫu sổ sách, cơ sở dữ liệu QL, BDTX đường bộ.pdf",
+    "sha256": "571b22d874376883bbf08affe221d253d3358adea9893c1e3835c5f6d1c0e8f6",
+    "op": "ingest"
+  },
+  {
+    "src": "ref-repo/khu-2-app/Ban hành QĐ/Sổ sách, biểu mãu trình LĐ Cục/3. Mẫu_trực bảo đảm giao thông, trực chốt và xử lý sự cố.docx",
+    "dst": "docs/tai-lieu/02-so-sach-bieu-mau/3. Mẫu_trực bảo đảm giao thông, trực chốt và xử lý sự cố.docx",
+    "sha256": "6fa0885b14a231f47f549adad7579eb0c0704b26df268a0ed0e6fdcbec9786b3",
+    "op": "ingest"
+  },
+  {
+    "src": "ref-repo/khu-2-app/Ban hành QĐ/Sổ sách, biểu mãu trình LĐ Cục/4. Mẫu_Tổng hợp theo dõi kết quả đếm xe.docx",
+    "dst": "docs/tai-lieu/02-so-sach-bieu-mau/4. Mẫu_Tổng hợp theo dõi kết quả đếm xe (2).docx",
+    "sha256": "3718acf57ed17ad1d284022cd9b3e4d0b6add72d7b903fb3285b556e578dc0fe",
+    "op": "ingest"
+  },
+  {
+    "src": "ref-repo/khu-2-app/Ban hành QĐ/Sổ sách, biểu mãu trình LĐ Cục/5. Mẫu_Tổng hợp theo dõi tai nạn giao thông.docx",
+    "dst": "docs/tai-lieu/02-so-sach-bieu-mau/5. Mẫu_Tổng hợp theo dõi tai nạn giao thông (2).docx",
+    "sha256": "d23b2454d04804fea03b491a017738cbe6f86396c02f561c55c66fb9034424ed",
+    "op": "ingest"
+  },
+  {
+    "src": "ref-repo/khu-2-app/Ban hành QĐ/Sổ sách, biểu mãu trình LĐ Cục/6. Mẫu_Quản lý cầu.docx",
+    "dst": "docs/tai-lieu/02-so-sach-bieu-mau/6. Mẫu_Quản lý cầu (2).docx",
+    "sha256": "245dd523016219a2536058edf0802c4ffd88c58315a26a7a494f76798ed933ff",
+    "op": "ingest"
+  },
+  {
+    "src": "ref-repo/khu-2-app/Ban hành QĐ/Sổ sách, biểu mãu trình LĐ Cục/7. Mẫu_Quản lý hành lang + GPTC + Dự án.docx",
+    "dst": "docs/tai-lieu/02-so-sach-bieu-mau/7. Mẫu_Quản lý hành lang + GPTC + Dự án (2).docx",
+    "sha256": "fa00e0e03daeb136de6a0a4fb5513ad99e150a970efc8d784600aae427275104",
+    "op": "ingest"
+  },
+  {
+    "src": "ref-repo/khu-2-app/Ban hành QĐ/Sổ sách, biểu mãu trình LĐ Cục/8. Ghi chép kết quả bảo dưỡng thường xuyên.docx",
+    "dst": "docs/tai-lieu/02-so-sach-bieu-mau/8. Ghi chép kết quả bảo dưỡng thường xuyên (2).docx",
+    "sha256": "e64ef9920a4638856ede4e9568ec5c7a54954288552280b65cae193f0ecdd358",
+    "op": "ingest"
+  },
+  {
+    "src": "ref-repo/khu-2-app/Ban hành QĐ/Sổ sách, biểu mãu trình LĐ Cục/9. Mẫu_Sổ quản lý ITS.docx",
+    "dst": "docs/tai-lieu/02-so-sach-bieu-mau/9. Mẫu_Sổ quản lý ITS (2).docx",
+    "sha256": "a523c0dd5c8c241600e76e3e9147b37f5c22842cc629dc29e207b7f6475abe81",
+    "op": "ingest"
+  },
+  {
+    "src": "ref-repo/khu-2-app/Ban hành QĐ/Sổ sách, biểu mãu trình LĐ Cục/Khu I. 1661- Chuẩn hoá sổ sách.pdf",
+    "dst": "docs/tai-lieu/02-so-sach-bieu-mau/Khu I. 1661- Chuẩn hoá sổ sách.pdf",
+    "sha256": "74300565baec78492b86c13d448f75bc3ffd97e0ae49b38bc639ee427c5e1a19",
+    "op": "ingest"
+  },
+  {
+    "src": "ref-repo/khu-2-app/Ban hành QĐ/Sổ sách, biểu mãu trình LĐ Cục/P BT. Tổng hợp góp ý.pdf",
+    "dst": "docs/tai-lieu/02-so-sach-bieu-mau/P BT. Tổng hợp góp ý.pdf",
+    "sha256": "6d36b572c97e51f1fc8684c24aeaddd0c347d125ded92757c57f97ba647113b5",
+    "op": "ingest"
+  },
+  {
+    "src": "ref-repo/khu-2-app/Ban hành QĐ/Sổ sách, biểu mãu trình LĐ Cục/Phiếu trình + Báo cáo Ban hành mẫu sổ sách, cơ sở dữ liệu đường bộ.pdf",
+    "dst": "docs/tai-lieu/02-so-sach-bieu-mau/Phiếu trình + Báo cáo Ban hành mẫu sổ sách, cơ sở dữ liệu đường bộ.pdf",
+    "sha256": "baf27b29b3aa7e066c0b6347a0630d30c47253e9bad73f3472b5d13682ab062b",
+    "op": "ingest"
+  },
+  {
+    "src": "ref-repo/khu-2-app/Ban hành QĐ/Sổ sách, biểu mãu trình LĐ Cục/QĐ BAN HÀNH THỐNG NHẤT MẪU HỒ SƠ BDTX.pdf",
+    "dst": "docs/tai-lieu/02-so-sach-bieu-mau/QĐ BAN HÀNH THỐNG NHẤT MẪU HỒ SƠ BDTX.pdf",
+    "sha256": "c4a73ce7fc35f7966d52f8729c9ed11f5515ccfc7dd6a3f9197375d18337c7d8",
+    "op": "ingest"
+  },
+  {
+    "src": "ref-repo/khu-2-app/docs/Sơ đồ Phân cấp Tổ chức và Phân nhóm Nhiệm vụ RMMS (Bản chỉnh sửa Word).md.pdf",
+    "dst": "docs/tai-lieu/03-tinh-nang-de-cuong/Sơ đồ Phân cấp Tổ chức và Phân nhóm Nhiệm vụ RMMS (Bản chỉnh sửa Word).md.pdf",
+    "sha256": "0d6cffac381a4a0db212cf5b707120b3d562092512e8b7f6f65e4c1325ddb838",
+    "op": "ingest"
+  },
+  {
+    "src": "data-import/Sổ sách, biểu mãu trình LĐ Cục/1. Mẫu_Nhật ký tuần kiểm.docx",
+    "dst": "_archive/dup/data-import/Sổ sách, biểu mãu trình LĐ Cục/1. Mẫu_Nhật ký tuần kiểm.docx",
+    "sha256": "0cce318f8626d68d2dd1099e91728e4103b9abc6f83688ac05f6d7320777b651",
+    "op": "dup"
+  },
+  {
+    "src": "data-import/Sổ sách, biểu mãu trình LĐ Cục/10. Mẫu_Bình đồ duỗi thẳng.docx",
+    "dst": "_archive/dup/data-import/Sổ sách, biểu mãu trình LĐ Cục/10. Mẫu_Bình đồ duỗi thẳng.docx",
+    "sha256": "dc0357ddea7aaa7cf0ba6d5c371c795bd09c146f5336afb9782bb406fe7970f6",
+    "op": "dup"
+  },
+  {
+    "src": "data-import/Sổ sách, biểu mãu trình LĐ Cục/2. Mẫu_Nhật ký tuần đường.docx",
+    "dst": "_archive/dup/data-import/Sổ sách, biểu mãu trình LĐ Cục/2. Mẫu_Nhật ký tuần đường.docx",
+    "sha256": "87b2ab155b9a48efc713cccb8e10f1d40aec8aed6cd2a5250c58dcc4abc03e82",
+    "op": "dup"
+  },
+  {
+    "src": "data-import/Sổ sách, biểu mãu trình LĐ Cục/2026.08.20_P. BT- BC số hoá hồ sơ quản lý, bảo dưỡng.docx",
+    "dst": "_archive/dup/data-import/Sổ sách, biểu mãu trình LĐ Cục/2026.08.20_P. BT- BC số hoá hồ sơ quản lý, bảo dưỡng.docx",
+    "sha256": "3e0810724e659e925909ec2fb1e65df9cd0c23db8cc52c85f32b832d71beab3c",
+    "op": "dup"
+  },
+  {
+    "src": "data-import/Sổ sách, biểu mãu trình LĐ Cục/2026.08.20_QĐ BAN HÀNH THỐNG NHẤT MẪU HỒ SƠ BDTX.docx",
+    "dst": "_archive/dup/data-import/Sổ sách, biểu mãu trình LĐ Cục/2026.08.20_QĐ BAN HÀNH THỐNG NHẤT MẪU HỒ SƠ BDTX.docx",
+    "sha256": "ebf69afdaaba5435acdbadd475abb4ef037c085f9dd228f5d82ec67decd1613c",
+    "op": "dup"
+  },
+  {
+    "src": "data-import/Sổ sách, biểu mãu trình LĐ Cục/2026.08.21_Phiếu trình + Báo cáo mẫu sổ, cơ sở dữ liệu.docx",
+    "dst": "_archive/dup/data-import/Sổ sách, biểu mãu trình LĐ Cục/2026.08.21_Phiếu trình + Báo cáo mẫu sổ, cơ sở dữ liệu.docx",
+    "sha256": "812a642bc979c398b90d3fe5d1bc3163979121719e3b6b98756821aff5ad28d0",
+    "op": "dup"
+  },
+  {
+    "src": "data-import/Sổ sách, biểu mãu trình LĐ Cục/2026.08.21_QĐ BAN HÀNH THỐNG NHẤT MẪU HỒ SƠ BDTX.docx",
+    "dst": "_archive/dup/data-import/Sổ sách, biểu mãu trình LĐ Cục/2026.08.21_QĐ BAN HÀNH THỐNG NHẤT MẪU HỒ SƠ BDTX.docx",
+    "sha256": "80761e68740bbcdb3aec2ed2554a41314976fc93c1d531a6e05e3984899f0eae",
+    "op": "dup"
+  },
+  {
+    "src": "data-import/Sổ sách, biểu mãu trình LĐ Cục/3. Mẫu_trực bảo đảm giao thông, trực chốt và xử lý sự cố.docx",
+    "dst": "_archive/dup/data-import/Sổ sách, biểu mãu trình LĐ Cục/3. Mẫu_trực bảo đảm giao thông, trực chốt và xử lý sự cố.docx",
+    "sha256": "6fa0885b14a231f47f549adad7579eb0c0704b26df268a0ed0e6fdcbec9786b3",
+    "op": "dup"
+  },
+  {
+    "src": "data-import/Sổ sách, biểu mãu trình LĐ Cục/4. Mẫu_Tổng hợp theo dõi kết quả đếm xe.docx",
+    "dst": "_archive/dup/data-import/Sổ sách, biểu mãu trình LĐ Cục/4. Mẫu_Tổng hợp theo dõi kết quả đếm xe.docx",
+    "sha256": "3718acf57ed17ad1d284022cd9b3e4d0b6add72d7b903fb3285b556e578dc0fe",
+    "op": "dup"
+  },
+  {
+    "src": "data-import/Sổ sách, biểu mãu trình LĐ Cục/5. Mẫu_Tổng hợp theo dõi tai nạn giao thông.docx",
+    "dst": "_archive/dup/data-import/Sổ sách, biểu mãu trình LĐ Cục/5. Mẫu_Tổng hợp theo dõi tai nạn giao thông.docx",
+    "sha256": "d23b2454d04804fea03b491a017738cbe6f86396c02f561c55c66fb9034424ed",
+    "op": "dup"
+  },
+  {
+    "src": "data-import/Sổ sách, biểu mãu trình LĐ Cục/6. Mẫu_Quản lý cầu.docx",
+    "dst": "_archive/dup/data-import/Sổ sách, biểu mãu trình LĐ Cục/6. Mẫu_Quản lý cầu.docx",
+    "sha256": "245dd523016219a2536058edf0802c4ffd88c58315a26a7a494f76798ed933ff",
+    "op": "dup"
+  },
+  {
+    "src": "data-import/Sổ sách, biểu mãu trình LĐ Cục/7. Mẫu_Quản lý hành lang + GPTC + Dự án.docx",
+    "dst": "_archive/dup/data-import/Sổ sách, biểu mãu trình LĐ Cục/7. Mẫu_Quản lý hành lang + GPTC + Dự án.docx",
+    "sha256": "fa00e0e03daeb136de6a0a4fb5513ad99e150a970efc8d784600aae427275104",
+    "op": "dup"
+  },
+  {
+    "src": "data-import/Sổ sách, biểu mãu trình LĐ Cục/8. Ghi chép kết quả bảo dưỡng thường xuyên.docx",
+    "dst": "_archive/dup/data-import/Sổ sách, biểu mãu trình LĐ Cục/8. Ghi chép kết quả bảo dưỡng thường xuyên.docx",
+    "sha256": "e64ef9920a4638856ede4e9568ec5c7a54954288552280b65cae193f0ecdd358",
+    "op": "dup"
+  },
+  {
+    "src": "data-import/Sổ sách, biểu mãu trình LĐ Cục/9. Mẫu_Sổ quản lý ITS.docx",
+    "dst": "_archive/dup/data-import/Sổ sách, biểu mãu trình LĐ Cục/9. Mẫu_Sổ quản lý ITS.docx",
+    "sha256": "a523c0dd5c8c241600e76e3e9147b37f5c22842cc629dc29e207b7f6475abe81",
+    "op": "dup"
+  },
+  {
+    "src": "data-import/Sổ sách, biểu mãu trình LĐ Cục/Khu I. 1661- Chuẩn hoá sổ sách.pdf",
+    "dst": "_archive/dup/data-import/Sổ sách, biểu mãu trình LĐ Cục/Khu I. 1661- Chuẩn hoá sổ sách.pdf",
+    "sha256": "74300565baec78492b86c13d448f75bc3ffd97e0ae49b38bc639ee427c5e1a19",
+    "op": "dup"
+  },
+  {
+    "src": "data-import/Sổ sách, biểu mãu trình LĐ Cục/P BT. Tổng hợp góp ý.pdf",
+    "dst": "_archive/dup/data-import/Sổ sách, biểu mãu trình LĐ Cục/P BT. Tổng hợp góp ý.pdf",
+    "sha256": "6d36b572c97e51f1fc8684c24aeaddd0c347d125ded92757c57f97ba647113b5",
+    "op": "dup"
+  },
+  {
+    "src": "data-import/Sổ sách, biểu mãu trình LĐ Cục/Phiếu trình + Báo cáo Ban hành mẫu sổ sách, cơ sở dữ liệu đường bộ.pdf",
+    "dst": "_archive/dup/data-import/Sổ sách, biểu mãu trình LĐ Cục/Phiếu trình + Báo cáo Ban hành mẫu sổ sách, cơ sở dữ liệu đường bộ.pdf",
+    "sha256": "baf27b29b3aa7e066c0b6347a0630d30c47253e9bad73f3472b5d13682ab062b",
+    "op": "dup"
+  },
+  {
+    "src": "data-import/Sổ sách, biểu mãu trình LĐ Cục/QĐ BAN HÀNH THỐNG NHẤT MẪU HỒ SƠ BDTX.pdf",
+    "dst": "_archive/dup/data-import/Sổ sách, biểu mãu trình LĐ Cục/QĐ BAN HÀNH THỐNG NHẤT MẪU HỒ SƠ BDTX.pdf",
+    "sha256": "c4a73ce7fc35f7966d52f8729c9ed11f5515ccfc7dd6a3f9197375d18337c7d8",
+    "op": "dup"
+  },
+  {
+    "src": "data-import/Sổ sách, biểu mãu trình LĐ Cục/nhat-ky-tuan-duong.pdf",
+    "dst": "_archive/dup/data-import/Sổ sách, biểu mãu trình LĐ Cục/nhat-ky-tuan-duong.pdf",
+    "sha256": "5eb8cf3ce247938857233556c809435c1da409a9d3aaaca40de4de66464a76a0",
+    "op": "dup"
+  },
+  {
+    "src": "ky-hop-bo/bao-cao-cuc-11-06/tuan-duong-tuan-kiem/tuan-kiem-VBHN27 hợp nhật thông tư 41.pdf",
+    "dst": "_archive/dup/ky-hop-bo/bao-cao-cuc-11-06/tuan-duong-tuan-kiem/tuan-kiem-VBHN27 hợp nhật thông tư 41.pdf",
+    "sha256": "3b679353a90450ae6ee4c937913e4ae963a265c8d0021e91439c6cfc8e819908",
+    "op": "dup"
+  },
+  {
+    "src": "local-script/csdl-cuc-extract/1. M_u_Nh_t k_ tu_n ki_m.docx",
+    "dst": "_archive/dup/local-script/csdl-cuc-extract/1. M_u_Nh_t k_ tu_n ki_m.docx",
+    "sha256": "0cce318f8626d68d2dd1099e91728e4103b9abc6f83688ac05f6d7320777b651",
+    "op": "dup"
+  },
+  {
+    "src": "local-script/csdl-cuc-extract/10. M_u_B_nh __ du_i th_ng.docx",
+    "dst": "_archive/dup/local-script/csdl-cuc-extract/10. M_u_B_nh __ du_i th_ng.docx",
+    "sha256": "dc0357ddea7aaa7cf0ba6d5c371c795bd09c146f5336afb9782bb406fe7970f6",
+    "op": "dup"
+  },
+  {
+    "src": "local-script/csdl-cuc-extract/2. M_u_Nh_t k_ tu_n ___ng.docx",
+    "dst": "_archive/dup/local-script/csdl-cuc-extract/2. M_u_Nh_t k_ tu_n ___ng.docx",
+    "sha256": "87b2ab155b9a48efc713cccb8e10f1d40aec8aed6cd2a5250c58dcc4abc03e82",
+    "op": "dup"
+  },
+  {
+    "src": "local-script/csdl-cuc-extract/2026.08.20_P BT. T_ng h_p g_p _.docx",
+    "dst": "_archive/dup/local-script/csdl-cuc-extract/2026.08.20_P BT. T_ng h_p g_p _.docx",
+    "sha256": "6b141c6b7dff71013c7c987a84c4d2d259e251b70a49b32e82ce40d17bb20892",
+    "op": "dup"
+  },
+  {
+    "src": "local-script/csdl-cuc-extract/2026.08.20_P. BT- BC s_ ho_ h_ s_ qu_n l_, b_o d__ng.docx",
+    "dst": "_archive/dup/local-script/csdl-cuc-extract/2026.08.20_P. BT- BC s_ ho_ h_ s_ qu_n l_, b_o d__ng.docx",
+    "sha256": "3e0810724e659e925909ec2fb1e65df9cd0c23db8cc52c85f32b832d71beab3c",
+    "op": "dup"
+  },
+  {
+    "src": "local-script/csdl-cuc-extract/2026.08.20_Q_ BAN H_NH TH_NG NH_T M_U H_ S_ BDTX.docx",
+    "dst": "_archive/dup/local-script/csdl-cuc-extract/2026.08.20_Q_ BAN H_NH TH_NG NH_T M_U H_ S_ BDTX.docx",
+    "sha256": "ebf69afdaaba5435acdbadd475abb4ef037c085f9dd228f5d82ec67decd1613c",
+    "op": "dup"
+  },
+  {
+    "src": "local-script/csdl-cuc-extract/2026.08.21_Phi_u tr_nh + B_o c_o m_u s_, c_ s_ d_ li_u.docx",
+    "dst": "_archive/dup/local-script/csdl-cuc-extract/2026.08.21_Phi_u tr_nh + B_o c_o m_u s_, c_ s_ d_ li_u.docx",
+    "sha256": "812a642bc979c398b90d3fe5d1bc3163979121719e3b6b98756821aff5ad28d0",
+    "op": "dup"
+  },
+  {
+    "src": "local-script/csdl-cuc-extract/2026.08.21_Q_ BAN H_NH TH_NG NH_T M_U H_ S_ BDTX.docx",
+    "dst": "_archive/dup/local-script/csdl-cuc-extract/2026.08.21_Q_ BAN H_NH TH_NG NH_T M_U H_ S_ BDTX.docx",
+    "sha256": "80761e68740bbcdb3aec2ed2554a41314976fc93c1d531a6e05e3984899f0eae",
+    "op": "dup"
+  },
+  {
+    "src": "local-script/csdl-cuc-extract/3. M_u_tr_c b_o __m giao th_ng, tr_c ch_t v_ x_ l_ s_ c_.docx",
+    "dst": "_archive/dup/local-script/csdl-cuc-extract/3. M_u_tr_c b_o __m giao th_ng, tr_c ch_t v_ x_ l_ s_ c_.docx",
+    "sha256": "6fa0885b14a231f47f549adad7579eb0c0704b26df268a0ed0e6fdcbec9786b3",
+    "op": "dup"
+  },
+  {
+    "src": "local-script/csdl-cuc-extract/4. M_u_T_ng h_p theo d_i k_t qu_ __m xe.docx",
+    "dst": "_archive/dup/local-script/csdl-cuc-extract/4. M_u_T_ng h_p theo d_i k_t qu_ __m xe.docx",
+    "sha256": "3718acf57ed17ad1d284022cd9b3e4d0b6add72d7b903fb3285b556e578dc0fe",
+    "op": "dup"
+  },
+  {
+    "src": "local-script/csdl-cuc-extract/5. M_u_T_ng h_p theo d_i tai n_n giao th_ng.docx",
+    "dst": "_archive/dup/local-script/csdl-cuc-extract/5. M_u_T_ng h_p theo d_i tai n_n giao th_ng.docx",
+    "sha256": "d23b2454d04804fea03b491a017738cbe6f86396c02f561c55c66fb9034424ed",
+    "op": "dup"
+  },
+  {
+    "src": "local-script/csdl-cuc-extract/6. M_u_Qu_n l_ c_u.docx",
+    "dst": "_archive/dup/local-script/csdl-cuc-extract/6. M_u_Qu_n l_ c_u.docx",
+    "sha256": "245dd523016219a2536058edf0802c4ffd88c58315a26a7a494f76798ed933ff",
+    "op": "dup"
+  },
+  {
+    "src": "local-script/csdl-cuc-extract/7. M_u_Qu_n l_ h_nh lang + GPTC + D_ _n.docx",
+    "dst": "_archive/dup/local-script/csdl-cuc-extract/7. M_u_Qu_n l_ h_nh lang + GPTC + D_ _n.docx",
+    "sha256": "fa00e0e03daeb136de6a0a4fb5513ad99e150a970efc8d784600aae427275104",
+    "op": "dup"
+  },
+  {
+    "src": "local-script/csdl-cuc-extract/8. Ghi ch_p k_t qu_ b_o d__ng th__ng xuy_n.docx",
+    "dst": "_archive/dup/local-script/csdl-cuc-extract/8. Ghi ch_p k_t qu_ b_o d__ng th__ng xuy_n.docx",
+    "sha256": "e64ef9920a4638856ede4e9568ec5c7a54954288552280b65cae193f0ecdd358",
+    "op": "dup"
+  },
+  {
+    "src": "local-script/csdl-cuc-extract/9. M_u_S_ qu_n l_ ITS.docx",
+    "dst": "_archive/dup/local-script/csdl-cuc-extract/9. M_u_S_ qu_n l_ ITS.docx",
+    "sha256": "a523c0dd5c8c241600e76e3e9147b37f5c22842cc629dc29e207b7f6475abe81",
+    "op": "dup"
+  },
+  {
+    "src": "local-script/csdl-cuc-extract/Khu I. 1661- Chu_n ho_ s_ s_ch.pdf",
+    "dst": "_archive/dup/local-script/csdl-cuc-extract/Khu I. 1661- Chu_n ho_ s_ s_ch.pdf",
+    "sha256": "74300565baec78492b86c13d448f75bc3ffd97e0ae49b38bc639ee427c5e1a19",
+    "op": "dup"
+  },
+  {
+    "src": "local-script/csdl-cuc-extract/P BT. T_ng h_p g_p _.pdf",
+    "dst": "_archive/dup/local-script/csdl-cuc-extract/P BT. T_ng h_p g_p _.pdf",
+    "sha256": "6d36b572c97e51f1fc8684c24aeaddd0c347d125ded92757c57f97ba647113b5",
+    "op": "dup"
+  },
+  {
+    "src": "local-script/csdl-cuc-extract/Phi_u tr_nh + B_o c_o Ban h_nh m_u s_ s_ch, c_ s_ d_ li_u ___ng b_.pdf",
+    "dst": "_archive/dup/local-script/csdl-cuc-extract/Phi_u tr_nh + B_o c_o Ban h_nh m_u s_ s_ch, c_ s_ d_ li_u ___ng b_.pdf",
+    "sha256": "baf27b29b3aa7e066c0b6347a0630d30c47253e9bad73f3472b5d13682ab062b",
+    "op": "dup"
+  },
+  {
+    "src": "local-script/csdl-cuc-extract/Q_ BAN H_NH TH_NG NH_T M_U H_ S_ BDTX.pdf",
+    "dst": "_archive/dup/local-script/csdl-cuc-extract/Q_ BAN H_NH TH_NG NH_T M_U H_ S_ BDTX.pdf",
+    "sha256": "c4a73ce7fc35f7966d52f8729c9ed11f5515ccfc7dd6a3f9197375d18337c7d8",
+    "op": "dup"
+  },
+  {
+    "src": "ref-repo/khu-2-app/docs/2026.11.02 Hạ tầng giao thông - Khu QLĐB II.pdf",
+    "dst": "_archive/dup/ref-repo/khu-2-app/docs/2026.11.02 Hạ tầng giao thông - Khu QLĐB II.pdf",
+    "sha256": "16f4af2190259b0f69b47614543723c90b6e1da645b18f3d3aee7f67473f337c",
+    "op": "dup"
+  },
+  {
+    "src": "ref-repo/khu-2-app/docs/TCVN 14182_2024 Bảo dưỡng thường xuyên đường bộ - YCKT.pdf",
+    "dst": "_archive/dup/ref-repo/khu-2-app/docs/TCVN 14182_2024 Bảo dưỡng thường xuyên đường bộ - YCKT.pdf",
+    "sha256": "c684f5bc416140e900c9016ac378c7f479d415e8137caa63ba0308c717054a54",
+    "op": "dup"
+  }
+]

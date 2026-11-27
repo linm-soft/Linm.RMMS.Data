@@ -1,0 +1,79 @@
+# source: archive_raw/Hồ sơ xin ý kiến chuẩn hóa sổ sách/10_Cục. 111-TB KL của CT Cục ĐBVN.pdf
+# part: archive_raw/Hồ sơ xin ý kiến chuẩn hóa sổ sách/10_Cục. 111-TB KL của CT Cục ĐBVN.pdf
+# role: source
+# version: 1
+# versionDate: 2026-07-31
+# sha256: 0e01416d7232db05ec0780ce2e6b07fb8560d024a2d6e1d3acedecb0142bf1cc
+BỘ XÂY DỰNG 
+CỤC ĐƯỜNG BỘ VIỆT NAM 
+ 
+Số:             /TB-CĐBVN 
+CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM 
+Độc lập - Tự do - Hạnh phúc 
+ 
+Hà Nội, ngày        tháng 7 năm 2026 
+THÔNG BÁO 
+Kết luận của Cục trưởng Bùi Quang Thái tại cuộc họp triển khai các nhiệm 
+vụ ứng dụng công nghệ và chuyển đổi số trong quản lý, bảo trì công trình 
+đường bộ 
+Ngày 20/7/2026, tại trụ sở Cục Đường bộ Việt Nam (ĐBVN) , Cục trưởng 
+Cục ĐBVN Bùi Quang Thái đã chủ trì cuộc họp triển khai các nhiệm vụ ứng dụng 
+công nghệ và chuyển đổi số trong quản lý, bảo trì công trình đường bộ. Tham dự 
+cuộc họp có Phó Cục trưởng Nguyễn Thanh Hoài; đại diện các Phòng: Quản lý, 
+bảo trì; Kế hoạch - Tài chính; KHCN,MT&HTQT; Trung tâm Kỹ thuật và Công 
+nghệ đường bộ phía Bắc. 
+Sau khi nghe đại diện các Phòng KHCN,MT&HTQT báo cáo tình hình triển 
+khai các nhiệm vụ, ý kiến tham gia của Phó Cục trưởng Nguyễn Thanh Hoài và  
+các đơn vị liên quan, Cục trưởng Bùi Quang Thái kết luận như sau: 
+1. Đối với xe khảo sát tình trạng mặt đường 
+Giao Trung tâm Kỹ thuật và Công nghệ đường bộ phía Bắc khẩn trương hoàn 
+thiện công tác sửa chữa xe khảo sát tình trạng mặt đường trước 31/7/2026 và triển 
+khai thu thập dữ liệu đường bộ trong tháng 8/2026.  
+Giao Phòng Quản lý, bảo trì chủ trì, phối hợp với Phòng Kế hoạch - Tài chính 
+lựa chọn dự án phù hợp để Trung tâm Kỹ thuật và Công nghệ đường bộ phía Bắc 
+tổ chức thu thập dữ liệu phục vụ phân tích và hỗ trợ công tác lập kế hoạch cho các 
+năm tiếp theo. 
+2. Đối với nhiệm vụ số hoá hồ sơ quản lý trong công tác bảo trì đường bộ 
+Giao Phòng Quản lý, bảo trì chủ trì rà soát, đánh giá tổng thể hệ thống hồ sơ, 
+sổ sách và biểu mẫu phục vụ công tác theo dõi, quản lý, bảo trì đường bộ  và đề 
+xuất chuẩn hóa, tối ưu thành phần hồ sơ, hoàn thành trước ngày 30/7/2026; phối 
+hợp với Phòng KHCN,MT&HTQT và Phòng Kế hoạch - Tài chính triển khai giải 
+pháp số hóa công tác quản lý hồ sơ và công tác tuần đường bảo đảm việc cập nhật 
+và khai thác dữ liệu bảo trì đường bộ thống nhất, đồng bộ và hiệu quả. 
+3. Đối với nhiệm vụ lắp đặt hệ thống quan trắc tự động, theo dõi chuyển vị 
+mái dốc 
+Giao Trung tâm Kỹ thuật và Công nghệ đường bộ phía Bắc khẩn trương hoàn 
+thiện đề xuất giải pháp công nghệ quan trắc tự động phục vụ theo dõi chuyển vị 
+mái dốc, báo cáo Cục ĐBVN  trước ngày 31/7/2026 . Trong đó,  đề xuất cụ thể 
+phạm vi và điều kiện áp dụng của công nghệ bảo đảm phù hợp với đặc điểm công 
+111
+24
+2 
+ 
+ 
+trình và yêu cầu quản lý, khai thác. 
+4. Giao Phòng KHCN,MT&HTQT tiếp tục rà soát, đánh giá tổng thể các 
+phần mềm đang sử dụng trong công tác quản lý, bảo trì công trình đường bộ để 
+tối ưu hóa việc triển khai, bảo đảm các hệ thống phần mềm đồng bộ, tích hợp, 
+thống nhất, đáp ứng yêu cầu về bảo mật , an toàn thông tin và phục vụ hiệu quả 
+công tác quản lý, vận hành, khai thác. 
+Thừa lệnh Cục trưởng Cục ĐBVN, Văn phòng Cục thông báo để các cơ 
+quan, đơn vị liên quan biết và triển khai thực hiện./. 
+Nơi nhận:  
+− Cục trưởng (để b/c); 
+− PCT Nguyễn Thanh Hoài (để b/c); 
+− Các cơ quan, đơn vị dự họp; 
+− Các Phòng: Quản lý chất lượng; 
+Thẩm định; Quản lý, TCGT; 
+− Các Khu QLĐB I, II, III, IV; 
+− Chánh Văn phòng (để b/c); 
+− Lưu VT, KHCN,MT&HTQT.                                                        
+TL. CỤC TRƯỞNG 
+KT. CHÁNH VĂN PHÒNG  
+PHÓ CHÁNH VĂN PHÒNG 
+ 
+ 
+ 
+ 
+ 
+Phạm Trung Hiếu

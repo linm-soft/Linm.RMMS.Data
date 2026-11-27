@@ -105,5 +105,5 @@ Dedupe: `nearby` cùng class trong bán kính cấu hình (demo JS **25 m** Have
 
 | lane | phase | status | updatedAt |
 |------|-------|--------|-----------|
-| web | `qa` | `await_confirm` | `2026-09-06T17:40:43.839Z` |
+| web | `design` | `await_confirm` | `2026-11-27T17:05:00.552Z` |
 | mobile | — | — | — |

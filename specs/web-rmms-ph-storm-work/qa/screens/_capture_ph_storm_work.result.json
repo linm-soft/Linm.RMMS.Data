@@ -1,0 +1,134 @@
+{
+  "feature": "web-rmms-ph-storm-work",
+  "cases": [
+    {
+      "id": "S0",
+      "result": "PASS",
+      "screenshot": "S0.png",
+      "href": "http://localhost:9301/hoat-dong/thien-tai?focus=stormWork",
+      "dump": {
+        "feature": "web-rmms-ph-storm-work",
+        "focus": "1",
+        "placeholder": "1",
+        "tag": "ARTICLE",
+        "zones": [
+          "UA-00",
+          "LAY-STORM",
+          "PH-HUB",
+          "DES-MOB-TABBAR"
+        ],
+        "fields": [
+          "doc",
+          "forecast",
+          "work",
+          "result",
+          "shell.tab.tabHome",
+          "shell.tab.tabField",
+          "shell.tab.tabIncident",
+          "shell.tab.tabWork",
+          "shell.tab.tabMe"
+        ],
+        "text": "Phòng chống thiên tai Văn bản chỉ đạo Các văn bản, chỉ thị, hướng dẫn của Cục và Khu Chưa có màn hình. › Dự báo Thông tin dự báo khí tượng thủy văn, cảnh báo thiên tai Chưa có màn hình. › Hoạt động Công tác chuẩn bị, ứng phó, khắc phục thiên tai Chưa có màn hình. › Kết quả Tổng hợp, đánh giá kết quả xử lý, khắc phục Chưa có màn hình. › Trang Chủ Tuần đường Vấn đề Công việc Tôi",
+        "href": "http://localhost:9301/hoat-dong/thien-tai?focus=stormWork",
+        "path": "/hoat-dong/thien-tai",
+        "search": "?focus=stormWork",
+        "hasStormHub": true,
+        "hasWork": true,
+        "siblingsOut": true,
+        "hasPending": true,
+        "hasWorkLabel": true,
+        "hasWorkSub": true,
+        "hasHubTitle": true,
+        "hasListNav": false,
+        "hasWorkHref": false,
+        "focusParam": "stormWork"
+      }
+    },
+    {
+      "id": "S1",
+      "result": "PASS",
+      "screenshot": "S1.png",
+      "href": "http://localhost:9301/hoat-dong/thien-tai",
+      "dump": {
+        "feature": "web-rmms-ph-storm-work",
+        "focus": null,
+        "placeholder": "1",
+        "tag": "ARTICLE",
+        "zones": [
+          "UA-00",
+          "LAY-STORM",
+          "PH-HUB",
+          "DES-MOB-TABBAR"
+        ],
+        "fields": [
+          "doc",
+          "forecast",
+          "work",
+          "result",
+          "shell.tab.tabHome",
+          "shell.tab.tabField",
+          "shell.tab.tabIncident",
+          "shell.tab.tabWork",
+          "shell.tab.tabMe"
+        ],
+        "text": "Phòng chống thiên tai Văn bản chỉ đạo Các văn bản, chỉ thị, hướng dẫn của Cục và Khu Chưa có màn hình. › Dự báo Thông tin dự báo khí tượng thủy văn, cảnh báo thiên tai Chưa có màn hình. › Hoạt động Công tác chuẩn bị, ứng phó, khắc phục thiên tai Chưa có màn hình. › Kết quả Tổng hợp, đánh giá kết quả xử lý, khắc phục Chưa có màn hình. › Trang Chủ Tuần đường Vấn đề Công việc Tôi",
+        "href": "http://localhost:9301/hoat-dong/thien-tai",
+        "path": "/hoat-dong/thien-tai",
+        "search": "",
+        "hasStormHub": true,
+        "hasWork": true,
+        "siblingsOut": true,
+        "hasPending": true,
+        "hasWorkLabel": true,
+        "hasWorkSub": true,
+        "hasHubTitle": true,
+        "hasListNav": false,
+        "hasWorkHref": false,
+        "focusParam": null
+      }
+    },
+    {
+      "id": "QA-20",
+      "result": "PASS",
+      "screenshot": "QA-20.png",
+      "href": "http://localhost:9301/m/dang-nhap?next=%2Fcuc%2Fthien-tai",
+      "dump": {
+        "feature": null,
+        "focus": null,
+        "placeholder": null,
+        "tag": null,
+        "zones": [
+          "LG-00"
+        ],
+        "fields": [],
+        "text": "CỤC ĐƯỜNG BỘ VIỆT NAM Vietnam Road Administration AI-RMMS Đăng nhập Tín hiệu Tốt · đồng bộ hệ thống Quên mật khẩu?",
+        "href": "http://localhost:9301/m/dang-nhap?next=%2Fcuc%2Fthien-tai",
+        "path": "/m/dang-nhap",
+        "search": "?next=%2Fcuc%2Fthien-tai",
+        "hasStormHub": false,
+        "hasWork": false,
+        "siblingsOut": false,
+        "hasPending": false,
+        "hasWorkLabel": false,
+        "hasWorkSub": false,
+        "hasHubTitle": false,
+        "hasListNav": false,
+        "hasWorkHref": false,
+        "focusParam": null
+      }
+    }
+  ],
+  "hashes": {
+    "S0": "0327bda0b01ae023",
+    "S1": "541a905d5cc106cb",
+    "QA-20": "f1a11dd65bbde8c6"
+  },
+  "sizes": {
+    "S0": 6084,
+    "S1": 167419,
+    "QA-20": 50557
+  },
+  "pass": true,
+  "dup": null,
+  "at": "2026-11-14T12:01:46.495Z"
+}

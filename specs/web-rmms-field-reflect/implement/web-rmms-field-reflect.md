@@ -49,6 +49,8 @@
 
 ## Debt / notes
 
+- 2026-11-14 edit-web-mobile: `/phan-anh` renders lazy `IncidentCreatePage` (`shellTitle=false`) trong layout phản ánh. Cấm static import từ chunk `phan-anh`. Form cũ (`FieldReflectPage`, checklist local, CSS form) đã xóa. Header vẫn «Phản ánh hiện trường».
+
 - 2026-10-05: kind Hư/Mất/Hỏng (`Damage`/`Lost`/`Broken`) nằm trong `AllowedIncidentTypes` + init-data. Create gửi `status=new`. Verify: POST `/api/v1/incident/incidents` với `incidentType=Damage` không còn 422 danh mục.
 - Capture = PGC overlay + input capture (prior)
 - Prototype: `?form=1` · `?capture=1` · `?deny=1` · `?empty=1` · `?acc=1` · `?miss=1`

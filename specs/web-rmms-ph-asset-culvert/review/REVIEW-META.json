@@ -1,0 +1,16 @@
+{
+  "feature": "web-rmms-ph-asset-culvert",
+  "status": "done",
+  "review_confirm": "approve",
+  "verdict": "PASS",
+  "autoApprove": true,
+  "contentHash": "sha256:90887af7f8d6bca1abfb72d134d6028d71bb0783580c98efc656e699796559f1",
+  "skillVersion": "2026.09.05.03",
+  "taskId": "task_5375828a",
+  "writtenAt": "2026-11-14T07:00:00.000Z",
+  "changeScope": "edit_page",
+  "findings": "specs/web-rmms-ph-asset-culvert/review/findings.md",
+  "compact": "specs/web-rmms-ph-asset-culvert/handoff/review-compact.md",
+  "openDebt": ["GAP-PH-ASSET-TYPE-CODE", "GAP-PH-LIST-API"],
+  "closedGaps": ["GAP-PH-DOMAIN-MAP", "GAP-PH-ROUTE-ALIAS"]
+}

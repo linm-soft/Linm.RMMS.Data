@@ -1,0 +1,44 @@
+# source: archive_raw/Hồ sơ xin ý kiến chuẩn hóa sổ sách/5_P. BT (sửa 1)- Chuẩn hoá hồ sơ quản lý, bảo dưỡng.docx
+# part: archive_raw/Hồ sơ xin ý kiến chuẩn hóa sổ sách/5_P. BT (sửa 1)- Chuẩn hoá hồ sơ quản lý, bảo dưỡng.docx
+# role: source
+# version: 1
+# versionDate: 2026-07-31
+# sha256: 75a64a2ff7aff85502a62b6ab3ac214c0d8bbff76d909b5f699fb922aed75a31
+BÁO CÁO
+Kết quả rà soát, đánh giá công tác ghi chép sổ sách nội nghiệp trong công tác quản lý, bảo dưỡng thường xuyên và đề xuất giải pháp chuẩn hóa
+
+Kính gửi: Phó Cục trưởng Nguyễn Thanh Hoài
+
+Thực hiện Văn bản số 3858/CĐBVN-QLBT ngày 26/6/2026 của Cục Đường bộ Việt Nam về việc rà soát, đánh giá sự thống nhất và các bất cập trong công tác ghi chép sổ sách nội nghiệp đối với công tác quản lý, bảo dưỡng thường xuyên đồng thời nghiên cứu số hoá để khắc phục bất cập, đồng bộ dữ liệu, thuận lợi trong quá trình thực hiện; Thông báo số 111/TB-CĐBVN ngày 24/7/2026 của Cục Đường bộ Việt Nam kết luận của Cục trưởng Bùi Quang Thái tại cuộc họp triển khai các nhiệm vụ ứng dụng công nghệ và chuyển đổi số trong quản lý, bảo trì công trình đường bộ.
+Sau khi rà soát, xem xét báo cáo của các Khu Quản lý đường bộ,  Phòng Quản lý, bảo trì xin báo cáo như sau:
+1. Hiện trạng hệ thống hồ sơ, sổ sách quản lý, bảo dưỡng thường xuyên
+Qua tổng hợp báo cáo của các Khu Quản lý đường bộ cho thấy, hệ thống hồ sơ hiện hành gồm nhiều loại sổ, biểu mẫu được hình thành trong nhiều giai đoạn khác nhau; một số biểu mẫu được quy định trong Thông tư số 41/2024/TT-BGTVT, một số được quy định trong tiêu chuẩn, quy trình bảo trì và một số được xây dựng để phục vụ yêu cầu quản lý thực tế của từng lĩnh vực chuyên ngành, cụ thể:
+- Khu Quản lý đường bộ I gồm 28 biểu mẫu, sổ sách ghi chép;
+- Khu Quản lý đường bộ II gồm 51 sổ sách ghi chép;
+- Khu Quản lý đường bộ III (đã báo cáo, nhưng không nêu rõ số lượng sổ);
+- Khu Quản lý đường bộ IV gồm 17 sổ sách, tài liệu ghi chép.
+Nhìn chung, hệ thống hồ sơ hiện hành đã đáp ứng yêu cầu quản lý, kiểm tra, nghiệm thu và lưu trữ theo quy định; là căn cứ phục vụ công tác kiểm tra hiện trường, đánh giá chất lượng quản lý, bảo dưỡng thường xuyên, kiểm tra, kiểm toán và quyết toán kinh phí quản lý, bảo dưỡng thường xuyên.
+Tuy nhiên, quá trình rà soát cho thấy hệ thống hồ sơ, sổ sách vẫn còn một số tồn tại cần nghiên cứu hoàn thiện, như sau:
+(i) Chưa thống nhất giữa các biểu mẫu;
+(ii) Nhiều nội dung ghi chép trùng lặp (có đơn vị quy định 2 loại sổ ghi chép của công tác tuần đường là Sổ Tuần đường và Sổ ghi chép tuần đường quản lý giao thông);
+(iii) Chủ yếu quản lý bằng hồ sơ giấy, do đó việc tổng hợp để lập báo cáo làm tăng thời gian nhập liệu; mặt khác, khó tra cứu lịch sử, chia sẻ thông tin và chưa đáp ứng yêu cầu chuyển đổi số.
+(iv) Chưa hình thành cơ sở dữ liệu dùng chung: mỗi đơn vị hiện quản lý hồ sơ riêng, chưa có cơ sở dữ liệu tập trung để kết nối với các hệ thống quản lý tài sản, cơ sở dữ liệu kết cấu hạ tầng đường bộ của Cục Đường bộ Việt Nam.
+2. Đề xuất chuẩn hoá hồ sơ quản lý, bảo dưỡng
+2.1. Sự cần thiết chuẩn hóa
+Việc chuẩn hóa hồ sơ quản lý, bảo dưỡng thường xuyên cần được thực hiện đồng bộ với lộ trình chuyển đổi số của Cục Đường bộ Việt Nam, bảo đảm tuân thủ các quy định của Luật Đường bộ năm 2024, Luật Xây dựng năm 2025, Nghị định số 207/2026/NĐ-CP; Thông tư số 41/2024/BGTVT, được sửa đổi bổ sung Thông tư số 72/2025/TT-BXD và các quy định của pháp luật.
+a) Các loại tài liệu, sổ sách: Theo quy định tại Điều 16 Thông tư 41/2024/TT-BGTVT ngày 15/11/2024 gồm:
+(1). Nhật ký tuần đường (điểm k khoản 1 Điều 16).
+(2). Hồ sơ lý lịch cầu (điểm k khoản 1 Điều 16).
+(3). Hồ sơ lý lịch hầm (điểm k khoản 1 Điều 16).
+(4). Bình đồ duỗi thẳng (điểm k khoản 1 Điều 16).
+(5). Xử lý vi phạm hành lang (điểm l khoản 1 Điều 16).
+(6). Số liệu đếm xe (điểm n khoản 1 Điều 16).
+(7). Sổ thực hiện bảo dưỡng thường xuyên: Ghi chép kết quả thực hiện các hạng mục bảo dưỡng công trình (theo mẫu mới nhất tại Mẫu số 05 Phụ lục III ban hành kèm theo Thông tư 72).
+(8). Nhật ký tuần kiểm: Sử dụng cho công tác kiểm tra, giám sát hoạt động tuần đường và bảo trì của cơ quan quản lý (lưu ý kiến nghị sửa đổi thích hợp vào nội dung sổ tuần đường).
+b) Cơ sở dữ liệu đường bộ (điểm k khoản 1 Điều 16): Được cập nhật, bổ sung thường xuyên trong quá trình quản lý, vận hành.
+2.2. Kiến nghị đề xuất: Kiến nghị Lãnh đạo Cục xem xét, chấp thuận ban hành chuẩn hoá số liệu kết cấu hạ tầng đường bộ và sổ ghi chép, cụ thể:
+2.2.1. Chuẩn hoá các loại sổ sách:
+(Gửi kèm các loại sổ ghi chép)
+2.2.2. Cơ sở dữ liệu kết cấu hạ tầng đường bộ 
+(Gửi kèm các loại biểu mẫu)
+Phòng Quản lý bảo trì kính báo cáo Lãnh đạo Cục Đường bộ Việt Nam xem xét, chỉ đạo./.

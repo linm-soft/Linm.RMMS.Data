@@ -1,0 +1,241 @@
+# source: archive_raw/camera-info/bc-thuyet-minh/yeu-cau/final/Lua chon cau hinh may chu NAS va the nho - ban sao video.docx
+# part: docs/camera-info/bc-thuyet-minh
+# role: source
+# version: 1
+# versionDate: 2026-11-02
+# sha256: 0887f72c7f088ef6efeca4d146c39bbcc248f8d42c86271c9c8a69fe97626e7e
+LỰA CHỌN CẤU HÌNH MÁY CHỦ, LƯU TRỮ VÀ LÝ DO KỸ THUẬT
+
+Đối chiếu thuyết minh BCKTKT với hồ sơ tính toán máy chủ ảo hóa, AI, SAN và NAS
+
+Tài liệu này viết lại phần lựa chọn cấu hình cho hệ thống camera trong thuyết minh. Số liệu quy mô lấy từ thuyết minh. Công thức dung lượng, TOPS, GPU, SAN và tủ video lấy từ hồ sơ tính toán máy chủ ảo hóa, AI, SAN và NAS. Hai hồ sơ không cùng một mô hình đặt dữ liệu, nên không cộng thiết bị của hồ sơ tính toán vào thuyết minh.
+
+1. Quy mô trong thuyết minh
+
+Thuyết minh lắp camera tại 14 nút giao, lối mở dải phân cách trên Quốc lộ 5. Mỗi nút có 02 cột. Mỗi cột có 01 camera nhận diện biển số, đếm lưu lượng, độ phân giải 4 MP và 01 camera quay quét PTZ độ phân giải 6 MP, kèm 02 thẻ nhớ 512 GB.
+
+Số lượng suy ra từ cách lắp đó: 14 nút × 2 cột × 2 camera = 56 camera, gồm 28 camera 4 MP và 28 camera 6 MP, tương ứng 56 thẻ nhớ 512 GB.
+
+Việc nhận diện biển số và đếm, phân loại 09 loại phương tiện chạy trên camera. Hình ghi nằm trên thẻ nhớ của từng camera. Không bố trí đầu ghi và không bố trí máy tính ghi hình tại cột. Trung tâm nhận sự kiện, ảnh và hình ảnh hoặc video khi người vận hành yêu cầu xem. Máy chủ trung tâm dùng Windows Server. Tập tin lưu trên thiết bị NAS.
+
+2. Hồ sơ tính toán đang định cỡ cho việc khác
+
+Hồ sơ tính toán lập cho tuyến cao tốc Hà Nội – Hải Phòng. Hệ thống đó nhận hình từ 120 camera CCTV cố định và 18 camera VDS, tổng 138 camera, độ phân giải 4 MP, về trung tâm để máy chủ phân tích từng khung hình. Hình ghi 30 ngày đặt trên tủ lưu trữ trung tâm, không đặt trên thẻ nhớ tại cột.
+
+Chuỗi tính của hồ sơ đó đi theo một giả thiết: mỗi khung hình phải được tính lại tại trung tâm.
+
+Một camera 4 MP, 2688 × 1520, 25 khung hình mỗi giây, được quy thành khoảng 0,102 TOPS cho một tác vụ đơn. Hồ sơ nhân hệ số đa nhiệm 300 lần, ra khoảng 30,64 TOPS cho một camera. 138 camera ra 4.228,81 TOPS. Chia 0,75 để hệ thống không chạy quá 75% công suất, ra 5.638,41 TOPS. Một GPU giả định 733 TOPS thì cần 7,69 GPU. Hồ sơ chốt 03 máy chủ phát hiện sự cố, mỗi máy 05 GPU NVIDIA L40S, 02 bộ xử lý 48 nhân, 12 thanh RAM 64 GB.
+
+Phần lưu trữ của cùng hồ sơ tách ba khối. Bảng camera ITS ghi 261 camera ở 1080p, H.265, 15 khung hình mỗi giây, 2.352 kbps, đủ 30 ngày, cần 171,48 TB trên ổ HDD 7.2K và đặt ở cột NAS. Tủ SAN được chốt từ 220 TB sau RAID, kèm 02 bộ chuyển mạch SAN, vì còn đĩa máy ảo, ảnh thu phí và bản ghi cơ sở dữ liệu. Tủ lưu video chuyên dụng được chốt từ 200 TB sau RAID 5, CPU 10 nhân, 16 khay đĩa, để ghi hình liên tục. Cụm ảo hóa được chốt 06 máy chủ, mỗi máy 02 CPU 48 nhân, vì bảng máy ảo gồm quản lý giao thông, ghi hình, thu phí, cân tải trọng, biển báo điện tử và quản trị mạng.
+
+Các con số đó đúng với mô hình kéo hình về trung tâm để phân tích lại và giữ hình 30 ngày trên tủ đĩa. Mô hình đó không phải mô hình của thuyết minh.
+
+3. Cùng cách tính dung lượng, áp cho 56 camera của thuyết minh
+
+Hồ sơ tính toán lấy băng thông một camera 4 MP khoảng 4 Mb/giây. Đổi sang dung lượng đĩa theo lịch 24 giờ:
+
+GB mỗi ngày = Mb/giây × 10,8
+
+TB cho 30 ngày = Mb/giây × 0,324
+
+Thuyết minh ghi dải tốc độ bit của camera 4 MP từ 32 Kbps đến 16 Mbps. Mức 4 Mb/giây là mức hồ sơ tính toán dùng để định cỡ. Mức 16 Mbps là trần của chính camera đó. Camera quay quét trong thuyết minh không ghi một tốc độ bit riêng. Khi ước lượng lượng hình nếu kéo hết về trung tâm, mức dưới đây dùng 4 Mb/giây cho mỗi camera, đúng số hồ sơ tính toán dùng cho camera 4 MP.
+
+Trường hợp
+
+Tốc độ
+
+30 ngày
+
+Ý nghĩa
+
+28 camera 4 MP
+
+4 Mb/giây
+
+36,3 TB
+
+Mức hồ sơ tính toán
+
+28 camera còn lại, cùng mức
+
+4 Mb/giây
+
+36,3 TB
+
+Cộng đủ 56 camera
+
+Cả 56 camera kéo về trung tâm
+
+224 Mb/giây
+
+72,6 TB
+
+Hình ghi liên tục 30 ngày
+
+Chỉ nhóm 4 MP nếu cài trần 16 Mbps
+
+448 Mb/giây
+
+145,2 TB
+
+Trần thông số camera 4 MP
+
+Hồ sơ cao tốc, bảng 1080p
+
+2,352 Mb/giây
+
+171,48 TB
+
+261 camera, đặt trên NAS
+
+72,6 TB là lượng hình 30 ngày nếu làm đúng việc hồ sơ tính toán đang làm, nhưng với 56 camera của thuyết minh và ở mức 4 Mb/giây. Đó là trần cần đối chiếu với NAS, chưa gồm RAID, ảnh sự kiện và bản sao.
+
+4. Vì sao hình ghi nằm trên thẻ 512 GB, không nằm trên tủ đĩa trung tâm
+
+Cả hai loại camera trong thuyết minh có khe thẻ microSD và hỗ trợ tối đa 512 GB. Thẻ lắp đủ mức khe hỗ trợ. Không có khe nào nhận ổ 8 TB hay 16 TB, nên không lấy dung lượng 30 ngày của hồ sơ tính toán để gắn vào camera.
+
+Ở mức 4 Mb/giây, một thẻ 512 GB giữ khoảng 11,9 ngày hình ghi liên tục, vì 512 / (4 × 10,8) = 11,9. Ở trần 16 Mbps của camera 4 MP, cùng thẻ giữ khoảng 3,0 ngày. Camera ghi đè vòng trên thẻ. Thời gian giữ hình là kết quả của tốc độ bit cấu hình trên camera, không phải kết quả của một tủ SAN.
+
+56 thẻ 512 GB là 28,7 TB dung lượng ghi nằm rải tại 14 nút. Mỗi camera giữ hình của chính nó. Mất đường truyền về trung tâm thì hình vẫn nằm trên thẻ. Trung tâm không phải nhận 224 Mb/giây suốt ngày đêm để khỏi mất hình.
+
+Hồ sơ tính toán cần 171,48 TB và một tủ video từ 200 TB vì hình của hàng trăm camera được ghi tại trung tâm. Thuyết minh không có khối hình đó. Kéo 72,6 TB hình 30 ngày về một NAS 06 ổ 16 TB sẽ lấp đầy tủ trước khi tính RAID và trước khi còn chỗ cho ảnh, sự kiện.
+
+5. Vì sao không dùng đầu ghi và không dùng máy tính ghi hình tại biên
+
+Đầu ghi và máy tính ghi hình tại cột chỉ cần khi camera không tự lưu hình, hoặc khi một máy tại cột phải nhận luồng RTSP rồi ghi ổ cứng thay cho camera. Camera trong thuyết minh đã có khe thẻ và đã chạy nhận diện trên thân máy. Thêm đầu ghi hoặc thêm một máy tính trong tủ là thêm một máy, một nguồn, một hệ điều hành và một điểm hỏng, để làm việc thẻ nhớ đã làm.
+
+Hồ sơ tính toán có 03 máy ảo ghi hình, mỗi máy 32 nhân và 64 GB bộ nhớ, vì hình được ghi tại trung tâm. Máy đó không đặt ra cột. Đưa mô hình đó xuống từng nút sẽ thành máy tính ghi hình tại biên, đúng hạng mục thuyết minh không bố trí.
+
+Đầu ghi 8 kênh còn trong bảng phụ tải của thuyết minh chỉ phục vụ camera quan sát trong phòng tại trung tâm. Đầu ghi đó không nhận 56 camera trên tuyến và không thay thẻ nhớ 512 GB.
+
+Phần CPU trong hồ sơ tính toán cũng không mang xuống cột. Hồ sơ tính 0,2 nhân cho giải mã RTSP và 0,2 nhân cho tiền xử lý, hậu xử lý trên mỗi camera, vì CPU phải nuôi GPU. Với 138 camera, riêng hai khoản đó đã 56 nhân, cộng điều phối GPU rồi nhân dự phòng 20% thành 86 nhân, nên mỗi máy chủ AI dùng 02 CPU 48 nhân. Thuyết minh không giải mã lại toàn bộ luồng tại một máy ở cột hay tại trung tâm, nên không phát sinh số nhân đó.
+
+6. Vì sao không mua máy chủ GPU và không mua cụm ảo hóa 06 máy
+
+Nếu áp nguyên hệ số 30,64 TOPS mỗi camera của hồ sơ tính toán cho 56 camera, rồi chia 0,75, ra khoảng 2.288 TOPS, tương đương khoảng 3,1 GPU loại 733 TOPS. Con số này chỉ có nghĩa khi trung tâm phân tích lại từng khung hình. Thuyết minh không làm việc đó. Biển số và 09 loại xe đã ra trên camera. Trung tâm lưu kết quả, thống kê và đối soát biển số. Việc nâng lên 19 loại phương tiện trong thuyết minh là liên thông cơ sở dữ liệu đăng kiểm theo biển số đã có, là tra cứu trên máy chủ, không phải một mô hình GPU nhìn lại video.
+
+Vì vậy số GPU của hạng mục camera là 0. Không chốt 03 máy chủ AI, không chốt 05 card NVIDIA L40S mỗi máy, không chốt 12 thanh RAM 64 GB cho việc nuôi GPU.
+
+Cụm 06 máy chủ ảo hóa, mỗi máy 02 CPU 48 nhân, xuất hiện vì bảng máy ảo có quản lý giao thông, ghi hình, thu phí, cân tải trọng, biển báo, quản trị mạng, chia hai cụm DMZ và sản xuất. Thuyết minh có hai hệ máy chủ ứng dụng: một hệ cho đèn tín hiệu và một hệ cho camera, mỗi hệ một máy chủ Windows Server, mức ảo hóa thấp. Không có thu phí, không có cân tải trọng, không có 39 máy ảo của bảng đó, nên không nhân cụm 06 máy.
+
+7. Vì sao giữ Windows Server
+
+Thuyết minh đã chốt máy chủ camera PowerEdge R760xs: một bộ xử lý Intel Xeon Silver 4510, 12 nhân, 32 GB RAM, ổ SSD 960 GB, điều khiển RAID, nguồn đôi. Bản quyền đi kèm là Windows Server 2025 Standard gói 16 nhân và SQL Server 2025 Standard cho một máy chủ.
+
+12 nhân vật lý thấp hơn mức cấp phép tối thiểu 16 nhân của Windows Server, nên một gói 16 nhân phủ đúng máy này. Không mua thêm gói nhân cho một máy 96 nhân, vì máy 96 nhân thuộc hồ sơ GPU ở trên, không thuộc thuyết minh.
+
+Windows Server được giữ vì phần mềm quản lý và SQL Server trong thuyết minh chạy trên hệ điều hành này, máy đặt tại Việt Nam. Ổ SSD 960 GB là đĩa hệ điều hành, phần mềm và cơ sở dữ liệu sự kiện. Đĩa này không phải kho hình 30 ngày. Hồ sơ tính toán cấp hàng chục terabyte đĩa máy ảo trên SAN vì có nhiều máy ảo và nhiều năm ảnh thu phí. Một cơ sở dữ liệu đếm và sự kiện của 14 nút không tạo ra khối 7.500 GB của dòng máy chủ cơ sở dữ liệu trong bảng đĩa máy ảo đó.
+
+8. Vì sao giữ NAS, không đưa SAN và tủ video vào
+
+Thuyết minh chốt một bộ Synology RS1221+, 8 khay, lắp 06 ổ HAT5310 16 TB. Dung lượng thô là 96 TB. Hai khay còn trống. Hồ sơ tính toán không dùng con số này. Hồ sơ đó chốt SAN từ 220 TB sau RAID và tủ video từ 200 TB sau RAID 5, vì có 171,48 TB hình 30 ngày, cộng ảnh thu phí 137,67 TB và đĩa máy ảo khoảng 27 TB.
+
+NAS của thuyết minh không đủ làm kho hình 30 ngày của cả 56 camera. Ở mức 4 Mb/giây, khối đó là 72,6 TB. Sáu ổ 16 TB để RAID 6 còn khoảng 64 TB dùng được. NAS vẫn giữ tại trung tâm để lưu bản sao video trong chỗ ổ chứa được: 28 camera quay quét trong 30 ngày khoảng 36 TB, cộng ảnh lượt xe của camera đếm. Video liên tục của camera đếm vẫn nằm trên thẻ.
+
+Việc của NAS là lưu bản sao video mà camera quay quét đẩy lên, và lưu ảnh lượt xe mà camera đếm gửi bằng FTP hoặc SFTP. SAN hai bộ điều khiển và tủ video ghi liên tục của hồ sơ cao tốc vẫn không đưa vào thuyết minh.
+
+Tủ video 16 khay, CPU 10 nhân, ghi hình liên tục cho từ 340 camera, cũng là thiết bị của mô hình kéo hình về trung tâm. Thuyết minh đã có thẻ nhớ tại camera và có NAS tại phòng máy. Không thêm tủ video thứ ba.
+
+9. Cấu hình được chọn
+
+Hạng mục
+
+Chọn theo thuyết minh
+
+Không chọn theo hồ sơ tính toán
+
+Lý do kỹ thuật
+
+Nhận diện, đếm
+
+Trên camera
+
+03 máy chủ GPU, 5 card L40S mỗi máy
+
+Kết quả đã có trên camera. Không phân tích lại khung hình tại trung tâm.
+
+Hình ghi trên tuyến
+
+Thẻ nhớ 512 GB trong từng camera
+
+171,48 TB trên NAS và tủ video 200 TB
+
+Khe thẻ tối đa 512 GB. Ghi tại camera, ghi đè vòng.
+
+Đầu ghi, máy tính tại cột
+
+Không bố trí
+
+Máy ảo ghi hình hoặc đầu ghi tại trạm
+
+Trùng việc của thẻ nhớ, thêm điểm hỏng tại tủ.
+
+Máy chủ trung tâm
+
+Windows Server 2025, 12 nhân, 32 GB, SSD 960 GB, SQL Server
+
+06 máy ảo hóa, mỗi máy 2 CPU 48 nhân
+
+Hai ứng dụng, mức ảo hóa thấp. Gói 16 nhân phủ máy 12 nhân.
+
+Lưu trữ trung tâm
+
+NAS RS1221+, 6 ổ 16 TB
+
+SAN 220 TB và 2 bộ chuyển mạch SAN
+
+NAS giữ bản sao video của 28 camera quay quét, khoảng 36 TB trong 30 ngày ở 4 Mb/giây, và ảnh lượt xe của camera đếm. Không chứa đủ 72,6 TB của cả 56 camera.
+
+10. Điều kiện để giữ cấu hình này
+
+Hình ghi liên tục của camera đếm nằm trên thẻ 512 GB. Bản sao video 30 ngày trên NAS là của camera quay quét, ở mức 4 Mb/giây. Trung tâm không nhận đồng thời hình ghi của cả 56 camera.
+
+Tốc độ bit trên camera 4 MP để trong dải 32 Kbps đến 16 Mbps của thuyết minh. Thời gian giữ hình trên thẻ giảm khi tăng tốc độ bit. Ở 4 Mb/giây, một thẻ giữ khoảng 11,9 ngày. Ở 16 Mbps, một thẻ giữ khoảng 3,0 ngày.
+
+Đường cáp quang chuyển sự kiện, ảnh, hình xem khi có người mở, và bản sao video của camera quay quét. Ở mức 4 Mb/giây, 28 camera quay quét tạo khoảng 112 Mb/giây khi bản sao chạy đều. Đường truyền không được tính như một kênh 224 Mb/giây cho cả 56 camera.
+
+Nếu sau này đổi yêu cầu thành giữ đủ hình mọi camera tại trung tâm trong 30 ngày, phải tính lại theo mục 3 và mới xét tủ lưu hình riêng. Cấu hình Windows Server và NAS hiện tại không nhận khối đó. Không lấy SAN 220 TB của hồ sơ cao tốc để cộng vào, vì hồ sơ đó còn ảnh thu phí và đĩa của cả cụm máy ảo.
+
+11. Cấu hình camera để NAS giữ bản sao video
+
+NAS Synology RS1221+ vẫn đặt tại phòng máy, sáu ổ 16 TB. RAID 6 còn khoảng 64 TB dùng được. Hai loại camera không trỏ bản sao video vào NAS theo cùng một mục trên tài liệu hãng. Chỗ tô vàng trong mục này là cấu hình cần đặt.
+
+11.1. Camera quay quét
+
+Tài liệu kỹ thuật DS-2DF6C632IWG1-ELW(B), ngày 30/07/2026, có mục lưu mạng: NAS theo chuẩn NFS hoặc SMB/CIFS, và ghi bù ANR. Thẻ microSD tối đa 512 GB. Cổng mạng của camera này là 100 Mb/giây. Camera không có khe SIM.
+
+Trên từng camera quay quét đặt các mục sau.
+
+–  Gắn thẻ 512 GB, định dạng thẻ, bật ghi đè khi đầy. Thẻ là nơi hình vẫn được ghi khi đứt cáp quang.
+
+–  Lịch ghi liên tục suốt ngày đêm, nén H.265. Tốc độ ghi đặt 4 Mb/giây. Trần trên tài liệu là 16,4 Mb/giây. Cài trần thì một camera hết khoảng 5,2 TB trong 30 ngày và 28 camera vượt chỗ của NAS.
+
+–  Thêm ổ mạng, trỏ về một thư mục riêng của camera trên RS1221+. Dùng NFS hoặc SMB. Mỗi camera một tài khoản ghi, không dùng tài khoản quản trị của NAS.
+
+–  Bật ANR. Mất đường về phòng máy thì hình nằm trên thẻ. Có đường trở lại thì camera đẩy đoạn còn thiếu lên NAS.
+
+–  Đồng bộ giờ NTP với máy chủ trung tâm, để tên file khớp thời điểm sự kiện và lý trình nút.
+
+Trên NAS, bật đúng giao thức đã chọn trên camera, NFS hoặc SMB. Hạn mức mỗi camera quay quét khoảng 1,3 TB, đủ 30 ngày ở 4 Mb/giây. Hai mươi tám camera khoảng 36 TB. Còn chỗ cho ảnh lượt xe.
+
+Khi bản sao chạy đều, 28 camera quay quét gửi khoảng 112 Mb/giây về phòng máy. Cổng 100 Mb/giây trên từng camera đủ cho mức 4 Mb/giây của chính camera đó. Đường cáp quang từ nút về trung tâm phải chứa thêm lưu lượng này.
+
+11.2. Camera đếm 4 MP
+
+Tài liệu iDS-TCM403-BI ghi lưu trữ mạng là thẻ microSD tới 512 GB, lưu tại camera, CVR, đầu ghi NVR và ANR. Giao thức có FTP và SFTP. Tài liệu này không có dòng gắn NAS theo NFS hoặc SMB như camera quay quét. ANR của camera đếm trỏ tới đầu ghi hoặc CVR của hãng, không trỏ tới Synology. Thuyết minh không bố trí đầu ghi tại cột, nên không cấu hình ANR video của camera đếm về NAS.
+
+Trên từng camera đếm đặt các mục sau.
+
+–  Gắn thẻ 512 GB, định dạng, bật ghi đè. Lịch ghi liên tục trên thẻ, nén H.265, tốc độ 4 Mb/giây. Ở mức này thẻ giữ khoảng 12 ngày. Ở trần 16 Mb/giây, thẻ giữ khoảng 3 ngày.
+
+–  Bật FTP hoặc SFTP, gửi ảnh từng lượt xe vào một thư mục riêng trên NAS. Đây là bản sao ảnh mà trung tâm giữ khi thẻ bị ghi đè.
+
+–  Sự kiện đếm, biển số và loại xe vẫn gửi về máy chủ Windows. Việc này tách khỏi bản sao video.
+
+–  Đồng bộ giờ NTP với máy chủ trung tâm.
+
+–  Không khai báo ổ NAS kiểu SMB hoặc NFS trên camera đếm. Menu lưu trữ của mã này không có mục đó.
+
+11.3. Việc còn lại của NAS
+
+NAS nhận hai loại tập tin: video ghi bù từ 28 camera quay quét, và ảnh lượt xe từ 28 camera đếm. Không nhận hình ghi liên tục của camera đếm, vì mã camera đó không gắn được ổ NAS và vì 72,6 TB của cả 56 camera lớn hơn khoảng 64 TB dùng được của tủ.

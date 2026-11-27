@@ -1,0 +1,24 @@
+{
+  "feature": "web-rmms-ph-report-stat",
+  "status": "confirmed",
+  "role": "review",
+  "taskId": "task_2967cc54",
+  "packKind": "list",
+  "changeScope": "edit_page",
+  "contentHash": "sha256:b1b0882dd9624540001d2889b93f32ba863c56cd5bc909b8f93a896ed5339e72",
+  "review_confirm": "approve",
+  "autoApprove": true,
+  "e2eQa": "prior_pass",
+  "blocking": [],
+  "softDebt": [
+    "GAP-QA-DEEPLINK-CUC",
+    "GAP-QA-AUTH-NEXT"
+  ],
+  "gates": {
+    "QUERY": "PASS",
+    "SEC": "PASS",
+    "UI-FN": "PASS",
+    "BE-FN": "PASS"
+  },
+  "writtenAt": "2026-11-14T15:55:00.000Z"
+}

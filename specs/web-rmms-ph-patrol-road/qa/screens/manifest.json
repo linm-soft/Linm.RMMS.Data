@@ -1,0 +1,133 @@
+{
+  "feature": "web-rmms-ph-patrol-road",
+  "ok": true,
+  "method": "_capture_ph_patrol_road.mjs",
+  "viewport": "430x900",
+  "cases": [
+    "S0",
+    "S1",
+    "QA-20"
+  ],
+  "sha16": {
+    "S0": "36c75b151ba7a558",
+    "S1": "3565f01dcf4073f1",
+    "QA-20": "87abee115473ec8c"
+  },
+  "distinctShaCount": 3,
+  "results": [
+    {
+      "id": "S0",
+      "result": "PASS",
+      "screenshot": "S0.png",
+      "href": "http://localhost:9301/m/hoat-dong/tuan/tuan-duong",
+      "dump": {
+        "feature": "web-rmms-ph-patrol-road",
+        "zones": [
+          "UA-00",
+          "PH-01",
+          "PH-02",
+          "PH-03",
+          "PH-05",
+          "DES-MOB-TABBAR"
+        ],
+        "fields": [
+          "list.search",
+          "list.row",
+          "list.pager",
+          "shell.tab.tabHome",
+          "shell.tab.tabField",
+          "shell.tab.tabIncident",
+          "shell.tab.tabWork",
+          "shell.tab.tabMe"
+        ],
+        "text": "Tuần đường Tìm TD-20261114-066 Quốc lộ 1 Đang tuần Ngày tuần: 14/11/2026 Người tuần: Trịnh Phương Nam TD-20261114-055 Quốc lộ 6 Hoàn thành Ngày tuần: 14/11/2026 Người tuần: Nguyễn Văn Điệp KM: Km 365 + 0m – Km 383 + 200m TD-20261114-059 Cao tốc Cao Bồ - Mai Sơn Đang tuần Ngày tuần: 14/11/2026 Người tuần: Nguyễn Thế Hiệp KM: Km 259 + 400m – Km 274 + 0m TD-20261114-065 Quốc lộ 6 Đang tuần Ngày tuần: 14/11/2026 Người tuần: Nguyễn Duy Tuấn KM: Km 398 + 50m – Km 427 + 500m TD-20261114-064 Cao tốc Tuyên Quang – Phú Thọ Hoàn thành Ngày tuần: 14/11/2026 Người tuần: Nguyễn Văn Tuấn KM: Km 15 + 0m – Km 25 + 0m TD-20261114-052 Cao tốc Bắc - Nam phía Đông Đang tuần Ngày tuần: 14/11/2026 Người tuần: Trần Quốc Đạt KM: Km 288 + 0m – Km 351 + 0m TD-20261114-010 Cao tốc Bắc - Nam phía Đông Đang tuần Ngày tuần: 14/11/2026 Người tuần: Bùi Mạnh Hùng KM: Km 288 + 0m – Km 351 + 0m TD-20261114-061 Quốc lộ 6 Đang tuần Ngày tuần: 14/11/2026 Người tuần: Quàng Văn Tượng KM: Km 427 + 500m – Km 428 + 0m TD-20261114-056 Cao tốc Nghi Sơn – Diễn Châu Đang tuần Ngày tuần: 14/11/2026 Người tuần: Nguyễn Ngọc Khánh KM: Km 386 + 360m – Km 386 + 810m TD-20261114-053 Quốc lộ 1 Hoàn thành Ngày tuần: 14/11/2026 Người tuần: Hoàng Đình Tuyên KM: Km 213 + 0m – Km 274 + 120m TD-20261114-054 Quốc lộ 1 Đang tuần Ngày tuần: 14/11/2026 Người tuần: Nguyễn Mạnh Trung KM: Km 235 + 885m – Km 256 + 485m TD-20261114-051 Cao tốc Tuyên Quang – Phú Thọ Hoàn thành Ngày tuần: 14/11/2026 Người tuần: Nguyễn Văn Tuấn KM: Km 15 + 0m – Km 25 + 0m TD-20261114-038 Cao tốc Tuyên Quang – Phú Thọ Hoàn thành Ngày tuần: 14/11/2026 Người tuần: Nguyễn Văn Tuấn KM: Km 15 + 0m – Km 25 + 0m TD-20261113-148 Cao tốc Bắc - Nam phía Đông Đang tuần Ngày tuần: 14/11/2026 Người tuần: Nguyễn Văn Anh KM: Km 351 + 900m – Km 387 + 0m TD-20261114-009 Cao tố",
+        "href": "http://localhost:9301/m/hoat-dong/tuan/tuan-duong",
+        "path": "/m/hoat-dong/tuan/tuan-duong",
+        "hasList": true,
+        "hasDetail": false,
+        "hasHubRoad": false,
+        "hubIsLink": false,
+        "hubPlaceholder": false,
+        "hasSearchInput": true,
+        "rowCount": 50,
+        "hasPatHub": false,
+        "hasTitle": true,
+        "hasPlaceholderLegacy": false,
+        "hasLoadError": false
+      }
+    },
+    {
+      "id": "S1",
+      "result": "PASS",
+      "screenshot": "S1.png",
+      "href": "http://localhost:9301/hoat-dong/tuan",
+      "dump": {
+        "feature": null,
+        "zones": [
+          "UA-00",
+          "LAY-PAT",
+          "DES-MOB-TABBAR"
+        ],
+        "fields": [
+          "road",
+          "inspect",
+          "shell.tab.tabHome",
+          "shell.tab.tabField",
+          "shell.tab.tabIncident",
+          "shell.tab.tabWork",
+          "shell.tab.tabMe"
+        ],
+        "text": "Hoạt động Tuần đường và Tuần kiểm đường bộ Tuần đường Ghi nhận, quản lý kết quả tuần đường, xử lý hư hỏng, đảm bảo giao thông › Tuần kiểm Kiểm tra, đánh giá hiện trạng, chất lượng công tác quản lý, bảo trì đường bộ Chưa có màn hình. › Trang Chủ Tuần đường Vấn đề Công việc Tôi",
+        "href": "http://localhost:9301/hoat-dong/tuan",
+        "path": "/hoat-dong/tuan",
+        "hasList": false,
+        "hasDetail": false,
+        "hasHubRoad": true,
+        "hubIsLink": true,
+        "hubPlaceholder": false,
+        "hasSearchInput": false,
+        "rowCount": 0,
+        "hasPatHub": true,
+        "hasTitle": true,
+        "hasPlaceholderLegacy": true,
+        "hasLoadError": false
+      }
+    },
+    {
+      "id": "QA-20",
+      "result": "PASS",
+      "screenshot": "QA-20.png",
+      "href": "http://localhost:9301/m/hoat-dong/tuan/tuan-duong/04748697-7a9e-4eed-889c-6955404131ac",
+      "dump": {
+        "feature": "web-rmms-ph-patrol-road",
+        "zones": [
+          "UA-00",
+          "PH-10",
+          "DES-MOB-TABBAR"
+        ],
+        "fields": [
+          "shell.tab.tabHome",
+          "shell.tab.tabField",
+          "shell.tab.tabIncident",
+          "shell.tab.tabWork",
+          "shell.tab.tabMe"
+        ],
+        "text": "Chi tiết tuần đường Mã TD-20261114-066 Loại tuần Tuần đường Tuyến Quốc lộ 1 Trạng thái Đang tuần Ngày tuần 14/11/2026 Bắt đầu 14/11/2026 16:01 Người tuần Trịnh Phương Nam Điểm tuần 0 Phủ sóng 0% Trang Chủ Tuần đường Vấn đề Công việc Tôi",
+        "href": "http://localhost:9301/m/hoat-dong/tuan/tuan-duong/04748697-7a9e-4eed-889c-6955404131ac",
+        "path": "/m/hoat-dong/tuan/tuan-duong/04748697-7a9e-4eed-889c-6955404131ac",
+        "hasList": false,
+        "hasDetail": true,
+        "hasHubRoad": false,
+        "hubIsLink": false,
+        "hubPlaceholder": false,
+        "hasSearchInput": false,
+        "rowCount": 0,
+        "hasPatHub": false,
+        "hasTitle": true,
+        "hasPlaceholderLegacy": false,
+        "hasLoadError": false
+      }
+    }
+  ],
+  "writtenAt": "2026-11-14T09:01:48.664Z"
+}

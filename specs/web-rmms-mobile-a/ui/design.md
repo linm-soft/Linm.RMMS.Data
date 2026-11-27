@@ -87,7 +87,7 @@
 | **TD-01** | `/field/tuan-duong` | Full | empty → Mở ca · active → Check-in · history · journal/book/end **disabled A** |
 | **TD-02** | `/field/tuan-duong/mo-ca` | Full | SearchInput route (no seed) · Dropdown chiều · Date · SearchInput người theo quyền · POST sessions |
 | **TD-03** | `/field/tuan-duong/check-in` | **Sheet** | planPoint optional · route RO (`--` miss) · GPS · content · FileMulti · POST check-ins · **Pattern B** |
-| **TD-07** | `/tuan-duong/lich-su` | Full | Nhật ký ngày → ca → điểm. Nút In mở preview A4 trong khung phone. Tuần đường Mẫu 2, tuần kiểm Mẫu 1. Cấm portal `document.body`. Cấm in note ca. |
+| **TD-07** | `/tuan-duong/lich-su` | Full | Nhật ký ngày → ca → điểm. Bộ lọc nguồn Tuần đường và Sự cố, mặc định bật cả hai. Sự cố chỉ hiện khi lý trình giao đoạn tuyến. Nút In mở preview A4 trong khung phone. Tuần đường Mẫu 2, cột tình hình in nhãn Thời tiết / Sự cố / Nội dung, cột xử lý in nhãn Kết quả. Tuần kiểm Mẫu 1. Cấm portal `document.body`. Cấm in note ca. |
 | **TD-01 detail** | `/tuan-duong/:id` | Full | Chi tiết ca · nav back = danh sách đã mở (Hôm nay hoặc Lịch sử) · hit **56px** · scale khi nhấn |
 | **TK-00** | `/field/tuan-kiem` | Full | Mở đợt · list active inspect empty OK |
 | **TK-01** | `/field/tuan-kiem/mo-dot` | Full | route · kmFrom/To · inspectMode · reason if đột xuất · SearchInput người theo quyền · POST sessions `Tuần kiểm` |
@@ -123,7 +123,8 @@
 | submitCheckIn | TD-03 | Button | * | Pattern B · disable **chỉ** `saving` |
 | content | TD-03 | Text | — | |
 | photoLocalIds | TD-03 | FileMulti | — | `files/*` guid |
-| historyCards | TD-07 | List cards | — | Code · Route · PlannedDate · Status · CheckInCount |
+| historyCards | TD-07 | List cards | — | Code · Route · PlannedDate · Status · CheckInCount. Sự cố mở `/van-de/:id` |
+| historySource | TD-07 | Checkbox | — | Tuần đường · Sự cố · mặc định cả hai bật · query `sources` |
 | activeInspect | TK-00 | List | — | sessions TK + Đang tuần |
 
 **Labels:** `useFormOptions()` / copy keys — prototype hiện nhãn nghiệp vụ VN để review; Dev wire key.
@@ -218,6 +219,28 @@ Thẻ đợt đang kiểm và ca đã kết thúc: bấm thẻ mở chi tiết c
 
 Báo tai nạn tách số liệu công văn: số phương tiện, số người chết, số người bị thương. Đoạn chữ phương tiện và hậu quả giữ để ghi biển số và mô tả.
 
+Thẻ nhận xét tuần kiểm trên giám sát tuần đường: header «Người nhận báo cáo», nền thẻ `rgba(255, 255, 255, 0.72)`, content `#f7fafc`.
+
+## Notes — tuyến đã xác nhận (2026-11-14)
+
+Tuần đường và tuần kiểm: khi user đã xác nhận tuyến, `GET patrol/sessions/start-options` chỉ trả các đoạn đó, nguồn `profile`, nhãn «Tuyến được giao». Không hiện «Không có tuyến trong vùng này.», «Đang tìm tuyến…», «Tuyến của bạn», khoảng cách, hay câu chưa có tuyến. Chưa xác nhận thì không hiện khối trạng thái trống. Ảnh trên điểm tuần, nhật ký, phiếu việc và sự cố dùng cùng danh sách đã xác nhận.
+
 ## Print lock 2026-11-05
 
 Nút In trên nhật ký web mobile mở preview trong khung trang (`frame`), layout `Linm.Web.RMMS.Mobile/src/print/official`. Mỗi nhà thầu một cuốn. Quyển số để dấu chấm, người dùng ghi tay. Dòng in = điểm tuần đang hiện theo bộ lọc đã áp dụng. Tuần đường = Mẫu 2. Tuần kiểm = Mẫu 1. Bìa: `phongName`, không có thì `assigneeOrgName`. Cấm portal `document.body`. Cấm in note ca.
+
+Ghi điểm tuần bắt buộc Thời tiết (`nang`, `mua`, `khong-mua`), Sự cố (`co`, `khong`) và ít nhất một ảnh. Các ô bắt buộc trên sheet có dấu *. Sổ Mẫu 1 và Mẫu 2 in hai dòng thời tiết và Có/Không trên nội dung. Điểm cũ để trống thì chỉ in nội dung.
+
+Ghi điểm tuần: Sự cố / vấn đề phát sinh là nút Có | Không. Mở form chưa chọn bên nào. Bấm lại nút đang chọn thì bỏ chọn. Chọn Có thì ngay dưới nút hiện «Đã giải quyết / xử lý tại chỗ». Bật checkbox thì hiện mục «Kết quả» và bắt buộc nhập kết quả xử lý trước khi lưu.
+
+Nội dung nhật ký và ô nội dung trên sổ in dùng `white-space: pre-wrap` để tự xuống dòng. Thẻ và sổ in thêm xử lý tại chỗ cùng kết quả khi điểm đã đánh dấu. Dòng in theo `CreatedAt` tăng dần do API (`sort=asc`). UI chỉ bind `items`. Nút In trên header là icon `print`, nhãn aria vẫn «In».
+
+## Notes — danh sách ghi nhận sự cố (2026-11-17)
+
+Hub tuần đường thêm hàng «Danh sách ghi nhận sự cố» → `/tuan-duong/ghi-nhan`. List đọc mọi trang `GET incident/incidents`. Thẻ cùng kiểu Giám sát tuần đường: người, mã, tuyến, km, mô tả, trạng thái, ảnh hiện trường full chiều ngang. Bấm thẻ mở `/van-de/:id`.
+
+Sổ tuần đường in hết dữ liệu của user: điểm thuộc ca xếp theo ca. Phiếu ghi nhận chưa gắn ca vẫn in, gom theo user rồi thời gian.
+
+## Notes — Chi tiết ca / Chi tiết đợt theo prototype A (2026-11-25)
+
+Tab Chi tiết ca (tuần đường) và Chi tiết đợt (tuần kiểm) cùng một bố cục. Thẻ tóm tắt: mã, tuyến, lý trình, nhãn trạng thái. Tuần đường có thêm thanh độ phủ. Dưới là 3 số: Điểm tuần · Ảnh · Bắt đầu (tuần kiểm thay Bắt đầu bằng Phát hiện). Lưới 2 cột chỉ giữ trường còn lại: tuần đường Nhân viên · Loại tuần · Ngày KH, tuần kiểm Nhân viên · Bắt đầu. Bỏ dòng Độ phủ, Tuyến, Lý trình bị lặp. Dòng mã ca trên tab ẩn khi đang ở tab chi tiết. Điểm tuần dạng timeline (giờ · chấm · vị trí · chip ảnh), tiêu đề kèm số điểm và nút «Xem bản đồ». Thanh Kết ca dính đáy, nền trắng đặc, viền trên, không đè thẻ.

@@ -218,5 +218,5 @@ Downstream (sau SA, **không** enqueue Dev trong task này): edit filter `org-un
 
 | lane | phase | status | updatedAt |
 |------|-------|--------|-----------|
-| web | `done` | `done` | `2026-08-30T12:32:04.988Z` |
+| web | `po` | `pending` | `2026-11-27T17:07:52.396Z` |
 | mobile | — | — | — |

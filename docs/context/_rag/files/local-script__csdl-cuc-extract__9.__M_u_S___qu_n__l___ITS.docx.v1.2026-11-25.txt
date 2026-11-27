@@ -1,0 +1,40 @@
+# source: local-script/csdl-cuc-extract/9. M_u_S_ qu_n l_ ITS.docx
+# part: local-script/csdl-cuc-extract/9. M_u_S_ qu_n l_ ITS.docx
+# role: source
+# version: 1
+# versionDate: 2026-11-25
+# sha256: a523c0dd5c8c241600e76e3e9147b37f5c22842cc629dc29e207b7f6475abe81
+
+MẪU 9: SỔ QUẢN LÝ, VẬN HÀNH VÀ BẢO TRÌ HỆ THỐNG ITS/ETC/KSTTX
+
+1. Mẫu bìa
+
+
+
+
+
+
+
+
+
+SỔ QUẢN LÝ, VẬN HÀNH VÀ BẢO TRÌ HỆ THỐNG ITS/ETC/KSTTX
+
+CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+Độc lập - Tự do - Hạnh phúc 
+---------------
+ 
+SỔ QUẢN LÝ, VẬN HÀNH VÀ BẢO TRÌ HỆ THỐNG ITS/ETC/KSTTX 
+Nhà thầu quản lý, bảo dưỡng công trình đường bộ ............................................
+Lý trình: Km ….......................  QL.............
+Bắt đầu ngày: ......................./.................../................................
+Kết thúc ngày: ..................../..................../..............................
+
+ 
+..........., năm 20 .......
+ 
+STT | Ngày, giờ | Ca trực | Người trực | Tình trạng hệ thống | Thiết bị/hạng mục bất thường | Nội dung xử lý/vận hành | Kết quả | Kiến nghị, đề xuất | Ký xác nhận
+1 |  |  |  |  |  |  |  |  | 
+2 |  |  |  |  |  |  |  |  | 
+3 |  |  |  |  |  |  |  |  | 
+4 |  |  |  |  |  |  |  |  | 
+5 |  |  |  |  |  |  |  |  | 

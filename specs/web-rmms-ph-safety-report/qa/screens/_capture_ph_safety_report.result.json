@@ -1,0 +1,128 @@
+{
+  "feature": "web-rmms-ph-safety-report",
+  "cases": [
+    {
+      "id": "S0",
+      "result": "PASS",
+      "screenshot": "S0.png",
+      "href": "http://localhost:9301/hoat-dong/atgt?focus=safetyReport",
+      "dump": {
+        "feature": "web-rmms-ph-safety-report",
+        "focus": "1",
+        "placeholder": "1",
+        "tag": "ARTICLE",
+        "zones": [
+          "UA-00",
+          "LAY-ATGT",
+          "PH-HUB",
+          "DES-MOB-TABBAR"
+        ],
+        "fields": [
+          "report",
+          "shell.tab.tabHome",
+          "shell.tab.tabField",
+          "shell.tab.tabIncident",
+          "shell.tab.tabWork",
+          "shell.tab.tabMe"
+        ],
+        "text": "An toàn giao thông Báo cáo An toàn giao thông Tình hình tai nạn, sự cố, điểm đen, điểm tiềm ẩn TNGT trên các tuyến Chưa có màn hình. › Trang Chủ Tuần đường Vấn đề Công việc Tôi",
+        "href": "http://localhost:9301/hoat-dong/atgt?focus=safetyReport",
+        "path": "/hoat-dong/atgt",
+        "search": "?focus=safetyReport",
+        "hasAtgtHub": true,
+        "hasReport": true,
+        "resultOut": true,
+        "hasPending": true,
+        "hasReportLabel": true,
+        "hasReportSub": true,
+        "hasHubTitle": true,
+        "hasListNav": false,
+        "hasReportHref": false,
+        "focusParam": "safetyReport"
+      }
+    },
+    {
+      "id": "S1",
+      "result": "PASS",
+      "screenshot": "S1.png",
+      "href": "http://localhost:9301/hoat-dong/atgt",
+      "dump": {
+        "feature": "web-rmms-ph-safety-report",
+        "focus": null,
+        "placeholder": "1",
+        "tag": "ARTICLE",
+        "zones": [
+          "UA-00",
+          "LAY-ATGT",
+          "PH-HUB",
+          "DES-MOB-TABBAR"
+        ],
+        "fields": [
+          "report",
+          "shell.tab.tabHome",
+          "shell.tab.tabField",
+          "shell.tab.tabIncident",
+          "shell.tab.tabWork",
+          "shell.tab.tabMe"
+        ],
+        "text": "An toàn giao thông Báo cáo An toàn giao thông Tình hình tai nạn, sự cố, điểm đen, điểm tiềm ẩn TNGT trên các tuyến Chưa có màn hình. › Trang Chủ Tuần đường Vấn đề Công việc Tôi",
+        "href": "http://localhost:9301/hoat-dong/atgt",
+        "path": "/hoat-dong/atgt",
+        "search": "",
+        "hasAtgtHub": true,
+        "hasReport": true,
+        "resultOut": true,
+        "hasPending": true,
+        "hasReportLabel": true,
+        "hasReportSub": true,
+        "hasHubTitle": true,
+        "hasListNav": false,
+        "hasReportHref": false,
+        "focusParam": null
+      }
+    },
+    {
+      "id": "QA-20",
+      "result": "PASS",
+      "screenshot": "QA-20.png",
+      "href": "http://localhost:9301/m/dang-nhap?next=%2Fcuc%2Fatgt",
+      "dump": {
+        "feature": null,
+        "focus": null,
+        "placeholder": null,
+        "tag": null,
+        "zones": [
+          "LG-00"
+        ],
+        "fields": [],
+        "text": "CỤC ĐƯỜNG BỘ VIỆT NAM Vietnam Road Administration AI-RMMS Đăng nhập Tín hiệu Tốt · đồng bộ hệ thống Quên mật khẩu?",
+        "href": "http://localhost:9301/m/dang-nhap?next=%2Fcuc%2Fatgt",
+        "path": "/m/dang-nhap",
+        "search": "?next=%2Fcuc%2Fatgt",
+        "hasAtgtHub": false,
+        "hasReport": false,
+        "resultOut": true,
+        "hasPending": false,
+        "hasReportLabel": false,
+        "hasReportSub": false,
+        "hasHubTitle": false,
+        "hasListNav": false,
+        "hasReportHref": false,
+        "focusParam": null
+      }
+    }
+  ],
+  "hashes": {
+    "S0": "965ab4b225d0d708",
+    "S1": "2fefa3d62fa9a8e7",
+    "QA-20": "f1a11dd65bbde8c6"
+  },
+  "sizes": {
+    "S0": 15590,
+    "S1": 126500,
+    "QA-20": 50557
+  },
+  "pass": true,
+  "dup": null,
+  "at": "2026-11-14T12:48:07.956Z"
+}

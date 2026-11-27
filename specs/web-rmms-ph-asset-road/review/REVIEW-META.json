@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "feature": "web-rmms-ph-asset-road",
+  "status": "done",
+  "skillId": "agent-review",
+  "skillVersion": "2026.09.05.03",
+  "rulesVersion": "2026.09.05.03",
+  "reviewHash": "sha256:ac3dd792d18d58db01f96750c8ebf6820a4867f36d3affadd0d9557f518d2093",
+  "contentHash": "sha256:ac3dd792d18d58db01f96750c8ebf6820a4867f36d3affadd0d9557f518d2093",
+  "review_confirm": "accept",
+  "mode": "review_only",
+  "packKind": "list",
+  "changeScope": "edit_page",
+  "findingsP0": 0,
+  "findingsP1": 0,
+  "blocking": false,
+  "waive": [
+    "KindB-shell",
+    "filter-bar",
+    "form-grid",
+    "lookup",
+    "crud-empty",
+    "query-live"
+  ],
+  "openDebt": [
+    "GAP-PH-ASSET-TYPE-CODE",
+    "GAP-PH-LIST-API"
+  ],
+  "taskId": "task_13e4f910",
+  "generatedAt": "2026-11-14T05:35:00.000Z"
+}

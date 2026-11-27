@@ -26,7 +26,7 @@
 | Screen | Full (tab `home` chrome) | `DES-MOB-INC-FORM` | Title «Ghi sự cố» · back → Thông tin tài sản / asset-type |
 | Asset card | WalletCard | — | TÀI SẢN ĐÃ CHỌN · title/sub từ `AssetKcht32` |
 | Kind | Pill 3 | `DES-MOB-INC-KIND` | Hư · Mất · Hỏng |
-| Checklist | Checkbox rows | — | `fillIncidentForm` / `data-inc-chk` theo code TS |
+| Checklist | Checkbox rows | — | `fillIncidentForm` / `data-inc-chk` theo code TS · required **một trong hai** với ô Hư hỏng khác (§2b) |
 | Photos | PhotoRow + camera | — | `openCapture('inc-form')` · `#i-camera` |
 | AI row | ListRow | — | «Nhận diện từ ảnh» · empty «Chưa có ảnh — chụp để phân loại» |
 | Location | Readonly field * | — | `data-inc-loc` · GPS chốt |
@@ -36,6 +36,17 @@
 | Secondary | Routes / offline | — | «Thu thập bằng camera» → `cam-patrol` · «Giao việc xử lý» → `estimate` · «Lưu nháp mất sóng» |
 
 **Không** gộp: `#sheet-incident` (`DES-MOB-INC-CREATE-SHEET` «Tạo sự cố») · `field-reflect` · `incident-list` CRUD · web list Kind F.
+
+## 2b. Hạng mục kiểm tra hoặc Hư hỏng khác (2026-11-15)
+
+Form **Ghi sự cố** / **Tạo vấn đề** (`IncidentCreatePage`): nhóm hạng mục chỉ bắt buộc **một trong hai**.
+
+| Đã có | Hạng mục kiểm tra |
+|-------|-------------------|
+| Tick **Hư hỏng khác** | Không bắt tick hạng mục. Tắt dấu `*`. Submit không báo «Chọn ít nhất một hạng mục.» |
+| Ô khác chưa tick | Bắt tick ít nhất một hạng mục hợp lệ |
+
+Ô khác là một dòng checkbox cùng list hạng mục. Tick thì mở ô chữ. Ô chữ chỉ lưu khi có nội dung. Dòng hạng mục đã tick mà chọn Có hư hỏng và để trống nội dung vẫn chặn riêng («Nhập nội dung hư hỏng.»). Mô tả thêm không thay cho nhóm bắt buộc này.
 
 ## 3. API (mobile BFF — cấm invent path `incident-create`)
 
@@ -85,6 +96,7 @@ Required Create body (live validate): `Title` · `RouteName` · `IncidentType` (
 | GAP-MOB-INC-CREATE-PACK-01 | **CLOSED** PO · packKind=`screen` full `#sc-inc-form` (pattern field-reflect) |
 | GAP-MOB-INC-CREATE-MEDIA-01 | `CreateIncidentRequest` chưa media[] — P1 upload/detect optional · SA nếu Signed |
 | GAP-MOB-INC-CREATE-CHK-01 | Checklist = `asset-kcht-32` demo/local — **không** invent checklist API |
+| GAP-MOB-INC-CREATE-CHK-02 | Hạng mục kiểm tra hoặc tick Hư hỏng khác, một trong hai · dấu `*` tắt khi tick ô khác · form `IncidentCreatePage` |
 | GAP-MOB-INC-CREATE-SHEET-01 | `#sheet-incident` OUT — không ship trong slug này |
 | GAP-MOB-INC-CREATE-QUEUE-01 | **CLOSED** · Tạo vấn đề POST BE · queue **chỉ** mất sóng |
 | GAP-MOB-BFF-01 | Không — proxy catch-all đủ path domain đã có |

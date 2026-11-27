@@ -54,6 +54,7 @@
 
 ## Notes
 
+- 2026-11-20: `/xac-nhan-tuyen` tick «Tôi là quản lý» thì UI và `POST me/route-confirm` không chặn thiếu tuyến hoặc lý trình. Đoạn đủ tuyến và km vẫn lưu. Không tick thì tuần đường/tuần kiểm vẫn bắt buộc. Verify: `yarn typecheck` Mobile · `dotnet build` API.
 - 2026-10-08: Một view thì ẩn card Views. Chip chỉ hiện tên view, không có «Đang xem».
 - 2026-10-08: Header tên trên Tôi dùng cùng thẻ xanh Trang chủ: pill tín hiệu, title lớn, chip Đang xem.
 - 2026-10-08: Ô Views trên Tôi và role-gate là icon màu + tiêu đề, cùng kiểu lưới Nghiệp vụ thường dùng.

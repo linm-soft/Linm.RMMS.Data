@@ -1,0 +1,30 @@
+{
+  "url": "http://localhost:9301/web-rmms-ph-asset-atgt",
+  "productRoute": "/cuc/tai-san?focus=assetAtgt",
+  "twinRoute": "/hoat-dong/tai-san",
+  "capturedAt": "2026-11-14T07:14:21.619Z",
+  "method": "_capture_ph_asset_atgt.mjs",
+  "steps": [
+    {
+      "id": "S0",
+      "result": "PASS",
+      "screenshot": "S0.png"
+    },
+    {
+      "id": "S1",
+      "result": "PASS",
+      "screenshot": "S1.png"
+    },
+    {
+      "id": "QA-20",
+      "result": "PASS",
+      "screenshot": "QA-20.png"
+    }
+  ],
+  "ok": true,
+  "hashes": {
+    "S0": "e09b4abcf31daf78",
+    "S1": "f2cec16de7552386",
+    "QA-20": "d0932fcb7dab7a44"
+  }
+}

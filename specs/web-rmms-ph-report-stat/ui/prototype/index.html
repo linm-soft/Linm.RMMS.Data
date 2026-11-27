@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>web-rmms-ph-report-stat — Live list+KPI prototype</title>
+  <style>
+    :root {
+      --primary: #0C84C0;
+      --header-start: #086A9A;
+      --header-end: #0C84C0;
+      --surface: #F2F2F7;
+      --card: #FFFFFF;
+      --on-primary: #FFFFFF;
+      --on-surface: #1C1C1E;
+      --border: #C7C7CC;
+      --muted: #8E8E93;
+      --label: 13px;
+      --field: 16px;
+      --nav-title: 17px;
+      --control-h: 44px;
+      --phone-w: 430px;
+      --radius: 14px;
+      --focus: #FFE8A3;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: #1a1a1e;
+      color: var(--on-surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px 8px 32px;
+    }
+    .board-nav {
+      display: flex; flex-wrap: wrap; gap: 6px;
+      max-width: var(--phone-w); width: 100%; margin-bottom: 10px;
+    }
+    .board-nav button {
+      border: 1px solid var(--border); background: #2a2a2e; color: #eee;
+      border-radius: 8px; padding: 6px 10px; font-size: 12px; cursor: pointer;
+      min-height: 36px;
+    }
+    .board-nav button.active { background: var(--primary); border-color: var(--primary); }
+    .meta {
+      max-width: var(--phone-w); width: 100%; color: #aaa; font-size: 12px; margin-bottom: 8px;
+      line-height: 1.4;
+    }
+    .phone {
+      width: min(100%, var(--phone-w));
+      min-height: 780px;
+      background: var(--surface);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 12px 40px rgba(0,0,0,.45);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .topbar {
+      background: linear-gradient(135deg, var(--header-start), var(--header-end));
+      color: var(--on-primary);
+      min-height: 56px;
+      display: flex; align-items: center; gap: 8px;
+      padding: 10px 14px;
+    }
+    .topbar .back, .topbar .icon-btn {
+      width: 44px; height: 44px; border: 0; background: transparent;
+      color: inherit; font-size: 22px; cursor: pointer; border-radius: 12px;
+    }
+    .topbar .title { flex: 1; font-size: var(--nav-title); font-weight: 600; text-align: center; }
+    .topbar .spacer { width: 44px; }
+    .content { flex: 1; overflow: auto; padding: 12px 14px 24px; }
+    .screen { display: none; flex-direction: column; flex: 1; min-height: 0; }
+    .screen.active { display: flex; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .tile {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 14px 12px;
+      min-height: 110px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: 0 1px 3px rgba(0,0,0,.06);
+      width: 100%;
+      font: inherit;
+      color: inherit;
+      text-align: left;
+      cursor: default;
+    }
+    .tile.focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(12,132,192,.25), 0 1px 3px rgba(0,0,0,.06);
+      background: linear-gradient(180deg, #FFF9E8 0%, var(--card) 48%);
+      cursor: pointer;
+    }
+    .tile.out { opacity: 0.45; }
+    .tile .ico {
+      width: 44px; height: 44px; border-radius: 12px; background: #E8F5FB; color: var(--primary);
+      display: grid; place-items: center; font-weight: 700; font-size: 12px;
+    }
+    .tile .ttl { font-size: var(--field); font-weight: 600; }
+    .tile .sub { font-size: var(--label); color: var(--muted); }
+    .badge {
+      display: inline-block; font-size: 11px; padding: 2px 6px; border-radius: 6px;
+      background: var(--focus); color: #6B4E00; font-weight: 600; width: fit-content;
+    }
+    .note {
+      margin-top: 12px; padding: 12px; border-radius: 12px;
+      background: #FFF4E0; border: 1px dashed #E0B060; font-size: 13px; color: #6B4E00;
+      line-height: 1.45;
+    }
+    .note.ok {
+      background: #E8F6FC; border-color: #8EC8E0; color: #0A5A7A;
+    }
+    .toast {
+      position: absolute; left: 12px; right: 12px; bottom: 18px;
+      background: #1C1C1E; color: #fff; border-radius: 12px; padding: 12px 14px;
+      font-size: 13px; display: none; z-index: 5;
+    }
+    .toast.show { display: block; }
+    .zone-tag {
+      font-size: 11px; color: #888; margin-bottom: 8px; letter-spacing: 0.02em;
+    }
+    .login-card {
+      background: var(--card); border-radius: var(--radius); padding: 20px 16px;
+      border: 1px solid var(--border); margin-top: 24px;
+    }
+    .login-card h2 { margin: 0 0 8px; font-size: 18px; }
+    .login-card p { margin: 0 0 16px; font-size: 13px; color: var(--muted); }
+    .btn-primary, .btn-ghost {
+      min-height: var(--control-h); border: 0; border-radius: 12px;
+      font-size: 16px; font-weight: 600; cursor: pointer;
+    }
+    .btn-primary { width: 100%; background: var(--primary); color: #fff; }
+    .btn-ghost {
+      background: #E8F5FB; color: var(--primary); padding: 0 14px; min-width: 88px;
+    }
+    .kpis {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px;
+    }
+    .kpi {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 8px; text-align: center;
+    }
+    .kpi .n { font-size: 18px; font-weight: 700; color: var(--primary); }
+    .kpi .l { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .search-row {
+      display: flex; gap: 8px; margin-bottom: 10px; align-items: center;
+    }
+    .search-row input {
+      flex: 1; min-height: var(--control-h); border: 1px solid var(--border);
+      border-radius: 12px; padding: 0 12px; font-size: var(--field); background: var(--card);
+    }
+    .filters {
+      display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;
+    }
+    .filters input, .filters select {
+      min-height: 40px; border: 1px solid var(--border); border-radius: 10px;
+      padding: 0 10px; font-size: 13px; background: var(--card); color: var(--on-surface);
+    }
+    .section-h {
+      font-size: 13px; font-weight: 600; color: var(--muted); margin: 8px 0 6px;
+      text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .row {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px; margin-bottom: 8px;
+    }
+    .row .code { font-size: 13px; color: var(--primary); font-weight: 600; }
+    .row .ttl { font-size: var(--field); font-weight: 600; margin: 2px 0 6px; }
+    .row .meta-line { font-size: 12px; color: var(--muted); line-height: 1.4; }
+    .pager {
+      display: flex; justify-content: space-between; align-items: center;
+      margin: 10px 0 4px; font-size: 13px; color: var(--muted);
+    }
+    .pager button {
+      min-height: 40px; min-width: 44px; border: 1px solid var(--border);
+      border-radius: 10px; background: var(--card); cursor: pointer;
+    }
+    .empty {
+      text-align: center; padding: 36px 16px; color: var(--muted); font-size: 14px;
+      background: var(--card); border-radius: 14px; border: 1px dashed var(--border);
+    }
+  </style>
+</head>
+<body>
+  <nav class="board-nav" aria-label="zones">
+    <button type="button" class="active" data-go="hub">PH-HUB</button>
+    <button type="button" data-go="twin">PH-HUB-TWIN</button>
+    <button type="button" data-go="list">PH-01..05</button>
+    <button type="button" data-go="empty">PH-06</button>
+    <button type="button" data-go="std">PH-STD</button>
+    <button type="button" data-go="auth">PH-AUTH</button>
+    <button type="button" data-go="public">PH-PUBLIC</button>
+  </nav>
+  <div class="meta">
+    feature <strong>web-rmms-ph-report-stat</strong> · changeScope=edit_page · 1 nút tile <code>stat</code>/<code>reportStat</code><br />
+    <strong>bỏ</strong> data-placeholder + LOOKUP placeholder trên hàng đã wire · <strong>Nav</strong> → /cuc/bao-cao/thong-ke · Live summary+KPI+assets<br />
+    sibling period/sudden/chart/journal/inspect Out · R-00/R-01 Live · reviewUrl = this file<br />
+    mfeStdUrl = http://localhost:9301/web-rmms-ph-report-stat
+  </div>
+
+  <div class="phone" data-zone="PH-00">
+    <!-- PH-HUB -->
+    <section class="screen active" id="scr-hub" data-zone="PH-HUB">
+      <div class="topbar">
+        <button type="button" class="back" aria-label="back">‹</button>
+        <div class="title">Báo cáo, thống kê</div>
+        <span class="spacer"></span>
+      </div>
+      <div class="content">
+        <div class="zone-tag">PH-HUB · /cuc/bao-cao · ReportHubPage</div>
+        <div class="grid">
+          <button type="button" class="tile focus" data-field="stat" data-go="list" id="tile-stat">
+            <span class="badge">SCOPE · 1 nút</span>
+            <span class="ico">ST</span>
+            <span class="ttl">Thống kê, tổng hợp</span>
+            <span class="sub">LOOKUP reportStat · wired · Nav</span>
+          </button>
+          <article class="tile out" data-field="period" aria-disabled="true">
+            <span class="ico">PD</span>
+            <span class="ttl">Báo cáo định kỳ</span>
+            <span class="sub">Out · peer</span>
+          </article>
+          <article class="tile out" data-field="sudden" aria-disabled="true">
+            <span class="ico">SU</span>
+            <span class="ttl">Báo cáo đột xuất</span>
+            <span class="sub">Out · peer</span>
+          </article>
+          <article class="tile out" data-field="chart" aria-disabled="true">
+            <span class="ico">CH</span>
+            <span class="ttl">Biểu đồ, phân tích</span>
+            <span class="sub">Out · peer</span>
+          </article>
+          <article class="tile out" data-field="journal" aria-disabled="true">
+            <span class="ico">JD</span>
+            <span class="ttl">Nhật ký Tuần đường</span>
+            <span class="sub">Out · peer</span>
+          </article>
+          <article class="tile out" data-field="inspect" aria-disabled="true">
+            <span class="ico">IN</span>
+            <span class="ttl">Nhật ký Tuần kiểm</span>
+            <span class="sub">Out · peer</span>
+          </article>
+        </div>
+        <div class="note ok">
+          Design P1: <strong>bỏ</strong> <code>data-placeholder</code> + dòng LOOKUP <code>placeholder</code> trên hàng <code>stat</code> ·
+          giữ nhãn <code>reportStat</code> · <strong>Nav</strong> → <code>/cuc/bao-cao/thong-ke</code> ·
+          Live <code>GET maintenance-summary</code> + <code>GET report/assets</code> ·
+          <strong>cấm</strong> invent <code>reportStatSub</code> · <strong>cấm</strong> đụng sibling.
+        </div>
+      </div>
+    </section>
+
+    <!-- PH-HUB-TWIN -->
+    <section class="screen" id="scr-twin" data-zone="PH-HUB-TWIN">
+      <div class="topbar">
+        <button type="button" class="back" aria-label="back">‹</button>
+        <div class="title">Báo cáo, thống kê</div>
+        <span class="spacer"></span>
+      </div>
+      <div class="content">
+        <div class="zone-tag">PH-HUB-TWIN · /hoat-dong/bao-cao · cùng ReportHubPage</div>
+        <div class="grid">
+          <button type="button" class="tile focus" data-field="stat" data-go="list">
+            <span class="badge">SCOPE · twin</span>
+            <span class="ico">ST</span>
+            <span class="ttl">Thống kê, tổng hợp</span>
+            <span class="sub">LOOKUP reportStat · wired</span>
+          </button>
+          <article class="tile out" data-field="period" aria-disabled="true">
+            <span class="ico">PD</span>
+            <span class="ttl">Báo cáo định kỳ</span>
+            <span class="sub">Out · peer</span>
+          </article>
+        </div>
+        <div class="note ok">Twin hub = cùng component · cùng 1 nút nếu hàng có · cùng bỏ placeholder · Nav twin list.</div>
+      </div>
+    </section>
+
+    <!-- PH-01..05 list Live -->
+    <section class="screen" id="scr-list" data-zone="PH-01">
+      <div class="topbar">
+        <button type="button" class="back" data-go="hub" aria-label="back">‹</button>
+        <div class="title">Thống kê, tổng hợp</div>
+        <span class="spacer"></span>
+      </div>
+      <div class="content">
+        <div class="zone-tag">PH-01..05 · /cuc/bao-cao/thong-ke · Live shape (illustrative · cấm mock SSOT app)</div>
+
+        <div class="zone-tag">PH-02 · KPI · Kpis.*Count</div>
+        <div class="kpis" data-zone="PH-02">
+          <div class="kpi"><div class="n">42</div><div class="l">Total</div></div>
+          <div class="kpi"><div class="n">8</div><div class="l">New</div></div>
+          <div class="kpi"><div class="n">12</div><div class="l">InProgress</div></div>
+          <div class="kpi"><div class="n">18</div><div class="l">Done</div></div>
+          <div class="kpi"><div class="n">3</div><div class="l">Cancelled</div></div>
+          <div class="kpi"><div class="n">1</div><div class="l">Emergency</div></div>
+        </div>
+
+        <div class="zone-tag">PH-03 · search / optional from·to·workType</div>
+        <div class="search-row" data-zone="PH-03">
+          <input type="search" placeholder="search / q" aria-label="search" />
+          <button type="button" class="btn-ghost" id="btn-reload">GET</button>
+        </div>
+        <div class="filters">
+          <input type="date" aria-label="from" />
+          <input type="date" aria-label="to" />
+          <select aria-label="workType">
+            <option value="">workType</option>
+            <option>periodic</option>
+            <option>sudden</option>
+          </select>
+        </div>
+
+        <div class="section-h" data-zone="PH-04">PH-04 · maintenance-summary Items</div>
+        <article class="row">
+          <div class="code">WO-2401</div>
+          <div class="ttl">Title sample</div>
+          <div class="meta-line">Day · Route · WorkTypeLabel · StatusLabel · TeamName · Progress%</div>
+        </article>
+        <article class="row">
+          <div class="code">WO-2402</div>
+          <div class="ttl">Title sample 2</div>
+          <div class="meta-line">Day · Route · WorkTypeLabel · StatusLabel · TeamName · Progress%</div>
+        </article>
+        <div class="pager">
+          <button type="button" aria-label="prev">‹</button>
+          <span>page / pageSize</span>
+          <button type="button" aria-label="next">›</button>
+        </div>
+
+        <div class="section-h" data-zone="PH-05">PH-05 · report/assets</div>
+        <article class="row">
+          <div class="ttl">Route · Item</div>
+          <div class="meta-line">Qty · Unit · Condition · UpdatedAt</div>
+        </article>
+        <article class="row">
+          <div class="ttl">Route · Item</div>
+          <div class="meta-line">Qty · Unit · Condition · UpdatedAt</div>
+        </article>
+
+        <div class="note ok">
+          Bind Live: <code>GET mobile-bff/api/v1/report/maintenance-summary</code> ·
+          <code>GET …/report/assets</code> · <strong>cấm</strong> invent ReportStat* · write Out · Kind B Out · export P1 optional cite.
+        </div>
+      </div>
+      <div class="toast" id="toast-list">Đã reload GET (prototype).</div>
+    </section>
+
+    <!-- PH-06 empty/error -->
+    <section class="screen" id="scr-empty" data-zone="PH-06">
+      <div class="topbar">
+        <button type="button" class="back" data-go="list" aria-label="back">‹</button>
+        <div class="title">Thống kê, tổng hợp</div>
+        <span class="spacer"></span>
+      </div>
+      <div class="content">
+        <div class="zone-tag">PH-06 · empty / error · toast retry · cấm alert</div>
+        <div class="empty">
+          Empty state (LOOKUP / feature catalog)<br /><br />
+          <button type="button" class="btn-primary" id="btn-retry" style="max-width:200px;margin:0 auto;">Retry GET</button>
+        </div>
+        <div class="note">Error → toast retry · <strong>cấm</strong> native alert/confirm.</div>
+      </div>
+      <div class="toast" id="toast-empty">Retry GET (toast · không alert).</div>
+    </section>
+
+    <!-- PH-STD -->
+    <section class="screen" id="scr-std" data-zone="PH-STD">
+      <div class="topbar">
+        <button type="button" class="back" data-go="hub" aria-label="back">‹</button>
+        <div class="title">web-rmms-ph-report-stat</div>
+        <span class="spacer"></span>
+      </div>
+      <div class="content">
+        <div class="zone-tag">PH-STD · alias /web-rmms-ph-report-stat</div>
+        <div class="note ok">
+          <strong>ROUTE-ALIAS RESOLVED:</strong> std alias → <strong>product list</strong>
+          <code>/cuc/bao-cao/thong-ke</code> · twin <code>/hoat-dong/bao-cao/thong-ke</code> ·
+          Dev: redirect hoặc mount song song · wire Nav trên <code>stat</code>.
+        </div>
+        <button type="button" class="btn-primary" data-go="list" style="margin-top:12px">Open list (prototype)</button>
+      </div>
+    </section>
+
+    <!-- PH-AUTH -->
+    <section class="screen" id="scr-auth" data-zone="PH-AUTH">
+      <div class="topbar">
+        <span class="spacer"></span>
+        <div class="title">Đăng nhập</div>
+        <span class="spacer"></span>
+      </div>
+      <div class="content">
+        <div class="zone-tag">PH-AUTH · /dang-nhap?next=/cuc/bao-cao/thong-ke</div>
+        <div class="login-card">
+          <h2>Auth gate</h2>
+          <p>Chưa token → replace login với <code>next=/cuc/bao-cao/thong-ke</code>.</p>
+          <button type="button" class="btn-primary" data-go="list">Continue (prototype)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PH-PUBLIC -->
+    <section class="screen" id="scr-public" data-zone="PH-PUBLIC">
+      <div class="topbar">
+        <button type="button" class="back" aria-label="back">‹</button>
+        <div class="title">Cục / Hotline</div>
+        <span class="spacer"></span>
+      </div>
+      <div class="content">
+        <div class="zone-tag">PH-PUBLIC · /cuc · /cuc/duong-day-nong</div>
+        <div class="note ok"><strong>Giữ mở</strong> — không đổi gate public trên task này.</div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      var screens = {
+        hub: "scr-hub",
+        twin: "scr-twin",
+        list: "scr-list",
+        empty: "scr-empty",
+        std: "scr-std",
+        auth: "scr-auth",
+        public: "scr-public"
+      };
+      function go(id) {
+        var target = screens[id];
+        if (!target) return;
+        document.querySelectorAll(".screen").forEach(function (el) {
+          el.classList.toggle("active", el.id === target);
+        });
+        document.querySelectorAll(".board-nav button").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-go") === id);
+        });
+      }
+      function showToast(elId) {
+        var t = document.getElementById(elId);
+        if (!t) return;
+        t.classList.add("show");
+        setTimeout(function () { t.classList.remove("show"); }, 1800);
+      }
+      document.querySelectorAll("[data-go]").forEach(function (el) {
+        el.addEventListener("click", function () {
+          go(el.getAttribute("data-go"));
+        });
+      });
+      var reload = document.getElementById("btn-reload");
+      if (reload) reload.addEventListener("click", function () { showToast("toast-list"); });
+      var retry = document.getElementById("btn-retry");
+      if (retry) retry.addEventListener("click", function () { showToast("toast-empty"); });
+    })();
+  </script>
+</body>
+</html>

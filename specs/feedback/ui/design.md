@@ -21,7 +21,7 @@
 | kit_missing_confirm | **N/A** — kit đã map (`LinmTopBar` · FieldLabel · `LinmTextArea` · `LinmPrimaryButton` · `LinmToast` · `LinmListRow`) |
 | updatedAt | `2026-08-29T06:06:00.000Z` |
 
-Phone web (`/toi/gop-y`, 2026-11-11) là mặt riêng: màn hình, nội dung, ảnh chụp màn hình, trạng thái `pending → confirmed → doing → done → rejected` cho phiên Linm. Thẻ danh sách có viền 4px bên trái và nền theo trạng thái. Ảnh form và chi tiết là thumbnail 72px như tuần đường, bấm mở preview. Đang tải thì một skeleton 72px cho mỗi ảnh. Xác nhận tạo ticket. Hoàn thành bắt buộc phản hồi (chữ + ảnh). Ảnh lưu bằng attachment id; phiên upload thì commit trước khi GET object. Native `#sc-feedback` và desktop Kind B giữ nguyên.
+Phone web (`/toi/gop-y`, 2026-11-11) là mặt riêng: màn hình, nội dung, ảnh chụp màn hình, trạng thái `pending → confirmed → doing → done → rejected` cho phiên Linm. Thẻ danh sách có viền 4px bên trái và nền theo trạng thái. Ảnh form và chi tiết là thumbnail 72px như tuần đường, bấm mở preview. Đang tải thì một skeleton 72px cho mỗi ảnh. Xác nhận tạo ticket. Nút hành động cao `--rmms-shell-control-h` (44px), ô nhập cao `--rmms-shell-field-h` (52px). Số ticket do server cấp `TK-yyyyMMdd-####` theo ngày UTC, ô chỉ đọc. Tên ticket lúc xác nhận lấy tên góp ý (màn hình, không có thì nội dung), ô chỉ đọc. Hoàn thành bắt buộc phản hồi (chữ + ảnh). Ảnh lưu bằng attachment id; phiên upload thì commit trước khi GET object. Native `#sc-feedback` và desktop Kind B giữ nguyên.
 
 ## reviewUrl (dual — REQUIRED)
 
@@ -165,6 +165,12 @@ Khớp PO §5 / DA controlHint — UNCLEAR=**none**. Body / Gửi / toast = **c�
 ## design_confirm
 
 **approve** · autoApprove=ON · dual `ios/`+`android/` · ux-analy §1–§9 · demo-parity Must=0 · packKind=`sheet` · surface screen · POST `integration/feedbacks` · hash skip (no re-scan) · GAP-MOB-FB-PACK-01 closed · GAP-MOB-FB-CAT-01 P1 no pills.
+
+## Phone web list (2026-11-14)
+
+Mỗi thẻ `/toi/gop-y` hiện `senderName` (nhãn lookup `sender`). Bind từ GET list, không thêm field API.
+
+Chi tiết: mở xác nhận thì ẩn nút Xác nhận phía trên. Tên ticket sửa được và gửi trong `POST {id}/status`; số ticket vẫn do server cấp.
 
 ## Version meta
 

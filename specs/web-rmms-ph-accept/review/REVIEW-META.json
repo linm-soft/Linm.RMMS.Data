@@ -1,0 +1,24 @@
+{
+  "feature": "web-rmms-ph-accept",
+  "status": "PASS",
+  "review_confirm": "approve",
+  "autoApprove": true,
+  "skillVersion": "2026.09.05.03",
+  "contentHash": "sha256:feff5fd70c6876119c42ecf472c84f7e2c15a0a01234146eaf68ebc0c32601f5",
+  "hashSkip": true,
+  "writtenAt": "2026-11-14T10:15:00.000Z",
+  "taskId": "task_1106427f",
+  "gates": {
+    "QUERY": "PASS",
+    "SEC": "PASS",
+    "UI-FN": "PASS",
+    "BE-FN": "PASS"
+  },
+  "fixGaps": [],
+  "soft": [
+    "GAP-QA-DEEPLINK-CUC",
+    "AUTH-NEXT-SOFT",
+    "acceptPay-OUT"
+  ],
+  "phaseDoneForbidden": true
+}

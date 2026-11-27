@@ -1,0 +1,52 @@
+# source: local-script/_cv-page1-backup.docx
+# part: local-script/_cv-page1-backup.docx
+# role: source
+# version: 1
+# versionDate: 2026-11-25
+# sha256: ac59fb24ca0702803e1573e3b4df89b8745eab56abc5e796e97e1d541ab1827e
+
+
+Ngày 28/7/2026, Cục Đường bộ Việt Nam (ĐBVN) đã ký Bản thoả thuận hợp tác (MOA) với Đại học Xây dựng Hà Nội, Công ty Cổ phần Công nghệ và Thương mại Miền Trung để phối hợp nghiên cứu, thực hiện chuyển đổi số trong quản lý, vận hành, khai thác và bảo trì kết cấu hạ tầng đường bộ. 
+Để chuẩn bị triển khai thử nghiệm phần mềm phục vụ số hóa công tác quản lý, bảo trì đường bộ, Cục ĐBVN đề nghị Khu QLĐB II và các Doanh nghiệp nêu trên cung cấp thông tin, danh sách nhân sự, quy trình nghiệp vụ hiện hành và tạo điều kiện cho Công ty Cổ phần Công nghệ và Thương mại Miền Trung và các đơn vị liên quan trong công tác thực hiện. 
+Cục Đường bộ Việt Nam đề nghị các cơ quan, đơn vị phối hợp thực hiện, bảo đảm chất lượng và tiến độ công việc./.
+
+
+
+Chi tiết dữ liệu cần cung cấp phục vụ cho quá trình thiết lập và triển khai
+
+
+BỘ XÂY DỰNG
+CỤC ĐƯỜNG BỘ VIỆT NAM
+Số:             /CĐBVN-QLBT
+V/v triển khai thử nghiệm phần mềm phục vụ số hóa công tác quản lý, bảo trì đường bộ | CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+Độc lập - Tự do – Hạnh phúc
+
+            Hà Nội, ngày            tháng 9 năm 2026
+
+Kính gửi:
+- Khu Quản lý đường bộ II;
+- Tổng Công ty PTHT và ĐTTC Việt Nam (VIDIFI);
+- Công ty CP BOT Pháp Vân – Cầu Giẽ;
+- Công ty Cổ phần Tập đoàn Đèo Cả;
+- Công ty Cổ phần Công nghệ và Thương mại Miền Trung. | 
+Kính gửi:
+- Khu Quản lý đường bộ II;
+- Tổng Công ty PTHT và ĐTTC Việt Nam (VIDIFI);
+- Công ty CP BOT Pháp Vân – Cầu Giẽ;
+- Công ty Cổ phần Tập đoàn Đèo Cả;
+- Công ty Cổ phần Công nghệ và Thương mại Miền Trung.
+Nơi nhận:
+Như trên;
+Cục trưởng (để b/c);
+Các Phòng: KHCN,MT&HTQT; QLBT;
+Công ty Cổ phần Công nghệ và 
+Thương mại Miền Trung;
+Lưu: VT, QLBT (NVN). | KT. CỤC TRƯỞNG
+PHÓ CỤC TRƯỞNG
+
+
+
+
+
+
+Nguyễn Thanh Hoài

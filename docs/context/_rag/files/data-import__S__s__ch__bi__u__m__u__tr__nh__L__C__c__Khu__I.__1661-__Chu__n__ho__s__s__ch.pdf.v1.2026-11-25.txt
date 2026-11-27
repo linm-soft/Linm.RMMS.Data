@@ -1,0 +1,87 @@
+# source: data-import/Sổ sách, biểu mãu trình LĐ Cục/Khu I. 1661- Chuẩn hoá sổ sách.pdf
+# part: data-import/Sổ sách, biểu mãu trình LĐ Cục/Khu I. 1661- Chuẩn hoá sổ sách.pdf
+# role: source
+# version: 1
+# versionDate: 2026-11-25
+# sha256: 74300565baec78492b86c13d448f75bc3ffd97e0ae49b38bc639ee427c5e1a19
+
+CỤC ĐƯỜNG BỘ VIỆT NAM 
+KHU QUẢN LÝ ĐƯỜNG BỘ I 
+Số:           /KQLĐBI-QLBT 
+V/v chuẩn hoá sổ sách và cơ sở dữ liệu 
+trong công tác quản lý, bảo dưỡng để thực 
+hiện công tác chuyển đổi số trong quản lý, 
+vận hành, khai thác và bảo trì kết cấu hạ 
+tầng đường bộ 
+CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM 
+Độc lập - Tự do - Hạnh phúc 
+Hà Nội, ngày       tháng        năm 2026 
+ 
+Kính gửi: Cục Đường bộ Việt Nam 
+ 
+Thực hiện chỉ đạo của Cục Đường bộ Việt Nam tại Văn bản số 
+5181/CĐBVN-QLBT ngày 10/8/2026 về việc chuẩn hoá sổ sách và cơ sở dữ liệu 
+trong công tác quản lý, bảo dưỡng để thực hiện công tác chuyển đổi số trong quản 
+lý, vận hành, khai thác và bảo trì kết cấu hạ tầng đường bộ; 
+Sau khi rà soát, tổng hợp các ý kiến góp ý của Lãnh đạo Cục, các Phòng thuộc 
+Cục và các Khu Quản lý đường bộ; Khu Quản lý đường bộ I có ý kiến như sau: 
+1. Về thống nhất đầu mục sổ ghi chép trước khi thực hiện số hóa 
+Danh mục sổ được rà soát, chuẩn hóa theo hướng giữ các đầu mục sổ cần 
+thiết để ghi chép, theo dõi trong giai đoạn chưa thực hiện số hóa; thống nhất nội 
+dung, giảm trùng lặp, thuận lợi trong kiểm tra, cập nhật và khai thác thông tin, làm 
+cơ sở để chuyển đổi sang môi trường số sau này. Danh mục dự kiến gồm: 
+- Sổ nhật ký tuần kiểm; 
+- Sổ nhật ký tuần đường; 
+- Sổ trực bảo đảm giao thông và xử lý sự cố; 
+- Sổ theo dõi kết quả đếm xe; 
+- Sổ theo dõi tai nạn giao thông; 
+- Sổ quản lý cầu, hầm và công trình phòng hộ; 
+- Sổ quản lý hành lang an toàn đường bộ, giấy phép thi công và dự án; 
+- Sổ theo dõi kết quả thực hiện bảo dưỡng thường xuyên; 
+- Sổ quản lý, vận hành và bảo trì hệ thống ITS/ETC/KSTTX 
+2. Về biểu mẫu đề xuất khi thực hiện số hóa 
+Trên cơ sở các đầu mục sổ nêu trên, Khu Quản lý đường bộ I đã nghiên cứu 
+xây dựng các biểu mẫu theo hướng chuẩn hóa trường thông tin, thống nhất cách 
+thức cập nhật dữ liệu và có khả năng liên kết với vị trí, lý trình của tài sản kết cấu 
+hạ tầng đường bộ. 
+Các biểu mẫu đề xuất khi thực hiện số hóa tập trung vào các nhóm dữ liệu 
+chủ yếu gồm: 
+1661
+11
+8
+Ký bởi: KHU QUẢN LÝ ĐƯỜNG BỘ I 
+Email: cucqldb1@drvn.gov.vn 
+Cơ quan: CỤC ĐƯỜNG BỘ VIỆT NAM, 
+BỘ XÂY DỰNG
+
+- Dữ liệu quản lý mặt đường, cầu, hầm, cống, rãnh, kè, tường chắn, hệ thống 
+an toàn giao thông và các tài sản kết cấu hạ tầng đường bộ khác; 
+- Dữ liệu quản lý, vận hành và bảo trì hệ thống giao thông thông minh (ITS), 
+Trạm thu phí (ETC), hệ thống kiểm soát tải trong xe (KSTTX); 
+- Dữ liệu tổ chức giao thông, nút giao, điểm thường xảy ra tai nạn, điểm đen 
+và tình hình xử lý; 
+- Dữ liệu kiểm tra, tuần đường, tuần kiểm, sự cố, sửa chữa, bảo trì và lịch sử 
+biến động của tài sản; 
+- Dữ liệu quan trắc công trình và các dữ liệu chuyên ngành khác. 
+Các biểu mẫu được xây dựng theo hướng một lần cập nhật, nhiều lần khai 
+thác; hạn chế việc nhập lại thông tin giữa các loại sổ, biểu mẫu; có khả năng tích 
+hợp, định vị trên nền bản đồ/bình đồ tuyến và kết nối với cơ sở dữ liệu dùng 
+chung, phù hợp với yêu cầu từng bước chuyển đổi từ quản lý bằng sổ sách sang 
+quản lý bằng cơ sở dữ liệu số. 
+(Gửi kèm theo mẫu đầu mục sổ thống nhất và các biểu mẫu đề xuất phục vụ số hóa)  
+Khu Quản lý đường bộ I kính báo cáo Cục Đường bộ Việt Nam xem xét, 
+tổng hợp và chỉ đạo thực hiện./. 
+ 
+Nơi nhận: 
+- Như trên; 
+- Giám đốc (để báo cáo); 
+- Lưu: VT, QLBT. 
+KT. GIÁM ĐỐC 
+PHÓ GIÁM ĐỐC 
+ 
+ 
+ 
+ 
+ 
+Bùi Xuân Trường 
+ 

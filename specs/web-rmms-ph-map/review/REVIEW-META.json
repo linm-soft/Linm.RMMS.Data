@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "1",
+  "feature": "web-rmms-ph-map",
+  "skillId": "agent-review",
+  "skillVersion": "2026.09.05.03",
+  "contentHash": "sha256:53fa109a4eb246b47d118cf19335943e956e8da757ebb6b88d73ed6de4dcf85e",
+  "reviewHash": "sha256:53fa109a4eb246b47d118cf19335943e956e8da757ebb6b88d73ed6de4dcf85e",
+  "status": "done",
+  "verdict": "PASS",
+  "review_confirm": "done",
+  "mustCount": 0,
+  "shouldCount": 3,
+  "autoApprove": true,
+  "taskId": "task_85694f61",
+  "writtenAt": "2026-11-14T05:50:00.000Z",
+  "artifact": "specs/web-rmms-ph-map/review/findings.md"
+}

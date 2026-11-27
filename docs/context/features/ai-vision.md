@@ -104,7 +104,7 @@ Object storage: MinIO raw images.
 
 ## 8. Train, convert, gộp model (edge Camera tuần)
 
-Trang Camera tuần chạy ONNX trên máy người dùng. Train và xuất file nằm ngoài app. Bước gắn nhãn Roboflow: [`docs/tinh-nang/ai-vission/train-o-ga.md`](../../tinh-nang/ai-vission/train-o-ga.md). Xuất `.pt` → `.onnx`: skill `/install-py-onnx` · lệnh Windows [`install-py-onnx/example/windows-export.md`](../../../../AI-Rules/Linm.Development.Rules/common/skill/install-py-onnx/example/windows-export.md).
+Trang Camera tuần chạy ONNX trên máy người dùng. Train và xuất file nằm ngoài app. Bước gắn nhãn Roboflow: [`docs/tinh-nang/03-ai-vision/train-o-ga.md`](../../tinh-nang/03-ai-vision/train-o-ga.md). Xuất `.pt` → `.onnx`: skill `/install-py-onnx` · lệnh Windows [`install-py-onnx/example/windows-export.md`](../../../../AI-Rules/Linm.Development.Rules/common/skill/install-py-onnx/example/windows-export.md).
 
 Mục 6 của `train-o-ga.md` còn nói parser bỏ đầu 1 lớp và file mặt đường đang chạy là `combined_traffic_model.onnx`. Phần dưới đây là trạng thái đang chạy.
 

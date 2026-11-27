@@ -1,0 +1,165 @@
+# source: archive_raw/Hồ sơ xin ý kiến chuẩn hóa sổ sách/6_Khu I. 1539. Báo cáo sổ ghi chép BDTX.pdf
+# part: archive_raw/Hồ sơ xin ý kiến chuẩn hóa sổ sách/6_Khu I. 1539. Báo cáo sổ ghi chép BDTX.pdf
+# role: source
+# version: 1
+# versionDate: 2026-07-31
+# sha256: ece425015f99045d6bdae6bccaddbdd2cf4215d89cd8acb5dcf96d95d80b0bb6
+CỤC ĐƯỜNG BỘ VIỆT NAM 
+KHU QUẢN LÝ ĐƯỜNG BỘ I 
+Số:           /KQLĐBI-QLBT 
+V/v báo cáo kết quả rà soát, đánh giá công 
+tác ghi chép sổ sách nội nghiệp trong công 
+tác quản lý, BDTX đường bộ và đề xuất 
+giải pháp chuyển đổi số 
+CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM 
+Độc lập - Tự do - Hạnh phúc 
+Hà Nội, ngày       tháng        năm 2026 
+ 
+Kính gửi: Cục Đường bộ Việt Nam 
+ 
+Thực hiện Văn bản số 3858/CĐBVN-QLBT ngày 26/6/2026 của Cục Đường 
+bộ Việt Nam về việc rà soát, đánh giá sự thống nhất và các bất cập trong công tác 
+ghi chép sổ sách nội nghiệp đối với công tác quản lý, bảo dưỡng thường xuyên; đồng 
+thời nghiên cứu số hóa nhằm khắc phục bất cập, đồng bộ dữ liệu và nâng cao h iệu 
+quả quản lý; 
+Khu Quản lý đường bộ I được giao chủ trì, đã gửi văn bản đề nghị các Khu 
+Quản lý đường bộ II, III và IV tiến hành rà soát ở các đơn vị, nghiên cứu đề xuất dự 
+án xây dựng phần mềm số hóa và ứng dụng để triển khai thống nhất trong toàn hệ 
+thống quản lý đường thuộc Cục Đường bộ Việt Nam. 
+Trên cơ sở kết quả rà soát  toàn diện, tổng hợp các kiến nghị, Khu Quản lý 
+đường bộ I báo cáo Cục Đường bộ Việt Nam như sau: 
+I - Đánh giá hiện trạng công tác ghi chép sổ sách nội nghiệp. 
+Hiện nay, công tác quản lý, bảo dưỡng thường xuyên được các đơn vị thực 
+hiện theo quy định của pháp luật và các quy trình, hướng dẫn nghiệp vụ hiện hành . 
+Hệ thống sổ sách nội nghiệp đã góp phần phục vụ công tác quản lý hiện trường, theo 
+dõi tình trạng kỹ thuật công trình, kiểm tra, nghiệm thu, thanh toán, xử lý sự cố, thiên 
+tai, bảo đảm giao thông và quản lý tài sản kết cấu hạ tầng giao thông đường bộ. 
+Qua rà soát cho thấy, các đơn vị cơ bản thực hiện đầy đủ việc lập và quản lý 
+hồ sơ, sổ sách theo quy định; số liệu được cập nhật tương đối kịp thời, đáp ứng yêu 
+cầu quản lý và kiểm tra. Tuy nhiên, hệ thống sổ sách hiện nay được hình thành qua 
+nhiều giai đoạn, trên cơ sở nhiều văn bản quy phạm pháp luật và hướng dẫn nghiệp 
+vụ khác nhau nên vẫn còn một số tồn tại, bất cập, chưa được chuyển đổi số, cần được 
+nghiên cứu đổi mới, phát triển, đáp ứng yêu cầu quản lý hiện đại, số hóa, diện rộng, 
+hội tụ và cung cấp đa dạng thông tin phân tích đầu ra một cách trực quan. 
+II - Những tồn tại, bất cập. 
+1. Hệ thống sổ sách có khá nhiều; yêu cầu viết tay máy móc; thiếu tính định 
+chuẩn; một số loại sổ có nội dung ghi chép trùng lặp, trên nhiều biểu mẫu, thiếu cập 
+nhật và hiệu chỉnh, nhiều thông tin có ít vai trò quản lý, nhiều thông tin có giá trị 
+ngắn hạn, ít thông tin phân tích, dự báo, chỉ báo… Khối lượng ghi chép thông tin 
+trùng lặp nhiều lần trên các biểu mẫu hoặc sổ ghi khác nhau (như nhật ký tuần đường, 
+phiếu giao ca, sổ trực bảo đảm giao thông, nhật ký tuần hầm, nhật ký tuần điện...), 
+làm tăng khối lượng công việc , đôi khi chênh lệch thông t in, nhưng thực tế không 
+mang lại hiệu quả ứng dụng thiết thực trong quản lý, nhất là trong thời đại công nghệ 
+4.0 và chuyển đổi số ngày nay.  
+2. Phần lớn dữ liệu đã được ghi chép thủ công, nhưng sau đó tiếp tục phải 
+nhập lại trên máy tính để tổng hợp báo cáo, dẫn đến phát sinh nhiều công đoạn, tiềm 
+ẩn nguy cơ sai lệch số liệu trên các tài liệu và tốn nhiều thời gian. 
+3. Chưa có cơ sở dữ liệu tập trung phục vụ quản lý thống nhất; dữ liệu giữa 
+các loại hồ sơ chưa được liên thông, chia sẻ, khai thác đồng bộ. 
+4. Việc tra cứu hồ sơ lịch sử, thống kê, tổng hợp số liệu và phục vụ công tác 
+kiểm tra, thanh tra, kiểm toán còn mất nhiều thời gian. 
+5. Hồ sơ, tài liệu số hóa tại hiện trường (hình ảnh, video, tọa độ GPS, dữ liệu 
+ITS...) chưa có hướng dẫn phân loại và lưu trữ khoa học, chưa được quản lý thống 
+nhất và chưa gắn kết với các hồ sơ nghiệp vụ. 
+6. Chưa hỗ trợ quy trình xử lý điện tử, ký số, phê duyệt điện tử; chưa gắn việc 
+tổng hợp với tự động báo cáo định kỳ mà vẫn chủ yếu thực hiện thủ công. 
+7. Chưa hình thành cơ sở dữ liệu dùng chung phục vụ công tác quản lý, điều 
+hành và khai thác tài sản kết cấu hạ tầng giao thông đường bộ trên phạm vi toàn 
+quốc. 
+III - Đánh giá chung. 
+Qua rà soát cho thấy, hệ thống sổ sách hiện hành tuy còn đáp ứng một phần 
+yêu cầu quản lý, tuy nhiên chưa phù hợp với yêu cầu chuyển đổi số , phân tích cao 
+cấp, sử dụng chung  và yêu cầu đổi mới, sáng tạo hiện nay theo Nghị quyết 57 -
+NQ/TW của Bộ Chính trị và các yêu cầu, kế hoạch của Chính phủ, Bộ Xây dựng và 
+Cục Đường bộ Việt Nam. 
+Việc tiếp tục duy trì phương thức quản lý cũ kiểu sổ/sách, hồ sơ giấy cùng với 
+dữ liệu máy tính dạng thô và rời rạc hiện tại sẽ làm gia tăng khối lượng công việc, 
+khó bảo đảm tính thống nhất, minh bạch , nhanh chóng, dùng chung  và làm chậm 
+khả năng khai thác phục vụ công tác tham mưu, chỉ đạo, điều hành của các cấp lãnh 
+đạo. 
+Do đó, việc chuẩn hóa hệ thống thông tin, biểu mẫu cùng với việc kiến t ạo 
+các mô hình ứng dụng để liên kết, chia sẻ, hợp nhất, quản lý các loại thông tin dữ 
+liệu, phục vụ phân tích, đánh giá, tham mưu chiến lược, sách lược cho lãnh đạo, 
+nâng cao hiệu quả quản lý, tiết kiệm công sức và đáp ứng yêu cầu chuyển đổi số 
+hiện nay. 
+IV - Đề xuất định hướng chuyển đổi số. 
+Để từng bước xây dựng hệ thống quản lý số thống nhất trong công tác quản 
+lý, bảo dưỡng thường xuyên, Khu Quản lý đường bộ I đề xuất định hướng triển khai 
+như sau: 
+1. Chuẩn hóa hệ thống biểu mẫu, sổ sách nội nghiệp; rà soát, hợp nhất các loại 
+sổ có nội dung trùng lặp, bảo đảm mỗi thông tin chỉ cập nhật một lần và sử dụng cho 
+nhiều mục đích quản lý, trên nhiều nền tảng. 
+2. Xây dựng cấu trúc cơ sở dữ liệu tập trung các loại và kiến tạo các phần 
+mềm ứng dụng chuyên dụng cần thiết, ở mức tối ưu, trên nền tảng dữ liệu đám mây, 
+về công tác quản lý, bảo dưỡng thường xuyên, bảo đảm áp dụng thống nhất trên 
+phạm vi toàn quốc. 
+3. Cần xây dựng các phần mềm quản lý, độc lập hoặc được tích hợp chung, 
+tập hợp các thông tin kỹ thuật và quản lý cần thiết, hợp nhất các trùng lặp, đối chiếu 
+cập nhật, cơ bản dựa trên các loại thông tin đã được nêu ra tại các tài liệu xác định 
+trước đây, có điều chỉnh hoặc bổ sung mới phủ hợp, bao gồm: 
+- Sổ nhật ký tuần đường (cần tích hợp chung);  
+- Sổ nhật ký tuần kiểm (cần tích hợp chung); 
+- Sổ theo dõi trực bảo đảm giao thông (cần tích hợp chung); 
+- Sổ theo dõi trực chốt (một số phạm vi, cần tích hợp chung); 
+- Sổ theo dõi kết quả đếm xe (bỏ vì cần sử dụng nền tảng riêng); 
+- Sổ quản lý cầu, hầm, công trình phòng hộ (cần tạo hệ độc lập); 
+- Sổ theo dõi vi phạm hành lang và giấy phép thi công (cần tích hợp chung); 
+- Sổ Quản lý theo dõi bảo dưỡng thường xuyên (cần tích hợp chung); 
+4. Sử dụng rộng rãi các dữ liệu đa phương tiện (multi media - ảnh, video, GPS) 
+thay cho dữ liệu văn mô tả; hỗ trợ dùng chữ ký số hay phê duyệt điện tử và phát triển 
+các báo cáo tự động. 
+5. Bảo đảm khả năng kết nối, chia sẻ dữ liệu vớ i hệ thống quản lý tài sản 
+đường bộ và các hệ thống dùng chung của Cục Đường bộ Việt Nam. 
+6. Đề xuất định hướng thực hiện: 
+- Bước 1: Chuẩn hóa toàn bộ thông tin kỹ thuật, quản lý cần thiết và định 
+hướng xuất biểu mẫu báo cáo tự động.  
+- Bước 2: Xây dựng yêu cầu thiết kế hệ thống dữ liệu và bộ phần mềm (đầu 
+bài thiết kế hệ thống). 
+- Bước 3: Lựa chọn nhà thầu thực hiện theo yêu cầu thiết kế nêu trên theo hình 
+thức Tổng thầu EPC (thiết kế chi tiết, xây dựng cấu trúc dữ liệu và phần mềm tương 
+tác, tạo các mô đun phần mềm liên kết và phân tích đa mục tiêu, xây dựng cấu trúc 
+dữ liệu đồ, tích hợp với các hệ thống liên quan khác (quan input/output dữ liệu), thử 
+nghiệm và khắc phục lỗi, tổ chức đào tại và chuyển giao sử dụng, bảo trì và nâng 
+cấp đáp ứng quy định mới trong khoảng thời gian yêu cầu). 
+- Bước 4: Thực hiện gói thầu giai đoạn trước khi cấp có thẩm quyền thông 
+qua đưa vào áp dụng; 
+- Bước 5: Thực hiện gói thầu sau khi có quyết định đưa vào áp dụng. 
+- Bước 6: Thực hiện gói thầu giai đoạn bảo hành, bảo trì và nâng cấp theo các 
+quy định mới trong khoảng thời gian yêu cầu (thường là 5 năm). 
+7. Đánh giá thấy rằng khối lượng công việc triển khai thực hiện lớn, cần có sự 
+nghiên cứu tổng thể hơn, toàn diện trên các hệ thống khác đã đang và sẽ triển khai ở 
+Cục Đường bộ Việt Nam cũng như các cơ quan Bộ/Ngành liên quan, Khu Quản lý 
+đường bộ I đề xuất bước đầu Cục tổ chức triển khai thực hiện trước Phân hệ ứng 
+dụng (phần mềm) chuyển đổi số đối với hệ thống thông tin của Nhật ký tuần đường 
+(nền tảng là Thông tư 41/2024/TT-BGTVT ngày 15/11/2024 của Bộ GTVT, nay là 
+Bộ Xây dựng) để từ đó tích hợp thông tin toàn diện trên các tuyến, hỗ trợ kiến tạo 
+hệ thông tin tuần kiểm sau này và các hệ thông tin khác có liên quan như nêu ở trên.  
+Khu cũng sơ bộ dự thảo Đề cương Yêu cầu thiết kế của Phần mềm (dạng Web-
+App) về thông tin tuần đường để thực hiện trước. Hình thức thực hiện là Tổng thầu 
+EPC nêu trên. Đề cương này sẽ là đầu bài để mời thầu EPC và cũng là căn cứ để các 
+bên thương thảo. Do có hạn chế về chuyên môn tính chi phí nên Khu đề xuất mời 
+thầu theo 2 bước ( bước 1 - đánh giá kỹ thuật, bước 2 - đánh giá tài chính), giá gói 
+thầu sẽ xác định ở bước 2 và sau kết quả thương thảo.  
+(Dự thảo Đề cương yêu cầu thiết kế của Phần mềm về thông tin tuần đường 
+được gửi kèm theo công văn này).  
+V - Kiến nghị. 
+Trên đây là báo cáo của Khu Quản lý đường bộ I về kết quả rà soát, đánh giá 
+công tác ghi chép sổ sách nội nghiệp và đề xuất định hướng số hóa công tác quản lý, 
+bảo dưỡng thường xuyên. Do thời gian hạn chế nên các nhận định và thông tin đánh 
+giá có thể còn chua đầy đủ và sát thực. 
+Khu Quản lý đường bộ I đề nghị Cục Đường bộ Việt Nam xem xét và chỉ đạo 
+thực hiện các bước tiếp theo. 
+Trân trọng báo cáo./. 
+ 
+Nơi nhận: 
+- Như trên; 
+- Giám đốc (để báo cáo); 
+- Lưu: VT, QLBT. 
+KT. GIÁM ĐỐC 
+PHÓ GIÁM ĐỐC 
+ 
+ 
+ 
+ 
+ 
+Bùi Xuân Trường

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>web-rmms-ph-report-chart — hub placeholder prototype</title>
+  <style>
+    :root {
+      --primary: #0C84C0;
+      --header-start: #086A9A;
+      --header-end: #0C84C0;
+      --surface: #F2F2F7;
+      --card: #FFFFFF;
+      --on-primary: #FFFFFF;
+      --on-surface: #1C1C1E;
+      --border: #C7C7CC;
+      --muted: #8E8E93;
+      --label: 13px;
+      --field: 16px;
+      --nav-title: 17px;
+      --control-h: 44px;
+      --phone-w: 430px;
+      --radius: 14px;
+      --placeholder-bg: #EEF2F5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: #1a1a1e;
+      color: var(--on-surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px 8px 32px;
+    }
+    .board-nav {
+      display: flex; flex-wrap: wrap; gap: 6px;
+      max-width: var(--phone-w); width: 100%; margin-bottom: 10px;
+    }
+    .board-nav button {
+      border: 1px solid var(--border); background: #2a2a2e; color: #eee;
+      border-radius: 8px; padding: 6px 10px; font-size: 12px; cursor: pointer;
+      min-height: 36px;
+    }
+    .board-nav button.active { background: var(--primary); border-color: var(--primary); }
+    .meta {
+      max-width: var(--phone-w); width: 100%; color: #aaa; font-size: 12px; margin-bottom: 8px;
+      line-height: 1.4;
+    }
+    .phone {
+      width: min(100%, var(--phone-w));
+      min-height: 780px;
+      background: var(--surface);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 12px 40px rgba(0,0,0,.45);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .topbar {
+      background: linear-gradient(135deg, var(--header-start), var(--header-end));
+      color: var(--on-primary);
+      min-height: 56px;
+      display: flex; align-items: center; gap: 8px;
+      padding: 10px 14px;
+    }
+    .topbar .back, .topbar .icon-btn {
+      width: 44px; height: 44px; border: 0; background: transparent;
+      color: inherit; font-size: 22px; cursor: pointer; border-radius: 12px;
+    }
+    .topbar .title { flex: 1; font-size: var(--nav-title); font-weight: 600; text-align: center; }
+    .topbar .spacer { width: 44px; }
+    .content { flex: 1; overflow: auto; padding: 12px 14px 24px; }
+    .screen { display: none; flex-direction: column; flex: 1; min-height: 0; }
+    .screen.active { display: flex; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .tile {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      min-height: 96px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+      text-align: left;
+    }
+    .tile.focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(12,132,192,.25);
+      background: var(--placeholder-bg);
+    }
+    .tile.dim { opacity: 0.45; }
+    .tile .label { font-size: var(--field); font-weight: 600; }
+    .tile .sub { font-size: var(--label); color: var(--muted); }
+    .tile[data-placeholder="1"] .sub { font-style: italic; }
+    .note {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 12px;
+      background: #2a2a2e;
+      color: #ddd;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .note strong { color: #fff; }
+    .banner {
+      background: #FFF4CE;
+      color: #5C4A00;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+    .auth-box, .public-box {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 16px;
+      margin-top: 8px;
+    }
+    .auth-box code, .public-box code {
+      font-size: 12px;
+      background: var(--placeholder-bg);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .btn {
+      margin-top: 12px;
+      min-height: var(--control-h);
+      border: 0;
+      border-radius: 12px;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-size: var(--field);
+      padding: 0 16px;
+      cursor: pointer;
+      width: 100%;
+    }
+    .toast {
+      position: absolute; left: 16px; right: 16px; bottom: 24px;
+      background: #1C1C1E; color: #fff; border-radius: 12px;
+      padding: 12px 14px; font-size: 13px; display: none;
+      z-index: 5;
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="board-nav" role="tablist" aria-label="Prototype boards">
+    <button type="button" class="active" data-board="hub">Hub</button>
+    <button type="button" data-board="twin">Twin</button>
+    <button type="button" data-board="deferred">List deferred</button>
+    <button type="button" data-board="std">STD alias</button>
+    <button type="button" data-board="auth">Auth</button>
+    <button type="button" data-board="public">Public</button>
+  </div>
+  <div class="meta">
+    feature <strong>web-rmms-ph-report-chart</strong> · hub-only placeholder ·
+    reviewUrl = this file · mfeStdUrl http://localhost:9301/web-rmms-ph-report-chart ·
+    <strong>cấm</strong> Nav / mount /bieu-do / hardcode số / mock chart SSOT
+  </div>
+  <div class="phone" id="phone">
+    <div class="screen active" data-screen="hub" id="scr-hub">
+      <div class="topbar">
+        <button type="button" class="back" aria-label="Back">‹</button>
+        <div class="title">Báo cáo</div>
+        <div class="spacer"></div>
+      </div>
+      <div class="content">
+        <div class="banner">PH-HUB · <code>/cuc/bao-cao</code> · tile <code>chart</code> · LOOKUP <code>reportChart</code> · giữ <code>data-placeholder=1</code></div>
+        <div class="grid" role="list">
+          <div class="tile dim" role="listitem" data-id="period"><span class="label">Báo cáo định kỳ</span><span class="sub">sibling OUT</span></div>
+          <div class="tile dim" role="listitem" data-id="sudden"><span class="label">Báo cáo đột xuất</span><span class="sub">sibling OUT</span></div>
+          <div class="tile dim" role="listitem" data-id="stat"><span class="label">Thống kê, tổng hợp</span><span class="sub">sibling OUT</span></div>
+          <button type="button" class="tile focus" role="listitem" data-id="chart" data-placeholder="1" id="tile-chart" aria-label="Biểu đồ, phân tích (placeholder)">
+            <span class="label">Biểu đồ, phân tích</span>
+            <span class="sub">Chưa có màn hình.</span>
+          </button>
+          <div class="tile dim" role="listitem" data-id="journal"><span class="label">Nhật ký</span><span class="sub">sibling OUT</span></div>
+          <div class="tile dim" role="listitem" data-id="inspect"><span class="label">Nghiệm thu</span><span class="sub">sibling OUT</span></div>
+        </div>
+        <div class="note">
+          <strong>Wire P1:</strong> giữ placeholder · <strong>cấm</strong> Nav · twin cùng rule nếu hàng có ·
+          Live chart <strong>none</strong> · peer cite-only maintenance-summary ≠ biểu đồ.
+        </div>
+      </div>
+    </div>
+
+    <div class="screen" data-screen="twin" id="scr-twin">
+      <div class="topbar">
+        <button type="button" class="back" aria-label="Back">‹</button>
+        <div class="title">Báo cáo</div>
+        <div class="spacer"></div>
+      </div>
+      <div class="content">
+        <div class="banner">PH-HUB-TWIN · <code>/hoat-dong/bao-cao</code> · cùng <code>ReportHubPage</code> · 1 nút chart nếu hàng có</div>
+        <div class="grid">
+          <button type="button" class="tile focus" data-placeholder="1" id="tile-chart-twin">
+            <span class="label">Biểu đồ, phân tích</span>
+            <span class="sub">Chưa có màn hình.</span>
+          </button>
+          <div class="tile dim"><span class="label">… siblings</span><span class="sub">OUT</span></div>
+        </div>
+        <div class="note"><strong>Twin:</strong> giữ placeholder · cấm đụng period/sudden/stat/journal/inspect.</div>
+      </div>
+    </div>
+
+    <div class="screen" data-screen="deferred" id="scr-deferred">
+      <div class="topbar">
+        <button type="button" class="back" aria-label="Back">‹</button>
+        <div class="title">Biểu đồ, phân tích</div>
+        <div class="spacer"></div>
+      </div>
+      <div class="content">
+        <div class="banner">PH-LIST / PH-LIST-TWIN · <strong>deferred</strong> · <code>/cuc/bao-cao/bieu-do</code> (+ twin) chưa mount P1</div>
+        <div class="auth-box">
+          <p><strong>GAP-PH-REPORT-CHART-API</strong> — không path/DTO biểu đồ.</p>
+          <p>Dev: <strong>cấm</strong> mount list · <strong>cấm</strong> chart lib · <strong>cấm</strong> hardcode số series.</p>
+          <p>Cite-only peer: <code>GET report/maintenance-summary</code> · <code>GET report/assets</code> ≠ chart.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen" data-screen="std" id="scr-std">
+      <div class="topbar">
+        <div class="spacer"></div>
+        <div class="title">STD alias</div>
+        <div class="spacer"></div>
+      </div>
+      <div class="content">
+        <div class="banner">PH-STD · <code>/web-rmms-ph-report-chart</code> → hub-focus stub (không product list)</div>
+        <div class="auth-box">
+          <p>Alias review = hub placeholder focus.</p>
+          <p>mfeStdUrl: <code>http://localhost:9301/web-rmms-ph-report-chart</code></p>
+          <button type="button" class="btn" data-goto="hub">Xem PH-HUB</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen" data-screen="auth" id="scr-auth">
+      <div class="topbar">
+        <div class="spacer"></div>
+        <div class="title">Đăng nhập</div>
+        <div class="spacer"></div>
+      </div>
+      <div class="content">
+        <div class="banner">PH-AUTH · guest → replace login</div>
+        <div class="auth-box">
+          <p>Gate: <code>/dang-nhap?next=/cuc/bao-cao</code></p>
+          <p>Sau login quay hub báo cáo · tile chart vẫn placeholder.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen" data-screen="public" id="scr-public">
+      <div class="topbar">
+        <div class="spacer"></div>
+        <div class="title">Công cộng</div>
+        <div class="spacer"></div>
+      </div>
+      <div class="content">
+        <div class="banner">PH-PUBLIC · giữ mở</div>
+        <div class="public-box">
+          <p><code>/cuc</code></p>
+          <p><code>/cuc/duong-day-nong</code></p>
+          <p>Không đổi gate public trong task này.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+  </div>
+
+  <script>
+    (function () {
+      var boards = document.querySelectorAll(".board-nav button");
+      var screens = document.querySelectorAll(".screen");
+      var toast = document.getElementById("toast");
+      var toastTimer;
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 2200);
+      }
+
+      function activate(id) {
+        boards.forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-board") === id);
+        });
+        screens.forEach(function (s) {
+          s.classList.toggle("active", s.getAttribute("data-screen") === id);
+        });
+      }
+
+      boards.forEach(function (b) {
+        b.addEventListener("click", function () {
+          activate(b.getAttribute("data-board"));
+        });
+      });
+
+      document.querySelectorAll("[data-goto]").forEach(function (el) {
+        el.addEventListener("click", function () {
+          activate(el.getAttribute("data-goto"));
+        });
+      });
+
+      function onPlaceholderTap(e) {
+        e.preventDefault();
+        showToast("Placeholder — không Nav · giữ «Chưa có màn hình.»");
+      }
+
+      var chart = document.getElementById("tile-chart");
+      var chartTwin = document.getElementById("tile-chart-twin");
+      if (chart) chart.addEventListener("click", onPlaceholderTap);
+      if (chartTwin) chartTwin.addEventListener("click", onPlaceholderTap);
+    })();
+  </script>
+</body>
+</html>

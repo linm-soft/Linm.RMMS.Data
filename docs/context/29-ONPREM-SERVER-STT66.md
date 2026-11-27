@@ -2,7 +2,7 @@
 
 > **Ngày:** 2026-09-08  
 > **Phạm vi:** phần cứng **máy chủ** trong danh mục thẩm định 28/08/2026 — **không** GPU, không phòng, không tường hình, không switch/firewall.  
-> **Nguồn BOM:** `docs/gioi-thieu-ung-dung/tai-lieu-ky-thuat/5. Danh mục phong may chu_03092026 v2.doc` (STT 66–67).  
+> **Nguồn BOM:** `archive_raw/gioi-thieu-ung-dung/tai-lieu-ky-thuat/5. Danh mục phong may chu_03092026 v2.doc` (STT 66–67).  
 > **Khớp:** `02-SYSTEM-ARCHITECTURE.md` §8 · `03-EVENT-ARCHITECTURE.md` · `07-TECHNICAL-IMPLEMENTATION.md` §0.1 · `13-AI-SERVER-BY-PHASE.md` Phase 0 · `features/camera-connect.md` (Linux64 SDK).
 
 ---
@@ -135,5 +135,5 @@ Env camera (nếu cùng host API): `Camera__HikvisionSdk__NativePath=native/hikv
 GPU · MediaMTX/live wall · NAS video · switch/firewall/Peplink · STT 42–65 phòng máy · máy đèn GT.
 
 Peer: `13-AI-SERVER-BY-PHASE.md` · `10-YOLO-SERVER-REQUIREMENTS.md` · `03-EVENT-ARCHITECTURE.md`.  
-**Bản gửi khách (map STT/model):** `docs/gioi-thieu-ung-dung/tai-lieu-ky-thuat/danh-gia-phong-may-chu-rmms-gui-khach.md` · Word `Danh-gia-thiet-bi-phong-may-chu-RMMS_08092026.docx`.  
-**Mở rộng máy chủ (RAM · lưu trữ · backup):** `docs/gioi-thieu-ung-dung/tai-lieu-ky-thuat/danh-gia-may-chu-rmms-mo-rong.md`.
+**Bản gửi khách (map STT/model):** `docs/tai-lieu/07-thiet-bi/danh-gia-phong-may-chu-rmms-gui-khach.md` · Word `Danh-gia-thiet-bi-phong-may-chu-RMMS_08092026.docx`.  
+**Mở rộng máy chủ (RAM · lưu trữ · backup):** `docs/tai-lieu/07-thiet-bi/danh-gia-may-chu-rmms-mo-rong.md`.

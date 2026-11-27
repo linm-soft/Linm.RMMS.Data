@@ -1,0 +1,136 @@
+{
+  "feature": "web-rmms-ph-pay",
+  "cases": [
+    {
+      "id": "S0",
+      "result": "PASS",
+      "screenshot": "S0.png",
+      "href": "http://localhost:9301/hoat-dong/nghiem-thu?focus=acceptPay",
+      "dump": {
+        "feature": "web-rmms-ph-pay",
+        "focus": "1",
+        "placeholder": "1",
+        "tag": "ARTICLE",
+        "zones": [
+          "UA-00",
+          "LAY-NT",
+          "PH-HUB",
+          "DES-MOB-TABBAR"
+        ],
+        "fields": [
+          "accept",
+          "pay",
+          "shell.tab.tabHome",
+          "shell.tab.tabField",
+          "shell.tab.tabIncident",
+          "shell.tab.tabWork",
+          "shell.tab.tabMe"
+        ],
+        "text": "Nghiệm thu, thanh toán Nghiệm thu Quản lý hồ sơ, biên bản, kết quả nghiệm thu công tác bảo trì › Thanh toán Quản lý hồ sơ, khối lượng, giá trị và tình hình thanh toán hợp đồng bảo trì Chưa có màn hình. › Trang Chủ Tuần đường Vấn đề Công việc Tôi",
+        "href": "http://localhost:9301/hoat-dong/nghiem-thu?focus=acceptPay",
+        "path": "/hoat-dong/nghiem-thu",
+        "search": "?focus=acceptPay",
+        "hasNtHub": true,
+        "hasPay": true,
+        "hasAccept": true,
+        "acceptIsLink": true,
+        "acceptPlaceholder": false,
+        "hasPending": true,
+        "hasPayLabel": true,
+        "hasPaySub": true,
+        "hasHubTitle": true,
+        "hasListNav": false,
+        "hasPayHref": false,
+        "focusParam": "acceptPay"
+      }
+    },
+    {
+      "id": "S1",
+      "result": "PASS",
+      "screenshot": "S1.png",
+      "href": "http://localhost:9301/hoat-dong/nghiem-thu",
+      "dump": {
+        "feature": "web-rmms-ph-pay",
+        "focus": null,
+        "placeholder": "1",
+        "tag": "ARTICLE",
+        "zones": [
+          "UA-00",
+          "LAY-NT",
+          "PH-HUB",
+          "DES-MOB-TABBAR"
+        ],
+        "fields": [
+          "accept",
+          "pay",
+          "shell.tab.tabHome",
+          "shell.tab.tabField",
+          "shell.tab.tabIncident",
+          "shell.tab.tabWork",
+          "shell.tab.tabMe"
+        ],
+        "text": "Nghiệm thu, thanh toán Nghiệm thu Quản lý hồ sơ, biên bản, kết quả nghiệm thu công tác bảo trì › Thanh toán Quản lý hồ sơ, khối lượng, giá trị và tình hình thanh toán hợp đồng bảo trì Chưa có màn hình. › Trang Chủ Tuần đường Vấn đề Công việc Tôi",
+        "href": "http://localhost:9301/hoat-dong/nghiem-thu",
+        "path": "/hoat-dong/nghiem-thu",
+        "search": "",
+        "hasNtHub": true,
+        "hasPay": true,
+        "hasAccept": true,
+        "acceptIsLink": true,
+        "acceptPlaceholder": false,
+        "hasPending": true,
+        "hasPayLabel": true,
+        "hasPaySub": true,
+        "hasHubTitle": true,
+        "hasListNav": false,
+        "hasPayHref": false,
+        "focusParam": null
+      }
+    },
+    {
+      "id": "QA-20",
+      "result": "PASS",
+      "screenshot": "QA-20.png",
+      "href": "http://localhost:9301/m/dang-nhap?next=%2Fcuc%2Fnghiem-thu",
+      "dump": {
+        "feature": null,
+        "focus": null,
+        "placeholder": null,
+        "tag": null,
+        "zones": [
+          "LG-00"
+        ],
+        "fields": [],
+        "text": "CỤC ĐƯỜNG BỘ VIỆT NAM Vietnam Road Administration AI-RMMS Đăng nhập Tín hiệu Tốt · đồng bộ hệ thống Quên mật khẩu?",
+        "href": "http://localhost:9301/m/dang-nhap?next=%2Fcuc%2Fnghiem-thu",
+        "path": "/m/dang-nhap",
+        "search": "?next=%2Fcuc%2Fnghiem-thu",
+        "hasNtHub": false,
+        "hasPay": false,
+        "hasAccept": false,
+        "acceptIsLink": false,
+        "acceptPlaceholder": false,
+        "hasPending": false,
+        "hasPayLabel": false,
+        "hasPaySub": false,
+        "hasHubTitle": false,
+        "hasListNav": false,
+        "hasPayHref": false,
+        "focusParam": null
+      }
+    }
+  ],
+  "hashes": {
+    "S0": "dddc48ecead5d725",
+    "S1": "7bcfbd24aa35252e",
+    "QA-20": "f1a11dd65bbde8c6"
+  },
+  "sizes": {
+    "S0": 6371,
+    "S1": 13571,
+    "QA-20": 50557
+  },
+  "pass": true,
+  "dup": null,
+  "at": "2026-11-14T10:43:51.006Z"
+}

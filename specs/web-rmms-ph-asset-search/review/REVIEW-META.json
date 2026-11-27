@@ -1,0 +1,25 @@
+{
+  "feature": "web-rmms-ph-asset-search",
+  "status": "PASS",
+  "review_confirm": "approve",
+  "autoApprove": true,
+  "skillVersion": "2026.09.05.03",
+  "contentHash": "sha256:946c753bc8102c884e08d590c066b7d4f4ad4755bfd8ab518a8d6077c823a6e2",
+  "writtenAt": "2026-11-14T08:26:00.000Z",
+  "taskId": "task_5670179a",
+  "packKind": "list",
+  "changeScope": "edit_page",
+  "verdict": "PASS",
+  "p1Blocking": false,
+  "softDebt": ["GAP-QA-DEEPLINK-CUC"],
+  "gates": {
+    "QUERY": "PASS",
+    "SEC": "PASS",
+    "UI_FN": "PASS",
+    "BE_FN": "PASS"
+  },
+  "hashSkip": true,
+  "e2eThisRole": false,
+  "findings": "specs/web-rmms-ph-asset-search/review/findings.md",
+  "compact": "specs/web-rmms-ph-asset-search/handoff/review-compact.md"
+}

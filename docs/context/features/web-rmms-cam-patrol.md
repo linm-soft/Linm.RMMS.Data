@@ -93,7 +93,7 @@ Chỉ model đang nạp trên trang và link đã dùng để tải ảnh / trai
 | Upload ảnh lên project train | — | [Roboflow o-ga — Upload](https://app.roboflow.com/linm-soft/o-ga-goasa/upload) |
 | Version dataset (640, Fit black) | — | [Roboflow o-ga — Versions](https://app.roboflow.com/linm-soft/o-ga-goasa/1) |
 | Train YOLOv11 Small | — | [Roboflow o-ga — Train](https://app.roboflow.com/linm-soft/o-ga-goasa/train) |
-| Các bước train | — | `docs/tinh-nang/ai-vission/train-o-ga.md` |
+| Các bước train | — | `docs/tinh-nang/03-ai-vision/train-o-ga.md` |
 | Train, convert, plan gộp lớp | — | [`ai-vision.md`](ai-vision.md) §8 |
 | Mặt đường đang chạy | `public/ai-model/mat-duong-model.onnx` | YOLO11s 1 lớp `pothole` · Roboflow `o-ga-goasa` · [Kaggle](https://www.kaggle.com/datasets/chitholian/annotated-potholes-dataset?resource=download) |
 | Biển báo đang chạy | `public/ai-model/traffic-sign-yolo11s.onnx` | [YOLO11s 82 lớp Việt Nam](https://huggingface.co/star092304/traffic-sign-detection-vietnam-yolo) |

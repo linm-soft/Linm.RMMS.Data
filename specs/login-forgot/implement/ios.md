@@ -28,3 +28,7 @@
 - Use-case `ForgotPasswordUseCase` / `ResetPasswordUseCase` **giữ** (không xóa) · **không** gọi từ View.
 - **Cấm** watermark · `UIAlert` · invent `auth/forgot` · `mfeStdUrl` · restore OTP input.
 - `/edit-mobile-feature` 2026-09-16: GAP-MOB-EDIT-FORGOT-01 · dest iPhone 17 Pro Max.
+
+## Notes
+
+`/edit-web-mobile` 2026-11-14: MFE `LoginPage` `LG-02` — thẻ trắng, header **Quên mật khẩu**, content «Liên hệ admin để được cung cấp». Verify: `yarn typecheck` trong `Linm.Web.RMMS.Mobile`. Native không đổi.

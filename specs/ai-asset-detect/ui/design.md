@@ -7,8 +7,8 @@
 | changeScope | `edit_page` |
 | packKind | `list` |
 | featureClass | `ai` (Kind B+D+F · **không** trộn `ai-vision` ổ gà) |
-| status | `confirmed` (autopilot · autoApprove=ON · `design_confirm=approve`) |
-| mfe | `D:/AI-QLBD/MFE-Source/Linm.Web.RMMS.AiVision` · `/ai-vision/ai-asset-detect` |
+| status | `await_confirm` (task_456ab0c4 · autoApprove=**OFF** · board Approve) |
+| mfe | `D:/AI-QLBD/MFE-Source/Linm.Web.RMMS.AiVision` · `/ai-vision/ai-asset-detect` (std alias) + `/ai-kd/phat-hien-ts` (shell) |
 | backend | `D:/AI-QLBD/Linm.RMMS.WebService` · `api/v1/ai-vision` · **cấm ERP.*** |
 | hostInfer | `Linm.RMMS.Vision` |
 | controlHint | `specs/_data-analy/features/ai-asset-detect-control-hint.md` |
@@ -16,20 +16,32 @@
 | contentHash | `sha256:48ebba7d1ea4319eeaa330252a90d875a2a1dca1ff750846b50ff9c18897c20f` |
 | skillVersion | `2026.09.05.03` |
 | schemaVersion | `2` |
-| workflowVersion | `2026.09.05.03` |
-| rulesVersion | `2026.09.06.1` |
-| versionGate | `ok` (bump prior 2026.08.10.* → SSOT · autopilot) |
+| workflowVersion | `2026.09.19.02` |
+| rulesVersion | `2026.11.27.1` |
+| versionGate | `ok` (rules 2026.09.06.1 → 2026.11.27.1 · autopilot `regen_design` · analy `kept_stale` — skill+schema+hash khớp) |
 | shared_grid_example | `v1` |
 | slideout_layout | `footer_actions_only` |
 | data-form-cols (slideout) | `2` |
 | real_view_parity | `v1` |
-| peerStdUrl | `http://localhost:9303/ai-vision` |
-| mfeStdUrl | `http://localhost:9303/ai-vision/ai-asset-detect` |
-| design_confirm | `approve` |
-| updatedAt | `2026-09-06T16:40:00.000Z` |
-| taskId | `task_a5f2efac` |
+| peerStdUrl | `http://localhost:9301/ai-vision` |
+| mfeStdUrl | `http://localhost:9301/ai-vision/ai-asset-detect` (`yarn start:std` = `--port 9301`) |
+| design_confirm | **pending** (await_confirm · board) |
+| updatedAt | `2026-11-27T17:10:00.000Z` |
+| taskId | `task_456ab0c4` (prior `task_a5f2efac`) |
 
 > **Hash skip:** analy done + contentHash khớp → **cấm** re-scan demo (**GAP-DES-DEMO-RESCAN-01**). Inventory/control từ PO + control-hint + real-data.
+
+## § Delta this run (`task_456ab0c4` · 2026-11-27 · edit_page)
+
+| ID | Current | New (Design chốt) | Owner sau |
+|----|---------|-------------------|-----------|
+| DES-D-01 | Map basemap `<select>` OSM / Esri Streets / Esri sat (tile public) | **VN clip basemap** `@rmms/gis-clip` · `VnClipBasemapChips variant="select"` **Mặc định \| Vệ tinh** · zone `DES-MAP-F-BASEMAP` · **cấm** tile OSM/Esri public | Dev (`src/map/gisClipStack.ts` — WIP chưa commit) |
+| DES-D-02 | `mfeStdUrl` :9303 · `/ai-vision/ai-asset-detect` 404 (GAP-QA-STD-01) | `start:std` = **:9301** · route alias `/ai-vision/ai-asset-detect` = cùng page `/ai-kd/phat-hien-ts` | Dev · QA re-run |
+| DES-D-03 | Title `h1` 22px + badge «AI» «P1 · Linm.RMMS.Vision» | Title **18px** (< 22px · **T-UD-BUG-15**) · **0 badge** chrome (cấm badge P1/P2) | Dev |
+| DES-D-04 | Nút «Xóa lọc» nằm trong filter bar (trước 🔍) | Filter bar **chỉ field + 🔍** cuối mép phải (V5/V10 · **T-UD-BUG-16**) · «Xóa lọc» → Zone B toolbar | Dev |
+| DES-D-05 | Prototype rò `` `n `` (PowerShell escape) giữa Reconcile/Xuất Excel | Sửa newline thật | — |
+
+> Control-map §5 **không đổi** (controlHint giữ nguyên · hash skip). API/schema **không đổi**.
 
 ## 0. Context & Demo (from PO · no crawl)
 
@@ -53,7 +65,7 @@
 | Form | Kind **D Slideout** · **2 cột** · footer actions only |
 | Confirm / Dismiss / Miss | **Modal** |
 | Leave | **`LeaveConfirmModal`** · **cấm** native `alert`/`confirm` |
-| Map | Kind **F** overlay · pin AI new / TS đã có / **miss reconcile** |
+| Map | Kind **F** overlay · pin AI new / TS đã có / **miss reconcile** · nền **VN clip** `@rmms/gis-clip` (Mặc định · Vệ tinh) · **cấm** OSM/Esri tile public |
 | Tree | **Không** |
 | Toolbar icons | `erp-control-icon-map` · config = **`fas fa-cog`** |
 
@@ -66,7 +78,7 @@
 | S-MOD-CONFIRM | Confirm → Asset | Modal | row / form | Hủy · Confirm · asset-type * | `/agent-dev-ai-detect` |
 | S-MOD-DISMISS | Dismiss FP | Modal | row / form | Hủy · Dismiss | `/agent-dev-ai-detect` |
 | S-MISS | Reconcile mất | Modal | toolbar · row **Mất?** | expectedAsset · window · gim Incident | `/agent-dev-ai-detect` |
-| S-MAP | Bản đồ pin | Kind F | cùng S-LIST | Fit · pin→View · layers | `/agent-dev-oms-map` |
+| S-MAP | Bản đồ pin | Kind F | cùng S-LIST | Fit · pin→View · layers · **Nền bản đồ** (VnClipBasemapChips select) | `/agent-dev-oms-map` |
 | S-FEED | Frame tuần đường | Zone form / toolbar | FileUpload · detect · bbox | `/agent-dev-ai-detect` |
 | S-LEAVE | Dirty leave | LeaveConfirmModal | close slideout dirty | Ở lại · Rời khỏi | `/agent-dev` |
 
@@ -77,21 +89,21 @@
 | Base | `agent-design/example/shared-grid-example.html` |
 | Artifact | [`ui/prototype/ai-asset-detect-list-prototype.html`](./prototype/ai-asset-detect-list-prototype.html) (+ `.js`) |
 | Scope | **content-only** — skip chrome demo |
-| Zones | DES-GRID-A · B · FILTER · C0–C3 · C2a · D · F · H · Z · DES-MAP-F · DES-MOD-CONFIRM · DES-MOD-DISMISS · **DES-MOD-MISS** · **DES-LEAVE** |
+| Zones | DES-GRID-A · B · FILTER · C0–C3 · C2a · D · F · H · Z · DES-MAP-F · **DES-MAP-F-BASEMAP** · DES-MOD-CONFIRM · DES-MOD-DISMISS · **DES-MOD-MISS** · **DES-LEAVE** |
 | SSOT | `list-shell-prototype` · `po-design-grid-standard` · `filter-bar-layout-hard` · `design-real-view-parity` |
 | **reviewUrl** | `file:///D:/AI-QLBD/Linm.RMMS.Data/specs/ai-asset-detect/ui/prototype/ai-asset-detect-list-prototype.html` |
-| **peerStdUrl** | `http://localhost:9303/ai-vision` |
+| **peerStdUrl** | `http://localhost:9301/ai-vision` |
 | **real_view_parity** | `v1` |
 
 ### Wire (list)
 
 ```
-[A] fa-camera + «AI phát hiện tài sản» + badge AI / P1  (no Thêm trên title)
-[B] Làm mới · Lịch sử · fa-cog · Xem/Sửa · Giả lập frame · Nearby · Reconcile mất · Export · Reset seed | [+ Tạo candidate]
-[FILTER] LinErpListFilterBar · search · routeId · assetClass · status · from/to · missOnly Checkbox · 🔍 mép phải · Xóa lọc
+[A] fa-camera + «AI phát hiện tài sản» · title 18px (< 22px · T-UD-BUG-15) · **0 badge** AI/P1 chrome · no Thêm trên title
+[B] Làm mới · Lịch sử · fa-cog · Xem/Sửa · Giả lập frame · Nearby · Reconcile mất · Xuất Excel · Xóa lọc · Reset seed | [+ Tạo candidate]
+[FILTER] LinErpListFilterBar · search · routeId · assetClass · status · from/to · missOnly Checkbox · 🔍 **cuối mép phải** · **0 action button** (Xóa lọc → Zone B · T-UD-BUG-16)
 [C] title · row-menu help · grid STT·□·ID·Loại·Score·XY·Tuyến·TT·Engine·Nearby·Miss?·Phát hiện·Asset·Frame·⋮
 [D] LinCatalogListPagination — Tổng · Trang · Hiển thị [50|100|200|500] · FA pager
-[MAP] pin AI new / existing / confirmed / miss · basemap · Fit
+[MAP] pin AI new / existing / confirmed / miss · Nền bản đồ [Mặc định|Vệ tinh] (VN clip BFF) · Fit
 ```
 
 ### Wire (slideout DES-GRID-Z · footer only · 2 cột)
@@ -121,7 +133,8 @@
 | F | DES-GRID-F | config / ui-schema |
 | H | DES-GRID-H | history stub |
 | Z | DES-GRID-Z | Kind D slideout · 2 cols |
-| MAP | DES-MAP-F | Kind F overlay |
+| MAP | DES-MAP-F | Kind F overlay · `useLeaflet` + `vnLeafletMapOptions` + `attachVnClipBasemap` (`src/map/gisClipStack.ts`) |
+| MAP basemap | DES-MAP-F-BASEMAP | `VnClipBasemapChips variant="select"` · `applyClipBasemapStyle` (`default`\|`sat`) |
 | MISS | DES-MOD-MISS | Miss reconcile Modal |
 | LEAVE | DES-LEAVE | LeaveConfirmModal |
 | — | shell | **1×** `LinPageLayout` |
@@ -197,7 +210,7 @@ Xem · Sửa · Sao chép · Confirm · Dismiss · **Mất?** · Lịch sử
 
 ### Toolbar FULL
 
-Làm mới · Lịch sử · `fa-cog` · Xem/Sửa · Giả lập frame · Nearby · **Reconcile mất** · Export stub · Reset seed · badge AI · **+ Tạo candidate**
+Làm mới · Lịch sử · `fa-cog` · Xem/Sửa · Giả lập frame · Nearby · **Reconcile mất** · Xuất Excel · **Xóa lọc** · Reset seed · **+ Tạo candidate** (**0 badge** AI/P1 chrome)
 
 ## 6. Seed / DoD (prototype mock)
 
@@ -207,7 +220,7 @@ Làm mới · Lịch sử · `fa-cog` · Xem/Sửa · Giả lập frame · Nearb
 - Confirm → `TS-AI-YYYYMMDD-NNNN` · `source=ai-asset-detect`
 - FileUpload → mock guid · resign preview
 - Leave dirty → LeaveConfirmModal (không native)
-- Badge AI · engine P1 · **không** hứa mAP local P1 · **cấm** YOLO class «mất»
+- Engine P1 hiển thị ở cột Engine/Model (không badge chrome title) · **không** hứa mAP local P1 · **cấm** YOLO class «mất»
 
 ## 7. Open questions (không block Design)
 
@@ -216,10 +229,14 @@ Làm mới · Lịch sử · `fa-cog` · Xem/Sửa · Giả lập frame · Nearb
 | GAP-AAD-FILE-01 | SA | ImageFileId migration · UI bind FileUpload |
 | Dedupe 25 vs 10 m | SA | demo 25 · prod 10 |
 | RequirePermission / GPT-4o | follow-up | `wait_aiservice` |
+| GAP-QA-STD-01 | Dev | Route alias `/ai-vision/ai-asset-detect` → `AiAssetDetectListPage` (cùng `/ai-kd/phat-hien-ts`) · mfeStdUrl :9301 |
+| GIS clip BFF | Dev/SA | `@rmms/gis-*` alias + clip endpoint BFF · OSRM self-host `VITE_OSRM_URL` · **cấm** `router.project-osrm.org` |
 
 ## Confirm
 
-`design_confirm` = **approve** (autopilot · autoApprove=ON · `task_a5f2efac` · 2026-09-06) · prototype + reviewUrl + peerStdUrl + real_view_parity=v1 · miss Zone B/layout chốt.
+`design_confirm` = **pending** — `task_456ab0c4` · autoApprove=**OFF** → STATUS `await_confirm` · user **mở reviewUrl** rồi Approve/Revise trên board.
+
+Prior: **approve** (`task_a5f2efac` · 2026-09-06) · miss Zone B/layout chốt.
 
 ## Handoff → SA
 
@@ -230,7 +247,7 @@ Làm mới · Lịch sử · `fa-cog` · Xem/Sửa · Giả lập frame · Nearb
 | Prototype · reviewUrl | §3 |
 | APIs (đề xuất) | `asset-candidates` · `detect-assets` · confirm/dismiss · files BFF · miss→incidents |
 | Domain | **AiVision** · BE `Linm.RMMS.WebService` · **cấm ERP.*** |
-| Next | `/agent-sa` · reopen solution for ImageFileId / miss schema |
+| Next | sau `design_confirm=approve` → `/agent-sa` (delta: GIS clip basemap · route alias · không đổi API/schema) |
 
 ## Version meta (REQUIRED)
 
@@ -239,10 +256,10 @@ Làm mới · Lịch sử · `fa-cog` · Xem/Sửa · Giả lập frame · Nearb
 | skillId | agent-design |
 | skillVersion | 2026.09.05.03 |
 | schemaVersion | 2 |
-| workflowVersion | 2026.09.05.03 |
-| rulesVersion | 2026.09.06.1 |
-| generatedAt | 2026-09-06T16:40:00.000Z |
+| workflowVersion | 2026.09.19.02 |
+| rulesVersion | 2026.11.27.1 |
+| generatedAt | 2026-11-27T17:10:00.000Z |
 | versionGate | ok |
 
 ---
-<!-- Version meta: skillVersion=2026.09.05.03 · schemaVersion=qldb-workflow-skill-v1 · workflowVersion=2026.09.05.03 · versionGate=ok -->
+<!-- Version meta: skillVersion=2026.09.05.03 · schemaVersion=qldb-workflow-skill-v1 · workflowVersion=2026.09.19.02 · rulesVersion=2026.11.27.1 · versionGate=ok -->

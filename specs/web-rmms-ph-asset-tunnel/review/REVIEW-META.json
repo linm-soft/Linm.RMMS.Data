@@ -1,0 +1,21 @@
+{
+  "feature": "web-rmms-ph-asset-tunnel",
+  "taskId": "task_44c4b083",
+  "role": "review",
+  "status": "done",
+  "verdict": "PASS",
+  "review_confirm": "approve",
+  "autoApprove": true,
+  "contentHash": "sha256:fd468497e5a6e25afa78b3fb9dff4bb12055d07e5a482130b016da49c52f8450",
+  "hashGate": "skip_unchanged",
+  "changeScope": "edit_page",
+  "blockingFindings": 0,
+  "areas": {
+    "QUERY": "PASS",
+    "SEC": "PASS",
+    "UI-FN": "PASS",
+    "BE-FN": "PASS"
+  },
+  "qaEvidence": "specs/web-rmms-ph-asset-tunnel/qa/screens/manifest.json",
+  "writtenAt": "2026-11-14T06:30:00.000Z"
+}

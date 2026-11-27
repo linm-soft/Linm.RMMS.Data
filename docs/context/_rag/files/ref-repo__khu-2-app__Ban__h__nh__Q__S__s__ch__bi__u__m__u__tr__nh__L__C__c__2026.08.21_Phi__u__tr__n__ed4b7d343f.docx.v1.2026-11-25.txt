@@ -1,0 +1,156 @@
+# source: ref-repo/khu-2-app/Ban hành QĐ/Sổ sách, biểu mãu trình LĐ Cục/2026.08.21_Phiếu trình + Báo cáo mẫu sổ, cơ sở dữ liệu.docx
+# part: ref-repo/khu-2-app/Ban hành QĐ/Sổ sách, biểu mãu trình LĐ Cục/2026.08.21_Phiếu trình + Báo cáo mẫu sổ, cơ sở dữ liệu.docx
+# role: source
+# version: 1
+# versionDate: 2026-11-25
+# sha256: 812a642bc979c398b90d3fe5d1bc3163979121719e3b6b98756821aff5ad28d0
+
+ PHIẾU TRÌNH GIẢI QUYẾT CÔNG VIỆC
+Kính trình: Phó Cục trưởng Nguyễn Thanh Hoài.
+Cơ quan chủ trì trình: Phòng Quản lý, bảo trì.
+Trích yếu nội dung dự thảo văn bản trình: V/v Ban hành “Mẫu sổ sách, cơ sở dữ liệu quản lý, bảo dưỡng thường xuyên đường bộ” .
+Tóm tắt nội dung công việc trình: 
+Ý kiến của cơ quan chủ trì trình: ...................................................................
+Ý kiến bảo lưu (nội dung đề nghị được bảo lưu ý kiến của mình): ...............
+Mức độ khẩn, mật, phạm vi lưu hành:
+- Mức độ khẩn: Hỏa tốc                     Khẩn                               Thượng khẩn
+- Mức độ mật:   Mật                           Tối mật                            Tuyệt mật     
+	+ Căn cứ đề xuất mức độ mật của văn bản:…………………………………….
+	+ Được phép sao chụp                                 Không được phép sao, chụp 
+- Tài liệu hạn chế lưu hành: 
+Dự kiến số lượng bản phát hành: 
+Tài liệu kèm theo:
+Chữ ký, ý kiến của bộ phận kiểm soát về thể thức văn bản:
+- Họ tên:  .................................................                        Chữ ký: ...........................
+- Ý kiến: ...................................................................................................................
+Chữ ký của chuyên viên, lãnh đạo cơ quan chủ trì trình:
+Ý kiến giải quyết của Lãnh đạo Cục
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+BÁO CÁO
+Ban hành mẫu sổ sách, cơ sở dữ liệu trong công tác quản lý, bảo dưỡng thường xuyên đường bộ
+
+Kính gửi: Phó Cục trưởng Nguyễn Thanh Hoài
+
+Thực hiện Văn bản số 3858/CĐBVN-QLBT ngày 26/6/2026 của Cục Đường bộ Việt Nam về việc rà soát, đánh giá sự thống nhất và các bất cập trong công tác ghi chép sổ sách nội nghiệp đối với công tác quản lý, bảo dưỡng thường xuyên đồng thời nghiên cứu số hoá để khắc phục bất cập, đồng bộ dữ liệu, thuận lợi trong quá trình thực hiện; Thông báo số 111/TB-CĐBVN ngày 24/7/2026 của Cục Đường bộ Việt Nam kết luận của Cục trưởng Bùi Quang Thái tại cuộc họp triển khai các nhiệm vụ ứng dụng công nghệ và chuyển đổi số trong quản lý, bảo trì công trình đường bộ.
+Phòng Quản lý, bảo trì xin báo cáo về mẫu sổ sách, biểu mẫu cơ sở dữ liệu đường bộ trong công tác quản lý, bảo dưỡng thường xuyên đường bộ như sau:
+1. Hiện trạng lập hồ sơ quản lý, bảo dưỡng thường xuyên đường bộ
+Qua theo dõi các đơn vị lập hồ sơ quản lý, bảo dưỡng thường xuyên đường bộ đã đáp ứng yêu cầu quản lý, kiểm tra, nghiệm thu và lưu trữ theo quy định; là căn cứ phục vụ công tác kiểm tra hiện trường, đánh giá chất lượng quản lý, bảo dưỡng thường xuyên, kiểm tra, kiểm toán và quyết toán kinh phí quản lý, bảo dưỡng thường xuyên. Tuy nhiên, hồ sơ sổ sách, biểu mẫu báo cáo cơ sở dữ liệu đường bộ còn một số tồn tại như: (i) Chưa thống nhất giữa các biểu mẫu; (ii) Nhiều nội dung ghi chép trùng lặp (có đơn vị quy định 2 loại sổ ghi chép của công tác tuần đường là Sổ tuần đường và Sổ ghi chép tuần đường quản lý giao thông); (iii) Chủ yếu quản lý bằng hồ sơ giấy, do đó việc tổng hợp để lập báo cáo làm tăng thời gian nhập liệu; mặt khác, khó tra cứu lịch sử, chia sẻ thông tin và chưa đáp ứng yêu cầu chuyển đổi số; (iv) Chưa hình thành cơ sở dữ liệu dùng chung, mỗi đơn vị hiện quản lý hồ sơ riêng.
+2. Quá trình xây dựng
+2.1. Cơ sở pháp lý
+- Luật: Đường bộ; Xây dựng; 
+- Nghị định: số 165/2024/NĐ-CP ngày 26/12/2024; số 241/2026/NĐ-CP ngày 26/6/2026; số 207/2026/NĐ-CP ngày 15/6/2026;
+- Thông tư: số 41/2024/TT-BGTVT ngày 15/11/2024; số 72/2025/TT-BXD ngày 31/12/2025 của Bộ Xây dựng;
+- Tiêu chuẩn kỹ thuật TCVN 14182:2024: Tiêu chuẩn bảo dưỡng thường xuyên đường bộ - Yêu cầu kỹ thuật;
+- Tiêu chuẩn cơ sở TCCS 17:2016/TCĐBVN: Tiêu chuẩn kỹ thuật bảo dưỡng thường xuyên công trình đường cao tốc;
+- Tiêu chuẩn quản lý và khai thác đường cao tốc – Tuần đường và xử lý sự cố trên đường cao tốc TCCS 16:2016/TCĐBVN.
+2.2. Quá trình thực hiện
+Ngày 25/6/2026, Cục Đường bộ Việt Nam ban hành văn bản số 3858/CĐBVN-QLBT về việc rà soát, đánh giá sự thống nhất và các bất cập trong công tác ghi chép sổ sách nội nghiệp đối với công tác quản lý, bảo dưỡng thường xuyên đồng thời nghiên cứu số hoá để khắc phục bất cập, đồng bộ dữ liệu, thuận lợi trong quá trình thực hiện; trong đó, giao Khu Quản lý đường bộ I chủ trì tổng hợp báo cáo, nghiên cứu đề xuất xây dựng phần mềm số hoá và ứng dụng để triển khai thống nhất.
+Ngày 30/7/2026, Khu Quản lý đường bộ I có văn bản số 1539/KQLĐBI-QLBT về việc báo cáo kết quả rà soát, đánh giá công tác ghi chép sổ sách nội nghiệp trong công tác quản lý, BDTX đường bộ và đề xuất giải pháp chuyển đổi số; Phòng Quản lý, bảo trì tổng hợp, đề xuất việc chuẩn hoá lập hồ sơ quản lý, bảo dưỡng thường xuyên và trình Lãnh đạo Cục Đường bộ Việt Nam ban hành văn bản xin ý kiến Lãnh đạo Cục ĐBVN, các Phòng tham mưu và các Khu QLĐB tại văn bản số 4930/CĐBVN-QLBT ngày 30/7/2026; 
+Phòng Quản lý, bảo trì tổng hợp báo cáo của Khu QLĐB I tại văn bản số 1661/KQLĐBI-QLBT ngày 11/8/2026 và ý kiến góp ý chỉ đạo của Lãnh đạo Cục Đường bộ Việt Nam, Phòng tiếp thu chỉnh sửa và giải trình (có bảng phụ lục đính kèm).
+2.3. Kiến nghị, đề xuất mẫu sổ, cơ sở dữ liệu quản lý, bảo dưỡng thường xuyên đường bộ
+a) Mẫu sổ sách: 
+(1). Mẫu 1: Nhật ký tuần kiểm;
+(2). Mẫu 2: Nhật ký tuần đường;
+(3). Mẫu 3: Sổ trực bảo đảm giao thông, trực chốt và xử lý sự cố;
+(4). Mẫu 4: Sổ theo dõi kết quả đếm xe;
+(5). Mẫu 5: Sổ theo dõi tai nạn giao thông, điểm đen;
+(6). Mẫu 6: Sổ quản lý cầu, hầm và công trình phòng hộ;
+(7). Mẫu 7: Sổ quản lý hành lang an toàn đường bộ, giấy phép thi công và dự án;
+(8). Mẫu 8: Sổ theo dõi kết quả thực hiện bảo dưỡng thường xuyên;
+(9). Mẫu 9: Sổ quản lý, vận hành và bảo trì hệ thống ITS/ETC/KSTTX;
+(10). Mẫu 10: Bình đồ duỗi thẳng tuyến đường.
+b) Cơ sở dữ liệu đường bộ 
+(1). Biểu 1: Thống kê phân loại mặt đường;
+(2). Biểu 2: Thống kê cầu;
+(3). Biểu 3: Thống kê hầm đường bộ;
+(4). Biểu 4: Thống kê cống các loại;
+(5). Biểu 5: Thống kê rãnh các loại;
+(6). Biểu 6: Thống kê hầm chui dân sinh, hộp kỹ thuật;
+(7). Biểu 7: Thống kê lề đường, taluy dương; hàng rào bảo vệ;
+(8). Biểu 8: Thống kê hệ thống an toàn giao thông;
+(9). Biểu 9: Thống kê mốc lộ giới, mốc giải phóng mặt bằng;
+(10). Biểu 10: Thống kê kè, tường chắn;
+(11). Biểu 11: Thống kê hệ thống chiếu sáng;
+(12). Biểu 12 Thống kê cây xanh, thảm cỏ;
+(13). Biểu 13: Thống kê tường chống ồn;
+(14). Biểu 14: Thống kê hệ thống giao thông thông minh (ITS);
+(15). Biểu 15 Thống kê Trung tâm điều hành, Trạm thu phí, Trạm dừng chân, Nhà hạt, Kho vật tư dự phòng;
+(16). Biểu 16: Thống kê các nút giao.
+3. Kết quả 
+Việc thống nhất mẫu sổ, cơ sở dữ liệu quản lý, bảo dưỡng thường xuyên đường bộ đáp ứng yêu cầu quản lý, kiểm tra, nghiệm thu và lưu trữ theo quy định; đáp ứng công tác tra cứu lịch sử, chia sẻ thông tin và yêu cầu chuyển đổi số; hình thành cơ sở dữ liệu dùng chung, thống nhất trên toàn quốc.
+4. Kiến nghị
+- Ban hành Quyết định để triển khai áp dụng thống nhất trên toàn hệ thống.
+- Tiếp tục theo dõi, đánh giá, tổng kết quá trình thực hiện để hoàn thiện mẫu sổ, cơ sở dữ liệu quản lý, bảo dưỡng thường xuyên đường bộ.
+Phòng Quản lý, bảo trì kính báo cáo./.
+
+
+BỘ XÂY DỰNG
+CỤC ĐƯỜNG BỘ VIỆT NAM
+
+Số:......./PT | CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+Độc lập - Tự do - Hạnh Phúc
+
+Ngày     tháng  8  năm 2026
+
+STT | Số, ký hiệu văn bản | Ngày, tháng, năm văn bản | Trích yếu nội dung
+văn bản | Cơ quan
+ban hành
+ |  |  |  | 
+CHUYÊN VIÊN
+
+
+
+
+Trần Thanh Tùng | LÃNH ĐẠO ĐƠN VỊ
+
+
+
+
+Nguyễn Đức Tường
+CỤC ĐƯỜNG BỘ VIỆT NAM
+PHÒNG QUẢN LÝ BẢO TRÌ
+ | CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM
+Độc lập - Tự do - Hạnh phúc
+Số:  437/BC-QLBT |     Hà Nội, ngày  20  tháng  8  năm 2026
+Nơi nhận: 	
+- Như trên;
+- Cục trưởng (để báo cáo);
+- Trưởng phòng (để báo cáo);
+- Lưu: QLBT (TTT).
+
+                                                          | KT. TRƯỞNG PHÒNG QLBT
+PHÓ TRƯỞNG PHÒNG
+
+
+
+
+
+Nguyễn Đức Tường

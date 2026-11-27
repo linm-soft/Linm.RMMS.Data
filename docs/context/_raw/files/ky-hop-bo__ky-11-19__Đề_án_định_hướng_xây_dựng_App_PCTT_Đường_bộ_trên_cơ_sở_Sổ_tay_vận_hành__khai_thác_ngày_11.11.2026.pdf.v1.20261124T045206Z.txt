@@ -1,0 +1,2197 @@
+# source: ky-hop-bo/ky-11-19/Đề án định hướng xây dựng App PCTT Đường bộ trên cơ sở Sổ tay vận hành, khai thác ngày 11.11.2026.pdf
+# version: 1
+# scannedAt: 2026-11-24T04:52:06.000Z
+# sha256: 76c2c982989a73e25ac52d44c5cbca74f924200f29b204060b43ee89592467bc
+# mtimeMs: 1795495326940
+
+
+===== PAGE 1 / 27 =====
+Đề án định hướng xây dựng App PCTT Đường bộ trên cơ sở Sổ tay vận hành, khai 
+thác đường bộ trong công tác phòng, chống thiên tai 
+ 
+Đề án đề xuất xây dựng một ứng dụng dùng chung trên điện thoại và web (tên làm 
+việc: App PCTT Đường bộ). Ứng dụng số hóa toàn bộ Sổ tay ban hành theo Quyết định 
+số 845/QĐ-CĐBVN. Mỗi sự cố thiên tai trên mạng lưới đường bộ được ghi nhận một lần 
+tại hiện trường, kèm hình ảnh và vị trí. Sau đó, hệ thống tự động tổng hợp thành báo cáo 
+hằng ngày gửi Cục Đường bộ Việt Nam, Ban Chỉ huy PCTT&TKCN Cục và Ban Chỉ 
+huy Phòng thủ dân sự Bộ Xây dựng. 
+1. Mục tiêu, căn cứ và nguyên tắc 
+Năm mục tiêu của App: 
+a) Một nguồn dữ liệu sự cố thống nhất cả nước. Mỗi sự cố có một mã sự kiện, 
+một dòng thời gian, một bộ hình ảnh và một đơn vị đầu mối, theo quy tắc "một đầu mối 
+– một nguồn tin – một nhật ký" của Sổ tay. 
+b) Báo cáo hằng ngày tự động. Số liệu nhập tại hiện trường được cộng dồn lên 
+Cục và Bộ, không phải tổng hợp lại bằng tay qua điện thoại, email, Zalo. 
+c) Tổng hợp theo đợt thiên tai. Các đợt bão, mưa lũ, triều cường được tổng hợp 
+để lãnh đạo nắm thiệt hại, tiến độ khắc phục, nhu cầu kinh phí và bài học. 
+d) Đưa Sổ tay vào túi người làm việc. Tra cứu tình huống, ngưỡng, quy trình, 
+biểu mẫu và hỏi đáp ngay tại hiện trường, kể cả khi mất sóng. 
+e) Hướng dẫn từng bước khắc phục và mở lại đường. App dẫn dắt theo nguyên 
+tắc "đóng sớm – mở thận trọng", có hồ sơ để hậu kiểm. 
+Căn cứ chính: 
+Quyết định số 845/QĐ-CĐBVN ngày 20/7/2026 ban hành Sổ tay. Nội dung Sổ 
+tay được dùng để xây dựng App, đặc biệt: Chương 9–10 về ngưỡng, tiêu chí đóng/mở 
+đường; Chương 15 về dữ liệu; Chương 23 về KPI; Chương 24 về báo cáo và 12 biểu 
+mẫu BM-ICS; Chương 29 về dashboard. 
+Luật Phòng, chống thiên tai; Luật Phòng thủ dân sự; Luật Đường bộ; Nghị 
+định số 200/2025/NĐ-CP; Thông tư số 40/2024/TT-BGTVT (sửa đổi tại Thông tư số 
+72/2025/TT-BXD). 
+Quyết định số 1399/QĐ-BXD ngày 22/8/2025 thành lập Ban Chỉ huy Phòng thủ 
+dân sự Bộ Xây dựng. Ban này được tổ chức lại từ Ban Chỉ huy PCTT&TKCN Bộ; Vụ 
+Vận tải và An toàn giao thông là Văn phòng thường trực. 
+Quyết định số 2049/QĐ-BXD ngày 14/11/2025 về Quy chế hoạt động của Ban, 
+trong đó có chế độ thông tin, báo cáo. 
+Quyết định số 717/QĐ-BXD tháng 5/2026 ban hành Phương án ứng phó thiên tai 
+theo cấp độ rủi ro của Bộ Xây dựng. 
+Sáu nguyên tắc thiết kế (kế thừa nguyên tắc của Sổ tay): 
+a) App là công cụ hỗ trợ, không thay thẩm quyền. Ngưỡng tự động chỉ "đề xuất 
+cấp"; quyết định hạn chế, đóng, mở đường do người có thẩm quyền xác nhận trên App. 
+b) Hiện trường trước, giấy tờ sau. Báo cáo nhanh nhập trong 1–2 phút bằng ảnh 
+và vài lựa chọn; phần chi tiết bổ sung sau. 
+c) Nhập một lần, dùng nhiều lần. Cùng một bản ghi sinh ra báo cáo nhanh, báo 
+cáo ngày, báo cáo đợt, hồ sơ khắc phục và KPI. 
+d) Chạy được khi mất sóng. App hoạt động ngoại tuyến và tự gửi khi có kết nối, 
+vì mất điện, mất liên lạc là tình huống Sổ tay đã lường trước. 
+
+
+===== PAGE 2 / 27 =====
+e) Phân tầng theo điều kiện tuyến. Tuyến có ITS/TMC kết nối dữ liệu tự động; 
+tuyến chưa có dùng báo cáo thủ công trên điện thoại. 
+f) Dùng đúng thuật ngữ của Sổ tay. App dùng 4 nhóm nguy cơ A–D, 4 cấp cảnh 
+báo, 5 mức tác động và phân loại M1–M3 để mọi đơn vị nói cùng một ngôn ngữ. 
+2. Người dùng, phân cấp và phân quyền 
+App phân quyền theo 5 cấp, khớp với cấu trúc báo cáo 3 lớp của Sổ tay (Chương 
+24): hiện trường – vận hành tuyến – chỉ huy. Mỗi cấp chỉ thấy và duyệt dữ liệu trong 
+phạm vi quản lý của mình; cấp trên thấy toàn bộ cấp dưới. 
+Cấp 
+Người dùng 
+Việc chính trên App 
+Quyền 
+1 
+– 
+Hiện 
+trường 
+Tuần đường, nhà thầu bảo 
+dưỡng thường xuyên, đơn vị 
+O&M/BOT, cán bộ kỹ thuật 
+Chụp ảnh, báo cáo nhanh, cập 
+nhật hiện trường, ghi nhật ký, 
+tra cứu Sổ tay 
+Tạo, 
+sửa 
+bản 
+ghi 
+của mình 
+2 – Đơn 
+vị quản 
+lý tuyến 
+Văn phòng QLĐB, Sở Xây 
+dựng (quốc lộ ủy thác, đường 
+địa phương), doanh nghiệp dự 
+án, VEC, VIDIFI, TMC tuyến 
+Xác minh, xác nhận cấp cảnh 
+báo, đề xuất hoặc quyết định 
+hạn chế, đóng, mở theo thẩm 
+quyền; duyệt báo cáo ngày của 
+đơn vị 
+Duyệt, 
+khóa 
+số 
+liệu 
+của 
+đơn vị 
+3 – Khu 
+QLĐB 
+Khu Quản lý đường bộ I, II, 
+III, IV; các Ban QLDA thuộc 
+Cục 
+Điều phối lực lượng, vật tư 
+liên tuyến; duyệt báo cáo khu 
+vực 
+Duyệt, trả 
+lại, 
+bổ 
+sung 
+4 – Cục 
+ĐBVN 
+Ban Chỉ huy PCTT&TKCN 
+Cục; 
+Phòng 
+QL, 
+TCGT 
+(thường 
+trực); 
+các 
+phòng 
+QLBT, KH-TC 
+Tổng hợp toàn quốc, ra chỉ 
+đạo, phát công điện, chốt báo 
+cáo ngày và báo cáo đợt 
+Toàn 
+quyền 
+dữ 
+liệu ngành 
+đường bộ 
+5 – Bộ 
+Xây 
+dựng 
+Ban Chỉ huy PTDS Bộ; Văn 
+phòng thường trực (Vụ Vận 
+tải và ATGT) 
+Nhận báo cáo đã chốt, xem 
+bản đồ tình hình, giao nhiệm 
+vụ 
+Xem, 
+chỉ 
+đạo, 
+xuất 
+báo cáo 
+Lực lượng phối hợp (tài khoản chỉ xem, giới hạn theo địa bàn): 
+- Cảnh sát giao thông. 
+- Ban Chỉ huy PTDS cấp tỉnh, cấp xã. 
+- Cơ quan quản lý đê điều. 
+- Trung tâm khí tượng thủy văn. 
+Họ được xem trạng thái đóng/mở, phân luồng và điểm sự cố để phối hợp, nhưng 
+không sửa dữ liệu của ngành đường bộ. 
+Kênh công chúng (giai đoạn sau): một trang hoặc bản đồ công khai chỉ hiển thị 
+các đoạn đang hạn chế hoặc đóng và tuyến thay thế. Chỉ đăng thông tin đã được xác 
+nhận, đúng nguyên tắc "không dự báo thời gian mở lại khi chưa đủ căn cứ" của Sổ tay. 
+3. Khung tổng thể App 
+App tổ chức theo 3 lớp. 
+- Lớp người dùng gồm ứng dụng di động cho hiện trường, cổng web cho cấp 
+điều hành và tài khoản phối hợp. 
+- Lớp chức năng gồm 9 nhánh, xếp theo luồng công việc: thu thập tại chỗ → đánh 
+giá và quyết định → tổng hợp và chỉ đạo. Nhánh tra cứu Sổ tay (N7) phục vụ mọi bước. 
+
+
+===== PAGE 3 / 27 =====
+- Lớp dữ liệu là một kho sự kiện thống nhất, nhận thêm dữ liệu từ các hệ thống 
+bên ngoài. 
+ 
+Khung tổng thể App PCTT Đường bộ · 3 nhóm người dùng, 9 nhánh, 1 kho dữ liệu 
+Mọi nhánh đọc và ghi vào cùng một kho, nên bản tin hiện trường nhập một lần sẽ 
+xuất hiện ngay trên bản đồ, trong báo cáo ngày và hồ sơ đợt, không cần nhập lại. 
+4. Nội dung chi tiết từng nhánh 
+App gồm 9 nhánh. Mỗi nhánh lấy nội dung trực tiếp từ các chương tương ứng của 
+Sổ tay, nên khi Sổ tay được cập nhật thì App cập nhật theo. 
+Nhánh 
+Chức năng con 
+Nội dung lấy từ 
+Sổ tay 
+Người 
+dùng 
+chính 
+N1. 
+Tình 
+hình và 
+bản đồ 
+Bản đồ sự cố theo thời gian thực; lớp cảnh 
+báo khí tượng thủy văn; trạng thái đóng/mở 
+từng đoạn; dashboard đa thiên tai; dòng thời 
+gian sự kiện 
+Chương 
+16 
+(TMC), 29 (5 
+nhóm hiển thị, 
+khối thông tin 
+chung) 
+Lãnh đạo 
+Cục, Bộ; 
+trực ban 
+N2. Báo 
+cáo hiện 
+trường 
+Tạo sự cố bằng ảnh, video, GPS, lý trình; 
+chọn loại thiên tai A–D; nhập số đo (độ sâu 
+ngập, vết nứt, khối đá…); cập nhật trước – 
+trong – sau xử lý 
+Chương 
+3 
+(4 
+nhóm nguy cơ, 
+biến 
+cần 
+theo 
+dõi), 24 (BM-
+ICS-01 đến 06, 
+trường dữ liệu 
+bắt buộc) 
+Tuần 
+đường, 
+nhà thầu, 
+cán bộ kỹ 
+thuật 
+
+
+===== PAGE 4 / 27 =====
+N3. 
+Cảnh 
+báo và 
+ngưỡng 
+So sánh tự động số đo với bảng ngưỡng để 
+đề xuất cấp 1–4; áp quy tắc nâng cấp tại 
+điểm có tiền sử hoặc tài sản trọng yếu; nhận 
+bản tin khí tượng thủy văn; phát cảnh báo đa 
+kênh theo mẫu thông điệp 
+Chương 
+7 
+(4 
+cấp, 
+cấu 
+trúc 
+thông điệp), 8 
+(SWI, 
+RI), 
+9 
+(bảng 
+ngưỡng, 
+hiệu chỉnh) 
+Trực ban, 
+TMC, đơn 
+vị quản lý 
+tuyến 
+N4. 
+Điều 
+hành 
+ứng phó 
+Lệnh hạn chế, đóng, mở có người quyết 
+định và giờ; phương án phân luồng 3 lớp; 
+điều động lực lượng, máy móc, vật tư; nhật 
+ký chỉ huy; thẻ hành động nhanh 
+Chương 5, 10, 
+14, 17; BM-ICS-
+07, 08 
+Đơn 
+vị 
+quản 
+lý 
+tuyến, 
+Khu 
+QLĐB 
+N5. Báo 
+cáo tổng 
+hợp 
+Báo cáo nhanh 15 phút, báo cáo giờ, báo 
+cáo ngày tự động; báo cáo đợt thiên tai; xuất 
+Word, PDF, Excel theo mẫu của Cục và Bộ; 
+thư viện ảnh 
+Chương 13 (5 
+loại báo cáo), 24 
+(chu trình 5 giai 
+đoạn) 
+Khu 
+QLĐB, 
+Cục, Bộ 
+N6. 
+Khắc 
+phục, 
+phục 
+hồi, tái 
+thiết 
+Phân loại M1–M3; danh mục kiểm tra mở 
+lại 6 nhóm; theo dõi tiến độ khắc phục; hồ 
+sơ thiệt hại và nhu cầu kinh phí; đề xuất tái 
+thiết 
+Chương 18–21; 
+BM-ICS-09 đến 
+12 
+Đơn 
+vị 
+quản 
+lý 
+tuyến, 
+phòng 
+QLBT, 
+KH-TC 
+N7. Tra 
+cứu Sổ 
+tay 
+và 
+trợ 
+lý 
+hỏi đáp 
+Tra theo tình huống, nhóm nguy cơ, vai trò, 
+giai đoạn; 12 sơ đồ quyết định DT; trợ lý trả 
+lời có trích dẫn chương, mục; gói dùng 
+ngoại tuyến 
+Toàn bộ 3 tập, 
+Bản hướng dẫn 
+tác nghiệp, từ 
+điển thuật ngữ 
+(Chương 30) 
+Mọi 
+người 
+dùng 
+N8. Dữ 
+liệu nền 
+Danh mục điểm xung yếu; tài sản trọng yếu 
+(cầu, hầm, đèo, taluy); kho vật tư dự phòng; 
+danh bạ trực ban; tuyến thay thế; phân vùng 
+6 vùng A–F 
+Chương 6 (4 cấp 
+vùng nguy cơ, 8 
+nhóm tài sản), 
+11, 12 
+Đơn 
+vị 
+quản 
+lý 
+tuyến (cập 
+nhật trước 
+mùa mưa 
+bão) 
+N9. Đào 
+tạo, 
+diễn 
+tập, 
+KPI, 
+hậu 
+kiểm 
+Bài học theo 6 mô-đun; chế độ diễn tập; bộ 
+KPI R–P–V–C tự tính từ dữ liệu sự cố; kiểm 
+tra tuân thủ; rút kinh nghiệm sau đợt 
+Chương 23, 25–
+27 
+Phòng 
+QL, 
+TCGT; 
+Khu 
+QLĐB 
+Màn hình chính trên điện thoại. Màn hình chính ưu tiên 4 nút lớn: 
+• 
+Báo sự cố (N2). 
+
+
+===== PAGE 5 / 27 =====
+• 
+Sự cố của tôi — cập nhật các sự cố đã báo. 
+• 
+Tra cứu, hỏi Sổ tay (N7). 
+• 
+Bản đồ (N1). 
+Các nhánh còn lại nằm trong menu, chỉ hiện theo quyền. Bản web cho Cục và Bộ 
+mở mặc định ở N1 và N5. 
+Mỗi bản ghi sự cố mang đủ các trường bắt buộc của Sổ tay (Chương 15, 24): 
+• 
+Mã sự kiện – thời gian – vị trí, lý trình – loại thiên tai – trạng thái giao 
+thông – cấp cảnh báo – người lập – nguồn dữ liệu – quyết định đã thực hiện – lần cập 
+nhật tiếp theo. 
+• 
+Thêm độ tin cậy và trạng thái xử lý. 
+App tự điền thời gian, vị trí, người lập và mã sự kiện; người dùng chỉ chọn và 
+chụp. 
+5. Luồng tự động cập nhật hình ảnh và báo cáo hằng ngày 
+Mỗi sự cố được nhập một lần tại hiện trường và tự động đi lên các cấp theo hai 
+kênh. 
+• 
+Kênh nhanh. Sự cố cấp 3–4 hoặc đang diễn biến nhanh được cảnh báo 
+đồng thời tới đơn vị quản lý tuyến, Khu QLĐB và Cục trong 15 phút, đúng mốc "báo 
+cáo nhanh 15 phút" của Sổ tay. Tin không phải chờ cấp dưới duyệt. 
+• 
+Kênh báo cáo ngày. Số liệu được duyệt lần lượt qua từng cấp theo hai kỳ 
+sáng và chiều. Đơn vị gửi Cục trước 08:00 và trước 16:00 (Điều 22 Thông tư 
+40/2024/TT-BGTVT). Cục gửi Văn phòng thường trực Ban Chỉ huy PTDS Bộ trước 
+10:00 và trước 16:00 (Điều 6 Quy chế ban hành kèm Quyết định 2049/QĐ-BXD). Lịch 
+chốt số liệu chi tiết tại mục 11.3. 
+ 
+Luồng báo cáo · 5 cấp, kênh nhanh cho sự cố cấp 3–4 và giờ chốt báo cáo ngày 
+(đề xuất) 
+Ngoài hai kỳ báo cáo ngày, sự cố đe dọa tính mạng hoặc thiệt hại đặc biệt nghiêm 
+trọng được báo cáo trực tiếp ngay; sự cố cấp 3–4 được cập nhật theo giờ cho đến khi 
+thông xe (mục 11.3). Chỉ đạo và công điện của Cục, Bộ đi ngược chiều, tới đúng đơn vị 
+và đúng sự cố trên App. 
+App tự động làm gì và người dùng chỉ làm gì: 
+Bước 
+Người dùng làm 
+App tự động 
+Phát hiện 
+Chụp ảnh, chọn loại sự 
+cố, nhập 1–2 số đo 
+Gắn giờ, toạ độ, tuyến và Km+m; tạo mã sự 
+kiện; đề xuất cấp cảnh báo theo bảng 
+ngưỡng; báo trùng nếu cùng vị trí đã có sự 
+
+
+===== PAGE 6 / 27 =====
+cố mở 
+Diễn biến 
+Cập nhật ảnh và trạng 
+thái (đóng, hạn chế, 
+thông xe tạm, mở lại) 
+Nhắc lần cập nhật kế tiếp; ghi dòng thời 
+gian; cập nhật bản đồ và hồ sơ đợt 
+Chốt ngày 
+Kiểm tra và bấm duyệt 
+Gom số liệu theo tuyến, tỉnh, Khu QLĐB; 
+chọn ảnh tiêu biểu; dựng báo cáo theo mẫu; 
+cảnh báo đơn vị chưa báo cáo 
+Gửi lên trên 
+Lãnh đạo Cục ký duyệt 
+Xuất Word/PDF gửi Ban Chỉ huy PTDS Bộ; 
+lưu bản đã chốt không sửa được 
+Yêu cầu hình ảnh: 
+• 
+Mỗi sự cố có tối thiểu 3 lần ảnh: khi phát hiện, khi đang xử lý, khi thông 
+xe hoặc mở lại. 
+• 
+Ảnh chụp theo hướng dẫn trên màn hình (toàn cảnh, cận cảnh, có vật 
+chuẩn kích thước) để có thể dùng làm hồ sơ xác minh thiệt hại. 
+• 
+Ảnh từ camera ITS tại vị trí đó (nếu có) được tự gắn vào sự cố. 
+6. Tổng hợp theo đợt mưa bão, lũ, triều cường 
+Mỗi đợt thiên tai là một "hồ sơ đợt" trên App. Hồ sơ được mở khi Bộ hoặc Cục 
+ban hành công điện ứng phó, ví dụ "Bão số x/2027", "Đợt mưa lũ Trung Bộ tháng 
+10/2027", "Đợt triều cường đỉnh tháng 11/2027". Hồ sơ đóng khi có báo cáo kết thúc 
+đợt. 
+Cách gắn sự cố vào đợt: khi mở đợt, Cục khai báo: 
+• 
+loại thiên tai; 
+• 
+các tỉnh, khu vực bị ảnh hưởng; 
+• 
+thời gian dự kiến; 
+• 
+công điện kèm theo. 
+Sự cố nào xảy ra trong vùng và thời gian đó sẽ được App đề xuất gắn vào đợt; 
+đơn vị quản lý tuyến xác nhận hoặc bỏ gắn. Một sự cố có thể thuộc hai đợt nếu bão nối 
+tiếp mưa lũ, để không bị tính trùng khi cộng tổng. 
+Khối thông tin của hồ 
+sơ đợt 
+Nội dung tự động tổng hợp 
+Chỉ đạo, điều hành 
+Công điện của Bộ và Cục; các lệnh đóng, mở, phân luồng đã 
+ban hành; lực lượng, thiết bị đã huy động 
+Thiệt hại 
+Số vị trí sạt lở, ngập, đá rơi, xói, hư hỏng cầu, cống, ITS; khối 
+lượng ước tính; phân theo tuyến, tỉnh, Khu QLĐB, nhóm nguy 
+cơ A–D 
+Gián đoạn giao thông Số điểm ách tắc; tổng số giờ đóng đường; số điểm còn ách tắc 
+– đã thông xe tạm (M2) – đã mở lại (M3) theo từng ngày 
+Khắc phục 
+Tiến độ từng vị trí; thời gian từ phát hiện đến thông xe bước 1; 
+các vị trí chuyển sang khôi phục kỹ thuật hoặc tái thiết 
+
+
+===== PAGE 7 / 27 =====
+Kinh phí 
+Nhu cầu kinh phí theo 5 nhóm chi phí của Chương 21 (ứng phó 
+khẩn cấp → tái thiết); nguồn vốn đề xuất 
+Hình ảnh 
+Thư viện ảnh trước – trong – sau của từng vị trí, lọc theo tuyến, 
+tỉnh, ngày; tự chọn ảnh tiêu biểu cho báo cáo 
+Bài học 
+Điểm lặp lại so với các đợt trước; ngưỡng cần hiệu chỉnh; điểm 
+xung yếu cần bổ sung; đề xuất cải tiến SOP (Chương 27) 
+Sản phẩm đầu ra của hồ sơ đợt: 
+• 
+Báo cáo diễn biến hằng ngày trong thời gian đợt. 
+• 
+Báo cáo kết thúc đợt, theo mẫu BM-ICS-12 "tổng kết sau thiên tai". 
+• 
+Bản đồ thiệt hại. 
+• 
+Bộ ảnh tiêu biểu phục vụ thông cáo báo chí. 
+Triều cường được theo dõi riêng. Triều cường có chu kỳ và có thể dự báo trước 
+theo lịch triều. App tạo sẵn "đợt triều cường" theo lịch đỉnh triều cho các tuyến ven biển 
+và Đồng bằng sông Cửu Long (vùng F), rồi nhắc kiểm tra các điểm ngập đã biết trước 
+đỉnh triều. 
+Kho lưu trữ nhiều năm. Mọi hồ sơ đợt được lưu lâu dài để: 
+• 
+so sánh giữa các năm; 
+• 
+nhận diện các điểm sự cố lặp lại; 
+• 
+làm căn cứ đề xuất đầu tư nâng cao khả năng chống chịu (Chương 20). 
+Đây là nguồn dữ liệu mà hiện nay ngành chủ yếu phải tổng hợp lại từ các văn bản 
+báo cáo rời rạc. 
+7. Tra cứu tình huống và trợ lý hỏi đáp Sổ tay 
+Nhánh N7 biến Sổ tay khoảng 1.600 trang thành công cụ trả lời nhanh 5 câu hỏi 
+cốt lõi của Bản hướng dẫn tác nghiệp: 
+• 
+Nguy cơ gì? 
+• 
+Mức độ đến đâu? 
+• 
+Ai chịu trách nhiệm? 
+• 
+Làm gì? 
+• 
+Khi nào được chuyển trạng thái? 
+Bốn cách vào tra cứu: 
+Cách vào 
+Người dùng chọn 
+App trả về 
+Theo tình huống 
+Một trong 8 tình huống của bảng 
+tra cứu nhanh: ngập, sạt lở, đá 
+rơi, gió mạnh trên cầu, giảm tầm 
+nhìn, hư hỏng cầu cống, mất 
+ITS/điện, cháy khói 
+Thẻ hành động: làm ngay – 
+kiểm soát tạm – xử lý kỹ 
+thuật; ngưỡng liên quan; sơ 
+đồ DT; chương tra cứu 
+Theo nhóm nguy cơ 
+A, B, C, D và 12 hiện tượng 
+Biến cần theo dõi, điểm 
+nhạy cảm, bảng ngưỡng, 
+giải pháp sơ bộ 
+Theo vai trò 
+Lãnh đạo, trực ban, quản lý 
+tuyến, hiện trường, kỹ thuật 
+Các chương, bảng kiểm, 
+biểu mẫu cần cho vai trò đó 
+Theo giai đoạn 
+Trước mùa mưa bão – cảnh báo – 
+ứng phó – phục hồi – tái thiết – 
+Danh sách việc cần làm của 
+
+
+===== PAGE 8 / 27 =====
+hậu kiểm 
+giai đoạn 
+Tra cứu gắn với sự cố đang xử lý. Khi người dùng đang mở một sự cố, ví dụ sạt lở, cấp 
+3, trên đường đèo vùng B, App tự đưa lên các nội dung đúng tình huống đó: 
+• 
+thẻ hành động; 
+• 
+SOP vùng B cộng SOP đường đèo; 
+• 
+điều kiện mở lại. 
+Người dùng không phải tự tìm trong sách. 
+Trợ lý hỏi đáp (trí tuệ nhân tạo). Người dùng hỏi bằng lời tự nhiên hoặc giọng nói; trợ 
+lý chỉ trả lời từ nội dung Sổ tay và các văn bản pháp luật được nạp. Yêu cầu bắt buộc: 
+1. 
+Mỗi câu trả lời ghi rõ nguồn (tập, chương, mục, bảng) và có nút mở đúng trang 
+đó. 
+2. 
+Không tìm thấy trong Sổ tay thì nói rõ "Sổ tay không quy định" và chỉ đầu mối 
+cần hỏi; không tự suy diễn. 
+3. 
+Không ra quyết định thay người có thẩm quyền. Với câu hỏi "có được mở đường 
+không", trợ lý trả về danh mục điều kiện và người có thẩm quyền quyết định. 
+4. 
+Trả lời theo đúng phiên bản Sổ tay đang hiệu lực; ghi số phiên bản dưới câu trả 
+lời. 
+5. 
+Lưu câu hỏi không trả lời được để Ban Biên tập xem xét khi cập nhật Sổ tay. 
+Ví dụ câu hỏi trợ lý cần trả lời được: 
+• 
+"Nước ngập 0,4 m, chảy khá mạnh trên quốc lộ thì xử lý thế nào?" → cấp 3; nếu 
+lưu tốc ≥ 0,70 m/s thì đóng ngay, phân luồng từ xa (Chương 9–10). 
+• 
+"Gió giật bao nhiêu thì đóng cầu lớn?" 
+• 
+"Đã dọn xong đất đá, được thông xe chưa?" → chưa đủ căn cứ; trả về danh mục 
+kiểm tra 6 nhóm và phân loại M1–M3. 
+• 
+"Sự cố cấp 4 phải báo cáo trong bao lâu, dùng biểu mẫu nào?" 
+• 
+"Xe container rỗng có được qua cầu khi gió giật 27 m/s không?" 
+• 
+"Đường kết hợp đê đang có lũ thì xe nào được đi?" 
+Dùng được khi mất sóng. App tải sẵn về máy các nội dung sau để tra cứu ngoại tuyến: 
+• 
+Bản hướng dẫn tác nghiệp; 
+• 
+bảng ngưỡng; 
+• 
+12 sơ đồ DT; 
+• 
+thẻ hành động; 
+• 
+từ điển thuật ngữ. 
+Trợ lý hỏi đáp cần kết nối mạng; khi mất sóng, App tự chuyển sang tìm kiếm theo từ 
+khóa trong nội dung đã tải. 
+8. Chỉ dẫn khắc phục và thiết lập sau thiên tai 
+Nhánh N6 là một trình hướng dẫn từng bước, dẫn đơn vị từ lúc kiểm soát được hiện 
+trường đến khi mở lại đường và đề xuất tái thiết. Mỗi bước có bảng kiểm lấy từ Sổ tay; 
+chưa đánh dấu đủ mục bắt buộc thì chưa chuyển được bước. Đây là cách App thực hiện 
+nguyên tắc "không chuyển thẳng từ đóng sang mở bình thường". 
+Bước trên 
+App 
+Thời 
+gian 
+tham 
+chiếu 
+App hướng dẫn và kiểm tra 
+Đầu ra lưu trên 
+App 
+0. Xử lý 
+khẩn cấp 
+0–6 
+giờ 
+Cô lập vùng nguy hiểm, thiết lập các vùng 
+hiện trường, an toàn lực lượng 
+Nhật ký sự kiện, 
+đánh giá sơ bộ 
+
+
+===== PAGE 9 / 27 =====
+(BM-ICS-01 đến 
+06) 
+1. 
+Đánh 
+giá nhanh 
+hư hỏng 
+Trong 
+ngày 
+đầu 
+Kiểm tra 8 nhóm tài sản; chấm cấp hư hỏng 
+K1–K4 cho từng hạng mục bằng ảnh và số 
+đo 
+Phiếu đánh giá 
+nhanh, ảnh có toạ 
+độ 
+2. 
+Phân 
+loại M1–
+M3 
+Sau 
+bước 
+1 
+App đề xuất M1 (tiếp tục đóng), M2 (thông 
+xe tạm) hoặc M3 (đủ điều kiện); thiếu dữ 
+liệu hoặc tài sản trọng yếu thì chọn mức thận 
+trọng hơn 
+Mức đề xuất và 
+người xác nhận 
+3. 
+Thông 
+xe tạm 
+6–24 
+giờ 
+Kiểm tra điều kiện tối thiểu: không còn nước 
+xiết, không còn sạt lở đang hoạt động, phần 
+đường ổn định, tầm nhìn đủ, có rào chắn và 
+điều tiết; khai báo tốc độ, tải trọng, loại xe, 
+chiều, khung giờ 
+Lệnh 
+thông 
+xe 
+tạm (BM-ICS-07, 
+09) 
+4. Ổn định 
+khai thác 
+tạm 
+1–7 
+ngày 
+Vá sửa, gia cố tạm, khôi phục báo hiệu và 
+ITS tối thiểu; nhắc tuần tra theo dõi sau 
+thông xe 
+Báo 
+cáo 
+khôi 
+phục 
+5. Mở lại 
+toàn tuyến 
+Khi 
+đủ 
+điều 
+kiện 
+Kiểm tra đủ 6 nhóm: hiện tượng nguy hiểm, 
+phần đường, công trình, thiết bị an toàn, 
+nguy cơ thứ cấp, tổ chức giao thông; có biên 
+bản và người quyết định 
+Lệnh mở lại, kế 
+hoạch giám sát 
+sau mở 
+6. 
+Khôi 
+phục 
+kỹ 
+thuật 
+7 ngày 
+– 
+3 
+tháng 
+Theo dõi hồ sơ khảo sát, thiết kế, thi công 
+sửa chữa; cập nhật tiến độ bằng ảnh 
+BM-ICS-10, 
+hồ 
+sơ thiệt hại, nhu 
+cầu kinh phí 
+7. Tái thiết 
+và 
+cập 
+nhật 
+3–12 
+tháng 
+App tự gợi ý đưa vị trí vào danh mục tái 
+thiết khi có một trong 5 điều kiện của 
+Chương 20; cập nhật điểm xung yếu và 
+ngưỡng 
+BM-ICS-11, 
+12; 
+danh mục tái thiết 
+Ở bước 7, 5 điều kiện để App gợi ý đưa vị trí vào danh mục tái thiết là: 
+• 
+hư hỏng mức K4; 
+• 
+hư hỏng lặp lại nhiều mùa; 
+• 
+công trình không còn phù hợp với khai thác hiện hành; 
+• 
+rủi ro trong tương lai tăng; 
+• 
+không thể sửa tạm một cách an toàn. 
+Thiết lập lại sau thiên tai. Khi đóng một đợt, App yêu cầu đơn vị rà soát 4 nội 
+dung để sẵn sàng cho đợt sau: 
+1. 
+Cập nhật danh mục điểm xung yếu: thêm điểm mới phát sinh, nâng cấp 
+vùng nguy cơ của điểm lặp lại. 
+2. 
+Bổ sung kho vật tư dự phòng đã sử dụng. 
+3. 
+Kiểm tra lại thiết bị cảnh báo, ITS và đường truyền. 
+
+
+===== PAGE 10 / 27 =====
+4. 
+Ghi bài học và đề xuất hiệu chỉnh ngưỡng, SOP gửi Phòng QL, TCGT để 
+cập nhật Sổ tay. 
+Giới hạn của App. Cấp K1–K4 và M1–M3 trên App chỉ dùng để sàng lọc kỹ 
+thuật. App không thay thế khảo sát, kiểm định, thiết kế, thẩm định và phê duyệt theo quy 
+định. 
+9. Dữ liệu, tích hợp, công nghệ và an toàn thông tin 
+App dùng kiến trúc dữ liệu 4 lớp của Sổ tay (Chương 15): thu thập – truyền dẫn – 
+xử lý – ứng dụng. Dữ liệu được chia sẻ theo 3 cấp: 
+• 
+cấp tuyến: chi tiết, để xử lý tại chỗ; 
+• 
+cấp vùng: tổng hợp, để điều phối; 
+• 
+cấp quốc gia: trạng thái hành lang trọng yếu và nhu cầu hỗ trợ. 
+Tích hợp dữ liệu bên ngoài (theo thứ tự ưu tiên): 
+Nguồn 
+Dữ liệu lấy về 
+Phục vụ 
+Cơ quan khí tượng 
+thủy văn quốc gia 
+Bản tin bão, mưa lớn, lũ, cảnh báo lũ 
+quét – sạt lở, triều cường; lượng mưa 
+trạm 
+N3: kích hoạt cảnh 
+báo theo vùng; tính 
+chỉ số mưa và SWI 
+Hệ thống ITS/TMC 
+các tuyến cao tốc 
+Camera, trạm thời tiết đường bộ, cảm 
+biến ngập, đo gió cầu, thông điệp VMS, 
+trạng thái thiết bị 
+N1, N3: số đo tự 
+động, ảnh camera 
+gắn vào sự cố 
+Cơ sở dữ liệu kết cấu 
+hạ tầng đường bộ của 
+Cục 
+Tuyến, lý trình, cầu, hầm, cống, đơn vị 
+quản lý 
+N8: dữ liệu nền, 
+không nhập lại 
+Ban Chỉ huy PTDS Bộ 
+và các địa phương 
+Công điện, chỉ đạo, cấp độ rủi ro thiên 
+tai đã công bố 
+N5, hồ sơ đợt 
+Cơ quan quản lý đê 
+điều 
+Mực nước, cảnh báo trên các tuyến 
+đường kết hợp đê 
+N3, N4 
+Lựa chọn công nghệ (định hướng): 
+• 
+Một hệ thống, hai giao diện: ứng dụng di động (Android, iOS) cho hiện trường; 
+cổng web cho trực ban, Khu QLĐB, Cục, Bộ. 
+• 
+Ưu tiên ngoại tuyến: lưu báo cáo và ảnh trên máy khi mất sóng, tự đồng bộ khi 
+có kết nối. App có kênh dự phòng gửi báo cáo nhanh rút gọn bằng tin nhắn SMS có cú 
+pháp, ví dụ mã tuyến – lý trình – loại – cấp. 
+• 
+Ảnh là dữ liệu kỹ thuật: mỗi ảnh tự gắn thời gian, toạ độ, hướng chụp, mã sự 
+kiện và đóng dấu nước. App không cho chọn ảnh cũ từ thư viện máy khi báo cáo nhanh, 
+để tránh nhầm ảnh. Ảnh tự nén khi gửi qua mạng yếu; bản gốc được tải lên sau. 
+• 
+Bản đồ nền và định vị theo lý trình: toạ độ GPS được quy đổi về tuyến và 
+Km+m. Mô hình tham chiếu tuyến tính này cũng là nền để sau này kết nối bản sao số. 
+• 
+Trợ lý hỏi đáp: mô hình ngôn ngữ kết hợp truy xuất văn bản trên kho nội dung 
+Sổ tay đã chuẩn hóa, không trả lời ngoài kho. Kho được quản lý phiên bản cùng Sổ tay. 
+• 
+Xuất báo cáo: xuất Word, PDF, Excel theo mẫu, có chữ ký số của người duyệt để 
+thay bản giấy khi quy định cho phép. 
+An toàn thông tin và dữ liệu: 
+
+
+===== PAGE 11 / 27 =====
+• 
+Xác định cấp độ an toàn hệ thống thông tin và triển khai phương án bảo vệ theo 
+quy định. Hạ tầng đặt tại trung tâm dữ liệu của Bộ hoặc nền tảng điện toán đám mây đáp 
+ứng tiêu chuẩn cơ quan nhà nước. 
+• 
+Đăng nhập bằng tài khoản định danh, xác thực hai lớp cho cấp duyệt. Mọi thao 
+tác tạo, sửa, duyệt, đóng, mở đều được ghi lại để truy vết trách nhiệm. 
+• 
+Tuân thủ quy định về bảo vệ dữ liệu cá nhân: ảnh có người hoặc biển số xe chỉ 
+dùng nội bộ. Kênh công chúng chỉ hiển thị thông tin giao thông. 
+• 
+Sao lưu định kỳ; có phương án vận hành dự phòng khi máy chủ, đường truyền 
+hoặc nguồn điện gặp sự cố đúng lúc thiên tai. 
+10. Lộ trình triển khai, tổ chức thực hiện và chỉ số đánh giá 
+Lộ trình đề xuất đưa phần lõi vào thí điểm trước mùa mưa bão 2027 và mở rộng toàn 
+quốc trước cao điểm mưa lũ miền Trung cùng năm. Đây là mốc đề xuất, Cục sẽ chốt 
+theo nguồn lực. 
+Giai 
+đoạn 
+Thời 
+gian đề 
+xuất 
+Nội dung 
+Kết quả 
+1. 
+Chuẩn 
+bị 
+12/2026 
+– 
+02/2027 
+Khảo sát nhu cầu tại 4 Khu QLĐB và một 
+số Sở Xây dựng; chuẩn hóa trường dữ liệu, 
+danh mục, mẫu báo cáo ngày và báo cáo 
+đợt; số hóa nội dung Sổ tay thành kho tra 
+cứu 
+Thiết kế chi tiết; dự 
+thảo quy chế báo 
+cáo trên App 
+2. Phát 
+triển 
+phần lõi 
+03 
+– 
+05/2027 
+N2 báo cáo hiện trường, N3 ngưỡng, N5 
+báo cáo ngày, N7 tra cứu (chưa có trợ lý), 
+N8 dữ liệu nền; nhập danh mục điểm xung 
+yếu 
+App 
+bản 
+thử 
+nghiệm 
+3. 
+Thí 
+điểm 
+06 
+– 
+08/2027 
+Khu QLĐB I và II trên các tuyến đại diện 
+cho đường đèo – sạt lở, vùng ngập, cao tốc 
+(theo kiến nghị của Báo cáo 401/BC-
+TCGT); diễn tập; chạy song song với báo 
+cáo văn bản 
+Báo cáo đánh giá 
+thí điểm; chỉnh sửa 
+4. 
+Mở 
+rộng 
+toàn 
+quốc 
+09 
+– 
+12/2027 
+Khu QLĐB III, IV; Sở Xây dựng; doanh 
+nghiệp dự án; tích hợp bản tin khí tượng 
+thủy văn; N4 điều hành; hồ sơ đợt; kết nối 
+Bộ 
+Vận hành chính 
+thức mùa mưa lũ 
+miền Trung 
+5. Nâng 
+cao 
+Từ 2028 Trợ lý hỏi đáp trí tuệ nhân tạo; tích hợp 
+ITS/TMC; N6 đầy đủ và kinh phí; N9 KPI; 
+kênh công chúng; bản sao số 
+Hoàn thiện hệ sinh 
+thái 
+số 
+PCTT 
+đường bộ 
+Tổ chức thực hiện (đề xuất): 
+• 
+Phòng Quản lý, tổ chức giao thông chủ trì, là đơn vị sở hữu nghiệp vụ và 
+nội dung, phù hợp Điều 2 Quyết định số 845/QĐ-CĐBVN. 
+• 
+Đơn vị công nghệ thông tin, chuyển đổi số của Cục chịu trách nhiệm hạ 
+tầng và an toàn thông tin. 
+
+
+===== PAGE 12 / 27 =====
+• 
+Ban Biên tập Sổ tay bảo đảm nội dung tra cứu, ngưỡng và câu trả lời của 
+trợ lý đúng với Sổ tay. 
+• 
+Trường Đại học Công nghệ Giao thông vận tải phối hợp nghiên cứu, 
+kiểm thử và đào tạo người dùng. 
+• 
+Khu QLĐB I, II là đơn vị thí điểm. 
+• 
+Kinh phí bố trí từ nguồn khoa học công nghệ, chuyển đổi số và các nguồn 
+hợp pháp khác theo quy định. 
+Văn bản cần ban hành kèm: Quy chế cập nhật, báo cáo và khai thác dữ liệu 
+PCTT trên App. Quy chế xác định rõ: 
+• 
+đơn vị nào phải báo cáo và báo cáo gì; 
+• 
+giờ chốt số liệu; 
+• 
+người duyệt ở từng cấp; 
+• 
+giá trị của báo cáo trên App so với báo cáo văn bản; 
+• 
+trách nhiệm khi báo cáo chậm hoặc sai. 
+Chỉ số đánh giá hiệu quả App (tính tự động, báo cáo sau mỗi mùa mưa bão): 
+• 
+Tỷ lệ sự cố cấp 3–4 có báo cáo nhanh trong 15 phút kể từ khi phát hiện. 
+• 
+Tỷ lệ đơn vị gửi báo cáo ngày đúng giờ chốt. 
+• 
+Thời gian Cục hoàn thành báo cáo ngày gửi Bộ, so với cách làm hiện nay. 
+• 
+Tỷ lệ sự cố có đủ ảnh trước – trong – sau và đủ trường bắt buộc. 
+• 
+Thời gian từ phát hiện đến thông xe bước 1, theo loại tuyến (KPI nhóm V 
+của Chương 23). 
+• 
+Tỷ lệ câu trả lời của trợ lý được kiểm tra là đúng nguồn, và số câu hỏi mới 
+đưa vào đợt cập nhật Sổ tay. 
+11. Quy định vận hành chi tiết của App theo pháp luật hiện hành 
+Mục này cụ thể hóa trên App các quy định hiện hành về trực ban, báo cáo, kích 
+hoạt chỉ huy, thu thập và truyền tin, xây dựng công trình khẩn cấp và tình huống khẩn 
+cấp về thiên tai. App không đặt ra nghĩa vụ mới. Mốc nào lấy từ văn bản thì ghi rõ văn 
+bản; mốc nào là đề xuất thì ghi "đề xuất" để Cục Đường bộ Việt Nam quy định trong 
+Quy chế vận hành App. 
+Lưu ý thuật ngữ. Văn bản chuyên ngành dùng cụm từ "tình huống khẩn cấp về 
+thiên tai". Sổ tay (Chương 19) lưu ý không gọi là "tình trạng khẩn cấp", vì đó là khái 
+niệm pháp lý khác. App dùng thống nhất cụm từ "tình huống khẩn cấp về thiên tai". 
+11.1. Căn cứ pháp lý của chế độ báo cáo và chỉ huy 
+Bảng 11.1. Các quy định được số hóa trên App 
+Văn bản 
+Nội dung áp dụng trên App 
+Luật Phòng, chống thiên tai 
+2013 (sửa đổi 2020); Nghị 
+định 66/2021/NĐ-CP (sửa đổi 
+tại Nghị định 200/2025/NĐ-
+CP và 53/2026/NĐ-CP) 
+Trách nhiệm ứng phó, khắc phục hậu quả; tình huống khẩn 
+cấp về thiên tai 
+Luật Phòng thủ dân sự 2023; 
+Nghị định 200/2025/NĐ-CP 
+Tổ chức Ban Chỉ huy phòng thủ dân sự (PTDS) các cấp; chế 
+độ trực 
+Quyết định 18/2021/QĐ-TTg 
+5 cấp độ rủi ro thiên tai; bản tin dự báo, cảnh báo, truyền tin 
+thiên tai. App nhận bản tin và cấp độ rủi ro chính thức 
+Thông tư 40/2024/TT-
+BGTVT (sửa đổi tại Thông tư 
+72/2025/TT-BXD) 
+Điều 9: chỉ đạo, chỉ huy ứng phó, thường trực 24/24 giờ. 
+Điều 13: công bố tình huống khẩn cấp, Lệnh xây dựng công 
+trình khẩn cấp (Cục trưởng ký Lệnh đối với quốc lộ). Điều 
+
+
+===== PAGE 13 / 27 =====
+15–16: xác minh thiệt hại, hồ sơ hoàn thành. Điều 20: trực 
+PCTT. Điều 22: chế độ báo cáo 
+Quyết định 1399/QĐ-BXD và 
+Quyết định 2049/QĐ-BXD 
+(Quy chế hoạt động Ban Chỉ 
+huy PTDS Bộ Xây dựng) 
+Điều 6: thời điểm, loại báo cáo của các thành viên gửi Văn 
+phòng thường trực (Vụ Vận tải và An toàn giao thông); email 
+Banpclb@moc.gov.vn 
+Quyết định 717/QĐ-BXD 
+ngày 14/5/2026 
+Phương án ứng phó theo cấp độ rủi ro: từ cấp 3 trở lên kích 
+hoạt báo động, trực 24/24, Ban Chỉ huy tiền phương; 3 hệ 
+thống liên lạc độc lập 
+Luật Xây dựng 
+135/2025/QH15; Nghị định 
+217/2026/NĐ-CP (Điều 69); 
+Nghị định 207/2026/NĐ-CP; 
+Thông tư 41/2024/TT-
+BGTVT 
+Công trình xây dựng khẩn cấp; quản lý chất lượng, nghiệm 
+thu; sửa chữa đột xuất 
+Thông tư liên tịch 
+43/2015/TTLT-BNNPTNT-
+BKHĐT 
+Thống kê, đánh giá thiệt hại do thiên tai (đang được xây 
+dựng văn bản thay thế; App cập nhật biểu mẫu khi văn bản 
+mới có hiệu lực) 
+Nghị định 288/2025/NĐ-CP 
+Quản lý tàu bay không người lái (UAV): đăng ký, giấy phép 
+điều khiển, cấp phép bay 
+Sổ tay ban hành theo Quyết 
+định 845/QĐ-CĐBVN 
+Cấp cảnh báo 1–4; chu trình báo cáo 5 giai đoạn; 12 biểu 
+mẫu BM-ICS; 6 biểu mẫu BM-KC về tình huống khẩn cấp 
+và công trình khẩn cấp; KPI 
+ 
+Khi một văn bản được sửa đổi, Phòng Quản lý, tổ chức giao thông cập nhật danh 
+mục căn cứ trên App. Các mốc thời gian, biểu mẫu liên quan tự đổi theo phiên bản mới, 
+và mỗi báo cáo lưu kèm phiên bản quy định đã áp dụng. 
+11.2. Kích hoạt chỉ huy đến các cấp 
+App dùng 4 mức kích hoạt. Mỗi mức gắn với một cơ chế chỉ huy của Sổ tay 
+(Chương 5): chỉ huy đơn tuyến, chỉ huy phối hợp, chỉ huy thống nhất liên ngành. Điều 
+kiện kích hoạt kết hợp hai nguồn: 
+• 
+cấp độ rủi ro thiên tai do cơ quan khí tượng thủy văn công bố (Quyết 
+định 18/2021/QĐ-TTg); 
+• 
+cấp cảnh báo vận hành 1–4 của từng sự cố trên tuyến (Sổ tay, Chương 7 
+và 9). 
+Hai hệ cấp này không đồng nhất với nhau và cũng không đồng nhất với tình 
+huống khẩn cấp về thiên tai. App hiển thị riêng cả ba thông tin. 
+Bảng 11.2. Bốn mức kích hoạt chỉ huy trên App 
+Mức kích 
+hoạt 
+Điều kiện 
+Chỉ huy và trực ban 
+Phối hợp, báo cáo 
+0 – Thường 
+trực 
+Mùa mưa bão, chưa có 
+bản tin thiên tai ảnh 
+hưởng 
+Đơn vị quản lý tuyến trực 
+theo phương án; tuần 
+đường định kỳ 
+Báo cáo tháng, 6 tháng, 
+năm; cập nhật điểm 
+xung yếu, vật tư 
+1 – Theo dõi 
+Cấp độ rủi ro 1–2 trên 
+địa bàn; hoặc sự cố 
+cấp 1–2 
+Chỉ huy đơn tuyến: thủ 
+trưởng đơn vị quản lý 
+tuyến, Sở Xây dựng hoặc 
+Báo cáo ngày 2 kỳ khi 
+có thiên tai (TT 40); 
+tăng tuần tra điểm xung 
+
+
+===== PAGE 14 / 27 =====
+doanh nghiệp dự án. Khu 
+QLĐB theo dõi 
+yếu 
+2 – Ứng phó 
+Cấp độ rủi ro 3; bão 
+mạnh, lũ lớn (QĐ 
+717); hoặc sự cố cấp 
+3; hoặc từ 02 sự cố 
+cấp 3 trở lên trên một 
+Khu QLĐB (đề xuất) 
+Chỉ huy phối hợp: Giám 
+đốc Khu QLĐB hoặc 
+Giám đốc Sở Xây dựng. 
+Ban Chỉ huy 
+PCTT&TKCN Cục trực 
+24/24 
+Cục gửi Bộ trước 10:00 
+và 16:00 (QĐ 2049); sự 
+cố cấp 3 cập nhật theo 
+giờ; thông báo tự động 
+tới CSGT, Ban Chỉ huy 
+PTDS tỉnh trên địa bàn 
+3 – Khẩn 
+cấp 
+Cấp độ rủi ro 4–5; sự 
+cố cấp 4 trên cao tốc, 
+quốc lộ trọng yếu; đứt 
+đường, trôi cầu, chia 
+cắt, cô lập; hoặc đang 
+đề nghị công bố tình 
+huống khẩn cấp 
+Chỉ huy thống nhất liên 
+ngành: lãnh đạo Ban Chỉ 
+huy PCTT&TKCN Cục; 
+Ban Chỉ huy tiền phương 
+(QĐ 717) khi cần 
+Báo cáo trực tiếp ngay 
+(TT 40, Điều 22) cho 
+Ban Chỉ huy PTDS Bộ; 
+cập nhật theo giờ; họp 
+trực tuyến 
+ 
+Cách kích hoạt trên App. App đề xuất mức kích hoạt; người có thẩm quyền bấm xác 
+nhận. Khi đó App tự gửi thông báo tới: 
+• 
+danh sách trực ban của mức đó; 
+• 
+các tài khoản phối hợp trên địa bàn ảnh hưởng: CSGT, Ban Chỉ huy PTDS tỉnh và 
+xã, cơ quan quản lý đê điều, doanh nghiệp dự án; 
+• 
+nhóm chỉ huy tiền phương, khi kích hoạt mức 3. 
+Mọi lần nâng, hạ mức được ghi giờ, người quyết định và lý do. Chỉ hạ mức khi đã xác 
+minh hiện trường, đúng quy tắc hạ cấp của Sổ tay. 
+11.3. Cách thức, thời điểm báo cáo và tổng hợp trong ngày 
+Bảng 11.3. Các loại báo cáo trên App 
+Loại báo cáo 
+Khi nào 
+Ai gửi ai 
+Thời điểm 
+Căn cứ 
+Báo cáo trực 
+tiếp (tin đầu) 
+Sự cố đe dọa 
+tính mạng, thiệt 
+hại đặc biệt 
+nghiêm trọng 
+Hiện trường → đơn 
+vị quản lý tuyến, 
+Khu QLĐB, Cục 
+cùng lúc 
+Ngay; mục tiêu 
+trong 15 phút 
+TT 40, Điều 
+22; Sổ tay 
+Chương 13, 
+24 
+Báo cáo cập 
+nhật sự cố 
+Sự cố cấp 3–4 
+đang diễn biến 
+Đơn vị quản lý 
+tuyến → Khu 
+QLĐB, Cục 
+Theo giờ (đề 
+xuất tối đa 2 
+giờ/lần) và mỗi 
+lần đổi trạng thái 
+Sổ tay 
+Chương 13 
+(báo cáo giờ) 
+Báo cáo ngày 
+Suốt thời gian có 
+thiên tai 
+Đơn vị quản lý 
+tuyến, Sở Xây dựng, 
+doanh nghiệp dự án 
+→ Khu QLĐB → 
+Cục 
+Trước 08:00 và 
+trước 16:00 
+TT 40, Điều 
+22 
+Báo cáo của 
+Cục gửi Bộ 
+Khi có nguy cơ 
+hoặc đang xảy ra 
+thiên tai, sự cố 
+Cục → Văn phòng 
+thường trực Ban Chỉ 
+huy PTDS Bộ 
+Trước 10:00 và 
+trước 16:00 
+QĐ 2049, 
+Điều 6 
+Báo cáo nhanh, 
+đột xuất, 
+chuyên đề 
+Theo yêu cầu 
+của cấp trên 
+Theo văn bản yêu 
+cầu 
+Theo thời hạn 
+yêu cầu 
+TT 40, Điều 
+22; QĐ 2049, 
+Điều 6 
+Báo cáo kết 
+Sau sự cố lớn: 
+Cục → Văn phòng 
+Trước 07:00 
+QĐ 2049, 
+
+
+===== PAGE 15 / 27 =====
+thúc vụ việc lớn đứt đường, trôi 
+cầu… 
+thường trực (gửi 
+Ban Chỉ đạo trước 
+09:00) 
+ngày sau ngày 
+kết thúc 
+Điều 6 
+Báo cáo nhanh 
+sau đợt, thống 
+kê thiệt hại 
+Ngay sau khi kết 
+thúc đợt thiên tai 
+Đơn vị → cấp trên; 
+Cục → Bộ 
+Theo yêu cầu 
+TT 40, Điều 
+22; QĐ 2049; 
+TTLT 
+43/2015 
+Báo cáo tháng 
+Hằng tháng 
+Cục → Văn phòng 
+thường trực 
+Trước 15:00 
+ngày 27 
+QĐ 2049, 
+Điều 6 
+Báo cáo 6 
+tháng, năm 
+Kỳ 15/12 năm 
+trước – 14/6; 
+15/12 năm trước 
+– 14/12 
+Cục → Ban Chỉ huy 
+PTDS Bộ 
+Báo cáo năm 
+trước 15/01 năm 
+sau 
+TT 40, Điều 
+22; QĐ 2049 
+ 
+Mỗi báo cáo trên App có cấu trúc 4 phần theo Quy chế Ban Chỉ huy PTDS Bộ: 
+diễn biến; thiệt hại; công tác chỉ đạo và kết quả ứng phó, khắc phục; công việc tiếp theo 
+và kiến nghị. Kèm theo đó là các trường bắt buộc của Sổ tay: mã sự kiện, thời gian, vị 
+trí, lý trình, loại thiên tai, trạng thái giao thông, cấp cảnh báo, người lập, nguồn dữ liệu, 
+quyết định đã thực hiện, lần cập nhật tiếp theo. 
+Hình thức gửi. App dựng báo cáo theo mẫu, người có thẩm quyền ký số và gửi 
+qua App. Đồng thời App tự gửi email tới địa chỉ đầu mối (Banpclb@moc.gov.vn đối với 
+Bộ) và lưu văn bản trên hệ thống văn phòng điện tử. Khi mất kết nối, báo cáo được gửi 
+theo các kênh dự phòng ở mục 11.5. Đường dây nóng Ban Chỉ huy PCTT&TKCN Cục 
+đang dùng là 1900.54.55.70, nhánh số 3. 
+Bảng 11.4. Lịch tổng hợp trong ngày khi có thiên tai (đề xuất cài đặt trên App) 
+Thời điểm 
+Việc trên App 
+Người thực hiện 
+05:30 
+App tự chụp "ảnh nhanh" tình hình tính đến 05:00 
+cho trực ban Cục và Bộ (phục vụ báo cáo nhanh tình 
+hình giao thông buổi sáng) 
+Tự động 
+06:30 – 07:30 
+Rà soát, bổ sung số liệu ca đêm; khóa số liệu kỳ sáng 
+lúc 07:30 
+Đơn vị quản lý 
+tuyến, Sở Xây dựng, 
+doanh nghiệp dự án 
+Trước 08:00 
+Gửi báo cáo ngày kỳ sáng; Khu QLĐB duyệt, chuyển 
+Cục 
+Đơn vị; Khu QLĐB 
+08:00 – 09:30 
+App dựng báo cáo tổng hợp toàn quốc; chuyên viên 
+kiểm tra; lãnh đạo Cục ký số 
+Phòng QL, TCGT 
+(thường trực) 
+Trước 10:00 
+Gửi báo cáo Cục tới Văn phòng thường trực Ban Chỉ 
+huy PTDS Bộ 
+Cục 
+13:30 – 14:30 
+Khóa số liệu kỳ chiều; đơn vị gửi trước 14:30 (sớm 
+hơn mốc 16:00 của TT 40 để Cục kịp tổng hợp – đề 
+xuất quy định trong Quy chế App) 
+Đơn vị; Khu QLĐB 
+Trước 16:00 
+Gửi báo cáo Cục kỳ chiều tới Bộ 
+Cục 
+Ngoài các mốc 
+trên 
+Báo cáo trực tiếp và báo cáo cập nhật sự cố cấp 3–4 
+theo thời gian thực 
+Hiện trường; trực 
+ban 
+ 
+
+
+===== PAGE 16 / 27 =====
+Hai mốc 16:00 (đơn vị gửi Cục theo Thông tư 40 và Cục gửi Bộ theo Quyết định 
+2049) trùng nhau. Vì vậy Quy chế App cần quy định giờ khóa số liệu kỳ chiều của đơn 
+vị sớm hơn. Do dữ liệu trên App là thời gian thực, Cục vẫn tổng hợp được ngay cả khi 
+văn bản báo cáo của đơn vị chưa ký. 
+11.4. Thu thập và báo cáo tin đa nguồn 
+App nhận tin từ mọi nguồn, không giới hạn hình thức. Mỗi tin được gắn nhãn độ 
+tin cậy và quy về một mã sự cố. Tin chưa xác minh không được đưa vào báo cáo chính 
+thức; App tự tạo nhiệm vụ xác minh giao cho đơn vị gần nhất. 
+Bảng 11.5. Nguồn tin và cách đưa vào App 
+Nguồn tin 
+Cách đưa vào App 
+Độ tin cậy 
+mặc định 
+Yêu cầu 
+Ảnh, video chụp 
+bằng App tại hiện 
+trường 
+Tự gắn giờ, toạ độ, hướng 
+chụp, lý trình, mã sự cố; 
+không cho chọn ảnh cũ khi 
+báo cáo nhanh 
+Cao 
+3 thời điểm: phát hiện – 
+xử lý – thông xe; ảnh toàn 
+cảnh, cận cảnh, có vật 
+chuẩn 
+Camera ITS, 
+camera trạm thu 
+phí, camera giao 
+thông 
+Tự lấy khung hình và đoạn 
+video quanh vị trí sự cố 
+Cao 
+Ghi rõ mã camera, thời 
+điểm 
+UAV (flycam) 
+Tải ảnh, video, ảnh trực 
+giao; dựng mô hình 3D cho 
+sạt lở lớn để đo diện tích, 
+khối lượng 
+Cao (dữ liệu 
+kỹ thuật) 
+Tuân thủ Nghị định 
+288/2025/NĐ-CP: phương 
+tiện đã đăng ký, người 
+điều khiển có giấy phép, 
+có cấp phép bay. Đơn vị 
+chuẩn bị hồ sơ trước mùa 
+mưa bão 
+Cảm biến, trạm đo 
+mưa, ngập, gió, 
+trạm thời tiết 
+đường bộ, quan 
+trắc taluy 
+Tự động qua kết nối dữ liệu 
+Cao nếu 
+thiết bị được 
+hiệu chuẩn 
+Theo dõi trạng thái thiết 
+bị; số liệu lỗi bị gắn cờ 
+Bản tin khí tượng 
+thủy văn, cấp độ 
+rủi ro 
+Tự động 
+Chính thức 
+Ghi số bản tin, giờ ban 
+hành 
+Ảnh vệ tinh, viễn 
+thám 
+TMC hoặc Cục nhập cho 
+vùng ngập, sạt lở diện rộng 
+Trung bình – 
+cao 
+Ghi nguồn, ngày chụp 
+Tin nhắn SMS 
+theo cú pháp; 
+nhóm Zalo, 
+Telegram của Ban 
+Chỉ huy 
+Bộ chuyển tự động thành 
+bản tin sự cố 
+Trung bình 
+Trực ban xác nhận 
+Lời thoại: cuộc gọi 
+đường dây nóng, 
+bộ đàm, tin nhắn 
+thoại 
+Ghi âm (khi được phép), 
+chuyển thành văn bản tự 
+động, gắn vào sự cố 
+Trung bình 
+Trực ban nghe lại, xác 
+nhận nội dung chính 
+Tin của CSGT, 
+Qua tài khoản phối hợp 
+Trung bình – Ghi tên người báo tin 
+
+
+===== PAGE 17 / 27 =====
+chính quyền xã, 
+Ban Chỉ huy 
+PTDS tỉnh 
+hoặc trực ban nhập 
+cao 
+Phản ánh của 
+người dân, báo 
+chí, mạng xã hội 
+Trực ban nhập thành "tin 
+chưa xác minh" 
+Thấp 
+Bắt buộc xác minh trước 
+khi dùng 
+ 
+Gộp tin trùng. Các tin cùng loại thiên tai, gần nhau về vị trí và thời gian (đề xuất: 
+trong phạm vi 200 m và 2 giờ) được App đề xuất gộp về một mã sự cố. Mọi tin gốc vẫn 
+được giữ để truy vết. 
+11.5. Truyền tin và liên lạc dự phòng khi mất điện, mất đường truyền 
+Quyết định 717/QĐ-BXD yêu cầu duy trì 3 hệ thống liên lạc độc lập: vô tuyến 
+điện, hữu tuyến và di động. Sổ tay (Chương 13, 24) yêu cầu hệ thống vận hành được cả 
+khi mất điện, mất mạng, với nguyên tắc "số hóa là chủ đạo, giấy là dự phòng". App tổ 
+chức liên lạc theo 4 tầng; khi tầng trên mất thì tự chuyển xuống tầng dưới. 
+Bảng 11.6. Bốn tầng liên lạc 
+Tầng 
+Phương tiện 
+App làm gì 
+1 – Chính 
+App qua mạng di động 4G/5G, cáp 
+quang, mạng chuyên dùng 
+Gửi báo cáo, ảnh, video theo thời 
+gian thực 
+2 – Thay thế 
+SMS theo cú pháp; điện thoại cố định; 
+đường dây nóng 1900.54.55.70 nhánh 
+3; nhóm chỉ huy trên Zalo, Telegram 
+Mạng yếu thì tự gửi bản tin rút gọn 
+bằng SMS (mã tuyến – lý trình – 
+loại – cấp – trạng thái); ảnh gửi sau 
+3 – Dự 
+phòng 
+Bộ đàm trên tuyến; điện thoại hoặc thiết 
+bị nhắn tin vệ tinh tại Khu QLĐB và 
+đơn vị tuyến miền núi; Internet vệ tinh 
+di động cho Ban Chỉ huy tiền phương; 
+liên lạc qua lực lượng quân đội, biên 
+phòng 
+Nhận bản tin qua thiết bị vệ tinh; 
+trực ban nhập thay tin bộ đàm vào 
+App 
+4 – Khẩn 
+cấp 
+Người chuyển tin; sổ trực và mẫu báo 
+cáo giấy 
+Khi có kết nối lại, nhập bù và ghi rõ 
+"nhập bù"; giữ giờ thực tế xảy ra 
+ 
+Bảo đảm nguồn điện: 
+• 
+UPS cho TMC và máy chủ; 
+• 
+máy phát điện tại Khu QLĐB, Văn phòng QLĐB và hạt quản lý; 
+• 
+pin dự phòng, sạc năng lượng mặt trời cho tổ tuần đường; 
+• 
+kiểm tra, chạy thử toàn bộ trước mùa mưa bão và ghi kết quả vào App 
+(nhánh N8). 
+Phát hiện "điểm im lặng". Nếu một đơn vị đang có sự cố cấp 3–4 mà không cập 
+nhật quá 60 phút (đề xuất), App cảnh báo trực ban Cục để chủ động liên lạc qua tầng dự 
+phòng. Mất liên lạc kéo dài với một khu vực cũng là dấu hiệu cần xem xét nâng mức 
+kích hoạt. 
+Danh bạ và tài liệu dùng khi mất sóng. Danh bạ trực ban, tần số bộ đàm, sơ đồ 
+tuyến thay thế và các thẻ hành động được tải sẵn về máy. 
+
+
+===== PAGE 18 / 27 =====
+11.6. KPI từ khi phát hiện đến khi kết thúc sự cố 
+App tự ghi các mốc thời gian của mỗi mã sự cố; KPI được tính từ các mốc này, 
+người dùng không phải tự khai. Sổ tay (Chương 24) xác định "thời gian là dữ liệu kỹ 
+thuật"; các mốc bắt buộc ghi gồm: 
+1. T0 – phát hiện; 
+2. T1 – tiếp nhận, tạo mã; 
+3. T2 – xác minh; 
+4. T3 – phát cảnh báo; 
+5. T4 – lực lượng đến hiện trường; 
+6. T5 – hoàn thành rào chắn, kiểm soát; 
+7. T6 – quyết định hạn chế hoặc đóng đường; 
+8. T7 – thông xe bước 1 (M2); 
+9. T8 – mở lại (M3); 
+10. T9 – hoàn thành khôi phục kỹ thuật; 
+11. T10 – gửi hồ sơ hoàn thành; 
+12. T11 – hồ sơ được phê duyệt; 
+13. T12 – hoàn thành hậu kiểm, đóng mã. 
+Bảng 11.7. KPI theo vòng đời sự cố 
+KPI 
+Cách tính 
+Mục tiêu tham chiếu 
+Căn cứ 
+Báo cáo ban đầu 
+T1 − T0 
+≤ 15 phút (sự cố cấp 
+3–4) 
+Sổ tay Ch. 13, 
+24 
+Xác minh và đánh 
+giá nhanh 
+T2 − T1 
+≤ 60 phút 
+Sổ tay Ch. 24 
+(15–60 phút) 
+Phát cảnh báo 
+T3 − T2 
+≤ 15 phút 
+Đề xuất 
+Lực lượng đến hiện 
+trường 
+T4 − T1 
+≤ 60 phút; điều chỉnh 
+theo địa bàn 
+Sổ tay Ch. 24; 
+đề xuất 
+Kiểm soát hiện 
+trường 
+T5 − T4 
+≤ 30 phút 
+Đề xuất 
+Quyết định đóng, 
+hạn chế 
+T6 − T0 
+Trong 1–6 giờ; ngay 
+khi nguy cơ rõ ràng 
+Sổ tay Ch. 24 
+Thông xe bước 1 
+T7 − T0 
+6–24 giờ (tham chiếu) 
+Sổ tay Ch. 18 
+Khôi phục kỹ thuật 
+T9 − T7 
+7 ngày – 3 tháng tùy 
+hư hỏng 
+Sổ tay Ch. 18 
+Gửi hồ sơ hoàn 
+thành 
+T10 − ngày hoàn thành thi 
+công 
+≤ 30 ngày làm việc 
+TT 40, Điều 16 
+Xử lý hồ sơ 
+T11 − ngày nhận đủ hồ sơ 
+hợp lệ 
+≤ 30 ngày 
+TT 40, Điều 16 
+Báo cáo đúng hạn 
+Số báo cáo gửi đúng mốc / 
+tổng số 
+100% 
+TT 40, Điều 22; 
+QĐ 2049 
+Đầy đủ dữ liệu 
+Số sự cố đủ trường bắt 
+buộc và ảnh 3 thời điểm / 
+tổng số 
+≥ 95% 
+Đề xuất 
+Tai nạn thứ cấp 
+Số tai nạn trong vùng sự 
+cố sau T1 
+0 
+Sổ tay Ch. 23 
+
+
+===== PAGE 19 / 27 =====
+Mở lại phải đóng lại 
+Số lần đóng lại sau T8 
+0 
+Sổ tay Ch. 10, 
+23 
+ 
+Mục tiêu ghi "đề xuất" và các mốc tham chiếu của Sổ tay được so sánh trong từng 
+nhóm tuyến tương đồng (cao tốc, quốc lộ, đèo, cầu lớn, hầm), đúng nguyên tắc so sánh 
+của Sổ tay (Chương 23). Không dùng một KPI duy nhất để xếp hạng mọi đơn vị. 
+11.7. Xử lý khi có từ 02 sự cố trở lên 
+• 
+Mỗi sự cố một mã, nhiều sự cố một đợt. Các sự cố cùng nguyên nhân 
+thiên tai gom vào một mã đợt. Các sự cố liền kề trên cùng tuyến gom thành một "cụm sự 
+cố" do một chỉ huy hiện trường phụ trách. 
+• 
+Thứ tự ưu tiên trên bảng điều hành: (1) có người bị đe dọa tính mạng, 
+mắc kẹt; (2) tuyến cứu hộ, cứu nạn, đường độc đạo, khu dân cư bị cô lập; (3) cao tốc, 
+quốc lộ trọng yếu, cầu lớn, hầm; (4) nguy cơ lan rộng hoặc gây sự cố thứ cấp; (5) các sự 
+cố còn lại. Thứ tự này tham chiếu thứ tự ưu tiên phục hồi tuyến tại Chương 18 của Sổ 
+tay. 
+• 
+Điều phối nguồn lực: App hiển thị lực lượng, máy móc, vật tư đang ở sự 
+cố nào và cảnh báo khi hai sự cố cùng cần một nguồn lực. 
+• 
+Nâng mức chỉ huy: từ 02 sự cố cấp 3 trở lên trên một Khu QLĐB, hoặc 
+01 sự cố cấp 4, thì đề xuất mức 2; sự cố trên nhiều tỉnh, nhiều Khu thì đề xuất mức 3 
+(ngưỡng đề xuất). 
+• 
+Báo cáo gộp: báo cáo ngày liệt kê theo tuyến và tổng hợp theo trạng thái 
+(đang ách tắc – thông xe tạm – đã mở lại). Mỗi khối lượng chỉ gắn với một mã để không 
+tính trùng. 
+• 
+Sự cố tái diễn: sự cố mới tại vị trí vừa mở lại được tạo mã con, liên kết với 
+mã cũ. Vị trí đó được đánh dấu "lặp lại" để xem xét tái thiết. 
+11.8. Báo cáo và hồ sơ sau ứng phó 
+App quản lý trọn chuỗi báo cáo, hồ sơ pháp lý của sự cố, dùng các biểu mẫu BM-
+KC-01 đến BM-KC-06 của Sổ tay. Mỗi hồ sơ có trạng thái, hạn xử lý và cảnh báo quá hạn. 
+Bảng 11.8. Chuỗi báo cáo, hồ sơ sau ứng phó 
+Báo cáo, hồ sơ 
+Khi lập 
+Người lập → người 
+quyết định 
+Nội dung tối thiểu, căn cứ 
+Báo cáo nhanh và đề 
+nghị công bố tình 
+huống khẩn cấp về 
+thiên tai (BM-KC-01) 
+Thiệt hại hoặc 
+nguy cơ 
+nghiêm trọng, 
+vượt khả năng 
+xử lý thông 
+thường 
+Cục → Bộ trưởng 
+Bộ Xây dựng (quốc 
+lộ); Chủ tịch UBND 
+tỉnh (đường địa 
+phương) 
+10 nội dung tại mục 19.4.4 
+Sổ tay: diễn biến, hư hỏng, 
+giao thông, thiệt hại, biện 
+pháp đã làm, lý do cần cơ 
+chế khẩn cấp, ảnh, video, 
+bản đồ… 
+Đề xuất và Lệnh xây 
+dựng công trình khẩn 
+cấp (BM-KC-03) 
+Cần xây dựng, 
+sửa chữa, gia 
+cố ngay 
+Đơn vị được giao → 
+Cục trưởng (quốc 
+lộ) hoặc cấp có thẩm 
+quyền 
+TT 40, Điều 13; NĐ 
+217/2026, Điều 69: mục 
+đích, địa điểm, chủ thể thực 
+hiện, thời gian, chi phí, 
+nguồn lực, chế độ báo cáo 
+Báo cáo tiến độ, khối 
+lượng, chi phí công 
+trình khẩn cấp (BM-
+KC-04) 
+Định kỳ theo 
+Lệnh 
+Chủ thể thực hiện → 
+người ban hành 
+Lệnh 
+Tiến độ, khối lượng, chi phí, 
+tình trạng giao thông, thay 
+đổi 
+Báo cáo, hồ sơ hoàn 
+Sau khi hoàn 
+Đơn vị → Cục (hoặc TT 40, Điều 16: gửi trong 
+
+
+===== PAGE 20 / 27 =====
+thành công tác khắc 
+phục hậu quả thiên tai, 
+bảo đảm giao thông 
+thành thi công 
+tại hiện trường 
+cấp có thẩm quyền) 
+30 ngày làm việc; xử lý 
+trong 30 ngày kể từ khi 
+nhận đủ hồ sơ 
+Báo cáo, hồ sơ hoàn 
+thành công trình theo 
+Lệnh xây dựng khẩn 
+cấp (BM-KC-05) 
+Khi hoàn 
+thành công 
+trình khẩn cấp 
+Chủ thể thực hiện → 
+người ban hành 
+Lệnh 
+NĐ 217/2026; NĐ 
+207/2026: hồ sơ khảo sát, 
+thiết kế, nghiệm thu, hoàn 
+công, khối lượng, chi phí, 
+điều kiện khai thác 
+Báo cáo đề nghị công 
+bố kết thúc tình huống 
+khẩn cấp về thiên tai 
+(BM-KC-06) 
+Khi nguyên 
+nhân trực tiếp 
+đã chấm dứt 
+hoặc được 
+kiểm soát 
+Cục → người đã 
+công bố 
+8 nội dung và 5 điều kiện tại 
+mục 19.4.9 Sổ tay 
+Theo dõi thẩm định, 
+phê duyệt hồ sơ hoàn 
+thành công trình khẩn 
+cấp 
+Từ khi gửi hồ 
+sơ đến khi phê 
+duyệt, quyết 
+toán 
+Phòng tham mưu 
+của Cục 
+Trạng thái: đang lập → đã 
+gửi → đang thẩm định → 
+yêu cầu bổ sung → đã phê 
+duyệt → đã quyết toán; đếm 
+hạn, cảnh báo quá hạn 
+Báo cáo tổng kết sau 
+thiên tai (BM-ICS-
+12), thống kê thiệt hại 
+Kết thúc đợt 
+Cục → Ban Chỉ huy 
+PTDS Bộ 
+QĐ 2049; TTLT 43/2015; 
+Sổ tay Ch. 24 
+ 
+Theo Sổ tay, công bố kết thúc tình huống khẩn cấp không đồng nghĩa với việc 
+công trình đã khôi phục hoàn chỉnh, hồ sơ đã phê duyệt hay thanh toán, quyết toán đã 
+xong. Vì vậy App giữ mã sự cố ở trạng thái mở cho đến khi hồ sơ được phê duyệt và hậu 
+kiểm hoàn thành (mục 11.10). 
+Công bố tình huống khẩn cấp và ban hành Lệnh xây dựng công trình khẩn cấp 
+không phải là điều kiện để thực hiện biện pháp an toàn tức thời. App không chặn thao tác 
+cảnh báo, rào chắn, đóng đường để chờ các thủ tục này. 
+11.9. Lưu trữ và cập nhật thông tin 
+• Không ghi đè. Mỗi lần sửa bản ghi tạo một phiên bản mới; phiên bản cũ được giữ 
+nguyên. Báo cáo đã chốt và ký số bị khóa; nếu có sai sót thì lập báo cáo đính 
+chính, liên kết với báo cáo gốc. 
+• Ảnh và video gốc được lưu nguyên kèm thông tin máy chụp, giờ, toạ độ và mã 
+băm để chứng minh không bị chỉnh sửa; bản nén chỉ dùng để xem nhanh. 
+• Liên kết hồ sơ: sự cố, Lệnh xây dựng khẩn cấp, quyết định công bố, hồ sơ hoàn 
+thành, nhật ký thi công và điều tiết giao thông gắn với cùng mã sự cố, mã tài sản, 
+tuyến và lý trình, đúng yêu cầu tại mục 19.4.7 Sổ tay. 
+• Thời hạn lưu theo pháp luật về lưu trữ và hồ sơ công trình. Dữ liệu tổng hợp theo 
+đợt được lưu lâu dài để phân tích nhiều năm. 
+• Cập nhật định kỳ: điểm xung yếu, tài sản trọng yếu, vật tư dự phòng, danh bạ, 
+tần số liên lạc được rà soát trước mùa mưa bão hằng năm và sau mỗi đợt. Dữ liệu 
+tài sản đồng bộ với cơ sở dữ liệu kết cấu hạ tầng đường bộ của Cục. 
+• Sao lưu và an toàn thông tin theo mục 9; phân quyền ai xem, nhập, sửa, xác 
+nhận, xuất báo cáo theo Chương 24 Sổ tay. 
+
+
+===== PAGE 21 / 27 =====
+11.10. Truy vết và hậu kiểm theo từng mã sự cố 
+Cấu trúc mã sự cố (đề xuất): SC-[năm]-[đơn vị quản lý]-[tuyến]-[lý trình]-[số 
+thứ tự], ví dụ SC-2027-KII-QL1-Km1234+500-0007. Mã đợt có dạng ĐT-[năm]-[ký 
+hiệu đợt], ví dụ ĐT-2027-B03 cho bão số 3. Lệnh xây dựng khẩn cấp, quyết định công 
+bố tình huống khẩn cấp và hồ sơ hoàn thành đều mang mã sự cố liên quan. 
+Vòng đời trạng thái của một mã: Mới → Đã xác minh → Đang ứng phó → 
+Thông xe tạm → Đã mở lại → Đang khôi phục → Hồ sơ đã gửi → Hồ sơ đã phê duyệt → 
+Đã hậu kiểm → Đóng mã. Mã chỉ được đóng khi có đủ ba điều kiện: hồ sơ đã phê duyệt, 
+hậu kiểm hoàn thành, và điểm xung yếu, ngưỡng, bản đồ nguy cơ đã được cập nhật. 
+Nhật ký truy vết. App ghi tự động: ai, lúc nào, từ thiết bị nào, ở đâu, đã làm thao 
+tác gì (tạo, sửa, duyệt, kích hoạt, đóng, mở, ký). Không ai xóa được nhật ký. Từ một mã 
+sự cố có thể xem lại toàn bộ dòng thời gian, mọi tin gốc, mọi quyết định và người chịu 
+trách nhiệm. 
+Hậu kiểm bắt buộc đối với sự cố cấp 3–4, sự cố có đóng đường, có công trình 
+khẩn cấp hoặc phải đóng lại sau khi mở. Người hậu kiểm độc lập với người xử lý: Khu 
+QLĐB hậu kiểm đơn vị quản lý tuyến; Phòng QL, TCGT hậu kiểm Khu QLĐB. Nội 
+dung hậu kiểm gồm: 
+1. thời điểm cảnh báo, đóng, mở có kịp thời và đúng thẩm quyền không; 
+2. ngưỡng áp dụng có phù hợp không, có cần hiệu chỉnh không; 
+3. phân luồng và an toàn hiện trường có hiệu quả không, có tai nạn thứ cấp không; 
+4. dữ liệu và hồ sơ có đầy đủ, khớp nhau không (ảnh, khối lượng, nhật ký); 
+5. KPI so với mục tiêu ở Bảng 11.7; 
+6. bài học và hành động cải tiến, có người phụ trách và thời hạn. 
+Kết luận hậu kiểm được lưu vào mã sự cố. Các đề xuất hiệu chỉnh ngưỡng, SOP được 
+chuyển cho Phòng Quản lý, tổ chức giao thông để cập nhật Sổ tay, khép kín chu trình cải 
+tiến liên tục của Sổ tay (Chương 27). 
+12. Kho vật tư dự phòng, phân luồng từ xa, thông báo thông tuyến và KPI bảo đảm 
+giao thông 
+Mục này bổ sung 4 chức năng giúp rút ngắn thời gian ách tắc khi một đoạn quốc lộ hoặc 
+đường cao tốc bị chia cắt: 
+1. 
+quản lý kho vật tư dự phòng; 
+2. 
+lập sẵn và kích hoạt phương án phân luồng từ xa; 
+3. 
+phát thông báo hoàn thành thông tuyến; 
+4. 
+đo KPI khắc phục ách tắc, bảo đảm giao thông. 
+Ba chức năng đầu thuộc nhánh N8 (dữ liệu nền), N4 (điều hành ứng phó) và N5 (báo 
+cáo). KPI được tính tự động từ các mốc thời gian, nên không phát sinh thêm việc khai 
+báo cho đơn vị. 
+12.1. Kho vật tư dự phòng 
+Yêu cầu đặt ra. Có ba căn cứ yêu cầu chuẩn bị vật tư trước: 
+• Thông báo 174/TB-CĐBVN yêu cầu lập kế hoạch mua sắm, dự trữ vật tư dự 
+phòng (đá hộc, rọ thép, cọc tiêu, biển báo…) tại các vị trí thường xảy ra sạt lở, 
+ngập lụt. 
+• Quyết định 717/QĐ-BXD yêu cầu kiểm kê vật tư, phương tiện dự phòng (dầm 
+cầu, rọ thép, phao, phà…) từ cấp độ rủi ro 1–2. 
+• Sổ tay (mục 5.4.4) yêu cầu hậu cần được chuẩn bị trước mùa mưa bão theo danh 
+mục tối thiểu của từng tuyến, khu vực, loại công trình và nhóm nguy cơ, và cập 
+
+
+===== PAGE 22 / 27 =====
+nhật sau mỗi mùa thiên tai. Lý do: khi thiên tai đã xảy ra mới huy động thì thường 
+chậm và kéo dài thời gian gián đoạn. 
+Dữ liệu kho trên App. Mỗi kho hoặc điểm tập kết là một đối tượng trên bản đồ, 
+có các thông tin sau: 
+• mã kho, chủ quản (đơn vị quản lý tuyến, nhà thầu bảo dưỡng thường xuyên, 
+doanh nghiệp dự án, Khu QLĐB); 
+• tuyến, lý trình, toạ độ; 
+• đầu mối trực 24/7; 
+• các tuyến tiếp cận và thời gian tiếp cận tới từng điểm xung yếu trong phạm vi 
+phục vụ; 
+• danh mục vật tư, thiết bị kèm số lượng hiện có, mức tối thiểu, tình trạng và ngày 
+kiểm tra gần nhất. 
+Máy móc, phương tiện của nhà thầu và doanh nghiệp được khai báo theo hợp 
+đồng huy động, có trạng thái: sẵn sàng / đang dùng tại sự cố / hỏng. 
+Bảng 12.1. Nhóm vật tư, thiết bị dự phòng quản lý trên App 
+Nhóm 
+Vật tư, thiết bị chủ yếu 
+Dùng cho 
+1. Báo hiệu, rào 
+chắn 
+Rào chắn, barie, cọc tiêu, chóp nón, tiêu phản 
+quang; biển báo tạm (hạn chế tốc độ, cấm hoặc 
+hạn chế loại xe, chuyển làn, chỉ dẫn tuyến thay 
+thế); đèn nháy, đèn cảnh báo; biển báo điện tử di 
+động 
+Thiết lập vùng sự cố, 
+đóng đường, phân 
+luồng 
+2. Xử lý sạt lở, 
+ngập, xói 
+Đá hộc, rọ thép (rọ đá), bao tải, cát, đá dăm, thép, 
+gỗ, dây neo, lưới; vật liệu vá mặt đường 
+Gia cố tạm, đắp bù, 
+chống xói, thông xe 
+bước 1 
+3. Kết nối tạm 
+Dầm cầu và cầu tạm lắp ghép, cống tạm, phao, 
+phà 
+Khôi phục kết nối khi 
+trôi cầu, đứt đường 
+4. Máy móc, 
+phương tiện 
+Máy bơm, máy phát điện, đèn chiếu sáng di động, 
+máy cưa; xe cứu hộ, xe kéo, xe cẩu, máy xúc, 
+máy ủi, xe tải; xuồng, ca nô 
+Dọn vật cản, bơm 
+thoát nước, cứu hộ, thi 
+công tạm 
+5. Thông tin, đo 
+đạc, bảo hộ 
+Bộ đàm, điện thoại vệ tinh, pin dự phòng; thiết bị 
+đo mưa, mực nước, gió, tầm nhìn; UAV; áo phản 
+quang và thiết bị bảo hộ cá nhân 
+Liên lạc dự phòng, 
+xác minh, an toàn lực 
+lượng 
+6. Riêng cho 
+hầm 
+Nguồn điện dự phòng, thiết bị thông gió, chiếu 
+sáng, PCCC, máy bơm 
+Xử lý ngập, cháy, 
+khói, mất điện trong 
+hầm 
+ 
+Chức năng kho vật tư trên App: 
+• Bản đồ kho và phạm vi phục vụ: thấy ngay mỗi điểm xung yếu do kho nào phục 
+vụ, mất bao lâu để tiếp cận, và những điểm nào chưa có kho phục vụ. 
+• Tồn kho theo thời gian thực: mọi lần xuất, nhập đều gắn mã sự cố. Vật tư đã 
+xuất được tính vào khối lượng của đúng sự cố đó, giúp lập hồ sơ hoàn thành và 
+tránh trùng với khối lượng bảo dưỡng thường xuyên. 
+• Đề xuất kho gần nhất khi có sự cố: App tính theo thời gian tiếp cận và loại trừ 
+tuyến tiếp cận đang bị đóng. 
+
+
+===== PAGE 23 / 27 =====
+• Lệnh điều chuyển vật tư giữa các kho, giữa các đơn vị khi một kho không đủ; 
+Khu QLĐB hoặc Cục duyệt trên App. 
+• Cảnh báo dưới mức tối thiểu, nhắc kiểm kê trước mùa mưa bão và kiểm tra định 
+kỳ máy móc (máy phát, máy bơm chạy thử). 
+• Báo cáo sau đợt: vật tư đã dùng, vật tư cần bổ sung, và đề xuất điều chỉnh danh 
+mục tối thiểu. Đây là một phần hồ sơ hậu kiểm theo Sổ tay. 
+Danh mục và số lượng tối thiểu do đơn vị quản lý tuyến lập theo danh mục tối 
+thiểu và khuyến nghị của Sổ tay, Khu QLĐB duyệt. App không tự đặt định mức. 
+12.2. Phương án bảo đảm giao thông và phân luồng từ xa khi tắc một đoạn 
+tuyến 
+Theo Sổ tay (mục 10.5), phân luồng được tổ chức theo 3 lớp: từ xa – trên tuyến – 
+tại hiện trường. Mọi quyết định đóng đường phải kèm 8 nội dung (mục 10.3): 
+• vị trí rào chắn; 
+• điểm chốt; 
+• điểm quay đầu; 
+• tuyến thay thế; 
+• nhóm phương tiện bị ảnh hưởng; 
+• kênh thông tin; 
+• đầu mối điều phối; 
+• thời điểm cập nhật tiếp theo. 
+App số hóa các yêu cầu này thành "phương án phân luồng mẫu". Phương án được 
+lập sẵn cho từng đoạn xung yếu trước mùa mưa bão, để khi sự cố xảy ra chỉ việc kích 
+hoạt và chỉnh sửa. 
+Bảng 12.2. Ba lớp phân luồng trong phương án mẫu 
+Lớp 
+Vị trí điển hình 
+Nội dung trên App 
+Phân luồng từ 
+xa 
+Nút giao lớn, nút giao liên 
+thông cao tốc, trạm thu phí, 
+đầu tuyến, ranh giới tỉnh, 
+cách xa đoạn tắc 
+Tuyến thay thế cho từng hướng và từng nhóm 
+xe (xe con, xe khách, xe tải, container); giới 
+hạn tải trọng, khổ giới hạn của tuyến thay thế; 
+thông điệp VMS và thông báo mẫu; tỉnh, đơn 
+vị phối hợp 
+Phân luồng 
+trên tuyến 
+Trước đoạn tắc: nút ra gần 
+nhất, điểm quay đầu, điểm 
+dừng chờ an toàn 
+Vị trí chốt, lực lượng (CSGT, tuần đường, 
+nhà thầu), biển báo tạm, xe cảnh báo, chỗ 
+dừng chờ cho xe tải, xe khách 
+Tại hiện 
+trường 
+Vùng cảnh báo từ xa – vùng 
+chuyển tiếp – vùng đệm – 
+vùng sự cố – vùng khôi 
+phục dòng xe 
+Sơ đồ bố trí rào chắn, đèn, chóp nón; hành 
+lang ưu tiên cho cứu hộ, y tế, PCCC; nơi tập 
+kết máy móc, vật tư (liên kết mục 12.1) 
+ 
+Riêng với đường cao tốc, phương án mẫu phải có thêm: 
+• danh sách các nút giao cần đóng lối vào trước đoạn tắc, theo từng chiều, và quốc 
+lộ song hành để hướng xe ra; 
+• phương án cho xe đã bị kẹt giữa hai nút giao: quay đầu có kiểm soát tại các điểm 
+được phép, cứu hộ, hỗ trợ người bị kẹt lâu; 
+
+
+===== PAGE 24 / 27 =====
+• cách phối hợp với doanh nghiệp vận hành cao tốc, trạm thu phí và TMC tuyến để 
+phát thông tin, theo quyết định của cấp có thẩm quyền. 
+Với quốc lộ, tuyến thay thế thường đi qua quốc lộ khác, đường tỉnh hoặc đường 
+đô thị. Vì vậy phương án ghi rõ: 
+• đơn vị quản lý các tuyến đó (Sở Xây dựng, UBND) và đầu mối CSGT địa 
+phương; 
+• các cầu yếu, đoạn hạn chế tải trọng trên tuyến thay thế, để không dẫn xe nặng vào 
+nơi không chịu được. 
+Trình tự kích hoạt trên App: 
+1. Người có thẩm quyền chọn "Đóng đoạn" trên sự cố. App mở phương án mẫu của 
+đoạn đó trên bản đồ; nếu chưa có phương án mẫu, App đề xuất tuyến thay thế từ 
+dữ liệu mạng lưới để người dùng hoàn thiện. 
+2. App tự kiểm tra tuyến thay thế: có sự cố khác đang mở không, có cầu hạn chế tải 
+trọng không, có đoạn đang ngập hoặc sạt lở không. Mục đích là không dẫn xe vào 
+một điểm nguy hiểm khác. 
+3. Người có thẩm quyền duyệt. App gửi ngay phương án tới CSGT, Sở Xây dựng và 
+Ban Chỉ huy PTDS các tỉnh liên quan, doanh nghiệp vận hành, Khu QLĐB lân 
+cận và trực ban Cục. 
+4. App dựng thông điệp thống nhất cho mọi kênh (VMS, cổng thông tin, báo chí, 
+ứng dụng bản đồ, doanh nghiệp vận tải) theo cấu trúc của Sổ tay: vị trí – hiện 
+tượng – mức nguy hiểm – đối tượng ảnh hưởng – hành động phải làm – tuyến 
+thay thế – thời điểm cập nhật tiếp theo. 
+5. Trong suốt thời gian phân luồng, App theo dõi ùn ứ trên tuyến thay thế qua 
+camera, dữ liệu giao thông và báo cáo của chốt, rồi đề xuất điều chỉnh khi tuyến 
+thay thế quá tải. 
+6. Khi phân luồng qua nhiều tỉnh hoặc nhiều Khu QLĐB, Cục là đầu mối điều phối 
+thống nhất. 
+Hành lang ưu tiên cho cứu hộ, y tế, PCCC, quốc phòng, an ninh và hàng hóa thiết 
+yếu luôn được giữ trong mọi phương án, đúng thứ tự ưu tiên phục hồi tuyến của Sổ tay 
+(mục 18.6). 
+12.3. Thông báo hoàn thành thông tuyến 
+App phân biệt 3 loại thông báo, tương ứng với các trạng thái của Sổ tay, để tránh 
+hiểu nhầm "đã thông xe" là "đã an toàn hoàn toàn": 
+Bảng 12.3. Ba loại thông báo về khôi phục giao thông 
+Loại thông báo 
+Khi nào 
+Nội dung phải có 
+Thông xe tạm, thông 
+xe có kiểm soát 
+Phân loại M2: nguy cơ chính 
+đã kiểm soát nhưng còn hạn 
+chế 
+Làn, chiều, khung giờ, tốc độ, tải 
+trọng, loại xe được đi; vị trí chốt; 
+phân luồng từ xa vẫn giữ cho nhóm 
+xe bị hạn chế 
+Hoàn thành thông 
+tuyến 
+Phân loại M3: đủ điều kiện 
+khai thác, đã kiểm tra đủ 6 
+nhóm nội dung trước khi mở 
+lại 
+Thời điểm thông tuyến; hạn chế còn 
+lại (nếu có); chế độ giám sát sau mở; 
+thời điểm dỡ phân luồng 
+
+
+===== PAGE 25 / 27 =====
+Dỡ bỏ phân luồng, 
+khôi phục bình 
+thường 
+Sau thời gian giám sát sau 
+mở, dòng xe ổn định 
+Các chốt, biển báo tạm, thông điệp 
+VMS được gỡ; tuyến thay thế trở lại 
+bình thường 
+ 
+Điều kiện để App cho phát thông báo thông tuyến: 
+• có biên bản kiểm tra trước khi mở lại (6 nhóm của Sổ tay); 
+• có ảnh "sau" tại vị trí, chụp bằng App; 
+• có phương án giám sát sau mở; 
+• người có thẩm quyền đã ký số. 
+App không cho mở chỉ vì "nước đã rút, đất đá đã dọn", đúng nguyên tắc của Sổ 
+tay. 
+Mẫu thông báo do App tự dựng, gồm: 
+• mã sự cố; tuyến, lý trình; 
+• nguyên nhân ách tắc; 
+• thời điểm bắt đầu ách tắc và thời điểm thông tuyến; 
+• hình thức thông tuyến và các hạn chế còn lại; 
+• thời điểm dỡ phân luồng; 
+• người quyết định; đầu mối liên hệ. 
+Thông báo được gửi cùng lúc tới: 
+• các cấp quản lý (đơn vị, Khu QLĐB, Cục) và Ban Chỉ huy PTDS Bộ, nếu sự cố 
+đã được báo cáo lên Bộ; 
+• lực lượng phối hợp: CSGT, Sở Xây dựng, Ban Chỉ huy PTDS tỉnh, doanh nghiệp 
+vận hành; 
+• các kênh công chúng. 
+Cùng lúc đó, App liệt kê mọi thông điệp phân luồng, cảnh báo đã phát trước đó để 
+gỡ bỏ, không để thông tin cũ và mới mâu thuẫn nhau. 
+Thứ tự dỡ phân luồng (đề xuất). Phân luồng từ xa chỉ được dỡ sau khi đoạn vừa 
+thông tuyến đã được giám sát một thời gian và dòng xe ổn định. Mục đích là tránh việc 
+toàn bộ lưu lượng dồn về cùng lúc gây ùn tắc mới. Nếu sau khi mở mà phải đóng lại, 
+App phát thông báo đóng lại, kích hoạt lại phương án phân luồng và ghi nhận vào KPI. 
+Thông báo thông tuyến tự động cập nhật vào báo cáo ngày, hồ sơ đợt và bảng 
+tổng hợp "đang ách tắc – thông xe tạm – đã thông tuyến" gửi Cục, Bộ. 
+12.4. KPI khắc phục sự cố ách tắc và bảo đảm giao thông 
+KPI dưới đây bổ sung cho Bảng 11.7 và chia theo 3 nhóm của Sổ tay (Chương 
+23): chuẩn bị (R), ứng phó hiện trường (P), phục hồi giao thông (V). App tự ghi thêm 
+các mốc riêng cho sự cố ách tắc: 
+• TA0 – bắt đầu ách tắc; 
+• TA1 – phân luồng tại hiện trường có hiệu lực; 
+• TA2 – phân luồng từ xa có hiệu lực (đã đặt chốt và phát thông điệp); 
+• TA3 – phát thông báo công chúng; 
+• TA4 – thông xe tạm; 
+• TA5 – thông tuyến; 
+• TA6 – dỡ phân luồng. 
+
+
+===== PAGE 26 / 27 =====
+Bảng 12.4. KPI khắc phục ách tắc và bảo đảm giao thông 
+Nhóm 
+KPI 
+Cách tính 
+Mục tiêu tham 
+chiếu 
+R – Chuẩn 
+bị 
+Điểm xung yếu có phương 
+án phân luồng mẫu đã 
+duyệt 
+Số điểm có phương án / 
+tổng số điểm xung yếu 
+100% trước mùa 
+mưa bão 
+R – Chuẩn 
+bị 
+Kho đạt mức vật tư tối 
+thiểu 
+Số kho đạt / tổng số kho 
+100% trước mùa 
+mưa bão 
+R – Chuẩn 
+bị 
+Kiểm kê, chạy thử thiết bị 
+đúng hạn 
+Số kho kiểm kê đúng hạn / 
+tổng số kho 
+100% 
+P – Ứng phó 
+Thiết lập phân luồng tại 
+hiện trường 
+TA1 − TA0 
+≤ 30 phút (đề xuất) 
+P – Ứng phó 
+Kích hoạt phân luồng từ 
+xa 
+TA2 − thời điểm quyết 
+định đóng 
+≤ 60 phút với cao 
+tốc; ≤ 120 phút với 
+quốc lộ (đề xuất) 
+P – Ứng phó 
+Thông báo công chúng 
+TA3 − thời điểm quyết 
+định đóng 
+≤ 15 phút (đề xuất) 
+P – Ứng phó 
+Đưa vật tư, máy móc tới 
+hiện trường 
+Thời điểm đến − thời 
+điểm yêu cầu 
+≤ 2 giờ; điều chỉnh 
+theo địa bàn (đề 
+xuất) 
+P – Ứng phó 
+Tai nạn thứ cấp 
+Số vụ trong vùng sự cố và 
+trên tuyến phân luồng 
+0 
+P – Ứng phó 
+Thông tin mâu thuẫn giữa 
+các kênh 
+Số lần phát hiện 
+0 
+V – Phục hồi Thời gian ách tắc đến khi 
+thông xe tạm 
+TA4 − TA0 
+6–24 giờ (tham 
+chiếu Sổ tay Ch. 
+18); so trong nhóm 
+tuyến 
+V – Phục hồi Thời gian đến khi thông 
+tuyến 
+TA5 − TA0 
+Theo dõi, so sánh 
+giữa các đợt 
+V – Phục hồi Tỷ lệ sự cố thông xe tạm 
+trong 24 giờ 
+Số sự cố có TA4 − TA0 ≤ 
+24 giờ / tổng số 
+Tăng dần qua các 
+năm 
+V – Phục hồi Tổng giờ gián đoạn 
+Tổng số giờ đóng đoạn, 
+theo tuyến, đợt, đơn vị 
+Giảm dần qua các 
+năm 
+V – Phục hồi Phát thông báo thông 
+tuyến và gỡ thông điệp cũ 
+Thời điểm phát và gỡ hết 
+− thời điểm quyết định mở 
+Phát ≤ 15 phút; gỡ 
+hết thông điệp cũ ≤ 
+30 phút (đề xuất) 
+V – Phục hồi Mở lại phải đóng lại 
+Số lần đóng lại sau thông 
+tuyến 
+0 
+V – Phục hồi Bổ sung vật tư sau đợt 
+Số kho bổ sung đủ trong 
+30 ngày / số kho đã xuất 
+100% (đề xuất) 
+ 
+KPI được hiển thị trên dashboard theo đơn vị, tuyến, đợt thiên tai và chỉ so sánh 
+trong nhóm tuyến tương đồng (cao tốc, quốc lộ đồng bằng, đèo – miền núi, ven biển – 
+
+
+===== PAGE 27 / 27 =====
+vùng ngập), đúng nguyên tắc của Sổ tay. Các mục tiêu ghi "đề xuất" cần được Cục chốt 
+sau mùa thí điểm 2027, dựa trên số liệu thực tế App thu được. 
+Nguồn tham khảo: 
+• Quyết định 1399/QĐ-BXD thành lập Ban Chỉ huy PTDS Bộ Xây dựng 
+• Quyết định 2049/QĐ-BXD về Quy chế hoạt động của Ban Chỉ huy PTDS Bộ 
+• Quyết định 717/QĐ-BXD về Phương án ứng phó thiên tai theo cấp độ rủi ro 
+• Báo cáo nhanh tình hình giao thông 7h00 của Ban Chỉ huy PTDS Bộ Xây dựng 
+• Quyết định 845/QĐ-CĐBVN và Sổ tay vận hành, khai thác đường bộ trong công 
+tác phòng, chống thiên tai (3 tập và Bản hướng dẫn tác nghiệp). 
+• Thông tư 40/2024/TT-BGTVT về phòng, chống, khắc phục hậu quả thiên tai 
+trong lĩnh vực đường bộ 
+• Thông tư 72/2025/TT-BXD sửa đổi, bổ sung Thông tư 40/2024/TT-BGTVT 
+• Quyết định 18/2021/QĐ-TTg về dự báo, cảnh báo, truyền tin thiên tai và cấp độ 
+rủi ro thiên tai 
+• Nghị định 288/2025/NĐ-CP về quản lý tàu bay không người lái và phương tiện 
+bay khác 
+• Cục Đường bộ Việt Nam yêu cầu trực ban 24/24, báo cáo theo Điều 22 Thông tư 
+40/2024, đường dây nóng 1900.54.55.70 nhánh 3 (Báo Luật sư Việt Nam, 
+11/2026) 

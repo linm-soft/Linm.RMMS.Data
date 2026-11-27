@@ -258,6 +258,7 @@
         <div class="z1-toolbar">
           <button type="button" class="btn" id="btnBack"><i class="fas fa-arrow-left"></i> Quay lại</button>
           <div>
+            <button type="button" class="btn hidden" id="btnReplaceCode">Đổi mã</button>
             <button type="button" class="btn hidden" id="btnCopyFromView"><i class="fas fa-copy"></i> Sao chép</button>
             <button type="button" class="btn hidden" id="btnEditFromView"><i class="fas fa-pen"></i> Sửa</button>
           </div>
@@ -272,6 +273,19 @@
       <div class="z3" id="formFooter">
         <button type="button" class="btn" id="btnCancel">Hủy</button>
         <button type="button" class="btn primary" id="btnSave">Lưu</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="codeModal">
+    <div class="modal-card">
+      <h3>Đổi mã</h3>
+      <p>Tạo mã mới lấy số IMP. kế tiếp, hoặc gõ mã khác. Tên đăng nhập không đổi. Sau khi đổi, người này cần đăng nhập lại.</p>
+      <label class="field"><span>Mã mới</span><input id="codeNext" type="text" value="" /></label>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">
+        <button type="button" class="btn" id="codeClose">Hủy</button>
+        <button type="button" class="btn" id="codeFill">Tạo mã mới</button>
+        <button type="button" class="btn primary" id="codeOk">Đổi mã</button>
       </div>
     </div>
   </div>
@@ -452,6 +466,7 @@
       document.getElementById('formTitle').textContent = 'Người dùng';
       document.getElementById('formBody').innerHTML = formFields(mode);
       document.getElementById('formFooter').classList.toggle('hidden', mode === 'view');
+      document.getElementById('btnReplaceCode').classList.toggle('hidden', mode !== 'view');
       document.getElementById('btnCopyFromView').classList.toggle('hidden', mode !== 'view');
       document.getElementById('btnEditFromView').classList.toggle('hidden', mode !== 'view');
       page.classList.add('mode-form');
@@ -469,6 +484,11 @@
     document.getElementById('btnBack').onclick = closeForm;
     document.getElementById('btnCancel').onclick = closeForm;
     document.getElementById('btnSave').onclick = () => { showToast('Đã lưu (stub)'); closeForm(); };
+    const codeModal = document.getElementById('codeModal');
+    document.getElementById('btnReplaceCode').onclick = () => codeModal.classList.add('open');
+    document.getElementById('codeClose').onclick = () => codeModal.classList.remove('open');
+    document.getElementById('codeFill').onclick = () => { document.getElementById('codeNext').value = 'IMP.00042'; };
+    document.getElementById('codeOk').onclick = () => { codeModal.classList.remove('open'); showToast('Đã đổi mã (stub)'); };
     document.getElementById('btnCopyFromView').onclick = () => openForm('copy');
     document.getElementById('btnEditFromView').onclick = () => openForm('edit');
     document.querySelectorAll('[data-mode]').forEach(el => {
