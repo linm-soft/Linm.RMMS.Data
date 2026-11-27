@@ -1,0 +1,17 @@
+# source: archive_raw/plan/incident-bdtx/BDTX-danh-sach-hang-muc.docx
+# part: plan:incident-bdtx
+# role: define
+# version: 1
+# versionDate: 2026-11-16
+# sha256: ead65e6f04053ac1c4046cef3a334ceac24b8a48ce9d5ce7721ac1f7212cc9ea
+DANH SÁCH BẢO DƯỠNG THƯỜNG XUYÊN
+Đối chiếu Thông tư 41/2024/TT-BGTVT và TCVN 14182:2024 — dùng để confirm tab BDTX trên mobile web
+Danh sách để ghi trên hiện trường là 10 hạng mục chung. Thông tư 41 không khóa việc theo loại tài sản vừa chọn: cùng 10 mục cho đường bộ và đường cao tốc. Mỗi mục ghi thời gian, đoạn tuyến và kết quả.
+24 việc ở TCVN 14182 mục 4.1 là danh sách hoạt động đầy đủ. Văn bản viết thành một list, không có cột loại tài sản. Cột «Gắn loại tài sản» là cách đọc tên công trình trong từng câu, để thấy việc nào dính một loại, việc nào trải nhiều loại.
+1. Mười hạng mục ghi chép
+Nguồn: Thông tư 41/2024/TT-BGTVT, Phụ lục IV, Mẫu số 01, mục 1.2.1. Cùng nội dung cho đường bộ và đường cao tốc.
+Mục 2 và mục 7 vừa là việc làm sạch, vừa là sửa hư hỏng. Mục 9 là ô chung.
+2. Hai mươi bốn hoạt động bảo dưỡng thường xuyên
+Nguồn: TCVN 14182:2024, mục 4.1. Phần cao tốc trong Thông tư 41 dẫn thêm TCCS 17:2016/TCĐBVN cho tiêu chí kỹ thuật; repo chưa có full tiêu chuẩn đó.
+Tuần đường, hồ sơ, đếm xe và bảo vệ hành lang nằm ở TCVN 14182 mục 4.2. Tiêu chuẩn xếp các việc đó vào quản lý, không vào 24 hoạt động ở bảng trên.
+Ngày lập: 16/11/2026. File để confirm phạm vi tab BDTX trên form tạo sự cố (mobile web).

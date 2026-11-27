@@ -38,6 +38,9 @@ Prior A–D (route filter · CRUD · MultiSearchCsv · View `<dl>` · full-page)
 | Edit | `PUT …/users/{id}` + `jobTitleCode` |
 | View | `GET …/users/{id}` |
 | LKP | `GET …/job-titles` + `/search` (stub seed · GAP-JOB-05) |
+| Đổi phòng ban | `GET …/users/departments/review?fromCode=&toCode=` · `POST …/users/departments/replace` |
+| Đổi khu, văn phòng hoặc tổ chức | `GET …/users/org-placements/sources?scope=khu\|office\|org` · `GET …/review?scope=&fromCode=&toCode=` · `POST …/replace` `{ scope, fromCode, toCode, deactivateSource, userIds }` |
+| Đổi mã | `GET …/users/next-code` · `GET …/users/{id}/code/preview?newCode=` · `POST …/users/{id}/code/replace` |
 
 ## Verify
 
@@ -45,6 +48,10 @@ Prior A–D (route filter · CRUD · MultiSearchCsv · View `<dl>` · full-page)
 |------|--------|
 | MFE `yarn build` | **PASS** (webpack warnings size only) |
 | BE `dotnet build` | **PASS** (0 error) |
+| Đổi mã `yarn typecheck` | **PASS** 2026-11-17 |
+| Đổi mã `dotnet build` API + Integration BFF | **PASS** (0 error) |
+| Đổi khu, văn phòng `yarn typecheck` | **PASS** 2026-11-19 |
+| Đổi khu, văn phòng `dotnet build` API + Integration BFF | **PASS** (0 error) 2026-11-19 |
 | E2E | **cấm** role Dev · queued `/agent-qa*` |
 
 ## Notes — Khu hiện tên
@@ -54,6 +61,24 @@ View và list resolve `khuCode` qua cây org (`getTree` / `treeItems`). `REG-I` 
 ## Notes — view đoạn tuyến tách dòng
 
 `UsersFormPage` view: `filledSegments` render từng `segmentStamp` trong `.segmentLine` (flex column). Cấm nối ` · ` một dòng. Không đổi API `segments`.
+
+## Notes — duyệt yêu cầu đăng ký
+
+Trước đây `ApproveAsync` gán mật khẩu cứng `ChangeMe1!` (Auth) và `Password = null` (hồ sơ, service đổi thành `ChangeMe1!`). Nút **Duyệt** mở form nhân sự đã điền yêu cầu (`accountRequest`), mật khẩu sẵn `RMMS@2026` từ `personnelPassword.ts` (cùng nhập file). **Xác nhận** gọi `POST approve` body `{ password }`. **Từ chối** gửi `POST reject` body `{ reason }`. BFF vẫn chuyển nguyên body.
+
+## Notes — đổi khu, văn phòng
+
+Modal list: đổi phòng ban giữ replace cũ. Kiểu kia chọn một scope `khu`, `office`, hoặc `org`. Giá trị hồ sơ chỉ tính là trên cây khi khớp đúng kind của scope (`REG`, `VP`, hoặc `ORG`/`HQ`/`ADV`). `VP-I.4` nằm ở `OrgCode` là nguồn tổ chức không đúng loại và được đổi sang mã tổ chức đích. `deactivateSource` chỉ tắt node cùng kind, trừ `DRVN` và `REG`. Đổi khu chỉ ghi `KhuCode`. Đổi tổ chức chỉ ghi `OrgCode`. Đổi văn phòng ghi tên node đích và khu cha.
+
+Phạm vi xem: khu chỉ khi `KhuCode` là `REG` active, văn phòng chỉ khi `VanPhong` đúng tên `VP` active, tổ chức chỉ khi `OrgCode` là node active và kind khác `VP`. Trưởng văn phòng theo chức danh cũng chỉ thấy người của node `VP` đó.
+
+Form: chọn văn phòng ghi `vanPhong` = tên, không ghi `orgCode`.
+
+Nhập file: `ResolveOrg` chỉ node `kind=VP`. `PlaceOffice` đi lên cây: `KhuCode` = `REG` (bỏ mã `REG`), `OrgCode` = `ORG`/`HQ`/`ADV`, `VanPhong` = tên `VP`. Thiếu khu hoặc tổ chức thì dòng blocked. Preview `orgs` chỉ `VP`. Plan và bảng xác nhận trả `orgName`, `khuName`.
+
+## Notes — đổi mã nhân sự
+
+View `UsersFormPage`: **Đổi mã**. **Tạo mã mới** gọi `NextPersonnelCodeAsync` (`UserImportCodes.Next`, tiền tố `IMP.`). Replace một transaction RMMS rồi `SetEmployeeIdAsync`. Auth lỗi thì rollback RMMS và hoàn `employee_id` đã ghi. Cột: `rmms_users.Code`, `rmms_user_account_requests.PersonnelCode`, `EmployeeCode` và `AssigneeCode` khi trùng mã cũ trên sự cố, lệnh công việc, tuần đường, chấm công, `rmms_patrol_journal_lines.EmployeeCode`, `rmms_nghiem_thu.AssigneeCode`, Auth `EmployeeId`. Username không đổi.
 
 ## Notes — public register cột lý trình
 
@@ -67,9 +92,15 @@ View và list resolve `khuCode` qua cây org (`getTree` / `treeItems`). `REG-I` 
 | GAP-JOB-06 | ProfileTab out P1 |
 | GAP-F-USR-01 | Auth permission P2 |
 
+## Delta — sơ đồ cấp (2026-11-19)
+
+| id | status | notes |
+|----|--------|-------|
+| T-UI-CHART-01 | done | Menu riêng **Sơ đồ cấp** `/integration/so-do-cap`. Danh sách nhân sự không nhúng sơ đồ. Ô SearchInput nhân sự: chọn người thì mở đúng nhánh và danh sách nhân sự quản lý. Vùng sơ đồ cuộn bên trong. |
+
 ## Xác nhận tổ chức — danh sách nhân sự
 
-Danh sách nhân sự: `AppUserDto.OrgConfirmedAt` (không thêm migration) cho cột **Thời gian xác nhận quản lý**, format bằng `formatRouteConfirmedAt`, trống khi null. `OrgConfirmSlideout` bind `GET users/org-confirms?divergentOnly=true`, `GET users/{id}/org-confirms` và `POST users/{id}/org-confirms/apply` (lỗi 422 hiện message của API; thành công tải lại danh sách). `divergent` lấy từ API, cấm tính lại trên client. Nhãn `userDataAccess`: PhongBan, VanPhong, Khu, Org, System. Phone dùng `/toi/to-chuc` và `/toi/to-chuc/xac-nhan`. Hồ sơ nhân sự chỉ đổi khi admin áp dụng dòng lệch chưa ghi.
+Danh sách nhân sự: `AppUserDto.OrgConfirmedAt` (không thêm migration) cho cột **Thời gian xác nhận quản lý**, format bằng `formatRouteConfirmedAt`, trống khi null. `OrgConfirmSlideout` bind `GET users/org-confirms?divergentOnly=true`, `GET users/{id}/org-confirms` và `POST users/{id}/org-confirms/apply` (lỗi 422 hiện message của API; thành công tải lại danh sách). `divergent` lấy từ API, cấm tính lại trên client. Nhãn `userDataAccess`: PhongBan, VanPhong, Khu, Org, System. Phone dùng `/toi/to-chuc` và `/toi/to-chuc/xac-nhan`. Chưa có `OrgConfirmedAt` thì shell tự mở form, cùng luật xác nhận tuyến: người không phải quản lý luôn vào, quản lý chỉ khi chức vụ bật `RequireOrgConfirm`. Hồ sơ nhân sự chỉ đổi khi admin áp dụng dòng lệch chưa ghi.
 
 ## Version meta
 

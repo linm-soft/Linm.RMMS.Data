@@ -3,8 +3,8 @@
 | Field | Value |
 |-------|-------|
 | feature | `org-route-scope` |
-| phase | `done` |
-| status | `done` |
+| phase | `po` |
+| status | `pending` |
 | packKind | `master` |
 | changeScope | `new_page` |
 | demo | **N/A** |
@@ -15,9 +15,11 @@
 | mfeStdRoute | `/org-route-scope` |
 | mfeStdUrl | `http://localhost:9301/org-route-scope` |
 | backend | `D:/AI-QLBD/Linm.RMMS.WebService` · DOMAIN-MAP Integration · resource `org-route-scopes` · **cấm ERP.*** |
-| task | `task_badbc48d` |
-| contentHash | `sha256:81b3c9a520472625cc78375571d1d94ae34a6badc62a7a7bf21f0a2eac7894dc` |
-| updatedAt | `2026-08-30T12:32:04.986Z` |
+| task | `task_fe83a3c0` (prev `task_badbc48d`) |
+| contentHash | `sha256:0f279ed28e7e71db93ed301ec561046b77597df430421716b74ad34aa9917cb2` |
+| changeScope note | `changeScope=new_page` · delta re-sync CTX 2026-09-05 (T6 import · Đơn vị partner · routeCode slug · form-org) |
+| handoff | `specs/org-route-scope/handoff/data_analy-compact.md` (schemaVersion 1) |
+| updatedAt | `2026-11-27T17:07:52.417Z` |
 ## Lock
 
 | agent | scope | id | at |
@@ -28,14 +30,14 @@
 
 | Step | Agent | Artifact | Status |
 |------|-------|----------|--------|
-| 0 | data-analy | `_data-analy/features/org-route-scope-control-hint.md` · `org-route-scope-real-data.md` | **confirmed** |
-| 1 | po | po/requirement.md | **confirmed** |
-| 2.1 | design | ui/design.md + prototype + reviewUrl | **confirmed** |
-| 2.2 | sa | be/solution-discovery.md | **confirmed** |
-| 3 | team-lead | task/org-route-scope.md | **confirmed** |
-| 4 | dev | implement/org-route-scope.md | **confirmed** |
-| 5 | qa | qa/scenarios.md | **confirmed** |
-| 6 | review | review/findings.md | **done** |
+| 0 | data-analy | `_data-analy/features/org-route-scope-control-hint.md` · `org-route-scope-real-data.md` · `handoff/data_analy-compact.md` | **confirmed** |
+| 1 | po | po/requirement.md | pending |
+| 2.1 | design | ui/design.md + prototype + reviewUrl | pending |
+| 2.2 | sa | be/solution-discovery.md | pending |
+| 3 | team-lead | task/org-route-scope.md | pending |
+| 4 | dev | implement/org-route-scope.md | pending |
+| 5 | qa | qa/scenarios.md | pending |
+| 6 | review | review/findings.md | pending |
 ## Confirms
 
 | Gate | Value |
@@ -81,6 +83,9 @@
 | T-RV-01 | — | Review | QA | **done** | findings · `review_confirm=approve` |
 
 ## Blockers / open questions
+
+- **data_analy `task_fe83a3c0` (2026-11-27)** — hash gate CTX `81b3c9a5…`→`0f279ed2…` · skill `2026.08.25.01→2026.09.05.03` · rules `→2026.11.27.1` → autopilot `version_mismatch_action=regen` (giả định: không hỏi user) · backup `specs/_data-analy/features/_bk/org-route-scope-20261127/` · delta: T6 import 102 scopes / 91 partner · 560 đoạn `import_segment=false` · Đơn vị = SU+partner · routeCode slug · form-org Khu→VP→ĐV→Tuyến · API/MFE live (GAP-ORS-API-01/DM-01/PAGE-01 closed)
+- Giả định: role sau **pending re-check** (rule «roles sau = pending») — code đã ship khớp delta (DTO `vpOrgCode`/`assigneeKind` có sẵn) · PO chạy delta-only
 
 - GAP-ORS-CASCADE-01 — cây đủ Cục→Khu→VP→Đơn vị→tuyến→đoạn — Cục **ẩn** (implicit QLĐB) · Khu SearchInput **trong bar** (2 line) **closed** 2026-08-30 · còn filter/list đoạn
 - GAP-ORS-VP-01 — `vpOrgCode` đoạn + list cascade cấp trên xem cấp dưới — **closed** 2026-08-30 (`Schema_OrgRouteScopeVpOrgCode`)

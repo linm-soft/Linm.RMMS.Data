@@ -1,0 +1,36 @@
+{
+  "url": "http://localhost:9301/web-rmms-ph-pay",
+  "productRoute": "/cuc/nghiem-thu?focus=acceptPay",
+  "twinRoute": "/hoat-dong/nghiem-thu",
+  "capturedAt": "2026-11-14T10:43:51.006Z",
+  "method": "_capture_ph_pay.mjs",
+  "viewport": "430x900",
+  "steps": [
+    {
+      "id": "S0",
+      "result": "PASS",
+      "screenshot": "S0.png"
+    },
+    {
+      "id": "S1",
+      "result": "PASS",
+      "screenshot": "S1.png"
+    },
+    {
+      "id": "QA-20",
+      "result": "PASS",
+      "screenshot": "QA-20.png"
+    }
+  ],
+  "ok": true,
+  "hashes": {
+    "S0": "dddc48ecead5d725",
+    "S1": "7bcfbd24aa35252e",
+    "QA-20": "f1a11dd65bbde8c6"
+  },
+  "sizes": {
+    "S0": 6371,
+    "S1": 13571,
+    "QA-20": 50557
+  }
+}

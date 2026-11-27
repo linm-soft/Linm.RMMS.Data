@@ -1,0 +1,42 @@
+# source: archive_raw/trainning-ai/CV gui Cuc ĐBVN ve viec CC so lieu so hoa.docx
+# part: archive_raw/trainning-ai/CV gui Cuc ĐBVN ve viec CC so lieu so hoa.docx
+# role: source
+# version: 1
+# versionDate: 2026-10-12
+# sha256: 38209d447a8c7076074d02f0d3c57d3de07e7c46f693d63564d239bb4b147f82
+Căn cứ Bản thỏa thuận hợp tác (MOA) đã ký ngày 28/7/2026 giữa Cục Đường bộ Việt Nam với Đại học Xây dựng Hà Nội, Công ty Cổ phần Công nghệ và Thương mại Miền Trung để phối hợp nghiên cứu, thực hiện chuyển đổi số trong quản lý, vận hành, khai thác và bảo trì kết cấu hạ tầng đường bộ;
+Hiện tại Bản đồ tài sản đường bộ đã vẽ được tim các tuyến và cho phép chọn một vị trí trên tuyến để xem thông tin tại chỗ đó. Để tại mỗi vị trí người xem thấy đúng thông số thiết kế của đoạn tuyến, cùng hình mặt cắt ngang và hình thiết kế, hồ sơ cần gắn với lý trình và tọa độ của chính điểm được chọn.
+Hiện nay chúng tôi đã nhận được biểu Thông tin đoạn tuyến đối với Quốc lộ 1, đường cao tốc Bắc - Nam phía Đông, đường Hồ Chí Minh, Quốc lộ 48B và đường nhánh liên quan. Biểu đã có phần lớn thông số kỹ thuật bằng chữ và số. Phần còn thiếu để đưa lên bản đồ là tọa độ chi tiết dọc tim và hình vẽ thiết kế. Một số đoạn mới chỉ có tọa độ hai đầu, hoặc chưa có tọa độ. Biểu không kèm hình mặt cắt ngang và hình thiết kế tuyến.
+      Rất mong Quý Cục ĐBVN bổ sung theo từng đoạn tuyến, với ba nhóm nội dung dưới đây:
+1. Thông tin thiết kế của đoạn tuyến:
+Mỗi đoạn tuyến ghi thành một dòng riêng, không gộp nhiều đoạn vào cùng một dòng. Đoạn đã có trong biểu thì chỉ cần đối chiếu và điền chỗ còn trống. Đoạn hoặc tuyến chưa có thì lập đủ các nội dung sau, dùng đúng tên gọi trong hồ sơ quản lý đường bộ:
+- Tên tuyến, ghi rõ quốc lộ hoặc đường cao tốc.
+- Tên đoạn tuyến.
+- Lý trình đầu và lý trình cuối, ghi theo Km. (Ví dụ: từ Km387+000 đến Km390+500).
+- Cấp đường, loại đường, loại công trình đường bộ.
+- Loại nền đường và chiều xe chạy.
+- Chiều dài thực tế và chiều dài tính theo cột Km.
+- Tổng bề rộng mặt đường, số làn xe và bề rộng mỗi làn.
+- Kết cấu mặt đường và chiều dày kết cấu áo đường.
+- Tốc độ thiết kế, tốc độ khai thác lớn nhất và tốc độ khai thác nhỏ nhất.
+- Tình trạng cắm mốc lộ giới.
+2. Tọa độ dọc tim đoạn tuyến:
+Kính đề nghị cung cấp dãy điểm tọa độ nằm trên tim đường, đi liên tục từ lý trình đầu đến lý trình cuối của đoạn. Hệ tọa độ dùng trên bản đồ là WGS84. Mỗi điểm cần có vĩ độ, kinh độ và lý trình tại điểm đó.
+Các điểm nên đặt tại cột Km và tại những điểm tuyến đổi hướng. Chỉ có hai điểm đầu và cuối thì chưa đủ: đoạn dài sẽ thành một đường thẳng, không bám được hình dạng tuyến trên bản đồ. Đoạn ngắn vẫn cần đủ điểm đầu và điểm cuối.
+Tọa độ ghi theo độ thập phân. Vĩ độ và kinh độ ghi tách riêng, không đảo hai trị số cho nhau. Không dùng giá trị không, và không dùng cặp số nguyên thay cho tọa độ đo đạc.
+Trường hợp hồ sơ đang lưu theo hệ tọa độ VN-2000, đề nghị ghi rõ múi chiếu và kinh tuyến trục, để quy đổi sang hệ đang dùng trên bản đồ.
+3. Hình ảnh thiết kế gắn với đoạn và với vị trí trên tuyến:
+   Kính đề nghị cung cấp hai loại hình cho từng đoạn:
+- Hình mặt cắt ngang điển hình của đoạn.
+- Hình thiết kế tuyến, gồm bình đồ hoặc trắc dọc, tùy hồ sơ đang lưu giữ.
+Hình để thành tệp riêng, định dạng ảnh hoặc bản vẽ pdf, không dán vào ô của bảng tính. Mỗi hình cần cho biết hình thuộc tuyến nào, đoạn nào, lý trình từ đâu đến đâu, và một tọa độ trên tim đường tại vị trí hình được mở. Khi người dùng chọn đúng vị trí đó trên bản đồ, hệ thống mở hình tương ứng. Một đoạn có thể có nhiều hình.
+Tên tệp nên đọc được tên tuyến, lý trình và loại hình. Ví dụ: QL.1_Km120+000-Km125+400_mat-cat-ngang.pdf hoặc CT-Bac-Nam_Km387+000-Km390+500_binh-do.jpg. Chữ và kích thước trên bản vẽ cần còn đọc được khi mở trên máy tính thông thường.
+Cách giao hồ sơ:
+Kính đề nghị gửi cùng một đợt ba phần sau:
+- Bảng thông tin thiết kế các đoạn tuyến.
+- Bảng danh mục hình. Mỗi dòng ghi tên tuyến, tên đoạn, lý trình đầu, lý trình cuối, loại hình và tọa độ vị trí mở hình.
+- Thư mục chứa các tệp hình. Tên tệp khớp với danh mục.
+Đoạn đã đủ thông số thiết kế thì không cần gửi lại cả bảng. Chỉ bổ sung tọa độ và hình của đoạn đó.
+Ảnh hiện trạng tài sản, ảnh tuần đường và ảnh tuần kiểm đã được lấy từ hệ thống khi có tệp tại hiện trường. Đề nghị này không yêu cầu gửi lại các ảnh đó.
+Rất mong Cục Đường bộ Việt Nam bố trí hổ trợ cung cấp, để thông tin thiết kế hiển thị đúng đoạn và đúng lý trình khi xem trên bản đồ.
+Trân trọng cảm ơn./.

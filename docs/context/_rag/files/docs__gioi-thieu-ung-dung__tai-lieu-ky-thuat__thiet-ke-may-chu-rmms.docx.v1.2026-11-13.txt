@@ -1,0 +1,191 @@
+# source: archive_raw/gioi-thieu-ung-dung/tai-lieu-ky-thuat/thiet-ke-may-chu-rmms.docx
+# part: docs/gioi-thieu-ung-dung/tai-lieu-ky-thuat
+# role: source
+# version: 1
+# versionDate: 2026-11-13
+# sha256: 928b880b164869f232e20c7d6423f8680672ec6727c0da1fa844eb0291c427c1
+RMMS — phần mềm quản lý bảo trì đường bộ
+
+Thiết kế máy chủ vận hành
+
+Một máy chạy toàn bộ phần mềm. Backup database (sao lưu cơ sở dữ liệu) chọn cloud storage (lưu trữ đám mây) hoặc một máy chủ vật lý. Một máy chủ lưu trữ cho hệ thống camera, lưu hình trong 30 ngày.
+
+Tài liệu gửi đơn vị chủ quản · 13 tháng 11 năm 2026 · Hệ điều hành máy chủ có bản quyền · An toàn thông tin cấp độ 2
+1. Phạm vi
+
+Phần mềm RMMS phục vụ tuần đường và tuần kiểm trên trang web và trên điện thoại. Mỗi loại máy có một cấu hình cố định. Khi lượng truy cập tăng theo kế hoạch, hệ thống nâng cấp bằng cách lắp thêm một máy đúng cấu hình đó. Máy đang chạy giữ nguyên cấu hình.
+Ghi chú. Các bảng dưới đây là cấu hình tối thiểu để hệ thống chạy được. Đơn vị chủ quản có thể chọn cấu hình cao hơn để dành sẵn phần dự phòng.
+Máy 1 — Vận hành
+Phần mềm RMMS, PostgreSQL 16 (cơ sở dữ liệu), PostGIS 3.4 (cơ sở dữ liệu không gian cho bản đồ), ảnh tuần đường và tin nhắn real-time (thời gian thực) cho điện thoại.
+Sao lưu database
+Backup database (cơ sở dữ liệu). Đơn vị chọn cloud storage (lưu trữ đám mây) hoặc server vật lý theo cấu hình mục 3.
+Máy chủ lưu trữ cho hệ thống camera
+Thu hình qua ghi hình ảnh, nhận diện sự cố, phân tích camera và lưu video 30 ngày. Mỗi máy nhận 100 camera.
+
+Việc huấn luyện mô hình nhận diện (AI model, AI vision) ưu tiên dùng GPU online để training.
+
+Phần mềm RMMS đang chia thành nhiều service (dịch vụ backend), mỗi service một việc: web gateway (cổng web), mobile gateway (cổng ứng dụng điện thoại), tuần đường, tài sản, hiện trường, bản đồ, tìm đường và PostgreSQL 16 (cơ sở dữ liệu). Các service kết nối với nhau qua mạng nội bộ (internal network), nên có thể đứng chung một server (máy chủ) hoặc tách ra server khác. Phần mềm RMMS giữ nguyên.
+
+Giai đoạn một, toàn bộ các service này đặt chung trên một server vận hành để giảm chi phí mua máy. Database và kho ảnh cũng nằm trên server đó, nhưng trên nhóm ổ riêng.
+
+Khi lượng truy cập tăng theo kế hoạch, hệ thống nâng cấp bằng cách giữ nguyên server đang chạy, lắp thêm một server cùng cấu hình chuẩn rồi chuyển database sang server mới. Server cũ tiếp tục chạy các service vận hành. Server mới giữ dữ liệu. Phần mềm RMMS giữ nguyên.
+
+Số liệu ổ đĩa theo nhà cung cấp trên thị trường: SSD (solid-state drive) 1,92 TB (terabyte), HDD (hard disk drive) 8 TB và 20 TB, RAM theo DIMM 16 GB và 32 GB. Camera live view (xem trực tiếp), ghi hình ảnh và nhận diện nằm ở máy chủ lưu trữ cho hệ thống camera.
+2. Máy vận hành
+
+Server này chạy backend (phần xử lý phía máy chủ). Trang web và ứng dụng điện thoại gửi yêu cầu lên server. Bản quyền Windows Server theo nhà cung cấp. Mức chịu tải là số yêu cầu phần mềm, số kết nối (connection) đang mở và dung lượng database (cơ sở dữ liệu).
+
+Trên server có các service của phân hệ, PostgreSQL 16, bản đồ trong nước và ảnh chụp khi tuần đường. Hình camera lưu trên máy chủ lưu trữ cho hệ thống camera. Điện thoại nhận tin real-time (thời gian thực) qua hai kênh trên cùng server: SignalR (kênh real-time trên ứng dụng) và MQTT (giao thức tin nhắn). Cả hai kênh đều mã hóa TLS.
+
+Database nghiệp vụ là PostgreSQL 16, bật PostGIS 3.4 cho tọa độ tài sản, tuyến đường và tuần đường. Database bản đồ cũng là PostgreSQL 16 với PostGIS 3.4, lưu ranh giới hành chính và mặt nạ cắt lãnh thổ Việt Nam. Lớp đường nền lưu file MBTiles (gói tile bản đồ) trên SSD cùng nhóm ổ với PostgreSQL.
+
+Ảnh tuần đường và database nằm trên hai nhóm ổ riêng, để ghi ảnh và database chạy độc lập.
+
+Một máy vận hành đủ cho khoảng 1.000 người dùng, gồm các phân hệ đang đưa vào sử dụng.
+Form factor (kiểu vỏ)
+Máy chủ rack 2U, nguồn dự phòng (redundant power supply)
+CPU (bộ xử lý)
+1 CPU máy chủ, 16 nhân
+RAM
+128 GB, gồm 8 DIMM 16 GB
+Ổ đĩa
+2 SSD (solid-state drive) 1,92 TB (terabyte), RAID 1 (mirror) — hệ điều hành, PostgreSQL 16, PostGIS 3.4 và file MBTiles bản đồ
+
+2 HDD (hard disk drive) 8 TB, RAID 1 (mirror) — ảnh tuần đường, dùng được 8 TB
+Mạng
+2 cổng 10 GbE (10 Gigabit Ethernet)
+Hệ điều hành
+Bản quyền Windows Server theo nhà cung cấp
+
+3. Sao lưu database
+
+Phạm vi sao lưu là backup (bản sao) PostgreSQL 16, gồm database nghiệp vụ và database bản đồ PostGIS 3.4. Mỗi ngày hệ thống tạo backup, giữ nhiều bản theo ngày và theo tuần. Định kỳ thử restore (khôi phục) để chắc bản sao dùng được. Video camera 30 ngày lưu trên máy chủ lưu trữ cho hệ thống camera.
+
+Đơn vị chủ quản chọn một trong hai phương án:
+
+Cloud storage (lưu trữ đám mây). Backup database lưu trên kho đám mây. Khi thêm database, đơn vị tăng dung lượng cloud storage theo kế hoạch.
+
+Server vật lý. Mỗi database có một máy sao lưu đi kèm, đúng cấu hình dưới đây.
+
+Cấu hình server vật lý:
+Form factor (kiểu vỏ)
+Máy chủ rack 2U, nguồn dự phòng (redundant power supply)
+CPU (bộ xử lý)
+1 CPU máy chủ, 8 nhân
+RAM
+32 GB, gồm 2 DIMM 16 GB
+Ổ đĩa
+4 HDD (hard disk drive) 8 TB, hai cặp RAID 1 (mirror), dùng được 16 TB
+Mạng
+2 cổng 10 GbE (10 Gigabit Ethernet)
+Hệ điều hành
+Bản quyền Windows Server theo nhà cung cấp
+
+4. Máy chủ lưu trữ cho hệ thống camera
+
+Máy này thu hình qua ghi hình ảnh, nhận diện sự cố, phân tích camera và giữ video. Hình được lưu đúng bản camera đã nén. Phần phân tích lấy 1 FPS (một khung hình mỗi giây). Video giữ 30 ngày rồi ghi đè (overwrite).
+
+Cấu hình chuẩn là 100 camera, giữ 30 ngày, tính cho hai độ phân giải: 4MP (4 megapixel) và 6MP (6 megapixel). Video lưu là bản camera đã nén H.265 (chuẩn nén video). Bitrate (tốc độ bit) thiết kế: 4MP = 4 Mbps (megabit/giây), 6MP = 6 Mbps. Máy mua theo mức 6MP để đủ chỗ khi camera là 6MP. Camera 4MP chiếm ít dung lượng hơn.
+
+Dung lượng (TB) = số camera × bitrate (tốc độ bit, Mbps) × 0,0108 × 30 ngày × 1,1
+
+Một camera 4MP trong 30 ngày: 4 × 0,0108 × 30 × 1,1 = 1,43 TB. Một camera 6MP trong 30 ngày: 2,14 TB.
+Độ phân giải
+Bitrate (tốc độ bit)
+100 camera, 30 ngày
+Lượng dữ liệu ghi
+4MP
+4 Mbps
+143 TB
+400 Mbps
+6MP
+6 Mbps
+214 TB
+600 Mbps
+
+Cấu hình theo nhà cung cấp trên thị trường, lấy mức 6MP: 16 HDD 20 TB, RAID 6 (dual parity), dùng được khoảng 280 TB, dư so với 214 TB. Mức này cũng đủ cho 100 camera 4MP.
+Form factor (kiểu vỏ)
+Máy chủ rack 4U, khe GPU (card đồ họa), nguồn dự phòng (redundant power supply)
+CPU (bộ xử lý)
+2 CPU máy chủ, mỗi CPU 16 nhân, tổng 32 nhân
+GPU (bộ xử lý đồ họa)
+4 card đồ họa NVIDIA dòng L4, mỗi card 24 GB, tổng 96 GB. Đơn vị có thể chọn card đồ họa chất lượng tương đương.
+RAM
+256 GB, gồm 8 DIMM 32 GB
+Ổ đĩa
+2 SSD (solid-state drive) 1,92 TB, RAID 1 (mirror) — hệ điều hành và queue (hàng đợi phân tích)
+
+16 HDD (hard disk drive) 20 TB, RAID 6 (dual parity) — video 30 ngày, dùng được khoảng 280 TB
+Mạng
+2 cổng 10 GbE (10 Gigabit Ethernet)
+Hệ điều hành
+Bản quyền Windows Server theo nhà cung cấp
+
+Cấu hình camera và GPU theo giai đoạn
+
+Mỗi giai đoạn dùng đúng cấu hình một máy ở bảng trên: 32 nhân, RAM 256 GB, 4 card đồ họa NVIDIA dòng L4 hoặc chất lượng tương đương, tổng 96 GB, ổ video dùng được khoảng 280 TB. Giai đoạn sau lắp thêm máy mới. Máy đã lắp giữ nguyên cấu hình.
+Giai đoạn
+Số camera
+Số máy
+GPU toàn giai đoạn
+Video 30 ngày, 4MP
+Video 30 ngày, 6MP
+1
+100
+1
+4 card NVIDIA L4 hoặc tương đương, 96 GB
+143 TB
+214 TB
+2
+200
+2
+8 card NVIDIA L4 hoặc tương đương, 192 GB
+286 TB
+428 TB
+3
+300
+3
+12 card NVIDIA L4 hoặc tương đương, 288 GB
+429 TB
+642 TB
+
+Sau giai đoạn 3, mỗi thêm 100 camera thì lắp thêm một server cùng cấu hình: thêm 4 card đồ họa NVIDIA dòng L4 hoặc chất lượng tương đương, và khoảng 280 TB ổ video.
+Ghi chú. Nếu số camera 4MP và 6MP khác tỷ lệ trên, hoặc bitrate thực tế khác 4 Mbps và 6 Mbps, đơn vị chủ quản tính lại dung lượng theo công thức trên để server ghi đủ 30 ngày. Khi cần thêm chỗ chứa, hệ thống nâng cấp bằng cách lắp thêm cả một máy chủ lưu trữ cho hệ thống camera đúng cấu hình chuẩn.
+
+5. Kế hoạch lắp thêm (scale)
+
+Máy đã lắp giữ nguyên cấu hình. Khi hết dung lượng hoặc đạt ngưỡng tải, lắp thêm một máy cùng cấu hình, rồi chuyển một phần việc sang máy mới.
+Khi nào
+Lắp thêm
+Máy mới nhận việc gì
+Lượng truy cập tăng theo kế hoạch, hệ thống cần nâng cấp để tách database khỏi các service
+1 server đúng cấu hình mục 2
+Server mới nhận database. Server vận hành hiện hữu giữ các service. Hai server nối mạng nội bộ. Cấu hình từng máy giữ nguyên.
+Thêm khoảng 1.000 người dùng sau khi đã tách máy dữ liệu
+1 server vận hành đúng mục 2
+Service của một nhóm đơn vị, ví dụ một khu quản lý đường bộ. Ứng dụng vẫn vào một địa chỉ chung. Dữ liệu của nhóm đó nằm trên server database mới hoặc trên server database đã tách.
+Mỗi lần có thêm một database
+Tăng dung lượng cloud storage, hoặc thêm 1 server sao lưu đúng mục 3
+Backup database của máy mới. Phương án đang dùng giữ nguyên cho database đã có.
+Thêm 100 camera
+1 máy chủ lưu trữ cho hệ thống camera đúng mục 4
+Đúng 100 camera, gồm phân tích và video 30 ngày. Camera cũ ở lại máy cũ.
+
+Mốc 5.000 người dùng là năm máy vận hành cùng cấu hình chuẩn. Backup database đi theo phương án đã chọn: cloud storage đủ dung lượng cho các database, hoặc năm máy sao lưu cùng cấu hình mục 3. Mốc 300 camera là ba máy chủ lưu trữ cho hệ thống camera cùng cấu hình chuẩn. Khi đủ 18 phân hệ, các phân hệ vẫn chạy trên máy vận hành chuẩn cho đến khi máy đó đạt ngưỡng tải, rồi mới lắp thêm máy cùng cấu hình.
+6. An toàn thông tin cấp độ 2
+
+Ba máy vận hành theo cấp độ 2. Hồ sơ cấp độ do đơn vị chủ quản phê duyệt trước khi đưa vào sử dụng, sau đó báo cáo Bộ Công an.
+
+Tách vùng mạng thành mạng nội bộ, DMZ (vùng mạng biên), mạng cho người dùng bên ngoài và vùng đặt server. Người quản trị kết nối từ xa qua VPN (mạng riêng ảo).
+
+Có firewall (tường lửa) chống xâm nhập. Trang web công khai có WAF (tường lửa ứng dụng web).
+
+Mỗi máy áp cấu hình bảo mật khuyến nghị của nhà sản xuất hệ điều hành, chỉ bật tài khoản và dịch vụ cần cho vận hành, mật khẩu có thời hạn, và phiên làm việc tự kết thúc theo session timeout.
+
+Cài phần mềm phòng chống mã độc nằm trong danh mục Chỉ thị số 14 của Thủ tướng Chính phủ, cập nhật signature (dấu hiệu mã độc) tự động và quản lý tập trung.
+
+Nhật ký đăng nhập, nhật ký đổi cấu hình và nhật ký lỗi giữ ít nhất một tháng. Các máy đồng bộ thời gian qua NTP.
+
+Khi thanh lý máy, xóa dữ liệu bằng secure erase trước khi bàn giao.
+
+Tài liệu này để đơn vị chủ quản đối chiếu khi mua và khi vận hành máy chủ cho phần mềm RMMS. Hãng thiết bị do đơn vị chọn, với điều kiện máy đáp ứng số nhân, RAM, dung lượng ổ và hệ điều hành trong các bảng trên.

@@ -1,0 +1,1515 @@
+# source: ref-repo/khu-2-app/docs/2026.11.02 Hạ tầng giao thông - Khu QLĐB II.pdf
+# part: ref-repo/khu-2-app/docs/2026.11.02 Hạ tầng giao thông - Khu QLĐB II.pdf
+# role: source
+# version: 1
+# versionDate: 2026-11-25
+# sha256: 16f4af2190259b0f69b47614543723c90b6e1da645b18f3d3aee7f67473f337c
+
+KCHT
+Hệ thống Tài sản KCHTGTĐB – Khu QLĐB II
+Tổng quan toàn Khu
+Tổng quan
+2.142,6
+km đường bộ quản lý
+quốc lộ + cao tốc + BOT
+796
+cầu
+tổng dài 88,9 km
+7
+hầm
+tổng dài 3,86 km
+28
+nút giao cao tốc
+trên CT.01
+9
+trạm dừng nghỉ
+trên CT.01
+6
+trạm TMC
+điều hành giao thông cao tốc
+04
+Văn phòng QLĐB
+II.2 · II.3 · II.4 · II.5
+22
+đơn vị QL, BDTX
+8 QL · 7 cao tốc · 7 BOT
+Cơ cấu chiều dài theo nhóm tuyến
+2.143
+km quản lý
+Quốc lộ 1
+464,0
+21,7%
+BOT Quốc lộ 1
+269,2
+12,6%
+Đường Hồ Chí Minh
+452,5
+21,1%
+HCM nhánh Tây
+400,1
+18,7%
+Cao tốc CT.01
+501,0 23,4%
+BOT cao tốc CT.01
+55,9
+2,6%
+Chiều dài quản lý theo Văn phòng QLĐB (km)
+VP QLĐB II.2
+67
+60
+133
+50
+56
+366 km
+VP QLĐB II.3
+140
+157
+182
+522 km
+VP QLĐB II.4
+91
+82
+162
+210
+123
+669 km
+VP QLĐB II.5
+166
+84
+190
+146
+586 km
+Quốc lộ 1
+BOT Quốc lộ 1
+Đường Hồ Chí Minh
+HCM nhánh Tây
+Cao tốc CT.01
+BOT cao tốc CT.01
+Quốc lộ
+1.585,8 km
+QL.1, BOT QL.1, đường HCM (nhánh
+Đông) và HCM nhánh Tây.
+Cao tốc CT.01 (cả BOT)
+556,9 km
+Tuyến chính 488,2 km (4 làn) và 68,7
+km đường nhánh nút giao.
+Quy mô mặt cắt
+44%
+chiều dài có từ 04 làn xe (B mặt ≥ 14
+m): 943,4 km; còn lại 1.199,2 km là 02
+làn xe.
+Cấu trúc tài liệu: (2) Hệ thống tuyến · (3) Sơ đồ phân đoạn quản lý · (4–5) Cao tốc CT.01 · (6) Cầu – hầm · (7) Bốn Văn phòng QLĐB · (8) Đơn vị
+QL, BDTX.
+Nguồn: file “Dữ liệu đường bộ Khu II” – số liệu ngày 26/10/2026 (các sheet VP QLĐB, QLBDTX, nút giao–TDN–TMC cao tốc, Đơn vị)
+Trang 1/8
+Hệ thống Tài sản KCHTGTĐB – Khu QLĐB II
+Số liệu tại ngày 26/10/2026
+K H U Q UẢN LÝ Đ Ư ỜN G B Ộ I I
+Kết cấu hạ tầng giao thông đường bộ: tuyến đường · cầu · hầm · cao tốc CT.01 · đơn vị quản
+lý, bảo dưỡng thường xuyên
+
+KCHT
+Hệ thống Tài sản KCHTGTĐB – Khu QLĐB II
+Chiều dài quản lý theo tuyến, theo Văn phòng và theo quy mô mặt cắt
+Hệ thống tuyến đường
+Quốc lộ 1
+464,0 km
+283,7 km 4 làn · 180,3 km 2 làn
+II.2: 66,5
+II.3: 140,0
+II.4: 91,2
+II.5: 166,2
+BOT Quốc lộ 1
+269,2 km
+154,0 km 4 làn · 115,2 km 2 làn
+Trong đó BOT Trùng Phương: 33,92 km
+II.2: 59,9
+II.3: 43,3
+II.4: 82,4
+II.5: 83,6
+Đường Hồ Chí Minh
+452,5 km
+12,9 km 4 làn · 439,6 km 2 làn
+II.2: 133,3
+II.3: 157,1
+II.4: 162,1
+HCM nhánh Tây
+400,1 km
+4,5 km 4 làn · 395,5 km 2 làn
+II.4: 210,0
+II.5: 190,1
+Cao tốc CT.01
+501,0 km
+438,9 km 4 làn · 62,1 km 2 làn
+II.2: 50,0
+II.3: 181,6
+II.4: 123,2
+II.5: 146,1
+BOT cao tốc CT.01
+55,9 km
+49,3 km 4 làn · 6,6 km 2 làn
+II.2: 55,9
+Chiều dài theo nhóm tuyến và quy mô mặt cắt (km)
+Quốc lộ 1
+180,3
+283,7
+464,0 km
+BOT Quốc lộ 1
+115,2
+154,0
+269,2 km
+Đường Hồ Chí Minh
+439,6
+452,5 km
+HCM nhánh Tây
+395,5
+400,1 km
+Cao tốc CT.01
+62,1
+438,9
+501,0 km
+BOT cao tốc CT.01
+49,3
+55,9 km
+02 làn xe (B mặt < 14 m)
+04 làn xe (B mặt ≥ 14 m)
+Chiều dài theo VP QLĐB và nhóm tuyến (km)
+0
+187
+375
+562
+749
+366
+VP II.2
+522
+VP II.3
+669
+VP II.4
+586
+VP II.5
+Quốc lộ 1
+BOT Quốc lộ 1
+Đường Hồ Chí Minh
+HCM nhánh Tây
+Cao tốc CT.01
+BOT cao tốc CT.01
+Quy mô mặt cắt theo VP QLĐB (km)
+VP II.2
+183
+182
+366 km
+VP II.3
+249
+273
+522 km
+VP II.4
+478
+191
+669 km
+VP II.5
+288
+298
+586 km
+02 làn xe
+04 làn xe
+Tỷ lệ đường từ 04 làn xe: VP II.2 50% · VP II.3 52% · VP II.4 29%
+· VP II.5 51%.
+Bảng chiều dài tuyến theo Văn phòng QLĐB (km)
+Tuyến đường
+VP II.2
+VP II.3
+VP II.4
+VP II.5
+02 làn
+B < 14 m
+04 làn
+B ≥ 14 m
+Tổng (km)
+QL.1
+66,5
+140,0
+91,2
+166,2
+180,3
+283,7
+464,0
+BOT QL.1
+59,9
+43,3
+82,4
+83,6
+115,2
+154,0
+269,2
+Đường HCM
+133,3
+157,1
+162,1
+–
+439,6
+12,9
+452,5
+HCM Tây
+–
+–
+210,0
+190,1
+395,5
+4,5
+400,1
+CT.01
+50,0
+181,6
+123,2
+146,1
+62,1
+438,9
+501,0
+BOT CT.01
+55,9
+–
+–
+–
+6,6
+49,3
+55,9
+Tổng cộng
+365,6
+522,1
+669,0
+585,9
+1.199,2
+943,4
+2.142,6
+Cao tốc: tuyến chính tính 04 làn, cột 02 làn là đường nhánh nút giao (theo Phụ lục 02s). Quốc lộ phân 02/04 làn theo bề rộng mặt đường.
+Nguồn: file “Dữ liệu đường bộ Khu II” – số liệu ngày 26/10/2026 (các sheet VP QLĐB, QLBDTX, nút giao–TDN–TMC cao tốc, Đơn vị)
+Trang 2/8
+
+KCHT
+Hệ thống Tài sản KCHTGTĐB – Khu QLĐB II
+Ranh giới quản lý của 04 Văn phòng QLĐB theo lý trình
+Sơ đồ phân đoạn quản lý
+VP QLĐB II.2
+Nghệ An
+365,6 km
+VP QLĐB II.3
+Hà Tĩnh, Quảng Trị
+522,1 km
+VP QLĐB II.4
+Quảng Trị
+669,0 km
+VP QLĐB II.5
+Quảng Trị, TP Huế
+585,9 km
+Phân bổ chiều dài từng tuyến theo Văn phòng QLĐB (km)
+QL.1
+67
+140
+91
+166
+464 km
+BOT QL.1
+60
+43
+82
+84
+269 km
+Đường HCM
+133
+157
+162
+453 km
+HCM Tây
+210
+190
+400 km
+CT.01
+50
+182
+123
+146
+501 km
+BOT CT.01
+56
+56 km
+VP QLĐB II.2
+VP QLĐB II.3
+VP QLĐB II.4
+VP QLĐB II.5
+Sơ đồ phân đoạn quản lý theo lý trình – 04 tuyến chính
+CT.01
+492,5 km theo lý trình
+II.2 · 92 km
+Km387
+II.3 · 159 km
+Km479
+II.4 · 102 km
+Km638
+II.5 · 139 km
+Km741
+Km880
+QL.1
+522,3 km theo lý trình
+II.2 · 84 km
+Km382
+II.3 · 128 km
+Km467
+II.4 · 122 km
+Km595
+II.5 · 188 km
+Km717
+Km905
+Đường HCM (Đông)
+452,5 km theo lý trình
+II.2 · 133 km
+Km633
+II.3 · 157 km
+Km766
+II.4 · 162 km
+Km923
+Km1.085
+HCM nhánh Tây
+412,5 km theo lý trình
+II.4 · 210 km
+Km0
+II.5 · 202 km
+Km210
+Km412
+VP QLĐB II.2
+VP QLĐB II.3
+VP QLĐB II.4
+VP QLĐB II.5
+Sơ đồ vẽ theo lý trình, mỗi tuyến một thang riêng bắt đầu từ lý trình đầu; không phải bản đồ địa lý. Ranh giới VP lấy theo sheet QLBDTX (hàm vp_segments
+trong build.py).
+Phạm vi quản lý theo lý trình của từng Văn phòng
+VP
+Tuyến
+Lý trình quản lý
+km
+II.2
+CT.01
+Km387,0 – 479,3
+105,9
+II.3
+CT.01
+Km479,3 – 638,5
+181,6
+II.4
+CT.01
+Km638,5 – 740,9
+123,2
+II.5
+CT.01
+Km741,0 – 879,5
+146,1
+II.2
+QL.1
+Km382,5 – 467,0
+126,4
+II.3
+QL.1
+Km467,0 – 595,0
+183,4
+II.4
+QL.1
+Km595,0 – 717,1
+173,7
+VP
+Tuyến
+Lý trình quản lý
+km
+II.5
+QL.1
+Km717,1 – 904,8
+249,8
+II.2
+Đường HCM (Đông)
+Km632,6 – 765,9
+133,3
+II.3
+Đường HCM (Đông)
+Km765,9 – 923,0
+157,1
+II.4
+Đường HCM (Đông)
+Km923,0 – 1.085,1
+162,1
+II.4
+HCM nhánh Tây
+Km0,0 – 210,0
+210,0
+II.5
+HCM nhánh Tây
+Km210,0 – 412,5
+190,1
+Chiều dài là tổng theo bảng “VP QLĐB” (gồm cả BOT cùng tuyến và đường nhánh nút giao); chiều dài này lớn hơn hiệu lý trình do có tuyến tránh, đường nhánh
+và đoạn BOT.
+Nguồn: file “Dữ liệu đường bộ Khu II” – số liệu ngày 26/10/2026 (các sheet VP QLĐB, QLBDTX, nút giao–TDN–TMC cao tốc, Đơn vị)
+Trang 3/8
+
+KCHT
+Hệ thống Tài sản KCHTGTĐB – Khu QLĐB II
+Nút giao, trạm dừng nghỉ, trạm TMC, hầm và đơn vị quản lý
+Cao tốc CT.01 – sơ đồ tuyến
+556,9
+km cao tốc
+CT.01
+488,2 chính + 68,7
+nhánh
+239
+cầu trên cao tốc
+dài 44,6 km
+2
+hầm
+1.971 m
+28
+nút giao
+với QL, ĐT, HCM
+9
+trạm dừng nghỉ
+6
+trạm TMC
+Sơ đồ tuyến cao tốc CT.01 qua địa bàn Khu QLĐB II (Km387 – Km880)
+VP II.2
+VP II.3
+Km400
+Km450
+Km500
+Km550
+Hầm Thần Vũ (1.131 m)
+1
+2
+3
+4
+5
+6
+7
+8
+9
+P Petrolimex · Km427
+P Petrolimex · Km478
+P
+Xuân Khiêm · Km534
+TMC Hưng Tây · Km459
+TMC Cẩm Quan · Km528
+VP II.3
+VP II.4
+Km600
+Km650
+Km700
+Hầm Đèo Bụt (840 m)
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+P Xuân Khiêm · Km594
+P Petrolimex · Km651
+TMC Nhật Lệ 2 · Km654
+TMC Bến Quan · Km713
+VP II.4
+VP II.5
+Km750
+Km800
+Km850
+20
+21
+22
+23
+24
+25
+26
+27
+28
+P Petrolimex · Km728
+P Trung Phương–Đông Bắc · Km778
+P Petrolimex · Km844
+TMC Kim Long · Km813
+Nút giao (số thứ tự theo bảng trang 5)
+Trạm dừng nghỉ
+Trạm TMC
+Hầm
+VP II.2
+VP II.3
+VP II.4
+VP II.5
+Trạm TMC Hòa Liên (Km909+802) nằm ngoài khung Km387–Km880 nên không vẽ trên sơ đồ; danh sách đầy đủ ở trang 5.
+Nút giao · trạm dừng nghỉ · TMC theo VP
+0
+4
+9
+14
+18
+7
+VP II.2
+13
+VP II.3
+11
+VP II.4
+12
+VP II.5
+Nút giao
+Trạm dừng nghỉ
+TMC
+Chiều dài cao tốc theo VP (km)
+VP II.2
+105,9 km
+VP II.3
+181,6 km
+VP II.4
+123,2 km
+VP II.5
+146,1 km
+Tuyến chính (4 làn)
+Đường nhánh nút giao (2 làn)
+Đơn vị QL, BDTX cao tốc CT.01
+Đơn vị
+VP
+km
+Tổng công ty PTHT và ĐT tài chính Việt Nam
+VIDIFI.,JSC
+II.2,
+II.3
+51,8
+Công ty CP 456
+II.2,
+II.3
+74,3
+Công ty CP XD ĐỒNG THUẬN
+II.3
+15,2
+Công ty CPĐT HẠ TẦNG GT ĐÈO CẢ (HHV)
+II.3
+19,9
+Công ty CP DV ĐƯỜNG CAO TỐC VIỆT NAM
+(VECS)
+II.3
+41,0
+Công ty CP vận hành và bảo trì đường cao tốc
+Việt Nam (VEC-OM)
+II.4
+51,5
+Công ty CPQL và ĐT XDCTGT 238
+II.4
+27,0
+Công ty CPPTXD và TM số 909
+II.4
+23,8
+Ban QLDA đường HCM (đang thi công mở rộng)
+II.5
+134,3
+Công ty CPĐT Phúc Thành Hưng
+II.2
+49,3
+Lý trình QLBDTX theo hợp đồng (gói thầu), có thể khác ranh giới dự án tại
+Phụ lục 02s. Km741–Km879+540 đang bàn giao Ban QLDA đường HCM thi
+công mở rộng từ 13/01/2026.
+Nguồn: file “Dữ liệu đường bộ Khu II” – số liệu ngày 26/10/2026 (các sheet VP QLĐB, QLBDTX, nút giao–TDN–TMC cao tốc, Đơn vị)
+Trang 4/8
+
+KCHT
+Hệ thống Tài sản KCHTGTĐB – Khu QLĐB II
+Danh mục nút giao, trạm dừng nghỉ và trạm TMC trên CT.01
+Nút giao – TDN – TMC cao tốc
+VP QLĐB II.2
+#
+Nút giao
+Lý trình
+Giao với
+1
+Quỳnh Vinh
+Km389,970
+QL48D
+2
+Quỳnh Mỹ
+Km405,600
+QL48B
+3
+Diễn Cát
+Km429,700
+QL7
+4
+Nghi Phương
+Km456,900
+QL7C
+5
+Hưng Tây
+Km458,800
+QL46B
+VP QLĐB II.3
+#
+Nút giao
+Lý trình
+Giao với
+6
+Bãi Vọt
+Km479,398
+QL8
+7
+Can Lộc
+Km494,548
+ĐT548
+8
+ĐT 550
+Km509,825
+ĐT550
+9
+Cẩm Quan
+Km527,580
+đường dẫn 3.2Km ra
+QL1
+10
+Kỳ Trung
+Km555,509
+ĐT.551
+11
+QL12C
+Km568,126
+QL12C
+12
+Tiến Châu - Văn
+Hóa
+Km597,900
+ĐT22
+13
+QL12A
+Km605,780
+QL12A
+14
+Cự Nẫm
+Km626,690
+HCM Km964+00 (P)
+VP QLĐB II.4
+#
+Nút giao
+Lý trình
+Giao với
+15
+Việt Trung
+Km642,400
+Đg HCM Km981+200
+16
+Nhật Lệ 2
+Km653,750
+đg HCM Km992+550
+17
+Vạn Ninh
+Km674,000
+QL9B, HMC Km1012+00
+18
+QL9C
+Km690,260
+QL9C, HCM Km1028+100
+19
+Bến Quan
+Km713,000
+QL9D, HCM 1053
+20
+Cồn Tiên
+Km727,300
+ĐT75, Đg HCMKm1067
+21
+Cam Lộ
+Km740,363
+QL9 Km10+710
+VP QLĐB II.5
+#
+Nút giao
+Lý trình
+Giao với
+22
+Hải Lăng
+Km771,496
+QL.15D
+23
+Tỉnh Lộ 9
+Km789,825
+TL.9B
+24
+Tỉnh lộ 16
+Km806,300
+TL.16
+25
+Kim Long
+Km813,370
+TL.12B
+26
+Cầu Tuần
+Km821,139
+tuyến tránh Huế/ QL49
+27
+Tỉnh lộ 14B
+Km842,200
+TL.14B
+28
+Khe Tre (bổ sung mới)
+Km858,960
+TL.14B
+Trạm dừng nghỉ
+VP
+Trạm
+Lý trình
+II.2
+Petrolimex
+Km427,035
+II.3
+Petrolimex
+Km478,200
+II.3
+Xuân Khiêm
+Km534,310
+II.3
+Xuân Khiêm
+Km594,400
+II.4
+Petrolimex
+Km651,000
+II.4
+Petrolimex
+Km727,500
+II.5
+Trung Phương - Đông Bắc
+Km777,500
+II.5
+Petrolimex
+Km844,250
+Sheet thống kê ghi 9 trạm dừng nghỉ; danh sách chi tiết có 8 vị trí khác
+nhau (1 dòng trùng Km844+250 ở nút Khe Tre – nhiều khả năng là trạm hai
+bên T/P). Cần rà soát khi cập nhật.
+Trạm TMC
+VP
+Trạm
+Vị trí
+Phạm vi quản lý
+II.2
+TMC Hưng Tây
+Km458,800
+Km430+00 -
+Km479+300 (BOT Phúc
+Thanh Hưng)
+II.3
+TMC Cẩm
+Quan
+Km527,580
+Km479+300 -
+Km568+200
+II.4
+TMC Nhật Lệ 2
+Km653,750
+Km568+200-
+Km674+400
+II.4
+TMC Bến Quan
+Km713,000
+Km674+400-
+Km740+885
+II.5
+TMC Kim Long
+(Nút giao
+TL12B)
+Km813,370
+Km741+00 -
+Km843+300
+II.5
+TMC Hoà Liên
+Km909,802
+Km844+00 -
+Km909+802
+Nguồn: file “Dữ liệu đường bộ Khu II” – số liệu ngày 26/10/2026 (các sheet VP QLĐB, QLBDTX, nút giao–TDN–TMC cao tốc, Đơn vị)
+Trang 5/8
+5 nút giao · 1 TDN · 1 TMC
+9 nút giao · 3 TDN · 1 TMC
+7 nút giao · 2 TDN · 2 TMC
+7 nút giao · 3 TDN · 2 TMC
+9 trạm
+6 trạm
+
+KCHT
+Hệ thống Tài sản KCHTGTĐB – Khu QLĐB II
+Cầu, hầm trên quốc lộ và cao tốc
+Cầu và hầm
+796
+cầu
+dài 88,92 km
+50
+cầu ≥ 300 m
+dài 36,34 km
+7
+hầm
+dài 3.859 m
+2
+hầm cấp I
+dài 1.971 m (cao tốc)
+Số lượng cầu theo tuyến và nhóm chiều dài
+Quốc lộ 1
+53
+171
+233 cầu
+BOT Quốc lộ 1
+30
+86
+125 cầu
+Đường Hồ Chí Minh
+19
+96
+118 cầu
+HCM nhánh Tây
+64
+81 cầu
+Cao tốc CT.01
+190
+22
+215 cầu
+BOT cao tốc CT.01
+24 cầu
+Cầu < 25 m
+Cầu 25 – 300 m
+Cầu ≥ 300 m
+Cầu theo Văn phòng QLĐB
+0
+70
+139
+209
+279
+127
+VP II.2
+228
+VP II.3
+192
+VP II.4
+249
+VP II.5
+Cầu < 25 m
+Cầu 25 – 300 m
+Cầu ≥ 300 m
+Cầu · hầm theo VP
+VP
+Cầu
+km
+Hầm
+m
+II.2
+127
+19,88
+1
+1.131
+II.3
+228
+29,29
+2
+1.335
+II.4
+192
+18,53
+0
+0
+II.5
+249
+21,22
+4
+1.393
+Toàn Khu
+796
+88,92
+7
+3.859
+Bảng cầu theo tuyến (số lượng · tổng chiều dài)
+Tuyến
+< 25 m
+25 – 300 m
+≥ 300 m
+Tổng
+Số
+km
+Số
+km
+Số
+km
+Số
+km
+QL.1
+53
+0,98
+171
+11,87
+9
+4,74
+233
+17,58
+BOT QL.1
+30
+0,52
+86
+6,62
+9
+7,01
+125
+14,15
+Đường
+HCM
+19
+0,42
+96
+6,69
+3
+0,99
+118
+8,11
+HCM Tây
+17
+0,35
+64
+4,13
+0
+0,00
+81
+4,48
+CT.01
+3
+0,06
+190
+19,10
+22
+14,58
+215
+33,75
+BOT
+CT.01
+0
+0,00
+17
+1,83
+7
+9,02
+24
+10,85
+Toàn Khu
+122
+2,33
+624
+50,25
+50
+36,34
+796
+88,92
+Hầm theo cấp và tuyến
+Tuyến
+Cấp I
+Cấp II
+Cấp III
+Số hầm
+Dài (m)
+QL.1
+0
+1
+0
+1
+495,0
+BOT QL.1
+0
+2
+0
+2
+804,0
+HCM Tây
+0
+2
+0
+2
+589,0
+CT.01
+1
+0
+0
+1
+840,0
+BOT CT.01
+1
+0
+0
+1
+1.131,0
+Toàn Khu
+2
+5
+0
+7
+3.858,9
+Danh mục hầm đường bộ
+#
+Hầm
+Tuyến
+Lý trình
+Dài (m)
+Cấp
+Năm XD
+1
+Hầm Thần Vũ
+CT.01
+Km440,685
+1.131
+Cấp I
+2024
+2
+Hầm Đèo Bụt
+CT.01
+Km577,714
+840
+Cấp I
+2025
+3
+Hầm Đèo Ngang
+QL.1
+Km592,806
+495
+Cấp II
+2004
+4
+Hầm Phước Tượng
+QL.1
+Km3,002
+357
+Cấp II
+2017
+5
+Hầm Phú Gia
+QL.1
+Km1,495
+447
+Cấp II
+2017
+6
+Hầm A Roàng 1
+Đường HCM
+Km377,847
+429,51
+Cấp II
+2006
+7
+Hầm A Roàng 2
+Đường HCM
+Km385,208
+159,44
+Cấp II
+2006
+Nguồn: file “Dữ liệu đường bộ Khu II” – số liệu ngày 26/10/2026 (các sheet VP QLĐB, QLBDTX, nút giao–TDN–TMC cao tốc, Đơn vị)
+Trang 6/8
+
+KCHT
+Hệ thống Tài sản KCHTGTĐB – Khu QLĐB II
+Hồ sơ tóm tắt từng Văn phòng QLĐB II.2 – II.5
+Bốn Văn phòng QLĐB
+VP QLĐB II.2
+365,6 km
+127
+cầu · 19,9 km
+1
+hầm · 1.131 m
+5
+nút giao CT
+1
+TDN
+1
+TMC
+7
+đơn vị QL, BDTX
+Chiều dài theo tuyến (km)
+Quốc lộ 1
+66,5
+BOT Quốc lộ 1
+59,9
+Đường Hồ Chí Minh
+133,3
+Cao tốc CT.01
+50,0
+BOT cao tốc CT.01
+55,9
+Cầu theo nhóm chiều dài
+<25 m: 16
+25–300 m: 99
+≥300 m: 12
+Đơn vị QL, BDTX (km)
+QL
+Công ty CP QL&XDĐB 470
+66,5
+QL
+Công ty 487
+133,3
+CT
+Tổng công ty PTHT và ĐT tài chính Việt Nam VIDIFI.,JSC
+18,0
+CT
+Công ty CP 456
+25,0
+BOT
+Công ty TNHH 2TV BOT QL1 Cienco 4 - TCT 319 BOT
+33,6
+BOT
+Chi nhánh BOT tuyến tránh TP Vinh
+26,3
+BOT CT
+Công ty CPĐT Phúc Thành Hưng
+49,3
+VP QLĐB II.3
+522,1 km
+228
+cầu · 29,3 km
+2
+hầm · 1.335 m
+9
+nút giao CT
+3
+TDN
+1
+TMC
+7
+đơn vị QL, BDTX
+Chiều dài theo tuyến (km)
+Quốc lộ 1
+140,0
+BOT Quốc lộ 1
+43,3
+Đường Hồ Chí Minh
+157,1
+Cao tốc CT.01
+181,6
+Cầu theo nhóm chiều dài
+<25 m: 37
+25–300 m: 170
+≥300 m: 21
+Đơn vị QL, BDTX (km)
+QL
+Công ty CP 456
+140,0
+QL
+Công ty CP 496
+157,1
+CT
+Tổng công ty PTHT và ĐT tài chính Việt Nam VIDIFI.,JSC
+33,8
+CT
+Công ty CP 456
+49,3
+CT
+Công ty CP XD ĐỒNG THUẬN
+15,2
+CT
+Công ty CPĐT HẠ TẦNG GT ĐÈO CẢ (HHV)
+19,9
+CT
+Công ty CP DV ĐƯỜNG CAO TỐC VIỆT NAM (VECS)
+41,0
+BOT
+Chi nhánh BOT tuyến tránh TP Vinh
+43,3
+VP QLĐB II.4
+669,0 km
+192
+cầu · 18,5 km
+0
+hầm · 0 m
+7
+nút giao CT
+2
+TDN
+2
+TMC
+7
+đơn vị QL, BDTX
+Chiều dài theo tuyến (km)
+Quốc lộ 1
+91,2
+BOT Quốc lộ 1
+82,4
+Đường Hồ Chí Minh
+162,1
+HCM nhánh Tây
+210,0
+Cao tốc CT.01
+123,2
+Cầu theo nhóm chiều dài
+<25 m: 33
+25–300 m: 152
+≥300 m: 7
+Đơn vị QL, BDTX (km)
+QL
+Công ty CP QL&XD ĐB 494
+253,3
+QL
+Công ty CP 483
+210,0
+CT
+Công ty CP vận hành và bảo trì đường cao tốc Việt Nam
+(VEC-OM)
+51,5
+CT
+Công ty CPQL và ĐT XDCTGT 238
+27,0
+CT
+Công ty CPPTXD và TM số 909
+23,8
+BOT
+Công ty TNHH MTV BOT Tasco Quảng Bình
+30,3
+BOT
+Công ty CP tập đoàn Trường Thịnh
+52,1
+VP QLĐB II.5
+585,9 km
+249
+cầu · 21,2 km
+4
+hầm · 1.393 m
+7
+nút giao CT
+3
+TDN
+2
+TMC
+5
+đơn vị QL, BDTX
+Chiều dài theo tuyến (km)
+Quốc lộ 1
+166,2
+BOT Quốc lộ 1
+83,6
+HCM nhánh Tây
+190,1
+Cao tốc CT.01
+146,1
+Cầu theo nhóm chiều dài
+<25 m: 36
+25–300 m: 203
+≥300 m: 10
+Đơn vị QL, BDTX (km)
+QL
+Công ty CP QL&XDĐB Quảng Trị
+150,8
+QL
+Công ty CP QL&XDĐB Thừa Thiên Huế
+205,5
+CT
+Ban QLDA đường HCM (đang thi công mở rộng)
+134,3
+BOT
+Công ty CP tập đoàn Trường Thịnh
+28,1
+BOT
+Công ty TNHH Trùng Phương (SXD Huế)
+33,9
+BOT
+Công ty CPĐT hạ tầng GT Đèo Cả
+21,6
+QL = quản lý trực tiếp quốc lộ · CT = quản lý trực tiếp cao tốc · BOT = nhà đầu tư BOT quốc lộ · BOT CT = BOT cao tốc. Chiều dài đơn vị theo hợp đồng QLBDTX nên
+có thể khác chiều dài theo Phụ lục 02s.
+Nguồn: file “Dữ liệu đường bộ Khu II” – số liệu ngày 26/10/2026 (các sheet VP QLĐB, QLBDTX, nút giao–TDN–TMC cao tốc, Đơn vị)
+Trang 7/8
+Nghệ An
+Hà Tĩnh, Quảng Trị
+Quảng Trị
+Quảng Trị, TP Huế
+
+KCHT
+Hệ thống Tài sản KCHTGTĐB – Khu QLĐB II
+Các đơn vị quản lý, bảo dưỡng thường xuyên và nhà đầu tư BOT
+Đơn vị QL, BDTX đường bộ
+Số đơn vị QL, BDTX theo Văn phòng
+Loại hình
+VP II.2
+VP II.3
+VP II.4
+VP II.5
+Tổng
+Đơn vị BDTX quốc lộ (quản lý trực tiếp)
+2
+2
+2
+2
+8
+BOT quốc lộ
+2
+1
+2
+3
+6
+Đơn vị BDTX cao tốc
+2
+4
+3
+–
+8
+BOT cao tốc
+1
+–
+–
+–
+1
+Tổng cộng
+7
+7
+7
+5
+23
+Bảng đếm theo loại hình (tổng 23); số đơn vị thực của sheet “Đơn vị” là 22 (8 QL quốc lộ ·
+7 cao tốc · 7 BOT) vì một đơn vị có thể làm nhiều loại hình (Công ty CP 456 quản lý cả
+quốc lộ và cao tốc) hoặc nhiều VP.
+Chiều dài theo hợp đồng QLBDTX
+2.073,8 km
+cộng toàn bộ các đoạn của danh sách đơn vị;
+bảng “VP QLĐB” (Phụ lục 02s) ghi 2.142,6 km, lớn
+hơn 68,8 km. Trong đó 68,7 km là đường nhánh
+nút giao cao tốc (lý trình hợp đồng chỉ tính tuyến
+chính); phần còn lại 0,1 km do sai khác lý trình –
+xem sheet “Sai khác”.
+#
+Đơn vị quản lý, bảo dưỡng thường xuyên
+VP
+Tuyến · phạm vi
+Chiều dài (km)
+Quản lý, BDTX trực tiếp – Quốc lộ (QL.1, đường HCM, HCM nhánh Tây)
+1
+Công ty CP QL&XDĐB 470 · Nghệ An
+II.2
+QL.1: Km402+330 - Km467+00
+2
+Công ty CP 456 · Hà Tĩnh
+II.3
+QL.1 · 4 đoạn
+3
+Công ty CP QL&XD ĐB 494 · Quảng Trị
+II.4
+QL.1, HCM · 2 đoạn
+4
+Công ty CP QL&XDĐB Quảng Trị · Quảng Trị
+II.5
+QL.1, HCM nhánh Tây · 4 đoạn
+5
+Công ty CP QL&XDĐB Thừa Thiên Huế · TP Huế
+II.5
+QL.1, HCM nhánh Tây · 6 đoạn
+6
+Công ty 487 · Nghệ An
+II.2
+HCM: Km632+600 - Km765+900
+7
+Công ty CP 496 · Hà Tĩnh · Quảng Trị
+II.3
+HCM: Km765+900 - Km923+000
+8
+Công ty CP 483 · Quảng Trị
+II.4
+HCM nhánh Tây: Km0+00 - Km210+00
+Quản lý, BDTX trực tiếp – Cao tốc CT.01
+1
+Tổng công ty PTHT và ĐT tài chính Việt Nam
+VIDIFI.,JSC · Nghệ An · Hà Tĩnh
+II.2
+II.3
+CT.01 · 2 đoạn
+2
+Công ty CP 456 · Nghệ An · Hà Tĩnh
+II.2
+II.3
+CT.01 · 2 đoạn
+3
+Công ty CP XD ĐỒNG THUẬN · Hà Tĩnh
+II.3
+CT.01: Km562+400 - Km577+570
+4
+Công ty CPĐT HẠ TẦNG GT ĐÈO CẢ (HHV) · Hà Tĩnh -
+Quảng Trị
+II.3
+CT.01: Km577+570 - Km597+500 (hầm Đèo
+Bụt)
+5
+Công ty CP DV ĐƯỜNG CAO TỐC VIỆT NAM (VECS) ·
+Quảng Trị
+II.3
+CT.01: Km597+500 - Km638+500
+6
+Công ty CP vận hành và bảo trì đường cao tốc Việt
+Nam (VEC-OM) · Quảng Trị
+II.4
+CT.01: Km638+500-Km690+00
+7
+Công ty CPQL và ĐT XDCTGT 238 · Quảng Trị
+II.4
+CT.01: Km690+00-Km717+00
+8
+Công ty CPPTXD và TM số 909 · Quảng Trị
+II.4
+CT.01: Km717+100 - Km740+885
+9
+Ban QLDA đường HCM (đang thi công mở rộng) ·
+Quảng Trị · TP Huế
+II.5
+CT.01 · 3 đoạn
+BOT quốc lộ 1
+1
+Công ty TNHH 2TV BOT QL1 Cienco 4 - TCT 319
+BOT · Nghệ An
+II.2
+QL.1, QL.48B · 3 đoạn
+2
+Chi nhánh BOT tuyến tránh TP Vinh · Nghệ An · Hà Tĩnh
+II.2
+II.3
+QL.1 · 8 đoạn
+3
+Công ty TNHH MTV BOT Tasco Quảng Bình · Quảng Trị
+II.4
+QL.1: Km597+549 - Km605+000, Km617+000
+- Km625+300, Km
+4
+Công ty CP tập đoàn Trường Thịnh · Quảng Trị
+II.4
+II.5
+QL.1 · 3 đoạn
+5
+Công ty TNHH Trùng Phương (SXD Huế) · TP Huế
+II.5
+QL.1: Km791A+500 - Km794+760
+6
+Công ty CPĐT hạ tầng GT Đèo Cả · TP Huế
+II.5
+QL.1 · 4 đoạn
+BOT cao tốc
+1
+Công ty CPĐT Phúc Thành Hưng ·
+II.2
+CT.01: Km430+00 - Km479+300
+Nguồn: file “Dữ liệu đường bộ Khu II” – số liệu ngày 26/10/2026 (các sheet VP QLĐB, QLBDTX, nút giao–TDN–TMC cao tốc, Đơn vị)
+Trang 8/8
+1.316,6 km
+438,8 km
+269,2 km
+49,3 km
+66,5
+140,0
+253,3
+150,8
+205,5
+133,3
+157,1
+210,0
+51,8
+74,3
+15,2
+19,9
+41,0
+51,5
+27,0
+23,8
+134,3
+33,6
+69,6
+30,3
+80,2
+33,9
+21,6
+49,3

@@ -1,0 +1,51 @@
+# source: local-script/csdl-cuc-extract/3. M_u_tr_c b_o __m giao th_ng, tr_c ch_t v_ x_ l_ s_ c_.docx
+# part: local-script/csdl-cuc-extract/3. M_u_tr_c b_o __m giao th_ng, tr_c ch_t v_ x_ l_ s_ c_.docx
+# role: source
+# version: 1
+# versionDate: 2026-11-25
+# sha256: 6fa0885b14a231f47f549adad7579eb0c0704b26df268a0ed0e6fdcbec9786b3
+
+MẪU 3: SỔ TRỰC BẢO ĐẢM GIAO THÔNG, TRỰC CHỐT 
+VÀ XỬ LÝ SỰ CỐ
+
+1. Mẫu bìa
+
+
+
+
+
+
+CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+Độc lập - Tự do - Hạnh phúc 
+---------------
+ 
+SỔ 
+TRỰC BẢO ĐẢM GIAO THÔNG, TRỰC CHỐT VÀ XỬ LÝ SỰ CỐ 
+Nhà thầu quản lý, bảo dưỡng công trình đường bộ: ........................................................................... .......... .......... .......... .......... ....
+Từ Km …....................... đến Km .......................... QL.............
+Bắt đầu ngày: ......................./.................../................................
+Hết quyển ngày: ..................../..................../..............................
+
+
+
+
+..........., năm 20 .......
+ 
+SỔ TRỰC BẢO ĐẢM GIAO THÔNG, TRỰC CHỐT VÀ XỬ LÝ SỰ CỐ 
+ …............................................................ | SỔ TRỰC BẢO ĐẢM GIAO THÔNG, TRỰC CHỐT VÀ XỬ LÝ SỰ CỐ 
+ …............................................................ | SỔ TRỰC BẢO ĐẢM GIAO THÔNG, TRỰC CHỐT VÀ XỬ LÝ SỰ CỐ 
+ …............................................................ | SỔ TRỰC BẢO ĐẢM GIAO THÔNG, TRỰC CHỐT VÀ XỬ LÝ SỰ CỐ 
+ …............................................................ | SỔ TRỰC BẢO ĐẢM GIAO THÔNG, TRỰC CHỐT VÀ XỬ LÝ SỰ CỐ 
+ …............................................................ | SỔ TRỰC BẢO ĐẢM GIAO THÔNG, TRỰC CHỐT VÀ XỬ LÝ SỰ CỐ 
+ …............................................................ | SỔ TRỰC BẢO ĐẢM GIAO THÔNG, TRỰC CHỐT VÀ XỬ LÝ SỰ CỐ 
+ …............................................................
+ |  |  |  |  |  | MẪU 3
+Stt | Ngày tháng | Ca trực | Tên người  trực | Nội dung trực | Xử lý giải quyết | Ký tên xác nhận
+  |   |   |   |   |   |  
+  |   |   |   |   |   |  
+  |   |   |   |   |   |  
+  |   |   |   |   |   |  
+  |   |   |   |   |   |  
+  |   |   |   |   |   |  
+  |   |   |   |   |   |  
+  |   |   |   |   |   |  

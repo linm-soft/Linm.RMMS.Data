@@ -119,8 +119,10 @@ dotnet build → skipped (no API/schema write · T-BE-* verify/no-op)
 
 - UI: `Linm.Web.RMMS.Mobile` `/toi/gop-y`, `/toi/gop-y/moi`, `/toi/gop-y/:id`. Tab Tôi khi đã đăng nhập.
 - API: `POST/GET api/v1/integration/feedbacks` qua mobile-bff catch-all. `POST {id}/status` một bước `pending → confirmed → doing → done`, hoặc `rejected` từ pending/confirmed/doing. Chỉ `employee_id` `linm-soft` hoặc `linm-admin`.
-- Xác nhận (`confirmed`) tạo `TicketId`. Hoàn thành (`done`) bắt buộc `replyBody`, ảnh phản hồi tùy chọn (`replyMediaIds`).
+- Xác nhận (`confirmed`) tạo `TicketId` trên server: `TK-yyyyMMdd-####`, seq 4 số theo ngày UTC, không nhận số gõ từ client. `TicketName` nhận tên gõ trên form (tối đa 128); để trống thì lấy `ScreenName`, không có thì `Body`. Ô tên ticket sửa được; ô số ticket chỉ đọc. Khi form xác nhận đang mở, ẩn nút Xác nhận phía trên. GET chi tiết (phiên Linm, chưa có ticket) trả `nextTicketId`. Hoàn thành (`done`) bắt buộc `replyBody`, ảnh phản hồi tùy chọn (`replyMediaIds`).
+- Nút Copy / Loại bỏ / Xác nhận / phản hồi: `height` + `flex-basis` = `--rmms-shell-control-h` (44px). Ô nhập xác nhận: `--rmms-shell-field-h` (52px).
 - List: user chỉ thấy `UserId` của mình. Phiên Linm thấy mọi bản trong tenant. `?status=` lọc trên server.
+- List card (2026-11-14): mỗi thẻ hiện `senderName` với nhãn lookup `sender` (Người gửi), ngay dưới badge. Field đã có trên GET list — không thêm cột.
 - Create có `screenName`: bắt buộc nội dung, ảnh tùy chọn. Server ghi `pending`. Create không có `screenName` giữ desktop `draft`/`sent`.
 - Ảnh: commit phiên upload thành attachment trước khi lưu và trước khi GET `/files/{id}/object` (GET session id trả 422).
 - Migration: `20261110191138_Schema_AppFeedbackScreenMedia` (`ScreenName`, `MediaIds`). `Schema_AppFeedbackTicketTimeline`. `Schema_AppFeedbackReply`.

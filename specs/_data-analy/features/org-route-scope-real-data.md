@@ -6,16 +6,28 @@
 | packKind | `master` |
 | changeScope | `new_page` (lớp gán mới · peers live giữ) |
 | status | `done` |
-| taskId | `task_8a74dc46` |
-| prefix | peers **live** `web-bff/api/v1/integration` → API `api/v1/integration` · zone assignment API = **GAP** đến SA |
+| taskId | `task_fe83a3c0` (prev `task_8a74dc46`) |
+| prefix | peers + zone **live** `web-bff/api/v1/integration` → API `api/v1/integration` · zone resource `org-route-scopes` |
 | beRepo | `D:/AI-QLBD/Linm.RMMS.WebService` · **cấm ERP.*** |
 | uiRepo | `D:/AI-QLBD/MFE-Source/Linm.Web.RMMS.Master` |
-| mfeStdUrl | `http://localhost:9318/mas/phan-khu` |
-| mfeStdRoute | `/mas/phan-khu` |
+| mfeStdUrl | `http://localhost:9301/org-route-scope` (std harness) · app `:9318/mas/phan-khu` |
+| mfeStdRoute | `/mas/phan-khu` (**live**) · std alias `/org-route-scope` |
 | map | `none` (catalog list/form · LRS SearchInput 3 bước — **cấm** invent map canvas) |
 | demo | **N/A** (`master-catalog-no-demo.md`) |
-| contentHash | `sha256:81b3c9a520472625cc78375571d1d94ae34a6badc62a7a7bf21f0a2eac7894dc` |
-| headerFingerprint | `sha256:72758524d03f6b4b62ccf4262873b39bdd01601654b368e153678ecc84d1865d` |
+| contentHash | `sha256:0f279ed28e7e71db93ed301ec561046b77597df430421716b74ad34aa9917cb2` |
+| headerFingerprint | `sha256:cfa547e6ac238f2cd7bd9ce2021cce31681f62ac71ceb7d3c088e91355ab9b2c` |
+
+## § Delta 2026-11-27 — CTX re-sync (`task_fe83a3c0`)
+
+Hash gate: CTX `81b3c9a5…` → `0f279ed2…` · skill `2026.08.25.01→2026.09.05.03` · rules `2026.08.30.5→2026.11.27.1` → **regen delta** (backup `_bk/org-route-scope-20261127/`).
+
+| ID | Prev (2026-08-30) | New | Flag |
+|----|-------------------|-----|------|
+| RD-API-01 | zone API **GAP** | `OrgRouteScopesController` + BFF **live** — §B2/§B3 bind thật | §A §B **PASS** |
+| RD-SEED-01 | **0** nguồn gán | `t6-org-scope` `org_route_scopes.csv` **102** `imported` (handler) · `partner_units.csv` **91** `imported` | sourceKind=`import` |
+| RD-SEG-01 | — | `route_segments.csv` **560** `import_segment=false` (GAP-ORS-VP-01) — **cấm** invent `vpOrgCode` | `gap-no-source` (VP) |
+| RD-UNIT-01 | assignee VP/SU/PARTNER | Đơn vị = SU + `partner-unit` theo phân công · VP = cột `vpOrgCode` riêng | form-org |
+| RD-ROUTE-01 | routeCode | = `RoadRoute.Code` slug (`QL.1`…) · không Guid/IdCode | import + form |
 
 ## § Delta Current vs New (`new_page` · `task_8a74dc46`)
 
@@ -43,14 +55,16 @@
 | `api` · road-route **live** | `RoadRoutesController` `api/v1/integration/road-routes` | empty list | toast |
 | `api` · partner-unit **live** | `PartnerUnitsController` `api/v1/integration/partner-units` | empty list | toast |
 | `api` · BFF peers | `…/Integration.Bff/Controllers/*BffController.cs` | — | proxy-only |
-| `api` · zone assignment | **GAP** — chưa có controller/entity (DOMAIN-MAP thiếu slug) | grid trống | toast · **cấm** mock rows |
-| `api` · đoạn child | **GAP** nested dưới assignment | — | toast |
+| `api` · zone assignment **live** | `OrgRouteScopesController` `api/v1/integration/org-route-scopes` (+ `/search` · `/init-data`) · BFF `OrgRouteScopesBffController` | grid trống | toast · **cấm** mock rows |
+| `api` · đoạn child **live** | `…/org-route-scopes/{id}/segments` (GET/POST/PUT/DELETE) | tab đoạn trống | toast |
+| `import` · T6 | `data-import/t6-org-scope/` · `org_route_scopes.csv` 102 · `partner_units.csv` 91 · `route_segments.csv` 560 (`import_segment=false`) | — | `REPORT.md` · overlap 0 · unresolved 0 |
+| `context` · form/filter | `docs/context/features/org-route-scope-form-org.md` · `org-route-scope-filter-bar.md` | — | thứ tự Khu→VP→ĐV→Tuyến |
 | `api` · users assign cite | SPEC login `PUT …/admin/user/{id}/assign-routes` | — | peer · **không** đủ zone CRUD |
 | `mfe` · peers | `src/pages/{OrgUnit,RoadRoute,PartnerUnit}ListPage/*` · `services/{orgUnit,roadRoute,partnerUnit}/endpoint.ts` | — | live Kind B |
-| `mfe` · zone page | **GAP** — `src/index.tsx` **chưa** `/mas/phan-khu` | — | Design/Dev |
-| `domain` | `docs/DOMAIN-MAP.md` Integration rows org-unit/road-route/partner-unit | — | **GAP-ORS-DM-01** slug |
+| `mfe` · zone page **live** | `src/index.tsx` `mas/phan-khu` (+ `/tao-moi` · `/sua` · `/:id`) · `src/services/orgRouteScope/{endpoint,responseModel}.ts` | — | Kind B |
+| `domain` | `docs/DOMAIN-MAP.md` L198 `org-route-scope` → Integration | — | DM-01 **closed** |
 
-`sourceCite` = file **có trong repo**. Zone CRUD path = **GAP** đến SA — **cấm** bịa endpoint như live (**GAP-DA-REAL-03**).
+`sourceCite` = file **có trong repo** (verify 2026-11-27: controller + FE `endpoint.ts` + DTO `responseModel.ts`).
 
 ## §B — Bind field (HARD)
 
@@ -73,46 +87,54 @@
 
 FE cite: `D:/AI-QLBD/MFE-Source/Linm.Web.RMMS.Master/src/services/{orgUnit,roadRoute,partnerUnit}/endpoint.ts`.
 
-### B2 — Zone assignment grid / form (HARD · **GAP**)
+### B2 — Zone assignment grid / form (HARD · **live**)
+
+Thứ tự form (`org-route-scope-form-org.md`): **Khu → VP → Đơn vị → Tuyến** · km `KmFrom/KmTo` giữ.
 
 | uiField | Label | controlHint | catalogKind | GET | write field | sameMfe |
 |---------|-------|-------------|-------------|-----|-------------|---------|
-| search | Tìm | SearchTextInput | — | `GET …/{resource}?search=` **GAP** | — | **gap** |
-| zoneOrgCode | Khu | SearchInput tree | org-unit | list filter **GAP** | `zoneOrgCode` | **gap** |
-| routeCode | Tuyến | SearchInput | road-route | list filter **GAP** | `routeCode` | **gap** |
-| kmFrom | Km từ | Number | — | detail **GAP** | `kmFrom` | **gap** |
-| kmTo | Km đến | Number | — | detail **GAP** | `kmTo` | **gap** |
-| effectiveFrom | HL từ | Date/Datetime | — | detail **GAP** | `effectiveFrom` | **gap** |
-| effectiveTo | HL đến | Date/Datetime | — | detail **GAP** | `effectiveTo` | **gap** |
-| isActive | Hiệu lực | Switch | — | detail **GAP** | `isActive` | **gap** |
+| search | Tìm | SearchTextInput | — | `GET /web-bff/api/v1/integration/org-route-scopes?search=` | — | yes |
+| zoneOrgCode · zoneOrgName | Khu | SearchInput tree | org-unit REG | list filter · detail (tên JOIN GET) | `zoneOrgCode` | yes |
+| routeCode · routeName | Tuyến chính | SearchInput | road-route (`Code` slug) | list filter · detail (tên JOIN GET) | `routeCode` | yes |
+| kmFrom | Km từ | Number | — | detail | `kmFrom` | yes |
+| kmTo | Km đến | Number | — | detail | `kmTo` | yes |
+| effectiveFrom | HL từ | Datetime UTC helpers | — | detail | `effectiveFrom` | yes |
+| effectiveTo | HL đến | Datetime UTC helpers | — | detail | `effectiveTo` | yes |
+| isActive | Hiệu lực | Switch | — | detail · `init-data.isActiveOptions` | `isActive` | yes |
+| (lookup) | Khu tabs | — | — | `GET /web-bff/api/v1/integration/org-route-scopes/init-data` → `zoneCodes` | — | yes |
 
-**Đề xuất SA (không phải SSOT API):** resource dưới Integration — ví dụ `org-route-scopes` / `zone-route-assignments` — unique `(ZoneOrgCode, RouteCode, KmFrom, KmTo, EffectiveFrom)` · overlap cùng tuyến **cấm** trong cửa sổ hiệu lực. Migration `Schema_*` pair khi SA approve.
+| Operation | Path (**live** · BFF) | DTO |
+|-----------|-----------------------|-----|
+| List | `GET /web-bff/api/v1/integration/org-route-scopes` | `OrgRouteScopePagedResult` |
+| Search | `GET /web-bff/api/v1/integration/org-route-scopes/search` | `OrgRouteScopeSearchItem[]` (`label` · `isSelectable`) |
+| Init | `GET /web-bff/api/v1/integration/org-route-scopes/init-data` | `assigneeKinds` · `zoneCodes` · `isActiveOptions` |
+| Detail | `GET /web-bff/api/v1/integration/org-route-scopes/{id}` | `OrgRouteScopeDto` (+ `segments`) |
+| Create | `POST /web-bff/api/v1/integration/org-route-scopes` | `CreateOrgRouteScopeRequest` |
+| Update | `PUT /web-bff/api/v1/integration/org-route-scopes/{id}` | `UpdateOrgRouteScopeRequest` |
+| Delete | `DELETE /web-bff/api/v1/integration/org-route-scopes/{id}` | soft / isActive |
 
-| Operation | Path (đề xuất SA · **GAP**) |
-|-----------|------------------------------|
-| List | `GET /web-bff/api/v1/integration/{resource}` |
-| Detail | `GET …/{id}` |
-| Create | `POST …` |
-| Update | `PUT …/{id}` |
-| Delete | `DELETE …/{id}` (soft / isActive) |
-
-### B3 — Đoạn child (HARD · **GAP**)
+### B3 — Đoạn child (HARD · **live**)
 
 | uiField | Label | controlHint | catalogKind | GET | write field | sameMfe |
 |---------|-------|-------------|-------------|-----|-------------|---------|
-| parentAssignmentId | Cha | hidden | — | nested **GAP** | `parentAssignmentId` | **gap** |
-| kmFrom · kmTo | Km đoạn | Number | — | nested **GAP** | kmFrom/kmTo | **gap** |
-| assigneeKind | Loại ĐV | Dropdown | assignee-kind | init-data **GAP** | `assigneeKind` | **gap** |
-| assigneeCode | Đơn vị | SearchInput | org-unit \| partner-unit | peer search **live** | `assigneeCode` | cite picker · page **gap** |
+| parentAssignmentId | Cha | hidden | — | `GET /web-bff/api/v1/integration/org-route-scopes/{id}/segments` | path `{id}` | yes |
+| kmFrom · kmTo | Km đoạn | Number | — | segments | `kmFrom` · `kmTo` | yes |
+| vpOrgCode · vpOrgName | Văn phòng | SearchInput tree | org-unit VP ⊆ Khu | segments | `vpOrgCode` | yes |
+| assigneeKind | Loại ĐV | Dropdown | `init-data.assigneeKinds` (VP·SU·PARTNER) | init-data | `assigneeKind` | yes |
+| assigneeCode · assigneeName | Đơn vị | SearchInput | org-unit SU \| partner-unit | peer `/search` | `assigneeCode` | yes |
+| isActive | Hiệu lực | Switch | — | segments | `isActive` | yes |
 
-### B4 — Consumer cascade (read · cite peers + GAP zone)
+Write: `POST /web-bff/api/v1/integration/org-route-scopes/{id}/segments` · `PUT …/{id}/segments/{segmentId}` · `DELETE …/{id}/segments/{segmentId}`.
+
+### B4 — Consumer cascade (read · cite peers + zone live)
 
 | uiField | controlHint | catalogKind | GET | write | sameMfe |
 |---------|-------------|-------------|-----|-------|---------|
 | org cascade | SearchInput tree | org-unit | `…/org-units/tree` **live** | filter | peer pages partial |
 | routeFilter | SearchInput | road-route | `…/road-routes/search` **live** | filter | peer |
-| zoneOnRoute | SearchInput | org-route-scope | **GAP** list by routeCode | filter | **gap** |
-| segmentOnZone | SearchInput | segment | **GAP** child | filter | **gap** |
+| unitFilter | SearchInput | org-unit SU \| partner-unit | peer `/search` theo phân công | filter | peer |
+| zoneOnRoute | SearchInput | org-route-scope | `/web-bff/api/v1/integration/org-route-scopes/search` **live** | filter | consumer chưa wire (OOS) |
+| segmentOnZone | SearchInput | segment | `/web-bff/api/v1/integration/org-route-scopes/{id}/segments` **live** | filter | consumer chưa wire · filter/list đoạn **GAP-ORS-CASCADE-01** |
 
 ## §C — Catalog
 
@@ -121,7 +143,7 @@ FE cite: `D:/AI-QLBD/MFE-Source/Linm.Web.RMMS.Master/src/services/{orgUnit,roadR
 | org-unit | `…/org-units/search` · `/tree` **live** | `org-unit-seed.json` 60 · DRVN | Dropdown cứng · mix partner vào tree |
 | road-route | `…/road-routes/search` **live** | `gov-vn` `road_routes` · INVESTIGATE §3 | free-text · chọn `KM0+000-*` làm tuyến chính |
 | partner-unit | `…/partner-units/search` **live** | partner seed · INVESTIGATE §2 | nhét Sở dưới Cục |
-| org-route-scope | **GAP** SA | **0** dump gán · file quản trị riêng | invented-seed từ CSV / `manage_unit` Sở |
+| org-route-scope | `/web-bff/api/v1/integration/org-route-scopes{,/search,/init-data}` **live** | `t6-org-scope` `org_route_scopes.csv` **102** (Excel T6) · dump **0** | invented-seed từ dump / `manage_unit` Sở · invent `vpOrgCode` |
 | pavement-section | Asset peer | `tbl_rmd` | dùng làm đoạn quản lý zone |
 
 ## §D — Map / vẽ
@@ -140,7 +162,8 @@ Overlap rule = SA validation (**GAP-ORS-08**) — không state machine.
 | zone list empty | empty copy VN · **cấm** mock seed che API · **cấm** invent-seed |
 | list fail | empty grid · toast |
 | lookup peer fail | SearchInput empty · toast |
-| zone API chưa ship | Design/Dev **blocked** đến SA DOMAIN-MAP + Schema · toast «chưa cấu hình» |
+| zone API lỗi / BFF docker 404 | toast · empty grid (GAP-QA-BFF-DOCKER-01 · local Release BFF OK) |
+| đoạn T6 thiếu VP | **không** import đoạn · gán VP tay trên `/mas/phan-khu` (GAP-ORS-VP-01) |
 | soft delete | DELETE → inactive / hide |
 
 | Role | Dùng packet |
@@ -154,11 +177,13 @@ Overlap rule = SA validation (**GAP-ORS-08**) — không state machine.
 
 | ❌ | ✅ |
 |----|-----|
-| Seed gán từ dump / `manage_unit` Sở | Config tay / file quản trị · GAP-ORS-01 |
+| Seed gán từ dump / `manage_unit` Sở | Excel T6 → `t6-org-scope` import · config tay · GAP-ORS-01 partial |
+| Invent `vpOrgCode` cho 560 đoạn T6 | `import_segment=false` · gán tay rồi import |
+| routeCode = Guid / IdCode | `RoadRoute.Code` slug |
 | Nhét km vào `OrgUnit` | Bảng gán zone riêng |
 | Mix Sở vào org tree SearchInput | partner-unit SearchInput tách |
 | Dùng `pavement-section` làm đoạn quản lý | Đoạn child ⊆ zone |
-| Invent API như live | Cite **GAP** đến SA |
+| Invent API ngoài controller | Cite `OrgRouteScopesController` live |
 | DEM / demo-json SSOT | `master-catalog-no-demo.md` |
 | ERP.* / `api/v1/rmms/*` | Integration domain |
 
@@ -167,15 +192,15 @@ Overlap rule = SA validation (**GAP-ORS-08**) — không state machine.
 | Field | Value |
 |-------|-------|
 | skillId | agent-data-analy |
-| skillVersion | 2026.08.25.01 |
+| skillVersion | 2026.09.05.03 |
 | schemaVersion | 2 |
-| workflowVersion | 2026.08.29.04 |
-| rulesVersion | 2026.08.30.5 |
-| contentHash | sha256:81b3c9a520472625cc78375571d1d94ae34a6badc62a7a7bf21f0a2eac7894dc |
-| headerFingerprint | sha256:72758524d03f6b4b62ccf4262873b39bdd01601654b368e153678ecc84d1865d |
-| generatedAt | 2026-08-30T10:43:51.475Z |
-| versionGate | rechecked |
-| taskId | task_8a74dc46 |
+| workflowVersion | 2026.09.19.02 |
+| rulesVersion | 2026.11.27.1 |
+| contentHash | sha256:0f279ed28e7e71db93ed301ec561046b77597df430421716b74ad34aa9917cb2 |
+| headerFingerprint | sha256:cfa547e6ac238f2cd7bd9ce2021cce31681f62ac71ceb7d3c088e91355ab9b2c |
+| generatedAt | 2026-11-27T16:58:38Z |
+| versionGate | regen |
+| taskId | task_fe83a3c0 |
 
 ---
-<!-- Version meta: skillId=agent-data-analy skillVersion=2026.08.25.01 schemaVersion=2 workflowVersion=2026.08.29.04 rulesVersion=2026.08.30.5 versionGate=rechecked contentHash=sha256:81b3c9a520472625cc78375571d1d94ae34a6badc62a7a7bf21f0a2eac7894dc -->
+<!-- Version meta: skillId=agent-data-analy skillVersion=2026.09.05.03 schemaVersion=2 workflowVersion=2026.09.19.02 rulesVersion=2026.11.27.1 versionGate=regen contentHash=sha256:0f279ed28e7e71db93ed301ec561046b77597df430421716b74ad34aa9917cb2 -->

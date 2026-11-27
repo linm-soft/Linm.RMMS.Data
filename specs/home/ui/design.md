@@ -76,6 +76,10 @@ Cold start → #sc-home guest (Khách + FAQ) · **ẩn** DES-MOB-TABBAR
 | who | Khách / FullName | typography hero | — | guest copy · staff GET profile **lần đầu** · back Home = `lastDisplayName` cache · **cấm** GET lại · loading `.who` empty = bone pulse `home-who-skeleton` (`brandLogo`×`heroWho`) · **cấm** flash Khách · **cấm** `LinmBusyOverlay` hub · **cấm** hardcode production |
 | loginBtn | Đăng nhập | Button card | — | `btn-home-login` · phụ Đã có tài khoản · **pin bottom** guest · ẩn staff |
 | guestFaq | Câu hỏi thường gặp | row card | chevron | `btn-home-faq` · guest only · overlay `#sc-faq` |
+
+`/edit-web-mobile` 2026-11-14: guest `#section-guest` + `#btn-home-faq` nằm trong một thẻ (header **Hỗ trợ người dân** + content FAQ). Nền thẻ và header `rgba(255,255,255,0.72)`. Content FAQ nền đặc `#f7fafc`.
+
+`/implement-web-mobile-card` 2026-11-14: `#sc-privacy` một thẻ. Header **Chính sách quyền riêng tư** `transparent`. Nền thẻ `rgba(255,255,255,0.85)`. Content `#f7fafc`.
 | faqSearch | Tìm kiếm câu hỏi | capsule `card` + `LinmSearchGlyph` | **cấm** M3 `TextField` / SF `magnifyingglass` | `#f-faq-search` · height `controlHeight` 44 · pad 14 · `fieldText` 16 · placeholder `muted` (no extra alpha) · trailing `#i-search` glyph · IME Search · **GAP-MOB-EDIT-FAQ-SEARCH** |
 | guestPrivacy | Chính sách quyền riêng tư | underline link | — | `btn-home-privacy` · guest only · **pin bottom dưới login** · overlay `#sc-privacy` · body `home.privacy.body` user-facing · **cấm** invent HTTPS |
 | quickPatrol | Điểm tuần | `LinmQuickItem` | `mappin` ↔ `Place` | phụ **Ghim định vị · lý trình** · toast |

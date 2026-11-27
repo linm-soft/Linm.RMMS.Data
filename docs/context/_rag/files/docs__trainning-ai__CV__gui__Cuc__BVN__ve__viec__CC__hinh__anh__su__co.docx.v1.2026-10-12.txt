@@ -1,0 +1,36 @@
+# source: archive_raw/trainning-ai/CV gui Cuc ĐBVN ve viec CC hinh anh su co.docx
+# part: archive_raw/trainning-ai/CV gui Cuc ĐBVN ve viec CC hinh anh su co.docx
+# role: source
+# version: 1
+# versionDate: 2026-10-12
+# sha256: b7c77f283d97158c1945533b759d5b333bb3fd03a1509920f96dedb24911cf52
+Căn cứ Bản thỏa thuận hợp tác đã ký ngày 28/7/2026 giữa Cục Đường bộ Việt Nam với Đại học Xây dựng Hà Nội và Công ty Cổ phần Công nghệ và Thương mại Miền Trung, về phối hợp nghiên cứu, thực hiện chuyển đổi số trong quản lý, vận hành, khai thác và bảo trì kết cấu hạ tầng đường bộ;
+Đợt này chỉ đề nghị hình ảnh cho các sự cố trên mặt đường và sạt taluy. Ảnh dùng để gắn nhãn, huấn luyện nhận diện, rồi cán bộ xác nhận trước khi lập sự cố trên hệ thống. Hiện mới có bộ ảnh cho ổ gà. Các dạng hư còn lại chưa đủ ảnh đã phân loại.
+Kính đề nghị Cục Đường bộ Việt Nam hỗ trợ cung cấp ảnh hiện trường. Mỗi loại dưới đây cần tối thiểu 100 ảnh. Mỗi ảnh là một vị trí khác nhau trên tuyến, không cắt nhiều ảnh trùng từ cùng một khung hình, không dùng ảnh minh họa hoặc ảnh lấy trên mạng không rõ tuyến.
+1. Các loại sự cố cần ảnh
+Ảnh chụp mặt đường, lề hoặc taluy, nhìn thấy rõ vùng hư. Với mỗi loại, nên có cả mức nhẹ, trung bình và nặng, ảnh nhìn gần và ảnh nhìn từ xe tuần đường.
+- Ổ gà: hố lõm trên mặt đường, miệng hố nhìn rõ, có thể đọng nước. Không tính vết vá đã thảm lại và không tính vệt lún dài theo bánh xe. Loại này đã có bộ ảnh ban đầu. Vẫn đề nghị bổ sung tối thiểu 100 ảnh trên các tuyến Cục đang quản lý.
+- Nứt dọc: một hoặc vài vết nứt chạy dọc theo hướng xe chạy. Không phải mạng nứt chia ô.
+- Nứt ngang: vết nứt cắt ngang mặt đường, gần vuông góc với hướng xe chạy.
+- Nứt mai rùa: mặt đường nứt thành nhiều ô nhỏ liền nhau, trên một diện rộng, không phải một vết nứt đơn.
+- Chảy nhựa: mặt đường bóng, dính, nhựa trồi thành vệt hoặc mảng, thường nằm trên vệt bánh xe.
+- Bong bật: cốt liệu lộ, mặt đường rời hoặc bong từng mảng nông. Không thành hố sâu như ổ gà.
+- Lún vệt bánh: mặt đường võng thành rãnh dọc theo vệt bánh xe. Không phải một hố đơn lẻ.
+- Vá đường: mảng đã đào và thảm lại, mép vá nhìn rõ, khác màu hoặc khác cao độ với mặt đường cũ.
+- Hư mép: mép phần xe chạy vỡ, sụt hoặc so le với lề. Không phải đất đá từ mái taluy trượt xuống.
+- Sạt lở, sạt taluy: đất đá mái taluy hoặc nền đường sạt, trượt xuống phần xe chạy hoặc taluy dương.
+- Mặt đường không hư: tối thiểu 100 ảnh mặt đường, lề và taluy đang khai thác bình thường, cùng điều kiện chụp với các ảnh sự cố. Nhóm này để máy không nhận nhầm chỗ không hư thành sự cố.
+2. Cách chụp và ghi nhận để gắn nhãn
+Ảnh định dạng jpg hoặc png. Cạnh ngắn của ảnh không dưới 640 điểm ảnh. Mép vết nứt và miệng ổ gà còn phân biệt được. Ảnh quá tối, quá mờ hoặc bị che gần hết thì không tính vào số 100.
+Mỗi ảnh ghi kèm tên tuyến, lý trình theo Km, ngày chụp và mức độ nhẹ, trung bình hoặc nặng. Có tọa độ thì ghi vĩ độ và kinh độ theo hệ WGS84, độ thập phân, không đảo hai trị số. Hồ sơ đang ở hệ VN-2000 thì ghi rõ múi chiếu và kinh tuyến trục.
+Một ảnh chỉ xếp một loại khi vùng hư chính thuộc một dạng. Ảnh có hai dạng hư khác nhau thì để riêng và ghi đủ cả hai loại trong danh mục, không nhân bản tệp vào hai thư mục để cộng số lượng.
+Nếu đơn vị đã khoanh được vùng hư, khoanh một hình chữ nhật sát mép vùng hư, một vùng một loại. Không khoanh cả làn xe khi hư chỉ nằm ở một điểm. Nếu chưa khoanh, chỉ cần phân thư mục đúng loại và ghi danh mục. Đơn vị nhận sẽ khoanh vùng trên ảnh gốc.
+Không gộp nứt dọc với nứt ngang, không gộp ổ gà với vết vá, không gộp hư mép với sạt taluy.
+3. Cách giao hồ sơ
+Kính đề nghị gửi cùng một đợt:
+- Các thư mục ảnh, mỗi thư mục một loại sự cố ở mục 1.
+- Một bảng danh mục. Mỗi dòng một ảnh, gồm tên tệp, loại sự cố, tên tuyến, lý trình, ngày chụp, vĩ độ, kinh độ nếu có, mức độ và ghi chú ngắn.
+- Với ảnh đã khoanh vùng, gửi kèm tệp nhãn cùng tên với ảnh. Ảnh chưa khoanh thì không cần tệp nhãn.
+Số lượng tối thiểu là 100 ảnh cho từng loại đã nêu, tính trên các hiện trường khác nhau. Ảnh thêm của cùng loại, chụp khi mưa, lúc trời râm hoặc trên các cấp đường khác nhau, là phần bổ sung, không thay cho đủ 100 ảnh của loại còn thiếu.
+Rất mong Cục Đường bộ Việt Nam bố trí hỗ trợ, để ảnh sự cố gắn đúng loại và đúng lý trình, dùng được cho việc huấn luyện nhận diện và cho cán bộ xác nhận sự cố trên hệ thống.
+Trân trọng cảm ơn./.

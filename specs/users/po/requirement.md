@@ -140,6 +140,14 @@ Persona: Admin hạt/công ty.
 | List | Cột **Khu** (tên, không mã) ngay trước **Văn phòng** |
 | Profile/switch | SearchInput catalog (boundary SA nếu repo Home khác) |
 
+## 8d. Nhập danh sách
+
+Trang nhập file phải cho người dùng xem và tick xác nhận tổ chức, khu, văn phòng sẽ ghi. Ba giá trị lấy đúng loại trên cơ cấu: tổ chức `ORG`/`HQ`/`ADV`, khu `REG`, văn phòng `VP`. Không ghi mã văn phòng vào tổ chức.
+
+## 8c. Duyệt yêu cầu đăng ký
+
+Bấm **Duyệt** mở form đăng ký đã điền dữ liệu yêu cầu để xem lại. Admin sửa tổ chức, khu, văn phòng và các ô quản lý. Ô mật khẩu mặc định cùng nhập file (`RMMS@2026`). **Xác nhận** tạo hồ sơ bằng mật khẩu và các ô vừa sửa. Mật khẩu trống thì không duyệt. Bấm **Từ chối** mở ô lý do. Lý do trống thì không từ chối.
+
 ## 8b. Public register layout
 
 `/integration/users/register` — danh sách và cá nhân: cột **Đoạn tuyến** (tuyến) tách khỏi cột **Lý trình** (từ km, đến km). Cấm một cột gộp.
@@ -164,6 +172,14 @@ Persona: Admin hạt/công ty.
 | real-data | seed 19 · resolve samples § real-data |
 | BE | users + `jobTitleCode` · LKP `job-titles` · **cấm** ERP.* |
 | Next | design → sa → team-lead → dev → qa → review = **pending** |
+
+## Đổi khu, văn phòng
+
+AC: modal **Đổi phòng ban** có kiểu **Đổi khu** hoặc **Đổi văn phòng**, mỗi lần một cặp nguồn–đích. Không bắt chọn cả khu lẫn văn phòng. Đổi khu chỉ ghi mã khu. Đổi văn phòng ghi tên văn phòng đích và khu cha của node đó. Không tắt node cơ cấu. Không đổi phòng ban. Phạm vi xem chỉ khớp giá trị còn trên cây. Form không ghi mã văn phòng vào tổ chức.
+
+## Đổi mã nhân sự (view)
+
+AC: trên view, người có quyền sửa mở **Đổi mã**. **Tạo mã mới** điền `IMP.#####` = max trong công ty + 1. Ô vẫn sửa tay. **Xem ảnh hưởng** rồi tick xác nhận mới gọi replace. Mã mới thay `rmms_users.Code`, `PersonnelCode`, `EmployeeCode` / `AssigneeCode` khi trùng mã cũ (sự cố, lệnh việc, tuần đường, nhật ký, chấm công, nghiệm thu), và Auth `employee_id`. Username không đổi. Auth lỗi thì hồ sơ RMMS không giữ mã mới.
 
 ## Xác nhận tổ chức — danh sách nhân sự
 

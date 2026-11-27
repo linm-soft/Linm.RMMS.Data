@@ -27,3 +27,7 @@ Parity iOS **LIVE LOCK 2026-09-16:** contact-admin line · **cấm** `AlertDialo
 - testTags: `btn-back` · `forgot-contact`.
 - Use-case Retrofit **giữ** · **không** bind UI.
 - `/edit-mobile-feature` 2026-09-16: GAP-MOB-EDIT-FORGOT-01 · `assembleDebug`.
+
+## Notes
+
+`/edit-web-mobile` 2026-11-14: MFE `LoginPage` `LG-02` — thẻ trắng, header **Quên mật khẩu**, content «Liên hệ admin để được cung cấp». Verify: `yarn typecheck` trong `Linm.Web.RMMS.Mobile`. Native không đổi.

@@ -1,0 +1,251 @@
+# source: ref-repo/khu-2-app/docs/Sơ đồ Phân cấp Tổ chức và Phân nhóm Nhiệm vụ RMMS (Bản chỉnh sửa Word).md.pdf
+# part: ref-repo/khu-2-app/docs/Sơ đồ Phân cấp Tổ chức và Phân nhóm Nhiệm vụ RMMS (Bản chỉnh sửa Word).md.pdf
+# role: source
+# version: 1
+# versionDate: 2026-11-25
+# sha256: 0d6cffac381a4a0db212cf5b707120b3d562092512e8b7f6f65e4c1325ddb838
+
+None‎
+SƠ ĐỒ PHÂN CẤP TỔ CHỨC VÀ PHÂN NHÓM 
+NHIỆM VỤ HỆ THỐNG RMMS 
+(Tài liệu tổng hợp từ Góp ý RMMS — Phục vụ biên tập sơ đồ tổ chức và quy trình vận hành) 
+ 
+I. SƠ ĐỒ KHỐI PHÂN CẤP TỔ CHỨC VÀ LUỒNG DỮ LIỆU TỔNG 
+THỂ 
++-----------------------------------------------------------------------+ 
+| CẤP 1: CỤC ĐƯỜNG BỘ VIỆT NAM (CỤC ĐBVN)                               | 
+| - Vai trò: Tổng hợp toàn quốc, chỉ đạo điều hành, truy xuất báo cáo   | 
+| - Nguồn dữ liệu: Phòng chuyên môn, Khu QLĐB, Ban QLDA, Trung tâm CN   | 
++-----------------------------------------------------------------------+ 
+                  ▲                                   ▲ 
+                  │ (Báo cáo liên thông)              │ (Dữ liệu dự án 
+                  ▼ (Chỉ đạo, điều hành)              │  & hạ tầng số) 
++---------------------------------------+   +---------------------------+ 
+| CẤP 2: CÁC KHU QUẢN LÝ ĐƯỜNG BỘ       |◄──┤ BAN QUẢN LÝ DỰ ÁN         | 
+| - Vai trò: Tổng hợp cấp Khu vực; CĐT  |   | - Dự án trung hạn, ĐTXD   | 
+|   dự án bảo trì; giám sát Tuần kiểm   |   | - Sản lượng, giải ngân(%) | 
++---------------------------------------+   +---------------------------+ 
+                  ▲                                   ▲ 
+                  │ (Dữ liệu đã kiểm tra)             │ 
+                  ▼ (Giao nhiệm vụ, QLDA)             │ 
++---------------------------------------+   +---------------------------+ 
+| CẤP 3: CÁC VĂN PHÒNG QUẢN LÝ ĐƯỜNG BỘ |◄──┤ TRUNG TÂM CN & TMC        | 
+| - Vai trò: Kiểm tra, xác nhận, cập    |   | - Hạ tầng RMMS, Bản đồ số | 
+|   nhật biến động tài sản, sự cố, QLDA |   | - CCTV realtime, dự báo   | 
+| - Lực lượng: Đội QLT - Tuần kiểm (GPS)|   |   thời tiết               | 
++---------------------------------------+   +---------------------------+ 
+                  ▲ 
+                  │ (Dữ liệu gốc hiện trường: ảnh, GPS, biểu mẫu) 
+                  ▼ (Yêu cầu khắc phục tồn tại theo Mẫu 05 TT72/2025) 
++-----------------------------------------------------------------------+ 
+| CẤP 4: CÁC ĐƠN VỊ BẢO DƯỠNG THƯỜNG XUYÊN (ĐƠN VỊ BDTX)                | 
+| - Vai trò: Thu thập dữ liệu gốc hiện trường; thực hiện BDTX           | 
+| - Lực lượng: Hạt QLĐB, Phòng chuyên môn & Tuần đường (Điều 19, GPS)   | 
++-----------------------------------------------------------------------+ 
+ 
+
+II. PHÂN NHÓM 5 CHỨC NĂNG NGHIỆP VỤ CỐT LÕI XUYÊN 
+SUỐT 
+1.​ Nhóm 1 — Thông tin chung, Tài sản KCHTGTĐB & Bản đồ số (Mục 1, 2, 3, 4): 
+●​ Quản lý cơ cấu tổ chức, lý trình tuyến (quốc lộ, cao tốc, số làn xe, cấp đường II, 
+III, IV...), phân loại cầu (<25m, 25–300m, >300m, cầu yếu, hạn chế tải trọng/khổ 
+giới hạn), hầm, trạm dừng nghỉ, nút giao, trạm thu phí. 
+●​ Bản đồ số tích hợp Google Maps, StreetView, camera CCTV realtime (CT.01, 
+trạm thu phí), bình đồ duỗi thẳng và mặt cắt ngang đại diện điển hình từ dữ liệu 
+Excel nguồn kết hợp cập nhật biến động. 
+2.​ Nhóm 2 — Sự cố giao thông, Khắc phục thiên tai & Phân luồng (Mục 5, 6, 7, 8): 
+●​ Cập nhật lên bản đồ số vị trí, thời điểm bắt đầu/kết thúc, sơ bộ thiệt hại và cấp 
+độ ảnh hưởng của TNGT, sự cố công trình, sạt lở bão lũ. 
+●​ Theo dõi tình hình huy động đơn vị, nhân lực, thiết bị khắc phục; xây dựng sơ đồ 
+phân luồng tối ưu và tích hợp dự báo thời tiết cảnh báo vùng mưa lớn có nguy 
+cơ sạt lở. 
+3.​ Nhóm 3 — Quản lý Dự án & Giải ngân vốn (Mục 9, 10): 
+●​ Quản lý danh mục dự án bảo trì (SCĐK, SCĐX, khắc phục thiên tai), dự án đầu 
+tư xây dựng và dự án trung hạn. 
+●​ Theo dõi dự toán chi, kế hoạch vốn, tổng mức đầu tư, giá trị hợp đồng, thời gian 
+thực hiện, giá trị sản lượng, giá trị đã giải ngân, tỷ lệ giải ngân (%), khó khăn 
+vướng mắc, đánh giá đạt/nguy cơ chậm/chậm và giải pháp. 
+4.​ Nhóm 4 — Báo cáo định kỳ liên thông (Mục 11): 
+●​ Số hóa để truy xuất trực tiếp trên phần mềm, giảm thiểu văn bản giấy đối với 7 
+nội dung: 
+1.​ Công tác đếm xe (hàng quý); 
+2.​ Tai nạn giao thông (hàng tháng); 
+3.​ Xử lý kiến nghị cử tri; 
+4.​ Cung cấp thông tin, trả lời cơ quan liên quan về tình trạng KCHTGT (Cơ 
+quan Công an); 
+5.​ Xử lý vi phạm hành lang đường bộ, kết cấu hạ tầng giao thông đường 
+bộ; 
+6.​ Kế hoạch bảo trì (theo phụ lục Thông tư 41: BDTX + SCĐK + KPBL...); 
+7.​ Công tác thu phí (Đầu tư công + BOT). 
+5.​ Nhóm 5 — Tuần đường & Tuần kiểm hiện trường (Mục 12): 
+●​ Thực hiện kiểm tra tuyến định kỳ gắn định vị GPS theo Điều 19 và Điều 20 
+Thông tư 41/2024/BGTVT (sửa đổi, bổ sung tại Thông tư 72/2025/BXD). 
+ 
+
+III. BẢNG MA TRẬN PHÂN ĐỊNH NHIỆM VỤ & TRÁCH NHIỆM CHI 
+TIẾT 4 CẤP 
+Nhóm nhiệm vụ 
+Cấp 1: Cục ĐBVN 
+Cấp 2: Khu QLĐB 
+Cấp 3: Văn phòng QLĐB 
+Cấp 4: Đơn vị BDTX 
+Nguồn dữ liệu đầu vào 
+Tổng hợp từ các Phòng chuyên 
+môn, Khu QLĐB, Ban QLDA, 
+Trung tâm CN. 
+Tổng hợp từ Phòng chuyên môn, 
+VP QLĐB, Trung tâm CN, Nhà 
+thầu BDTX, Ban QLDA (dự án 
+bảo trì). 
+Tổng hợp từ Đội Quản lý tuyến 
+(Tuần kiểm), Trung tâm TMC, 
+Nhà thầu BDTX. 
+Tổng hợp từ Phòng chuyên môn, 
+Hạt QLĐB, lực lượng Tuần 
+đường. 
+1. Quản lý Tài sản & Bản đồ số 
+- Quản lý tổng thể dữ liệu tài sản 
+toàn quốc trên bản đồ số và bình 
+đồ duỗi thẳng.<br>- Giám sát 
+cầu yếu, hạn chế tải trọng, khổ 
+giới hạn toàn mạng lưới. 
+- Tổng hợp, quản lý dữ liệu tài 
+sản, cầu yếu, bản đồ số thuộc 
+phạm vi Khu.<br>- Theo dõi 
+bình đồ duỗi thẳng và CCTV 
+realtime tại các tuyến, trạm thu 
+phí. 
+- Kiểm tra, cập nhật biến động 
+tài sản (từ dự án mới tiếp nhận, 
+dự án bảo trì), cầu yếu.<br>- 
+Cập nhật hư hỏng KCHTGT làm 
+cơ sở lập KH bảo trì năm sau 
+hoặc sửa chữa đột xuất. 
+- Phòng chuyên môn cập nhật 
+dữ liệu tài sản từ file Excel nguồn 
+và tài sản mới hình thành.<br>- 
+Kiểm tra, cập nhật tình trạng hư 
+hỏng mặt đường, ATGT, cống, 
+rãnh, cầu. 
+2. Sự cố, Thiên tai & Phân 
+luồng 
+- Giám sát, điều hành chung 
+công tác ứng phó sự cố, thiên tai 
+toàn quốc.<br>- Theo dõi cảnh 
+báo thời tiết, nguy cơ sạt lở và 
+phương án phân luồng. 
+- Tổng hợp, chỉ đạo khắc phục 
+thiên tai, phân luồng giao thông 
+trên địa bàn Khu.<br>- Theo dõi 
+cảnh báo thời tiết, các điểm sạt 
+lở và tiến độ thông tuyến. 
+- Kiểm tra, cập nhật diễn biến 
+TNGT, sự cố, sạt lở (mức độ thiệt 
+hại, cấp độ ảnh hưởng).<br>- 
+Cập nhật tình hình huy động 
+nhân lực, thiết bị khắc phục và 
+phương án phân luồng. 
+- Cập nhật trực tiếp vị trí, thời 
+điểm bắt đầu/kết thúc sự cố, 
+thiên tai lên bản đồ số.<br>- 
+Cập nhật chi tiết đơn vị, nhân 
+lực, thiết bị tham gia khắc phục 
+sự cố, sạt lở. 
+3. Quản lý Dự án & Giải ngân 
+- Theo dõi tổng thể danh mục, 
+tiến độ giải ngân toàn ngành 
+(Khu và Ban QLDA cập 
+nhật).<br>- Giám sát danh mục, 
+tình hình thực hiện các dự án 
+trung hạn. 
+- Cập nhật trực tiếp với vai trò 
+Chủ đầu tư/Đại diện CĐT các dự 
+án bảo trì (SCĐK, SCĐX, thiên 
+tai).<br>- Cập nhật sản lượng, 
+giải ngân (%), vướng mắc, giải 
+pháp; tổng hợp dự án trung hạn. 
+- Theo dõi dự án trên địa bàn; 
+kiểm tra công tác đảm bảo ATGT 
+khi thi công.<br>- Cập nhật tiến 
+độ, sản lượng, giải ngân đối với 
+các dự án được giao thực hiện 
+QLDA. 
+- Theo dõi các dự án bảo trì, đầu 
+tư xây dựng trên đoạn tuyến 
+quản lý.<br>- Giám sát trực tiếp 
+công tác đảm bảo ATGT khi thi 
+công trên đường đang khai thác. 
+4. Báo cáo định kỳ liên thông 
+- Truy xuất trực tiếp 6 nhóm báo 
+cáo định kỳ toàn quốc trên phần 
+mềm (giảm văn bản giấy): Đếm 
+xe, TNGT, kiến nghị cử tri, vi 
+phạm hành lang, KH bảo trì TT41, 
+thu phí. 
+- Tổng hợp, liên thông đầy đủ 7 
+nhóm báo cáo định kỳ cấp Khu 
+(bao gồm cung cấp thông tin, trả 
+lời cơ quan Công an về tình 
+trạng KCHTGT). 
+- Kiểm tra, tổng hợp số liệu đếm 
+xe (quý), TNGT (tháng), vi phạm 
+hành lang, đấu nối trái 
+phép.<br>- Phối hợp giải quyết 
+kiến nghị cử tri và trả lời cơ quan 
+Công an về KCHTGT các vụ 
+TNGT. 
+- Thực hiện đếm xe, thống kê 
+TNGT, phát hiện vi phạm hành 
+lang ATGT.<br>- Phối hợp xử lý 
+kiến nghị cử tri (bằng kinh phí 
+BDTX hoặc kiến nghị) và trả lời 
+cơ quan Công an. 
+5. Tuần đường & Tuần kiểm 
+hiện trường 
+(Không trực tiếp thực hiện tại 
+hiện trường) 
+- Theo dõi, giám sát việc thực 
+hiện nhiệm vụ của lực lượng 
+Tuần kiểm các Văn phòng QLĐB. 
+Tuần kiểm (Điều 20 TT41 & 
+TT72/2025):<br>- Ghi vết GPS 
+toàn lộ trình đi tuần.<br>- Kiểm 
+tra nhiệm vụ của Tuần đường, 
+Tuần đường (Điều 19 TT41 & 
+TT72/2025):<br>- Ghi vết GPS 
+khi đi tuần đường.<br>- Phát 
+hiện hư hỏng KCHTGT, vi phạm 
+
+Nhóm nhiệm vụ 
+Cấp 1: Cục ĐBVN 
+Cấp 2: Khu QLĐB 
+Cấp 3: Văn phòng QLĐB 
+Cấp 4: Đơn vị BDTX 
+đơn vị BDTX; kiểm tra hư hỏng 
+công trình đang bảo hành.<br>- 
+Xác nhận kết quả khắc phục tồn 
+tại (Mẫu số 05 
+TT72/2025).<br>- Kiểm tra ATGT 
+thi công, đấu nối trái phép, vi 
+phạm hành lang đường bộ. 
+hành lang, đấu nối trái phép, hư 
+hỏng bảo hành, mất ATGT thi 
+công.<br>- Chụp ảnh, nhập liệu 
+qua biểu mẫu có sẵn hoặc khẩu 
+lệnh giọng nói.<br>- Hạt QLĐB 
+khắc phục tồn tại; đơn vị BDTX 
+kiểm tra, xác nhận hoàn thành. 
+ 
+IV. LƯU Ý CHUẨN HÓA THUẬT NGỮ TỪ TÀI LIỆU GỐC 
+1.​ Phân biệt chức danh Tuần đường và Tuần kiểm (Mục IV.12): Trong tài liệu gốc, phần 
+nhiệm vụ của Đơn vị BDTX (Điều 19 Thông tư 41/2024/BGTVT) có ghi lặp cụm từ "Quá 
+trình đi Tuần kiểm...". Khi hoàn thiện sơ đồ, cần chuẩn hóa thành Tuần đường (thuộc 
+Đơn vị BDTX/Hạt QLĐB) để phân biệt rõ với Tuần kiểm (thuộc Văn phòng QLĐB theo 
+Điều 20). 
+2.​ Chuẩn hóa đánh số danh mục Báo cáo định kỳ (Mục 11): Tài liệu gốc đang đánh 
+trùng hai lần số (4) cho hai nội dung độc lập là Cung cấp thông tin KCHTGT cho cơ 
+quan Công an và Xử lý vi phạm hành lang đường bộ. Cần tách thành 7 mục độc lập như 
+bảng trên. 
+3.​ Thể hiện luồng phối hợp ngang: Ngoài trục dọc 4 cấp, cần giữ các nhánh kết nối 
+ngang với Ban QLDA và Trung tâm Công nghệ / Trung tâm TMC để phản ánh đầy đủ 
+cơ chế liên thông dữ liệu trên RMMS. 

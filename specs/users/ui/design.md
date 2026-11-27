@@ -55,7 +55,7 @@ Persona: Admin hạt/công ty. Pack **không** clone chrome demo. Auth host tác
 | Routes | List `/integration/users` · Create `/integration/users/new` · Edit/View `/integration/users/:id` |
 | Toolbar SSOT | `catalog-list-toolbar` + `erp-control-icon-map` (`editConfig`=`fa-cog`) |
 | View | **`<dl>` / display** — **cấm** Input `readOnly` xám |
-| Extra | Đổi MK · Phân tuyến · Cán bộ QL — **IN P1** |
+| Extra | Đổi MK · Phân tuyến · Cán bộ QL — **IN P1** · toolbar **Đổi phòng ban** |
 
 ## 2. Screens / zones
 
@@ -171,7 +171,7 @@ Full seed: `docs/context/seed/job-title-seed.json`. **Cấm** invent mã ngoài 
 
 ```
 [Header] [← Quay lại]  Title «Người dùng» · badge Tạo mới|Sửa|Xem|Sao chép
-         [📋 Sao chép] [✏ Sửa] khi view — footer-only Lưu/Hủy
+         [Đổi mã] [📋 Sao chép] [✏ Sửa] khi view — footer-only Lưu/Hủy
 [Hint] leave-confirm dirty
 [Body C/E/Copy] 2-col · SearchInput org + **jobTitle** peer · role/status · multi tuyến
 [Body View] <dl> incl. «Chức vụ» resolved name — không Input xám
@@ -248,11 +248,63 @@ Màn `/integration/users/register` (`UsersRegisterPage`).
 
 Cấm gộp lại một cột «Đoạn tuyến / lý trình». Cùng control, không nhân bản ô km. Đăng ký cá nhân: hai cột cạnh nhau trong khối đoạn tuyến. Payload `segments` giữ `routeCode` + `kmFrom` + `kmTo`.
 
+## Nhập danh sách — xác nhận tổ chức, khu, văn phòng
+
+`/integration/users/import`. Ô văn phòng trong file chỉ khớp node `VP`. Hồ sơ ghi: tổ chức = tổ tiên `ORG` / `HQ` / `ADV`, khu = tổ tiên `REG` (không mã nhóm `REG`), văn phòng = tên node `VP`. Bảng xem trước và bảng **Tổ chức, khu, văn phòng sẽ ghi** hiện đủ ba giá trị (tên · mã). Checkbox xác nhận: **Đã xem tổ chức, khu, văn phòng và xác nhận tạo**. Ô map văn phòng chỉ danh mục `VP`.
+
+## Duyệt yêu cầu đăng ký
+
+Modal danh sách yêu cầu giữ nút **Duyệt** / **Từ chối**. **Duyệt** mở form nhân sự full-page (`/integration/users/new?accountRequest=`) đã điền dữ liệu yêu cầu. Sửa được tổ chức, khu, văn phòng và các ô quản lý. Khối xác nhận có CCCD, ô mật khẩu sẵn `RMMS@2026`, nút **Xác nhận**. **Từ chối** mở slideout ô **Lý do từ chối** (bắt buộc, tối đa 500) rồi mới gọi reject.
+
 ## View form — đoạn tuyến tách dòng
 
 Màn `Xem nhân sự` (`UsersFormPage` view `<dl>`): nhãn **Đoạn tuyến / lý trình** full width. Mỗi `segments[]` một dòng (`segmentStamp`: tuyến + từ km – đến km). Cấm nối nhiều đoạn bằng ` · ` trên một dòng. Không đoạn → `—`.
 
 **Khu** trên view và trên ô sửa: tên cây tổ chức, không mã. Danh sách: cột **Khu** rồi **Văn phòng**, cùng quy tắc tên.
+
+## Modal — Đổi khu, văn phòng
+
+Cùng modal toolbar **Đổi phòng ban**. Hai nút kiểu: **Đổi phòng ban** | **Đổi khu, văn phòng**.
+
+| Kiểu | Ô | Nguồn |
+|------|----|--------|
+| Đổi phòng ban | Phòng ban tìm kiếm, Phòng ban đổi | Catalog phòng ban. Giữ hành vi gộp mã và tắt mã nguồn |
+| Đổi khu | Khu nguồn, Khu đích | Nguồn đối chiếu kind `REG`. Mã kind khác hiện **Không đúng loại** và đổi được. Đích chỉ node `REG` |
+| Đổi văn phòng | Văn phòng nguồn, Văn phòng đích | Nguồn đối chiếu kind `VP` (tên hoặc mã). Giá trị kind khác hiện **Không đúng loại**. Đích = danh mục `kind=VP` |
+| Đổi tổ chức | Tổ chức nguồn, Tổ chức đích | Nguồn đối chiếu kind `ORG` / `HQ` / `ADV`. Mã kind khác (ví dụ `VP-I.4` đang nằm ở tổ chức) hiện **Không đúng loại** và đổi được. Đích chỉ kind đó. Đổi kiểu thì SearchInput tạo lại |
+
+Nút **Tải danh sách** gọi API review. List bind `users` API trả. Xác nhận gọi replace cùng bộ mã đã tải. Đổi ô chọn thì xóa list.
+
+Form `UsersFormPage`: ô Văn phòng giữ `orgCode`. Value ô là mã `VP` chỉ để chọn, persist `vanPhong` = tên node.
+
+## View — Đổi mã
+
+Toolbar view (`UsersFormPage`, quyền sửa): nút **Đổi mã** mở modal.
+
+| Control | Việc |
+|---------|------|
+| Mã mới | Ô nhập. Người dùng gõ mã, hoặc bấm **Tạo mã mới** |
+| Tạo mã mới | `GET …/users/next-code` → `IMP.` + số lớn nhất trong công ty + 1. UI chỉ điền ô |
+| Xem ảnh hưởng | `GET …/users/{id}/code/preview?newCode=` — bảng dòng BE trả |
+| Xác nhận | Checkbox bắt buộc trước **Đổi mã** |
+| Đổi mã | `POST …/users/{id}/code/replace` `{ newCode }`. Toast = `message` BE |
+
+Tên đăng nhập không đổi. Người vừa đổi mã cần đăng nhập lại vì JWT còn `employee_id` cũ.
+
+## Sơ đồ cấp (2026-11-19)
+
+Nút **Sơ đồ cấp** trên cây tổ chức của danh sách nhân sự. View cây hộp nối, không thay danh sách.
+
+| Mức | Nguồn |
+|-----|--------|
+| Tổ chức | Org kind `ORG` |
+| Khu | Con kind `REG` của nhóm `REG`, hiện thẳng dưới Cục |
+| Khối | `HQ`, `ADV`, `SU` cùng hàng với Khu |
+| Văn phòng / phòng chức năng | Con trực tiếp của Khu |
+| Phòng ban | `sourceUnit` của nhân sự thuộc Văn phòng |
+| Quản lý / nhân sự | `isDeclaredManager` hoặc `managedUserIdsCsv` |
+
+Mặc định: Cục đang chọn, hàng dưới là các Khu và Lãnh đạo Cục. **Về Cục** về đúng hàng đó. **Danh sách** đóng sơ đồ.
 
 ## Xác nhận tổ chức — danh sách nhân sự
 

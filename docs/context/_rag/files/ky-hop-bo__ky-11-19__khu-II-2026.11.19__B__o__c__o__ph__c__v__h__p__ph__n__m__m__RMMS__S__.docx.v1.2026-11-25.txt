@@ -1,0 +1,66 @@
+# source: ky-hop-bo/ky-11-19/khu-II-2026.11.19 Báo cáo phục vụ họp phần mềm RMMS (S).docx
+# part: ky-hop-bo/ky-11-19/khu-II-2026.11.19 Báo cáo phục vụ họp phần mềm RMMS (S).docx
+# role: source
+# version: 1
+# versionDate: 2026-11-25
+# sha256: 49f9f177d6703009937a11fbde0def2e1fced31f4160f2116037604ddeecf330
+
+BÁO CÁO
+Kết quả sử dụng thử phần mềm Hệ thống bảo trì kết cấu hạ tầng đường bộ (RMMS)
+────────────────────
+Kính gửi: Lãnh đạo Khu Quản lý đường bộ II.
+Thực hiện Giấy mời số 438/GM-CĐBVN ngày 13/11/2026 của Cục Đường bộ Việt Nam về việc sử dụng phần mềm Hệ thống bảo trì kết cấu hạ tầng đường bộ (RMMS), Phòng Quản lý bảo trì (QLBT) tổng hợp kết quả thử nghiệm, đánh giá các tồn tại, vướng mắc và đề xuất giải pháp hoàn thiện phần mềm như sau:
+I. KẾT QUẢ TRIỂN KHAI SỬ DỤNG THỬ
+Triển khai Văn bản số 7007/CĐBVN-QLBT của Cục Đường bộ Việt Nam về cung cấp thông tin phục vụ chuyển đổi số quản lý, bảo trì đường bộ, Phòng QLBT đã tham mưu Văn bản số 2223/KQLĐBII-QLBT ngày 22/10/2026 hướng dẫn đăng ký tài khoản cá nhân cho Lãnh đạo, chuyên viên Phòng QLBT, Văn phòng QLĐB và các đơn vị QLBDTX đường bộ phối hợp với đơn vị phát triển phần mềm thực hiện.
+Qua vận hành thử nghiệm trên các tài khoản đăng nhập thành công, phần mềm bước đầu đáp ứng một số tác vụ cơ bản cho lực lượng Tuần kiểm như: điểm danh (check-in) tuần kiểm, báo cáo sự cố, báo cáo điểm tiềm ẩn và báo cáo tai nạn giao thông (TNGT). Tuy nhiên, quá trình sử dụng thực tế còn bộc lộ nhiều bất cập về kỹ thuật, phân quyền, dữ liệu tuyến và quy trình nghiệp vụ cần sớm khắc phục.
+II. CÁC TỒN TẠI, VƯỚNG MẮC CHỦ YẾU
+1. Về quản lý tài khoản và bảo mật đăng nhập
+- Lỗi đăng nhập tài khoản: Công ty CP Công nghệ và Thương mại Miền Trung đã cấp tài khoản theo số điện thoại (mật khẩu mặc định “RMMS@2026”), nhưng nhiều tài khoản đã đăng ký vẫn báo lỗi sai thông tin, không thể truy cập hệ thống.
+- Chưa ràng buộc thiết bị: Một thiết bị di động có thể đăng nhập nhiều tài khoản khác nhau để điểm danh (check-in) hộ, làm giảm tính xác thực và hiệu quả giám sát lực lượng Tuần đường, Tuần kiểm.
+2. Về phân quyền và chức năng theo nhóm người dùng
+- Nhóm Tuần kiểm: Không thể truy cập, trích xuất lại Nhật ký tuần kiểm sau khi đã kết thúc ca làm việc.
+- Nhóm Tuần đường: Thiếu các tính năng báo cáo TNGT, điểm tiềm ẩn (trong khi đây là nhiệm vụ trọng tâm của Tuần đường, hiện mới chỉ cấp cho Tuần kiểm).
+- Nhóm Quản lý (Phòng QLBT Khu, Lãnh đạo Văn phòng): Chưa có công cụ theo dõi, kiểm tra trực tiếp công tác check-in của Tuần đường, Tuần kiểm và tiến độ xử lý của Hạt trưởng.
+3. Về cơ sở dữ liệu đoạn tuyến
+- Thiếu dữ liệu tuyến nhánh: Nhiều tuyến nhánh Quốc lộ chưa được cập nhật trên hệ thống (ví dụ tại TP. Huế còn thiếu tuyến Tránh Huế, đường vòng chân cầu Tuần, nhánh cầu Trường Tiền, nhánh công viên Lý Thái Tổ...).
+- Chưa đồng bộ tên tuyến giữa các tài khoản: Tài khoản Quản lý và Tuần kiểm chỉ hiển thị các tuyến QL.14 (A, B, C, D, E, G, H), chưa phân định rõ nhánh Đông hay nhánh Tây đường Hồ Chí Minh như trên tài khoản của Tuần đường.
+4. Về quy trình giao việc và xử lý sự cố
+- Thiếu luồng chuyển tiếp và cảnh báo: Chưa có chức năng chuyển thông tin từ Tuần đường lên Hạt trưởng, Tuần kiểm; thiếu thông báo (chuông báo) khi có sự cố mới và phát sinh lỗi không cho Tuần kiểm góp ý sau khi Hạt trưởng đóng sự cố.
+- Chưa phân cấp tới Tổ, đội và chưa giới hạn phạm vi xem: Danh mục giao việc thiếu cấp Tổ, đội (khiến Hạt trưởng tự giao cho chính mình); các tài khoản xem được toàn bộ sự cố của tuyến khác gây nhiễu và trôi thông tin.
+5. Về nghiệp vụ chuyên sâu, Nhật ký tuần đường và quản lý ca (đặc thù tuyến/cao tốc)
+- Thuật ngữ chưa chuẩn xác: Dùng chung từ “Sự cố” (tại thẻ Trang chủ là “Ghi sự cố”, thẻ Tuần đường là “Ghi nhận hư hỏng”) dễ gây nhầm lẫn giữa tồn tại BDTX thông thường với sự cố bất thường ảnh hưởng trực tiếp đến ATGT, kết cấu công trình.
+- Thiếu hạng mục đặc thù và mốc thời gian xử lý: Chưa có mục “Sự cố bất thường” (theo TCCS 16: TNGT, hỏng xe, chướng ngại vật, cháy xe, tắc đường, thời tiết cực đoan...) và mục “Hư hỏng đột xuất” ngoài phạm vi BDTX; thiếu mốc “thời điểm tiếp cận hiện trường”, “thời điểm xử lý xong”, dấu xác nhận xử lý ngay và biểu tượng cảnh báo trực quan cho sự cố kéo dài.
+- Nhập liệu thủ công, chưa phân nhóm BDTX: Các hạng mục BDTX chia quá nhỏ, chưa gom nhóm theo quy chuẩn; mục “Ghi điểm tuần” gây trùng lặp dữ liệu; chưa có chữ ký điện tử bắt buộc khi kết thúc ca và chưa linh hoạt thiết lập 2–3 ca/ngày.
+- Bất cập biểu mẫu Nhật ký tuần đường và phê duyệt của Quản lý: Sổ nhật ký tách rời điểm tuần và hạng mục BDTX, lặp lại tên đoạn tuyến, thiếu lựa chọn vị trí (trái/phải tuyến, dải phân cách giữa), thiếu mục “Công tác quản lý” và không tự điền “Không phát sinh”. Cấp Quản lý đơn vị QLKT chưa xem/ký điện tử/xuất file Nhật ký hoàn chỉnh và còn phải nhập lại lý trình, hạng mục đã có khi giao việc.
+III. KIẾN NGHỊ, ĐỀ XUẤT HOÀN THIỆN PHẦN MỀM
+Để phần mềm RMMS bảo đảm tính đồng bộ, sát thực tiễn quản lý và sớm đưa vào vận hành chính thức, Khu QLĐB II kiến nghị Cục Đường bộ Việt Nam chỉ đạo Công ty CP Công nghệ và Thương mại Miền Trung tập trung hoàn thiện 05 nhóm giải pháp sau:
+Phòng Quản lý bảo trì kính báo cáo Lãnh đạo Khu xem xét, chỉ đạo./.
+
+KHU QUẢN LÝ ĐƯỜNG BỘ II
+PHÒNG QUẢN LÝ BẢO TRÌ
+──────────
+Số:       /BC-QLBT | CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+Độc lập - Tự do - Hạnh phúc
+────────────────────
+Nghệ An, ngày 19 tháng 11 năm 2026
+TT | Nhóm nội dung | Yêu cầu kỹ thuật và nghiệp vụ đề xuất hoàn thiện
+1 | Tài khoản & Bảo mật thiết bị | - Rà soát, khắc phục dứt điểm lỗi đăng nhập; cấp lại tài khoản/mật khẩu và bắt buộc đổi mật khẩu ngay lần đăng nhập đầu tiên.
+- Định danh 01 tài khoản gắn với 01 thiết bị duy nhất, ngăn chặn đăng nhập chéo để check-in hộ.
+2 | Phân quyền & Dữ liệu đoạn tuyến | - Cho phép Tuần kiểm truy xuất Nhật ký sau kết thúc ca; bổ sung chức năng báo cáo TNGT, điểm tiềm ẩn cho Tuần đường.
+- Bổ sung công cụ giám sát check-in và tiến độ xử lý của Hạt trưởng cho tài khoản Quản lý (Phòng QLBT Khu, Lãnh đạo Văn phòng).
+- Cập nhật đầy đủ các tuyến nhánh Quốc lộ (Tránh Huế, cầu Tuần, cầu Trường Tiền, công viên Lý Thái Tổ...); đồng bộ dữ liệu đường Hồ Chí Minh (nhánh Đông, nhánh Tây) trên các tuyến QL.14 cho mọi nhóm tài khoản.
+3 | Quy trình giao việc & Cảnh báo | - Bổ sung luồng chuyển tiếp sự cố từ Tuần đường đến Hạt trưởng, Tuần kiểm kèm chuông thông báo tức thời; sửa lỗi Tuần kiểm góp ý sau khi đóng sự cố.
+- Bổ sung cấp Tổ, đội trực thuộc Hạt QLĐB vào danh mục giao việc; giới hạn phạm vi hiển thị sự cố theo đúng tuyến phụ trách để tránh trôi tin.
+4 | Chuẩn hóa thuật ngữ & Nghiệp vụ sự cố | - Đổi tên “Ghi sự cố” / “Ghi nhận hư hỏng” thành “Ghi tồn tại BDTX” (hoặc “BDTX”); bổ sung mục “Hư hỏng đột xuất” ngoài phạm vi BDTX.
+- Lập mục “Sự cố bất thường” (theo TCCS 16: TNGT, hỏng xe, chướng ngại vật, cháy xe, tắc đường, thời tiết...) có ghi nhận “thời điểm tiếp cận”, “thời điểm xử lý xong”, dấu tích hoàn thành ngay và biểu tượng cảnh báo (dạng bong bóng chat) cho sự cố kéo dài.
+- Gom nhóm BDTX thành 06 nhóm chính: Phần cầu; Phần đường; Hệ thống thoát nước; Cột MLG; Thiết bị lắp đặt và công trình đường bộ khác; Hệ thống ATGT.
+5 | Quản lý ca, Chữ ký số & Nhật ký tuần đường | - Cho phép Quản lý đơn vị QLKT thiết lập linh hoạt 2–3 ca/ngày và giờ vào ca; bắt buộc Tuần đường ký chữ ký điện tử khi chủ động kết thúc ca.
+- Chuẩn hóa chế độ “Tuần đường thông thường” (chỉ chọn thời tiết, lý trình, chụp ảnh tại điểm tuần) và “Tuần đường đột xuất” khi phát sinh sự cố.
+- Hợp nhất biểu mẫu Nhật ký tuần đường: ghi tên tuyến 01 lần đầu trang; thêm lựa chọn vị trí (trái/phải tuyến, dải phân cách giữa); sắp xếp theo thứ tự: Thông tin đầu ca & điểm tuần → (1) Công tác quản lý → (2) Tình trạng công trình → (3) Hệ thống ATGT → (4) Công tác ĐBGT – TNGT (tự động điền “Không phát sinh” nếu không có tồn tại).
+- Cho phép Quản lý đơn vị QLKT xem toàn bộ Nhật ký đã có chữ ký Tuần đường, nhập nhận xét (tự động cập nhật vào sổ mà không phải nhập lại lý trình/hạng mục), ký số xác nhận và xuất file Nhật ký hoàn chỉnh.
+Nơi nhận:
+- Như trên;
+- Lưu: QLBT. | TRƯỞNG PHÒNG
+
+
+

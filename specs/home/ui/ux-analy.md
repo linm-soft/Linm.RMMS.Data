@@ -8,7 +8,7 @@
 ```
 Cold start → #sc-home guest · **ẩn tab 5**
 - .who = Khách · FAQ mid · dock bottom: btn-home-login + btn-home-privacy
-- Overlay #sc-faq / #sc-privacy · **Về Trang Chủ** dismiss về guest Home
+- Overlay #sc-faq / #sc-privacy · **Về Trang Chủ** dismiss về guest Home · overlay trên sticky hero (nút back thấy được)
 - Overlay login · back về guest Home
 - Staff: .who live · ẩn login/FAQ/privacy · hiện LinmTabBar + quick + grid + wallet
 - Tile staff khi guest → toast needLogin + overlay
@@ -40,6 +40,8 @@ Cold start → #sc-home guest · **ẩn tab 5**
 | Status | Role demo + cột sóng + hạng | A `.role` + `data-net-signal` | `LinmStatusCapsule` · area **ẩn live** | same |
 | Who | Tên phiên | A `.who` | Text / title style hero | same |
 | Guest FAQ | Hỗ trợ người dân + FAQ row | A `#section-guest` · `#btn-home-faq` | FAQ card mid | same |
+
+`/edit-web-mobile` 2026-11-14: phone web `/m/trang-chu` — **Hỗ trợ người dân** là header thẻ, dòng FAQ là content.
 | FAQ overlay search | Capsule `card` · placeholder **Tìm kiếm câu hỏi** · trailing search | A `.faq-search` · `#f-faq-search` | `TextField` + `LinmSearchGlyph` · `fieldText` · `controlHeight` | `BasicTextField` + `LinmSearchGlyph` · **cấm** M3 `TextField` (56 min / extra alpha) |
 | Guest brand | Logo RMMS giữa khoảng trống | A `.guest-mid` · `#home-brand` | `AppLogo` `brandLogoSm` | `app_logo` |
 | Guest dock | Đăng nhập + privacy pin đáy | A `.guest-dock` · `#btn-home-login` · `#btn-home-privacy` | VStack bottom | Column + Spacer |

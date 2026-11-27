@@ -1,0 +1,2163 @@
+# source: archive_raw/camera-info/bc-thuyet-minh/yeu-cau/final/Tinh toan thong so may chu ao hoa, AI, SAN, NAS.docx
+# part: docs/camera-info/bc-thuyet-minh
+# role: source
+# version: 1
+# versionDate: 2026-10-31
+# sha256: c67b09042e29643dfbc235d20912c9dd90842d6fa051750a32af198ccc0f61b6
+Máy chủ phát hiện sự cố giao thông 
+
+Hệ thống máy chủ xử lý sự cố giao thông tiếp nhận hình ảnh từ các hệ thống CCTV và VDS theo thời gian thực để liên tục thực hiện các tính toán, phân tích, đưa ra được các sự kiện giao thông xảy ra trên tuyến cao tốc. Tuyến cao tốc Hà Nội – Hải Phòng theo thiết kế bổ sung có tổng 120 Camera CCTV (cố định) và 18 Camera VDS. Mỗi khung hình cần xử lý từ mỗi luồng camera với độ phân giải 4MP và 25 fps. Do đó việc tính toán để đưa ra được cấu hình mỗi máy chủ AI Server thực hiện như sau: 
+
+Tính toán 
+
+Máy chủ phát hiện sự cố giao thông cần Mỗi camera CCTV và VDS sẽ yêu cầu một lượng công suất xử lý nhất định cho việc phân tích hình ảnh thời gian thực. Với các hệ thống phân tích video AI hiện đại, TOPS (Tera Operations per Second) là đơn vị thường dùng để ước lượng công suất tính toán:
+
+TOPS đo lường số lượng phép toán mỗi giây, thường áp dụng cho các tác vụ AI như xử lý mạng nơ-ron sâu (Deep Neural Networks - DNN), đặc biệt trong các ứng dụng thị giác máy tính (Computer Vision) như phân tích video.
+
+Trong ITS, các tác vụ AI phổ biến bao gồm:
+
+Nhận diện biển số xe (ANPR): Yêu cầu xử lý hình ảnh/video với độ phân giải cao (HD/4K) để nhận diện ký tự trên biển số.
+
+Phân loại phương tiện: Xác định loại xe (ô tô, xe tải, xe buýt, v.v.) dựa trên hình dạng, kích thước.
+
+Phát hiện hành vi bất thường: Nhận diện các hành vi vi phạm như vượt đèn đỏ, chạy ngược chiều, hoặc tai nạn.
+
+Đếm lưu lượng giao thông: Phân tích số lượng và tốc độ phương tiện để dự báo ùn tắc
+
+Phân tích video AI đòi hỏi xử lý lượng lớn dữ liệu thời gian thực từ camera (30-60 FPS, độ phân giải cao), yêu cầu phần cứng có khả năng tính toán mạnh mẽ.
+
+TOPS cung cấp một thước đo đơn giản để so sánh hiệu suất của các chip AI (như NVIDIA Jetson, Intel Movidius, hoặc Google TPU) trong việc xử lý các mô hình AI phức tạp.
+
+Tác vụ AI và yêu cầu TOPS:
+
+Nhận diện biển số (ANPR): Cần khoảng 5-10 TOPS cho mỗi luồng video với mô hình AI đơn giản (như YOLOv5 hoặc SSD). Với video 4K hoặc nhiều luồng, yêu cầu có thể tăng lên 20-50 TOPS.
+
+Phân loại phương tiện: Yêu cầu khoảng 2-5 TOPS cho mỗi luồng video, tùy thuộc vào độ phức tạp của mô hình phân loại.
+
+Phát hiện hành vi bất thường: Các mô hình phức tạp hơn (như mạng Transformer hoặc LSTM) có thể cần 10-30 TOPS cho mỗi luồng video.
+
+Xử lý đa luồng (multi-camera): Một hệ thống ITS với nhiều camera có thể yêu cầu 100-500 TOPS để xử lý đồng thời tất cả các luồng video.
+
+Tính toán khả năng xử lý:
+
+Độ phân giải video: 2688x1520 (4085760 pixel/frame)
+
+Tốc độ khung hình 25 fps, do đó số pixel mỗi giây là 4085760 × 25 ≈ 102.144             triệu pixel
+
+Các mô hình phân tích video thường yêu cầu số phép tính cho 1 pixel: phụ thuộc vào số lớp mạng và kích thước ma trận nhỏ (kernel). Với mạng nơ-ron tích chập (CNN) hiện đại, trung bình khoảng 1.000 phép tính/pixel cho nhận diện chi tiết.
+
+TOPS là viết tắt của Tera Operations Per Second, nghĩa là nghìn tỷ phép tính mỗi giây, là thước đo sức mạnh của AI.
+
+Tổng phép tính mỗi giây: 102.144 triệu pixel/s × 1.000 phép tính/pixel = 102,144 tỷ phép tính/s ≈ 0.102144 TOPS.
+
+Đây chỉ là cho một tác vụ đơn giản (nhận diện đối tượng).
+
+Với yêu cầu đối với thiết bị CCTV trong ứng dụng ITS trên đường cao tốc, thiết bị này cần phải thực hiện phân tích đa nhiệm, cần phải chạy nhiều mô hình AI song song. Do đó, tính toán cần phải nhân cho hệ số đa nhiệm và độ phức tạp của mô hình, ước tính khoảng 300 lần: 0.102144 TOPS × 300 ≈ 30.6432TOPS
+
+Tổng số lượng camera cố định, camera VDS trên cả tuyến Hà Nội – Hải Phòng là: 138 camera
+
+Tổng công suất cần cho hệ thống là: 30.6432TOPS/camera x 138 camera = 4228.81TOPS.
+
+Ngoài ra, để đảm bảo hệ thống chỉ hoạt động tối đa ở 75% công suất, tính toán năng lực tính toán thực tế dựa trên mức sử dụng 75%, nghĩa là 4228.81 TOPS cần được chia cho 0,75.
+
+Do đó, năng lực tính toán cần thiết là 4228.81 /0,75 = 5638.41 TOPS. 
+
+Tính toán số lượng GPU cần sử dụng 
+
+Để xử lý khối lượng công việc này, cần máy chủ với GPU có khả năng xử lý các mô hình AI. Thông thường, việc xử lý AI trên hình ảnh/video sẽ tận dụng GPU hơn là CPU. 
+
+Để đáp ứng được việc tính toán, phân tích, xử lý hình ảnh đáp ứng được 5638.41 TOPS như tính toán ở trên. Một GPU thông thường giả định có thể đạt được 733 TOPS (khả năng thực hiện các phép tính và thao tác trên dữ liệu 8-bit integer (INT8). Với 5638.41  TOPS, số lượng GPU cần dùng: 5638.41 /733 = 7.69 GPU.
+
+Tính toán GPU Memory 
+
+Khi thực hiện các tác vụ AI trên video (như xử lý hình ảnh, nhận diện vật thể, phân tích lưu lượng giao thông), GPU memory được sử dụng để lưu trữ: 
+
+Mô hình Al: Các mô hình lớn như mạng nơ-ron tích chập (CNNs) thường yêu cầu một lượng lớn bộ nhớ GPU. 
+
+Dữ liệu đầu vào: Video độ phân giải cao sẽ tiêu tốn nhiều dung lượng bộ nhớ, đặc biệt là khi xử lý nhiều khung hình song song (multi-frame analysis).
+
+Thông tin xử lý tạm thời: Trong quá trình tính toán, dữ liệu tạm thời như đầu ra của các lớp mạng cũng tiêu tốn bộ nhớ GPU. 
+
+Với số lượng 138 camera (bao gồm cả CCTV và VDS) truyền về real-time với độ phân giải lên tới 4 Megapixel. Mỗi camera sẽ tiêu tốn một phần GPU memory dựa trên khung hình mỗi giây (fps) và độ phân giải. 
+
+Yêu cầu bộ nhớ GPU cho mỗi camera: 
+
+Thông số vào: Độ phân giải 4 Megapixel ≈ 2688x1520, 30 khung hình/ giây (fps), 3 kênh màu RGB, mỗi pixel cần 3 bytes.
+
+Dung lượng cho một khung hình = 2688 x 1520 x 3 = 12.257 MB/khung hình
+
+Dung lượng cho 1 giây video 30fps: 12.257 MB/khung hình x 30 khung hình = 367.718MB
+
+Tuy nhiên, GPU không lưu toàn bộ video mà chỉ giữ khung hình theo lô (batch frame) để xử lý, thường cần 4 – 12 khung hình trong bộ nhớ, do đó dung lượng GPU cho phân tích hình ảnh cần là: 12.257 MB /khung hình x 12 khung hình = 147.084MB
+
+Thêm các khung bổ sungs cho overhead và bộ nhớ đệm, thường là 2 lần dung lượng khung hình: 147.084 MB x 2 = 294.1 MB
+
+Vậy cần khoảng 294.1 MB cho GPU để xử lý 1 camera theo thời gian thực,
+
+Có tất cả 7.69 card GPU, vậy mỗi GPU cần xử lý 138/7.69 = 18 camera, do đó yêu cầu cho bộ nhớ là:  294.1 x 18 = 5,29 GB
+
+Tính toán bộ nhớ cho mô hình AI:
+
+Mỗi mô hình AI sử dụng để phân tích hình ảnh từ camera thường cần:
+
+10 - 12 GB cho bộ nhớ đệm.
+
+10 GB đến 30 GB cho GPU memory, tùy vào độ phức tạp của mô hình (ví dụ như CNNs, ResNet, hoặc YOLO).
+
+4GB cho overhead
+
+Tổng GPU memory = Bộ nhớ cho camera + Bộ nhớ cho mô hình AI =  5,29  + 10 + 20 + 4 = 39.29GB 
+
+Ngoài ra, cần tính thêm tỷ lệ % dự phòng về hiệu suất để đảm bảo không bị quá tải, tỷ lệ đề xuất trong thiết kế sẽ là 10%. Do đó, GPU Memory cần thiết cho mỗi máy chủ là: 39.29GB + 39.29GB x 10% = 43.22 GB 
+
+Tính toán bộ nhớ CPU 
+
+Trong kiến trúc hệ thống phân tích hình ảnh giao thông như đã nếu trên, ước tính cần 2 máy chủ chính, mỗi máy chủ được thiết kế để xử lý đồng thời 69 camera (tương ứng chia tải từ tổng 138 camera) và quản lý 5 GPU.
+
+Trong đó, GPU đảm nhiệm các tác vụ suy luận AI (AI inference), còn CPU đóng vai trò nền tảng trong việc điều phối, tiền xử lý dữ liệu và đảm bảo luồng xử lý được vận hành liên tục. Tài nguyên CPU được phân bổ cho ba nhóm tác vụ chính như sau:
+
+Tác vụ giải mã video
+
+Mặc dù GPU được trang bị bộ giải mã phần cứng, CPU vẫn cần để đảm nhiệm các công việc:
+
+Thiết lập và duy trì kết nối RTSP
+
+Xử lý mất gói (packet loss)
+
+Quản lý luồng dữ liệu đầu vào
+
+Phân phối dữ liệu vào bộ nhớ hệ thống
+
+Ước tính: Trung bình: 0.2 nhân CPU / camera, tương ứng 138 camera × 0.2 = 28 nhân CPU.
+
+Tác vụ tiền xử lý và hậu xử lý
+
+Tiền xử lý:
+
+Cắt khung hình (cropping)
+
+Thay đổi kích thước (resize)
+
+Chuẩn hóa dữ liệu (normalize)
+
+Chuẩn bị dữ liệu đầu vào cho mô hình AI
+
+Hậu xử lý:
+
+Vẽ bounding box
+
+Bám vết đối tượng
+
+Phân tích hành vi và logic giao thông
+
+Đóng gói dữ liệu và gửi về hệ thống
+
+Ước tính: Các thuật toán tracking và xử lý logic chạy hoàn toàn trên CPU, trung bình: 0.2 nhân CPU / camera, tương ứng 138 camera × 0.2 = 28 nhân CPU
+
+Tác vụ điều phối GPU
+
+CPU cần đảm bảo việc truyền tải dữ liệu liên tục từ hệ thống vào GPU thông qua bus PCIe, tránh tình trạng GPU bị thiếu dữ liệu.
+
+Theo khuyến nghị từ NVIDIA và các hãng phần cứng thì mỗi GPU hiệu năng cao cần khoảng 2–4 nhân CPU, giá trị trung bình sử dụng: 3 nhân CPU / GPU
+
+Tính toán: 5 GPU × 3 = 15 nhân CPU
+
+Tổng hợp nhu cầu tài nguyên CPU
+
+Tổng số nhân CPU cần thiết cho một máy chủ: 28 (giải mã video) + 28 (tiền/hậu xử lý) + 15 (điều phối GPU) = 71 nhân CPU
+
+Tính toán dự phòng hệ thống
+
+Để đảm bảo hệ thống vận hành ổn định trong các tình huống:
+
+Tăng đột biến lưu lượng trên hình ảnh camera
+
+Gia tăng FPS hoặc độ phân giải
+
+Chạy thêm các mô hình AI hoặc dịch vụ bổ sung
+
+Xử lý các tác vụ nền (OS, logging, database, API, messaging)
+
+Áp dụng hệ số dự phòng 20%: 71 × 1.2 = 86 nhân CPU
+
+Đề xuất cấu hình CPU
+
+Căn cứ vào kết quả tính toán, cấu hình CPU cho mỗi máy chủ được đề xuất như sau:
+
+Sử dụng: 02 bộ vi xử lý (dual-socket)
+
+Mỗi CPU: 48 nhân
+
+Tổng số nhân: 96 cores
+
+Cấu hình này đáp ứng tốt yêu cầu xử lý 138 luồng camera đồng thời, đồng thời vẫn đảm bảo dự phòng cần thiết và vận hành ổn định lâu dài.
+
+Tính toán bộ nhớ RAM cho máy chủ 
+
+Với khối lượng hình ảnh và dữ liệu từ 138 camera cần lưu trữ và xử lý trong bộ nhớ RAM, ước tính cần khoảng 3GB RAM/camera để xử lý các tác vụ AI (bao gồm các mô hình AI và dữ liệu video). 
+
+Tổng RAM cần thiết = 3 GB/camera × 138 camera = 414 GB RAM (đảm bảo là bội số của thanh RAM 32GB hoặc 64GB và tối ưu hiệu năng cho máy chủ khi cân bằng tổng RAM cho CPU). 
+
+Vậy mỗi máy chủ cần 414/(2x64) = 3.24 thanh RAM 64GB, làm tròn thành 4 thanh RAM 64GB.
+
+Tuy nhiên, liên quan đến việc lựa chọn dung lượng GPU, theo khuyến cáo từ nhà sản xuất thì với mỗi máy chủ gắn 8 card GPU 48G, tổng số RAM là 12 thanh 64GB để đảm bảo hiệu năng hoạt động cho GPU.
+
+Do đó, kết luận là mỗi máy chủ sẽ cần 12 thanh RAM 64GB
+
+Tính toán cổng mạng kết nối: 
+
+Cổng kết nối mạng: 
+
+Với lượng dữ liệu từ 138 camera truyền về thời gian thực, cần tính toán băng thông mạng. 
+
+Dữ liệu video từ mỗi camera 4 Megapixel có băng thông khoảng 4Mbps 
+
+Do đó, băng thông yêu cầu = (4 Mbps/camera x 138 camera)/ 3 máy chủ = 184 Mbps, chọn tối thiểu 1Gbps
+
+Ngoài ra, máy chủ AI cần có các tác vụ quản trị khác trên cổng quản trị riêng nên tính toán thêm băng thông kết nối cho việc quản trị với cổng quản trị thông thường là 1Gbps. 
+
+Như vậy, nhu cầu băng thông cần thiết cho máy chủ AI là 1 + 1 = 2 Gbps 
+
+Với tổng băng thông vào khoảng 2 Gbps, cổng mạng 10Gbps sẽ đảm bảo đủ khả năng xử lý dữ liệu truyền về từ 138 camera mà không gặp tình trạng nghẽn mạng 
+
+Tính toán ổ cứng sử dụng 
+
+02 ổ cứng SSD dùng để cài đặt hệ điều hành (cấu hình ở mức RAID 1) đề đảm bảo dự phòng 
+
+02 ổ cứng SSD dùng để cài đặt phần mềm xử lý Al, lưu trữ các dữ liệu về ứng dụng, các bộ nguồn ứng dụng... (cấu hình ở mức RAID 1) để đảm bảo dự phòng 
+
+Thông số kỹ thuật cơ bản: 
+
+-Bộ vi xử lý (CPU): ≥ 2x CPU  3 GHz, 48C/96T, 256 Cache, Hỗ trợ 2 socket CPU, lên tới 192 cores trên một bộ vi xử lý
+
+-Bộ nhớ: ≥ 12x 64GB 4800MT/s, Hỗ trợ lên tới 24 khe RAM
+
+-Khay đĩa (Chassis): ≥ 2x 960GB M2, ≥ 2x 1.92TB NVMe, tùy chọn ổ cứng Boot 2x M.2 NVMe SSD với HW RAID 0 hoặc 1.
+
+-Cổng mạng: ≥ 2x Port 10/25Gb (kèm transceiver 10Gb)
+
+-Card Đồ họa (GPU): ≥ 5x GPU NVIDIA L40s
+
+-Nguồn (PSU):  Nguồn dự phòng 4+4, AC hoặc DC
+
+-Tính năng quản trị: Có sẵn cổng quản trị idrac hoặc ilo dành riêng hỗ trợ HTML5, tương thích Restful API với Redfish.
+
+-Module quản trị được xây dựng dựa theo khung chuẩn bảo mật SELinux giúp tăng cường tính năng bảo mật
+
+-Hỗ trợ nâng cấp tính năng "one-to-many" sẵn có trên mô-đun quản trị thiết bị, cho phép lập danh sách và giám sát nội bộ các máy chủ mà không cần phải cài đặt thêm phần mềm.
+
+-Hỗ trợ các tính năng: Cryptographically signed firmware, Hỗ trợ tính năng mã hóa dữ liệu trên đĩa cứng, lưu giữ khóa cục bộ (local) hoặc bên ngoài (external/remote), Hỗ trợ xác minh cấu hình phần cứng cho máy chủ hoặc kiểm tra tính toàn vẹn phần cứng, Secure Boot, Secure Erase, Silicon Root of Trust, System Lockdown, TPM 2.0 FIPS, CC-TCG certified.
+
+-Hỗ trợ xác thực hai yếu tố (2FA/TFA) qua RSA/Smartcard và Email. Quản lý, giám sát từ xa: hỗ trợ ngăn chặn các thay đổi không mongmuốn sau khi hệ thống đã được thiết lập hoặc có khả năng xác minh tính toàn vẹn của các thành phần tùy chọn (storage card, network card)
+
+Tính toán số lượng thiết bị 
+
+Từ các kết quả tính toán như trên. Số lượng máy chủ cần đảm bảo năng lực xử lý trong việc phân tích sự kiện trên cao tốc từ các dữ liệu Video gửi về qua hệ thống CCTV và VDS. 
+
+Căn cứ theo tính toán các thành phần như trên, đặc biệt với số lượng card đồ họa (GPU) ngoài là 7.69 card GPU thì đề xuất sử dụng 5 card GPU trên một máy chủ. Như vậy, tổng số lượng máy chủ cần thiết là: 7.69/5 = 2 máy chủ. 
+
+Ngoài ra, để đảm bảo tính hoạt động liên tục và dự phòng cho hệ thống, thiết kế một máy chủ dự phòng. Trong trường hợp một trong ba máy chủ gặp sự cố, việc có một máy chủ dự phòng sẽ giúp hệ thống tiếp tục hoạt động mà không gây gián đoạn lớn. Điều này là quan trọng đặc biệt đối với các ứng dụng yêu cầu sự ổn định và liên tục như xử lý đồ họa, AI, machine learning, và các ứng dụng công nghệ cao khác. Do đó, việc sử dụng 3 máy chủ (2 máy chủ chính và 1 máy chủ dự phòng) là lựa chọn tối ưu để đảm bảo hiệu suất và tính dự phòng cho hệ thống. 
+
+Như vậy, tổng số lượng máy chủ phát hiện sự cố giao thông là: 03 máy chủ. 
+
+Hệ thống máy chủ ảo hóa 
+
+Để đảm bảo tối ưu tài nguyên cũng như tận dụng những tính năng chia sẻ tài nguyên từ máy chủ vật lý. Hệ thống ảo hóa sử dụng để chia sẻ tài nguyên cho các máy chủ ảo hóa trong hệ thống. Hệ thống này có thể được sử dụng để hợp nhất tài nguyên, tăng cường hiệu quả sử dụng phần cứng, và cải thiện khả năng quản lý và mở rộng hạ tầng IT. 
+
+Tính toán thông số kỹ thuật cơ bản:
+
+Hệ thống máy chủ ảo hóa sẽ cung cấp tải nguyên cho các hệ máy chủ 
+
+Hệ máy chủ quản lý giao thông (TMS); 
+
+Hệ máy chủ camera giám sát (CCTV); 
+
+Hệ máy chủ dò xe (VDS);
+
+Hệ máy chủ biển báo giao thông điện tử (VMS); 
+
+Hệ máy chủ giám sát và quản lý thiết bị (FMS); 
+
+Hệ máy chủ quản lý mạng và thiết bị (NMS);
+
+Hệ máy chủ bản đồ màn hình tường;
+
+Hệ máy chủ theo dõi và ghi nhật ký tác vụ bảo trì duy tu
+
+Hệ máy chủ quản lý thu phí (TCS);
+
+Hệ máy chủ quản lý kiểm soát tải trọng (KSTTX);
+
+Lớp ứng dụng triển khai ảo hóa trên cụm máy chủ vật lý (hypervisor). Mỗi phân hệ ITS chạy trên một hoặc nhiều máy ảo độc lập. 
+
+TCVN 11930:2017 Cấp độ 3 yêu cầu phân tách vùng mạng và vùng xử lý giữa dịch vụ công khai (DMZ) và hệ thống nội bộ. Nếu đặt máy ảo Web công cộng và Gateway chia sẻ dữ liệu chung nền tảng vật lý với máy ảo CSDL và điều hành nội bộ, một lỗ hổng thoát ly máy ảo (VM escape) sẽ khiến toàn bộ hệ thống bị xâm phạm. Do đó bắt buộc tách thành 2 cụm ảo hóa độc lập:
+
+-Cụm B - DMZ và Quản trị/ATTT
+
+-Cụm A - Sản xuất ITS nội bộ
+
+Khả năng dự phòng đóng vai trò cực kỳ quan trọng về hiệu suất ứng dụng hoạt động trên máy chủ ảo. Do vậy, để đảm bảo cần tính toán thêm với hệ số tỉ lệ dự phòng an toàn 80%. 
+
+Hệ thống máy ảo đang được tính toán với dung lượng RAM physical: RAM là 1:1, Storage physical: Storage là 1:1 và tỉ lệ CPU physical: CPU Virtual là 1:4 tương đương với khả năng máy chủ xử lý dạng trung bình cao.
+
+Bảng tổng hợp tài nguyên cho hệ thống máy chủ ảo hóa như sau:
+
+TT
+
+Hệ máy chủ
+
+SL máy ảo
+
+Lõi/máy
+
+Tổng lõi
+
+RAM/máy (GB)
+
+Tổng RAM (GB)
+
+A
+
+CỤM A – SẢN XUẤT ITS NỘI BỘ
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+1
+
+Hệ máy chủ quản lý giao thông (TMS)
+
+ 
+
+ 
+
+-
+
+ 
+
+-
+
+1.1
+
+Máy chủ ứng dụng quản lý giao thông
+
+2
+
+16
+
+32
+
+64
+
+128
+
+1.2
+
+Máy chủ ứng dụng lõi tại TMC
+
+2
+
+16
+
+32
+
+32
+
+64
+
+1.3
+
+Máy chủ xử lý tính toán tuần tự
+
+2
+
+16
+
+32
+
+32
+
+64
+
+1.4
+
+Máy chủ bộ nhớ đệm
+
+2
+
+16
+
+32
+
+128
+
+256
+
+2
+
+Hệ máy chủ camera giám sát (CCTV);
+
+ 
+
+ 
+
+-
+
+ 
+
+-
+
+2.1
+
+Máy chủ quản lý
+
+2
+
+16
+
+32
+
+32
+
+64
+
+2.2
+
+Máy chủ ghi hình
+
+3
+
+32
+
+96
+
+64
+
+192
+
+2.3
+
+Máy chủ sự kiện
+
+2
+
+16
+
+32
+
+32
+
+64
+
+3
+
+Máy chủ Video Streaming
+
+2
+
+16
+
+32
+
+16
+
+32
+
+4
+
+Hệ máy chủ dò xe (VDS)
+
+2
+
+16
+
+32
+
+32
+
+64
+
+5
+
+Hệ máy chủ quản lý thu phí (ETC)
+
+2
+
+16
+
+32
+
+32
+
+64
+
+6
+
+Hệ máy chủ quản lý KSTTX (WIM)
+
+2
+
+16
+
+32
+
+32
+
+64
+
+7
+
+Hệ máy chủ biển báo điện tử (VMS)
+
+2
+
+16
+
+32
+
+16
+
+32
+
+8
+
+Hệ máy chủ theo dõi, ghi nhật ký bảo trì duy tu
+
+2
+
+16
+
+32
+
+16
+
+32
+
+9
+
+Hệ máy chủ giám sát và quản lý thiết bị (FMS); 
+
+2
+
+16
+
+32
+
+32
+
+64
+
+10
+
+Hệ máy chủ bản đồ màn hình tường
+
+2
+
+8
+
+16
+
+16
+
+32
+
+11
+
+Máy chủ cơ sở dữ liệu quản lý giao thông
+
+2
+
+64
+
+128
+
+128
+
+256
+
+12
+
+Máy chủ Web cung cấp thông tin giao thông
+
+2
+
+16
+
+32
+
+16
+
+32
+
+13
+
+Máy chủ sự kiện phát hiện sự cố giao thông
+
+2
+
+32
+
+64
+
+32
+
+64
+
+14
+
+Máy chủ quan trắc thời tiết
+
+2
+
+16
+
+32
+
+32
+
+64
+
+ 
+
+Cộng Cụm A
+
+39
+
+ 
+
+784
+
+ 
+
+1632
+
+ 
+
+Tính toán dự phòng (75%)
+
+ 
+
+ 
+
+1045
+
+ 
+
+2176
+
+ 
+
+Thông số vật lý
+
+ 
+
+ 
+
+262
+
+ 
+
+2176
+
+B
+
+CỤM B – DMZ VÀ QUẢN TRỊ/ATTT
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+1
+
+Hệ máy chủ quản lý mạng và thiết bị (NMS)
+
+ 
+
+ 
+
+-
+
+ 
+
+-
+
+1.1
+
+Máy chủ phần mềm quản lý mạng
+
+2
+
+16
+
+32
+
+16
+
+32
+
+1.2
+
+Máy chủ cơ sở dữ liệu quản lý mạng
+
+2
+
+16
+
+32
+
+32
+
+64
+
+2
+
+Máy chủ chia sẻ dữ liệu
+
+2
+
+16
+
+32
+
+32
+
+64
+
+3
+
+Máy chủ điều khiển miền chỉ đọc kiêm DNS phụ
+
+2
+
+16
+
+32
+
+16
+
+32
+
+4
+
+Máy chủ điều khiển sao lưu dữ liệu
+
+ 
+
+ 
+
+-
+
+ 
+
+-
+
+4.1
+
+Máy chủ phần mềm quản lý sao lưu dữ liệu
+
+2
+
+16
+
+32
+
+32
+
+64
+
+4.2
+
+Máy chủ cơ sở dữ liệu phần mềm quản lý sao lưu dữ liệu
+
+2
+
+16
+
+32
+
+32
+
+64
+
+ 
+
+Cộng Cụm B
+
+12
+
+ 
+
+192
+
+ 
+
+320
+
+ 
+
+Tính toán dự phòng (75%)
+
+ 
+
+ 
+
+256
+
+ 
+
+427
+
+ 
+
+Thông số vật lý
+
+ 
+
+ 
+
+64
+
+ 
+
+427
+
+Ước tính tài nguyên máy ảo lớp ứng dụng
+
+Chọn chủng loại bộ vi xử lý:
+
+Phương án
+
+Nhân/máy chủ
+
+Máy vận hành cụm A
+
+Máy vận hành cụm B
+
+Tổng máy (N+1)
+
+Nhận xét
+
+2 × CPU 32 nhân
+
+64
+
+4
+
+2
+
+8
+
+Số máy chủ quá lớn, không khả thi về không gian, bản quyền và quản trị
+
+2 × CPU 48 nhân
+
+96
+
+3
+
+1
+
+6
+
+Cân bằng tốt nhất; 
+
+PHƯƠNG ÁN ĐƯỢC CHỌN
+
+2 × CPU 56 nhân
+
+112
+
+3
+
+1
+
+6
+
+Cùng sl máy chủ nhưng chi phí ban đầu lớn hơn PA 48 nhân
+
+So sánh các phương án cấu hình bộ vi xử lý
+
+Với phân tích như Kiến nghị lựa chọn đầu tư 6 máy chủ với mỗi máy chủ chưa 02 bộ vi xử lý CPU 48 nhân, chia làm 2 cụm.
+
+-Cụm B - DMZ và Quản trị/ATTT: 02 bộ
+
+-Cụm A - Sản xuất ITS nội bộ: 04 bộ
+
+Từ thông tin tính toán trên có thể thấy, điều kiện để đáp ứng tài nguyên với tải hệ thống là :
+
+Cụm A - Sản xuất ITS nội bộ trong đó mỗi máy chủ có bộ nhớ (RAM) là: 2040GB/3 ~ 725GB
+
+Cụm B - DMZ và Quản trị/ATTT trong đó mỗi máy chủ có bộ nhớ (RAM) là: 427/1 ~ 427GB
+
+Thông số kỹ thuật cơ bản:
+
+'- Bộ vi xử lý (CPU): ≥ 2x CPU 3G, 48C/96T, 256M Cache, Hỗ trợ 2 socket CPU, lên tới 128 cores trên một bộ vi xử lý
+
+- Bộ nhớ: ≥ 512GB 4800MT/s, Hỗ trợ lên tới 24 khe RAM, tối đa 6TB
+
+- Bộ điều khiển RAID: Hardware RAID 8GB, hỗ trợ RAID 0, 1, 5, 6, 10, Tùy chọn hỗ trợ Card RAID 8GB, HBA Non RAID, Software RAID.
+
+- Khay đĩa (Chassis): ≥ 2x 960Gb SSD 2.5, Có thể hỗ trợ mặt trước: Lên tới 10x slot 2.5" SAS/SATA/NVMe hoặc 16x E3.S NVMe, Mặt sau: 2x slot 2.5"/ E3.S, tùy chọn ổ cứng Boot 2x M.2 NVMe SSD với HW RAID 0 hoặc 1.
+
+- Cổng mạng: ≥ 2x Dual Port 10/25Gb (kèm transceiver 10Gb),≥ 1x Dual Port 1Gb RJ45
+
+- Nguồn (PSU):  2 nguồn AC/DC
+
+- Quạt: (dual fan module) hot plug fan
+
+- Tính năng quản trị: Có sẵn cổng quản trị idrac hoặc ilo dành riêng, hỗ trợ HTML5, tương thích Restful API với Redfish.
+
+- Module quản trị được xây dựng dựa theo khung chuẩn bảo mật SELinux giúp tăng cường tính năng bảo mật
+
+- Hỗ trợ nâng cấp tính năng "one-to-many" sẵn có trên mô-đun quản trị thiết bị, cho phép lập danh sách và giám sát nội bộ các máy chủ mà không cần phải cài đặt thêm phần mềm.
+
+- Hỗ trợ các tính năng: Cryptographically signed firmware, Hỗ trợ tính năng mã hóa dữ liệu trên đĩa cứng, lưu giữ khóa cục bộ (local) hoặc bên ngoài (external/remote), Hỗ trợ xác minh cấu hình phần cứng cho máy chủ hoặc kiểm tra tính toàn vẹn phần cứng, Secure Boot, Secure Erase, Silicon Root of Trust, System Lockdown, TPM 2.0 FIPS, CC-TCG certified.
+
+- Hỗ trợ xác thực hai yếu tố (2FA/TFA) qua RSA/Smartcard và Email. Quản lý, giám sát từ xa: hỗ trợ ngăn chặn các thay đổi không mongmuốn sau khi hệ thống đã được thiết lập hoặc có khả năng xác minh tính toàn vẹn của các thành phần tùy chọn (storage card, network card)
+
+Thiết bị lưu trữ dữ liệu 
+
+Với việc sử dụng dual controller trong thiết bị lưu trữ SAN giúp tăng tính sẵn sàng, hiệu suất và bảo mật của hệ thống lưu trữ. Dự phòng của dual controller không chỉ giới hạn trong phần mềm mà còn bao gồm cả phần cứng. Dual controller thường được thiết kế với các thành phần phần cứng dự phòng như nguồn điện, bộ nhớ, các cổng kết nổi, giúp giảm thiểu nguy cơ của sự cố phần cứng. 
+
+Hệ thống ITS 
+
+Hệ thống lưu trữ được sử dụng để lưu trữ hình ảnh video từ hệ thống Camera CCTV với số lượng camera trên tuyến trong tối đa 30 ngày và cấp phát lưu trữ cho máy ảo ứng dụng, máy ảo cơ sở dữ liệu. 
+
+Dung lượng lưu trữ dữ liệu đối với số lượng Camera của hệ thống ITS được phân tách ra: 
+
+Dữ liệu LiveView được lưu trữ và truy xuất với thời gian 7 ngày. Dữ liệu sử dụng và lưu trên ổ đĩa HDD 10K do ổ đĩa có tốc độ đọc và truy xuất dữ liệu nhanh hơn, giảm thời gian chờ đợi và tăng hiệu suất hệ thống.
+
+Dữ liệu lưu trữ camera trên tuyến tối đa 30 ngày sử dụng và lưu trên ổ đĩa HDD 7.2K
+
+Group
+
+Quantity
+
+Encoding
+
+Resolution
+
+Video Quality
+
+Frame Rate
+
+Hours (per day)
+
+Days
+
+Motion detection
+
+Recording Rate (%)
+
+Bit Rate (kbps)
+
+Disk Space (TB)
+
+Cam PTZ
+
+90
+
+H.265
+
+1080P
+
+High
+
+15
+
+24
+
+30
+
+☒
+
+100
+
+2352
+
+68.59
+
+Cam fix
+
+113
+
+H.265
+
+1080P
+
+High
+
+15
+
+24
+
+30
+
+☒
+
+100
+
+2352
+
+86.12
+
+Cam VDS
+
+22
+
+H.265
+
+1080P
+
+High
+
+15
+
+24
+
+30
+
+☒
+
+100
+
+2352
+
+16.77
+
+Total number camera: 261
+
+Required bandwith: 597 Mbps
+
+Required storage: 171.48 TB
+
+Dung lượng lưu trữ dữ liệu camera của hệ thống ITS chi tiết theo bảng sau: 
+
+STT
+
+Loại dữ liệu
+
+Loại ổ cứng sử dụng
+
+Dung lượng (TB)
+
+1
+
+Dữ liệu lưu trữ camera trên tuyến
+
+ổ HDD 7.2K
+
+171.48 TB
+
+TỔNG
+
+171.48 TB
+
+Dung lượng lưu trữ đối với hệ thống ảo hóa được tính toán và liệt kê chi tiết như bảng:
+
+TT
+
+Hệ máy chủ
+
+Số lượng máy chủ ảo hóa
+
+HDD
+
+(GB)
+
+Total HDD
+
+(GB)
+
+Tiering
+
+1
+
+Hệ máy chủ quản lý giao thông (TMS)
+
+1.1
+
+Máy chủ ứng dụng quản lý giao thông
+
+2
+
+512
+
+1024
+
+Tiering SSD/Flash/ 10k HDD
+
+1.2
+
+Máy chủ ứng dụng lõi tại TMC
+
+2
+
+500
+
+1000
+
+Tiering SSD/Flash/ 10k HDD
+
+1.3
+
+Máy chủ xử lý tính toán tuần tự
+
+2
+
+500
+
+1000
+
+Tiering SSD/Flash/ 10k HDD
+
+1.4
+
+Máy chủ bộ nhớ đệm
+
+2
+
+500
+
+1000
+
+Tiering SSD/Flash/ 10k HDD
+
+2
+
+Hệ máy chủ camera giám sát (CCTV);
+
+2.1
+
+Máy chủ sự kiện
+
+2
+
+200
+
+400
+
+Tiering SSD/Flash/ 10k HDD
+
+2.2
+
+Máy chủ ghi hình 
+
+3
+
+500
+
+1500
+
+Tiering SSD/Flash/ 10k HDD
+
+2.3
+
+Máy chủ quản lý 
+
+2
+
+200
+
+400
+
+Tiering SSD/Flash/ 10k HDD
+
+2.4
+
+Lưu trữ video và hình ảnh
+
+2
+
+12500
+
+25000
+
+Tiering HDD 7.2K
+
+3
+
+Hệ máy chủ dò xe (VDS);
+
+2
+
+500
+
+1000
+
+Tiering SSD/Flash/ 10k HDD
+
+4
+
+Hệ máy chủ biển báo giao thông điện tử (VMS)
+
+2
+
+256
+
+512
+
+Tiering SSD/Flash/ 10k HDD
+
+5
+
+Hệ máy chủ theo dõi và ghi nhật ký tác vụ bảo trì duy tu
+
+2
+
+200
+
+400
+
+Tiering SSD/Flash/ 10k HDD
+
+6
+
+Hệ máy chủ giám sát và quản lý thiết bị (FMS);
+
+2
+
+1000
+
+2000
+
+Tiering SSD/Flash/ 10k HDD
+
+7
+
+Hệ máy chủ quản lý mạng và thiết bị (NMS);
+
+7.1
+
+Máy chủ phần mềm quản lý mạng và thiết bị (NMS)
+
+2
+
+250
+
+500
+
+Tiering SSD/Flash/ 10k HDD
+
+7.2
+
+Máy chủ cơ sở dữ liệu phần mềm quản lý mạng và thiết bị (NMS)
+
+2
+
+250
+
+500
+
+Tiering SSD/Flash/ 10k HDD
+
+8
+
+Hệ máy chủ bản đồ màn hình tường
+
+2
+
+250
+
+500
+
+Tiering SSD/Flash/ 10k HDD
+
+9
+
+Máy chủ cơ sở dữ liệu quản lý giao thông
+
+2
+
+3750
+
+7500
+
+Tiering SSD/Flash/ 10k HDD
+
+10
+
+Hệ máy chủ quản lý sao lưu dữ liệu
+
+10.1
+
+Máy chủ phần mềm quản lý sao lưu dữ liệu
+
+2
+
+500
+
+1000
+
+Tiering SSD/Flash/ 10k HDD
+
+10.2
+
+Máy chủ cơ sở dữ liệu phần mềm quản lý sao lưu dữ liệu
+
+2
+
+500
+
+1000
+
+Tiering SSD/Flash/ 10k HDD
+
+11
+
+Hệ máy chủ quản lý thu phí
+
+2
+
+500
+
+1000
+
+Tiering SSD/Flash/ 10k HDD
+
+12
+
+Hệ máy chủ quản lý kiểm soát tải trọng (KSTTX);
+
+2
+
+500
+
+1000
+
+Tiering SSD/Flash/ 10k HDD
+
+13
+
+Hệ máy chủ chia sẻ dữ liệu
+
+2
+
+250
+
+500
+
+Tiering SSD/Flash/ 10k HDD
+
+14
+
+Máy chủ Web
+
+2
+
+500
+
+1000
+
+Tiering SSD/Flash/ 10k HDD
+
+15
+
+Máy chủ quan trắc thời tiết
+
+2
+
+500
+
+1000
+
+Tiering SSD/Flash/ 10k HDD
+
+TỔNG
+
+47
+
+50,736
+
+Gb
+
+~49,55 Tb
+
+Trong đó:
+
+Dữ liệu cấp phát cho máy ảo, cơ sở dữ liệu: ~ 26 TB
+
+Dữ liệu archive không yêu cầu về truy suất hiệu năng cao: ~ 24.4 TB
+
+Hệ thống thu phí ETC 
+
+Số lượng camera hệ thống thu phí ETC cho cả các trạm thu phí (Trạm đầu tuyến, trạm QL39, trạm 38, trạm DT392, trạm QL38B, trạm DT390, trạm QL10, trạm cuối tuyến, trạm 353) như sau như sau:
+
+Camera làn xe: 81 bộ
+
+Camera PTZ: 28 bộ
+
+Hệ thống camera làn: Lưu trữ các tập tin video giám sát làn liên tục 24/24h và 07 ngày/01 tuần tại trạm thu giá dịch vụ sử dụng đường bộ dưới dạng tập dữ liệu trong thời gian tối thiểu 05 năm, trong đó chất lượng video đạt chuẩn 480p (độ phân giải 640x480 pixel), thông số tốc độ khung hình (Frame rate) là 10 khung hình/giây.
+
+Hệ thống camera toàn cảnh: Lưu trữ các tập tin video giám sát toàn cảnh liên tục 24/24h và 07 ngày/01tuần tại trạm thu giá dịch vụ sử dụng đường bộ dưới dạng tập dữ liệu trong thời gian tối thiểu 01 năm, trong đó chất lượng video đạt chuẩn 720p (độ phân giải 1280x720 pixel), thông số tốc độ khung hình (Frame rate) là 10 khung hình/giây. 
+
+Dữ liệu hình ảnh thu phí được lưu trong thời gian 5 năm, bao gồm: hình ảnh làn xe, hình ảnh biển số xe.
+
+Dữ liệu giao dịch thu phí được lưu trong suốt vòng đời dự án. Bao gồm: dữ liệu giao dịch: 1KB/giao dịch, dữ liệu hậu kiểm: 1KB/giao dịch, dữ liệu kế toán: 0,05KB/ngày. 
+
+Tuy nhiên, để đảm bảo công tác hậu kiểm của hệ thống, các camera làn, cabin phải được lưu ở chất lượng 720p, camera toàn cảnh ở chất lượng 1080p với chuẩn nén H265. Dung lượng lưu trữ bản ghi CSDL thu phí (tiering SSD/Flash):
+
+STT
+
+Thông số
+
+Giá trị
+
+Đơn vị
+
+Ghi chú
+
+1
+
+Kích thước trung bình 1 bản ghi
+
+3
+
+KB
+
+3 Kbyte/bản ghi
+
+2
+
+Số lượng bản ghi lưu cho 1 giao dịch
+
+1
+
+Bản ghi
+
+3
+
+Giao dịch/ngày
+
+15000
+
+Giao dịch
+
+Tạm tính
+
+4
+
+Số trạm
+
+9
+
+Trạm thu phí
+
+5
+
+Thời gian lưu trữ
+
+10
+
+năm
+
+6
+
+Dung lượng lưu trữ cần thiết
+
+985.500.000
+
+KB
+
+Tổng dung lượng lưu trữ bản ghi CSDL cho 9 trạm thu phí (TB)
+
+1,24
+
+Tb
+
+Dung lượng lưu trữ hình ảnh biển số và làn xe trạm thu phí (Tiering HDD 7.2K):
+
+STT
+
+Thông số
+
+Giá trị
+
+Đơn vị
+
+Ghi chú
+
+1
+
+Kích thước trung bình 1 bản ghép làn xe + biển số
+
+300
+
+KB
+
+300 Kbyte/ảnh
+
+2
+
+Số lượng ảnh cho 1 phương tiện
+
+1
+
+Ảnh
+
+Ảnh phương tiện vào/ra
+
+3
+
+Lưu lượng phương tiện trung bình qua trạm/1ngày
+
+15000
+
+Lượt xe
+
+Tạm tính
+
+4
+
+Số trạm
+
+9
+
+Trạm thu phí
+
+5
+
+Thời gian lưu trữ
+
+10
+
+năm
+
+6
+
+Dung lượng lưu trữ cần thiết
+
+            147.825.000.000 
+
+KB
+
+Tổng dung lượng lưu trữ hình ảnh cho 9 trạm thu phí (TB)
+
+137,68
+
+Tb
+
+Dung lượng lưu trữ bản ghi CSDL thu phí: 1,24 TB - tiering SSD/Flash
+
+Dung lượng lưu trữ hình ảnh biển số và làn xe trạm thu phí: 137,67 TB - tiering HDD 7.2K
+
+Hệ thống kiểm soát tải trọng xe (KSTTX) 
+
+Dữ liệu lưu trữ bao gồm: 
+
+Dữ liệu bản ghi kết quả cân (không bao gồm trường dữ liệu hình ảnh xe) cần lưu tối thiểu 10 năm (lưu trong máy chủ xử lý dữ liệu cần); 
+
+Dữ liệu hình ảnh chụp phương tiện lưu thông qua trạm cần lưu tối thiểu 1 năm (lưu trong máy chủ xử lý dữ liệu cân); 
+
+Dữ liệu video quan sát làn xe và giám sát toàn cảnh cần lưu tối thiểu 1 năm (lưu trong thiết bị ghi hình và lưu trữ video). 
+
+Chi tiết bảng tính toán lưu trữ như sau:
+
+Dung lượng lưu trữ bản ghi phiên cân (tiering SSD/flash):
+
+STT
+
+Thông số
+
+Giá trị
+
+Đơn vị
+
+Ghi chú
+
+1
+
+Kích thước trung bình 1 bản ghi
+
+2
+
+KB
+
+2 Kbyte/ bản ghi
+
+2
+
+Số lượng bản ghi cho 1 phương tiện
+
+1
+
+Bản ghi
+
+3
+
+Lưu lượng phương tiện trung bình qua trạm/1ngày
+
+5000
+
+Lượt xe
+
+Tạm tính
+
+4
+
+Số trạm
+
+9
+
+Trạm thu phí
+
+5
+
+Thời gian lưu trữ
+
+10
+
+năm
+
+6
+
+Dung lượng lưu trữ cần thiết
+
+219.000.000
+
+KB
+
+Tổng dung lượng lưu trữ hình ảnh cho 9 trạm thu phí (TB)
+
+0,034
+
+Tb
+
+Dung lượng lưu trữ lâu dài (tiering HDD 7.2K):
+
+Group
+
+Quantity
+
+Encoding
+
+Resolution
+
+Video Quality
+
+Frame Rate
+
+Hours (per day)
+
+Năm
+
+Motion detection
+
+Recording Rate (%)
+
+Bit Rate (kbps)
+
+Disk Space (TB)
+
+Cam toàn cảnh
+
+8
+
+H.265
+
+720P
+
+High
+
+15
+
+24
+
+1
+
+☒
+
+100
+
+512
+
+16,14
+
+Cam làn
+
+25
+
+H.265
+
+720P
+
+High
+
+15
+
+24
+
+1
+
+☒
+
+100
+
+512
+
+50,44
+
+Camera sai làn
+
+7
+
+H.265
+
+720P
+
+High
+
+15
+
+24
+
+1
+
+☐
+
+100
+
+512
+
+14,12
+
+Total number camera: 40
+
+Required bandwith: 20,5 Mbps
+
+Required storage: 80,7 TB
+
+Dung lượng lưu trữ hình ảnh biển số và làn xe trạm cân (tiering HDD 7.2K)
+
+STT
+
+Thông số
+
+Giá trị
+
+Đơn vị
+
+Ghi chú
+
+1
+
+Kích thước trung bình 1 bản ghép làn xe + biển số
+
+300
+
+KB
+
+3 Kbyte/ảnh
+
+2
+
+Số lượng ảnh cho 1 phương tiện
+
+2
+
+Ảnh
+
+Ảnh phương tiện vào/ra
+
+3
+
+Lưu lượng phương tiện trung bình qua trạm/1ngày
+
+5000
+
+Lượt xe
+
+Tạm tính
+
+4
+
+Số trạm
+
+9
+
+Trạm thu phí
+
+5
+
+Thời gian lưu trữ
+
+1
+
+năm
+
+6
+
+Dung lượng lưu trữ cần thiết
+
+3.285.000.000
+
+Kb
+
+Tổng dung lượng lưu trữ hình ảnh cho 9 trạm thu phí (TB)
+
+9,18
+
+Tb
+
+Dung lượng lưu trữ (hình ảnh - bản ghi phiên cân): 6,19 TB
+
+Dung lượng lưu trữ video xem trực tuyến (7 ngày): 80,7 TB
+
+Dung lượng video lưu trữ lâu dài : 9,18 TB 
+
+Tổng hợp dung lượng lưu trữ chi tiết cần thiết cho toàn bộ các hệ thống như sau: 
+
+STT
+
+Dữ liệu
+
+Dung lượng (TB)
+
+Tiering
+
+SAN
+
+NAS
+
+Backup
+
+I
+
+Hệ thống ITS
+
+1
+
+Dữ liệu lưu trữ 30 ngày camera ITS
+
+171.48
+
+Tiering HDD 7.2K
+
+x
+
+2
+
+Dung lượng lưu trữ đối với ảo hóa
+
+27
+
+Tiering SSD/Flash/ 10k HDD
+
+x
+
+x
+
+4
+
+Dung lượng lưu trữ archive máy chủ lưu trữ video, image
+
+24.4
+
+Tiering HDD 7.2K
+
+x
+
+II
+
+Hệ thống thu phí ETC
+
+1
+
+Dung lượng lưu trữ theo thông tư
+
+0
+
+Tiering HDD 7.2K
+
+x
+
+2
+
+Dung lượng lưu trữ bản ghi CSDL
+
+1.24
+
+Tiering SSD/Flash/ 10k HDD
+
+x
+
+x
+
+3
+
+Dung lượng lưu trữ hình ảnh xe qua trạm
+
+137.67
+
+Tiering HDD 7.2K
+
+x
+
+III
+
+Hệ thống KSTTX
+
+1
+
+Dung lượng lưu trữ bản ghi phiên cân
+
+0
+
+Tiering SSD/Flash/ 10k HDD
+
+x
+
+x
+
+2
+
+Dung lượng lưu trữ lâu dài hệ thống KSTTTX
+
+0
+
+Tiering HDD 7.2K
+
+x
+
+3
+
+Dung lượng lưu trữ hình ảnh lượt xe qua trạm cân
+
+0
+
+Tiering HDD 7.2K
+
+x
+
+Tổng Tiering SSD/Flash TB
+
+28.24
+
+28.24
+
+28.24
+
+Tổng Tiering HDD 7.2K TB
+
+333.55
+
+162.07
+
+171.48
+
+TỔNG CỘNG TB
+
+190.31
+
+28.24
+
+Hệ thống được định cỡ dung lượng lưu trữ trữ đảm bảo sử dụng ở mức 85% nhu cầu hệ thống có thể cung cấp được (usable capacity), 15% để dành cho hệ thống (metadata) và các dự phòng tăng trưởng. Do đó, dung lượng thực tế cần thiết cho toàn bộ hệ thống lưu trữ như sau: 
+
+STT
+
+Dữ liệu
+
+SAN
+
+NAS
+
+Backup
+
+1
+
+Tổng Tiering SSD/Flash/10k HDD TB
+
+32.476
+
+ 
+
+32.476
+
+2
+
+Tổng Tiering HDD 7.2K TB
+
+186.3805
+
+197.202
+
+0
+
+ 
+
+TỔNG (TB)
+
+218.8565
+
+197.202
+
+32.476
+
+Thiết bị lưu trữ dữ liệu SAN: 1 bộ
+
+Dựa trên thống kê trên, cấu hình khuyến nghị để đáp ứng cho hệ thống như dưới: 
+
+'Kiến trúc tủ đĩa với hai bộ điều kiển active/active. Hỗ trợ Block, File và vVols mà không cần dùng NAS-Gateway. Hỗ trợ RAID 1/0, 5, 6.
+
+Bộ điều khiển (Controller): ≥ 2x CPU, tổng 12 cores, 1.7GHz per array (2 controllers)
+
+Memory: ≥ 128GB per array
+
+Fast Cache: Hỗ trợ lên tới 800GBs
+
+Cổng kết nối (Port Front-End): ≥ 4x cổng iSCSI 10Gb (kèm transceiver), Hỗ trợ lên tới 20 cổng trên một hệ thống.
+
+Hỗ trợ Protocol và Facilities: NFSv3, NFSv4, NFSv4.1; CIFS (SMB 1), SMB 2, SMB 3.0, SMB 3.02, and SMB 3.1.1; FTP and SFTP; SMTP, NDMP, LDAP; FC, iSCSI and Vmware, Virtual Volumes (VVols) 2.0; CSI Drivers, FSN.
+
+Năng lực lưu trữ (Capacity): ≥ 220TB sau khi Raid, Hỗ trợ lên tới 500 ổ cứng hoặc 2.4PBs dung lượng raw.
+
+Khay đĩa mở rộng (Enclosures): Hỗ trợ các loại khay đĩa: DAE 25x 2.5" hoặc DAE 15x 3.5"
+
+Phần mềm quản trị hệ thống bằng GUI hoặc CLI.
+
+Hỗ trợ các tính năng: Thin Provisioning, Snapshot, Replication, Dynamic Pools. Controller based Data at Rest Encryption
+
+Inline Data Reduction: Zero Detect/Deduplication/Compression
+
+Hỗ trợ: TLS 1.2, TLS 1.3, FIPs 140-2, KMIP, Native SHA2 Certificate
+
+Nguồn (PSU): Hỗ trợ 2 nguồn dự phòng và thay thế nóng
+
+Thiết bị chuyển mạch cho SAN: 2 bộ, theo mô hình hệ thống lưu trữ SAN
+
+Dựa trên thống kê trên, cấu hình khuyến nghị để đáp ứng cho hệ thống như dưới:
+
+'Tính tương thích: cùng hãng với Máy chủ, Thiết bị lưu trữ để tăng tính tương thích và dễ dàng trong việc quản trị hệ thống.
+
+Cổng (Port): ≥ 48 x port 10Gb SFP+,  6 x port 100Gb QSFP28, kèm theo ≥ 48 x transceiver 10Gb và 1x DAC 100GbE 1m, hỗ trợ
+
+Memory: ≥ 16GB
+
+Packet Buffer: ≥ 32MB
+
+Switching Capacity: ≥ 1.08Tb/s (half-duplex)
+
+Forwarding rate: ≥ 1001.7Mpps
+
+VLANs: 4000, MAC: 8K
+
+Latency: 650ns
+
+Có sẵn cổng quản trị, USB Type A, hỗ trợ IEEE 1588v2.
+
+Open Networking Install Environment (ONIE), VLAN, MCLAG, BGP v4/v6, VRF, BFD, PIM-SSM, IGMP, OSPFv2/v3. 
+
+Nhiệt độ làm việc: Hỗ trợ từ 0 - 45 độ C.
+
+Nguồn: hỗ trợ nguồn AC và DC, có 2 nguồn dự phòng lẫn nhau.
+
+Thiết bị lưu trữ dữ liệu cho video: 1 bộ
+
+Dựa trên thống kê trên, cấu hình khuyến nghị để đáp ứng cho hệ thống như dưới:
+
+'- Hệ thống bao gồm một hoặc nhiều thiết bị lưu trữ
+
+- Số camera hỗ trợ: ≥ 340 Cameras theo khuyến nghị của hãng sản xuất
+
+- Tương thích với phần mềm quản lý và ghi hình CCTV chuyên dụng được đề xuất tại mục phần mềm ITS
+
+- Dung lượng lưu trữ: ≥ 200TB sau Raid 5 + Spare
+
+Mỗi thiết bị lưu trữ cần đảm bảo:
+
+- Vi xử lý: ≥ Intel Xeon 10 core, 20 luồng, 2.4 Ghz, 13.75 MB cache; hỗ trợ nâng cấp lên dual CPU
+
+- Khay ổ cứng: ≥ 16 khay ổ cứng (3.5"), thay thế nóng
+
+- Bộ nhớ hệ điều hành: ≥ M.2 256GBx2 OS RAID
+
+- Bộ nhớ trong: ≥ 32GB DDR4
+
+- Cổng giao tiếp: ≥ 4 x Gigabit Ethernet, hỗ trợ nâng cấp Dual port 10Gbps SFP+; ≥1 x RJ45 Dedicated IPMI LAN port; ≥1x D-sub VGA
+
+- Công cụ quản lý: Graphical UI/SNMP, CLI, OPAS Service, SDK
+
+- Thông báo: Email, SNMP (V1/V2/V3), Buzzer, LEDs
+
+- Tính năng lưu trữ: Smartboost Storage, đảm bảo không mất khung hình và ghi hình liên tục
+
+- Chuẩn kết nối Bộ lưu trữ mở rộng: iSCSI
+
+- RAID Levels: 0, 1, 1E, 5, 6, 10 (0+1), 50, 60; hỗ trợ ổ đĩa dự phòng nóng  global hoặc dedicated
+
+- Nguồn điện: 100 ~ 240 VAC, 60 ~ 50Hz, Hot Swappable 80 PLUS Platinum 1200W Redundant
+
+- Nhiệt độ hoạt động: 5° ~ 40°C
+
+Tính toán số lượng thiết bị 
+
+Thiết bị lưu trữ dữ liệu SAN: 01 bộ
+
+Thiết bị chuyển mạch cho SAN: 02 bộ
+
+Thiết bị lưu trữ dữ liệu cho video: 01 bộ
+
+Bổ sung lựa chọn cấu hình cho hạng mục camera trong thuyết minh BCKTKT
+
+Phần tính toán phía trên định cỡ cho tuyến cao tốc Hà Nội – Hải Phòng: 120 camera CCTV và 18 camera VDS, tổng 138 camera, kéo hình về trung tâm để phân tích lại từng khung hình, và giữ hình 30 ngày trên tủ đĩa. Phần này chỉ bổ sung lựa chọn cho hạng mục camera trong thuyết minh BCKTKT. Hai hồ sơ không cùng mô hình đặt dữ liệu. Không cộng máy chủ GPU, SAN và tủ video của phần trên vào thuyết minh.
+
+Quy mô lấy từ thuyết minh
+
+Thuyết minh lắp camera tại 14 nút giao, lối mở dải phân cách trên Quốc lộ 5. Mỗi nút có 02 cột. Mỗi cột có 01 camera 4 MP, nhận diện biển số và đếm lưu lượng, và 01 camera PTZ 6 MP, kèm 02 thẻ nhớ 512 GB. Suy ra 56 camera, gồm 28 camera 4 MP và 28 camera 6 MP, và 56 thẻ nhớ 512 GB.
+
+Nhận diện biển số và đếm, phân loại 09 loại phương tiện chạy trên camera. Hình ghi nằm trên thẻ nhớ của từng camera. Không bố trí đầu ghi và không bố trí máy tính ghi hình tại cột. Trung tâm nhận sự kiện, ảnh và hình ảnh hoặc video khi người vận hành yêu cầu xem. Máy chủ trung tâm dùng Windows Server. Tập tin lưu trên NAS. Đường truyền trong thuyết minh là cáp quang, tốc độ trong nước 400 Mbps, một địa chỉ IP tĩnh, dùng cho dữ liệu và hình ảnh hoặc video từ tủ kỹ thuật về trung tâm theo sự kiện và theo yêu cầu.
+
+Cùng công thức dung lượng của hồ sơ này
+
+Hồ sơ này lấy băng thông một camera 4 MP khoảng 4 Mbps. Đổi sang dung lượng đĩa theo lịch 24 giờ: GB mỗi ngày = Mbps × 10,8. TB cho 30 ngày = Mbps × 0,324.
+
+Nếu kéo cả 56 camera về trung tâm ở mức 4 Mbps thì lưu lượng là 224 Mbps và dung lượng khoảng 72,6 TB trong 30 ngày. Nhóm 28 camera 4 MP một mình khoảng 36,3 TB. Trần tốc độ bit của camera 4 MP trong thuyết minh là 16 Mbps, dải từ 32 Kbps đến 16 Mbps. Nếu nhóm 4 MP cài trần đó, riêng nhóm này khoảng 145,2 TB trong 30 ngày. Camera PTZ trong thuyết minh không ghi một tốc độ bit riêng, nên ước lượng trên dùng chung mức 4 Mbps của hồ sơ này.
+
+Bảng camera ITS của hồ sơ này là việc khác: 261 camera, 1080p, H.265, 15 khung hình mỗi giây, 2.352 kbps, 30 ngày, 171,48 TB, đặt ở cột NAS. Từ khối đó, cùng ảnh thu phí và đĩa máy ảo, hồ sơ chốt SAN từ 220 TB sau RAID và tủ video từ 200 TB sau RAID 5.
+
+Lý do hình ghi nằm trên thẻ 512 GB
+
+Cả hai loại camera trong thuyết minh có khe thẻ tối đa 512 GB. Thẻ lắp đủ mức khe hỗ trợ. Khe thẻ không nhận ổ 8 TB hay 16 TB, nên không gắn dung lượng 30 ngày của hồ sơ này vào camera.
+
+Ở mức 4 Mbps, một thẻ 512 GB giữ khoảng 11,9 ngày, vì 512 / (4 × 10,8) = 11,9. Ở trần 16 Mbps, cùng thẻ giữ khoảng 3,0 ngày. Camera ghi đè vòng trên thẻ. Thời gian giữ hình là kết quả của tốc độ bit cấu hình trên camera.
+
+56 thẻ 512 GB là khoảng 28,7 TB dung lượng ghi nằm rải tại 14 nút. Mất đường truyền về trung tâm thì hình vẫn nằm trên thẻ. Trung tâm không phải nhận 224 Mbps suốt ngày đêm để khỏi mất hình. Kéo 72,6 TB hình 30 ngày về NAS 06 ổ 16 TB sẽ lấp đầy tủ trước khi tính RAID.
+
+Lý do không lấy máy chủ GPU, cụm ảo hóa, SAN và tủ video
+
+Hồ sơ này tính khoảng 30,64 TOPS cho một camera vì mỗi khung hình được tính lại tại trung tâm, nhân hệ số đa nhiệm 300 lần, rồi chia 0,75 để không chạy quá 75% công suất. Áp nguyên hệ số đó cho 56 camera ra khoảng 2.288 TOPS, khoảng 3,1 GPU loại 733 TOPS. Con số này chỉ có nghĩa khi trung tâm phân tích lại khung hình. Thuyết minh không làm việc đó. Biển số và 09 loại xe đã ra trên camera. Việc đủ 19 loại phương tiện là liên thông cơ sở dữ liệu đăng kiểm theo biển số đã có, là tra cứu trên máy chủ, không phải một mô hình GPU nhìn lại video. Số GPU của hạng mục này là 0. Không chốt 03 máy chủ AI, không chốt 05 card NVIDIA L40S mỗi máy, không chốt 02 CPU 48 nhân và 12 thanh RAM 64 GB.
+
+Cụm 06 máy chủ ảo hóa, mỗi máy 02 CPU 48 nhân, có vì bảng máy ảo gồm quản lý giao thông, ghi hình, thu phí, cân tải trọng, biển báo và quản trị mạng, tách hai cụm. Thuyết minh có hai hệ máy chủ ứng dụng, một hệ cho đèn tín hiệu và một hệ cho camera, mỗi hệ một máy chủ Windows Server, mức ảo hóa thấp. Không nhân cụm 06 máy. Ba máy ảo ghi hình trong bảng, mỗi máy 32 nhân và 64 GB, ghi hình tại trung tâm. Đưa máy đó xuống cột sẽ thành máy tính ghi hình tại biên, đúng hạng mục thuyết minh không bố trí.
+
+Đầu ghi 8 kênh trong bảng phụ tải của thuyết minh chỉ phục vụ camera quan sát trong phòng tại trung tâm. Đầu ghi đó không nhận 56 camera trên tuyến và không thay thẻ nhớ 512 GB.
+
+Khoản 0,2 nhân CPU cho giải mã RTSP và 0,2 nhân cho tiền xử lý, hậu xử lý trên mỗi camera trong hồ sơ này dùng để nuôi GPU. Với 138 camera, riêng hai khoản đó đã 56 nhân. Thuyết minh không giải mã lại toàn bộ luồng tại một máy ở cột hay tại trung tâm, nên không phát sinh số nhân đó.
+
+Cấu hình được giữ
+
+Máy chủ camera trong thuyết minh là PowerEdge R760xs, một bộ xử lý Intel Xeon Silver 4510, 12 nhân, 32 GB RAM, ổ SSD 960 GB. Bản quyền Windows Server 2025 Standard, gói 16 nhân, phủ đúng máy này, vì mức cấp phép tối thiểu là 16 nhân. SQL Server 2025 Standard cấp cho một máy chủ. Ổ SSD là đĩa hệ điều hành, phần mềm và cơ sở dữ liệu sự kiện, không phải kho hình 30 ngày. Máy chủ và phần mềm đặt tại Việt Nam.
+
+NAS trong thuyết minh là 01 bộ Synology RS1221+, 8 khay, lắp 06 ổ HAT5310-16T, thô 96 TB, kèm 01 thanh RAM D4ES03-16G. Hai khay còn trống. NAS lưu ảnh sự kiện, clip người vận hành truy xuất, và tập tin cần giữ ngoài ổ SSD của máy chủ. Sáu ổ 16 TB để RAID 6 còn khoảng 64 TB dùng được, thấp hơn 72,6 TB hình 30 ngày ở mức 4 Mbps, nên NAS không được giao việc ghi liên tục thay cho thẻ nhớ. RAID 5 còn khoảng 80 TB, vừa khít khối hình rồi hết chỗ vận hành. Không mua SAN từ 220 TB, không mua 02 bộ chuyển mạch SAN, không mua tủ video từ 200 TB cho hạng mục này. Các thiết bị đó phục vụ hình 30 ngày, ảnh thu phí và đĩa máy ảo của hồ sơ cao tốc.
+
+Điều kiện giữ cấu hình
+
+Hình ghi liên tục của camera trên tuyến nằm trên thẻ 512 GB. Trung tâm không mở luồng ghi của 56 camera suốt ngày đêm.
+
+Tốc độ bit của camera 4 MP để trong dải 32 Kbps đến 16 Mbps của thuyết minh. Ở 4 Mbps, một thẻ giữ khoảng 11,9 ngày. Ở 16 Mbps, một thẻ giữ khoảng 3,0 ngày.
+
+Đường truyền chuyển sự kiện, ảnh và hình xem theo yêu cầu. Không tính đường truyền như một kênh 224 Mbps để ghi hộ thẻ nhớ.
+
+Nếu sau này đổi yêu cầu thành giữ đủ hình mọi camera tại trung tâm trong 30 ngày, phải tính lại theo công thức dung lượng ở trên và xét tủ lưu hình riêng. Cấu hình Windows Server và NAS hiện tại không nhận khối đó. Không lấy SAN 220 TB của hồ sơ này để cộng vào, vì con số đó còn ảnh thu phí và đĩa của cụm máy ảo.

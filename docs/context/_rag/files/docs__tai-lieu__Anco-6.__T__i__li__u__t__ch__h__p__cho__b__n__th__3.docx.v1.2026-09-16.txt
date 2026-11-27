@@ -1,0 +1,119 @@
+# source: archive_raw/tai-lieu/Anco-6. Tài liệu tích hợp cho bên thứ 3.docx
+# part: archive_raw/tai-lieu/Anco-6. Tài liệu tích hợp cho bên thứ 3.docx
+# role: source
+# version: 1
+# versionDate: 2026-09-16
+# sha256: f83f33b3ebc0ff26312de865e274487bd5ae4efb24a3c561cc93312e26709f07
+HỆ THỐNG ĐIỀU KHIỂN ĐÈN GIAO THÔNG
+TÀI LIỆU ĐẶC TẢ TÍCH HỢP HỆ THỐNG
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Version 1.0
+Giới thiệu
+Mục đích tài liệu
+Sử dụng cho các bên thứ 3 tích hợp điều khiển hệ thống đèn tín hiệu giao thông do Anco phát triển
+Phạm vi tài liệu
+Chỉ sử dụng để tích hợp hệ thống thực hiện giao tiếp 2 chiều
+Thuật ngữ và viết tắt
+Danh sách API
+Thông số hệ thống
+Tham số bảo mật dữ liệu
+HASH Key: cung cấp khi thực hiện
+UserName:  cung cấp khi thực hiện
+Password: Cung cấp khi thực hiện
+Dữ liệu trả về
+API đăng nhập hệ thống
+Mục tiêu
+Đăng nhập hệ thống lấy token để call các API khác
+Thông tin
+URL: Account/Login
+Method: POST
+Headers:	
+Content-Type: application/json
+Accept: application/json
+Body: {“iUsername”:””,”iPassword”:””}
+Dữ liệu trả về là token dùng để call các API khác
+API lấy danh sách nút đèn
+Mục tiêu
+Lấy danh sách các nút đèn mà đối tác có thể gửi cấu hình điều khiển từ xa
+Thông tin
+URL: Points/Get_List
+Method: GET
+Headers:	
+Content-Type: application/json
+Accept: application/json
+Authority: Code được cấp cho đối tác
+Body: 
+Dữ liệu trả về là danh sách các nút đèn với các thông tin cơ bản như sau:
+Thông tin các hướng di chuyển
+
+API gửi thông tin cấu hình theo kế hoạch xuống nút đèn
+Mục tiêu
+Thông tin
+URL: Points/Config_Plan
+Method: POST
+Headers:	
+Content-Type: application/json
+Accept: application/json
+Authority: Code được cấp cho đối tác
+Body: 
+Dữ liệu trả gửi đi có cấu trúc như sau:
+
+Thông tin mỗi phương án điều khiển (Plan)
+Thông tin múi giờ (Time_Zoone)
+
+Thông tin hướng điều khiển (Directions)
+
+API gửi thông tin cấu hình tưc thời xuống nút đèn
+Mục tiêu
+Thông tin
+URL: Points/Config_Now
+Method: POST
+Headers:	
+Content-Type: application/json
+Accept: application/json
+Authority: Code được cấp cho đối tác
+Body: 
+Dữ liệu trả gửi đi có cấu trúc như sau:
+Thông tin múi giờ (Time_Zoone)
+
+Thông tin hướng điều khiển (Directions)
+API lấy chu kỳ đèn gần nhất
+Mục tiêu
+Thông tin
+URL: Points/Get_Cycle_Now?iIMEI={iIMEI}
+Method: GET
+Headers:	
+Content-Type: application/json
+Accept: application/json
+Authority: Code được cấp cho đối tác
+Body: 
+Dữ liệu trả gửi đi có cấu trúc như sau:
+Thông tin múi giờ (Time_Zoone)
+
+Thông tin hướng điều khiển (Directions)
+
+Code mẫu
+Tạo chữ ký (c#)
+public static string GetHash(string iData, string iKey)
+        {
+            System.Text.UTF8Encoding encoding = new System.Text.UTF8Encoding();
+            byte[] keyByte = encoding.GetBytes(Main.private_key);
+            byte[] messageBytes = encoding.GetBytes(iData);
+            HMACSHA256 hash = new HMACSHA256(iKey);
+            byte[] hashmessage = hash.ComputeHash(messageBytes);
+            return BitConverter.ToString(hashmessage).Replace("-", "").ToLower();
+        }

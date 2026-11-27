@@ -1,0 +1,22 @@
+{
+  "feature": "web-rmms-ph-pay",
+  "status": "done",
+  "role": "review",
+  "taskId": "task_fefa226c",
+  "contentHash": "sha256:cc30d736ef5c3b43d43d651a286cfa470970c53b76baadb1a48ce0cb9fdc8a35",
+  "skillVersion": "2026.09.05.03",
+  "hashGate": "skip-unchanged",
+  "verdict": "PASS",
+  "review_confirm": "approve",
+  "autoApprove": true,
+  "gates": {
+    "QUERY": "PASS",
+    "SEC": "PASS",
+    "UI-FN": "PASS",
+    "BE-FN": "PASS"
+  },
+  "softGaps": ["GAP-QA-DEEPLINK-CUC"],
+  "openDebt": ["GAP-PH-PAY-API"],
+  "fixGaps": false,
+  "writtenAt": "2026-11-14T17:50:00.000Z"
+}

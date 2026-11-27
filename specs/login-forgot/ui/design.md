@@ -1,6 +1,8 @@
 # Design — login-forgot (mobile)
 
 > **LIVE LOCK 2026-09-16** `/edit-mobile-feature` — **cấm** vẽ lại SĐT / OTP / MK. Body = 1 dòng `LinmCopy.t("forgot.contactAdmin")` = «Liên hệ admin để được cung cấp». Entry Login **Quên mật khẩu?** vẫn push `#sc-forgot`. API forgot/reset **giữ** trong VM/BFF, **không** gọi từ UI.
+>
+> `/edit-web-mobile` 2026-11-14: phone web `#sc-forgot` (`LG-02`) — tiêu đề **Quên mật khẩu** và dòng liên hệ admin nằm trong một thẻ (card header + content). Nền thẻ và header `rgba(255,255,255,0.72)`. Content nền đặc `#f7fafc`. Không input.
 
 | Field | Value |
 |-------|-------|

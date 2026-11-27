@@ -1,0 +1,6330 @@
+# source: archive_raw/tai-lieu/TCVN 14182_2024 Bảo dưỡng thường xuyên đường bộ - YCKT.pdf
+# part: archive_raw/tai-lieu/TCVN 14182_2024 Bảo dưỡng thường xuyên đường bộ - YCKT.pdf
+# role: source
+# version: 1
+# versionDate: 2026-10-26
+# sha256: c684f5bc416140e900c9016ac378c7f479d415e8137caa63ba0308c717054a54
+i
+TCVN TIEU GHUAN QUOc GIA
+TCVN 14182=2024
+XuSt uin tin t
+BAO DT/ONG THI./ONG XUYEN DLTONG BO
+- yEu cAU xY rnUAT
+Road Routine Maintenance - Specifications
+HA NOI - 2A24
+E
+TCVN 14182:2024
+5
+MUc LUc
+Pham vi 5p dung
+Tdi lieu vign d6n
+Thuit ng0, dinh nghia vd ch0 viet tit......
+Quidinh chung........
+KI thuat bdo duong thuong xuy6n duong b0.............
+Gi6m s6t, nghiQm thu, d6nh gi5 c6ng t5c b6o du0ng thuong xuy6n
+DdmbdoATGTtrongthgrchienbioduongthuongxuy6nduongbo...''''.......
+C6ng tdc an toin lao dQng trong th\rc hien bdo du0ng thuong xuy6n duong b0..........
+B5o ve m6itruong trong thWc hiQn bdo du0ng thuong xuy6n duong b0.............
+lUc A (Quy dinh) Phuong tiQn, trang thi6t bl, trang phuc phUc vqr c6ng tdc tuAn dudng
+PhU lUc B (Qui dinh) PhAn loai phuong tien vd bi6u m5u b6o c5o d6m xe..........
+2
+3
+4
+5
+6
+7
+8
+9
+Phu
+5
+......6
+......8
+....18
+....36
+....36
+....36
+....38
+....40
+41
+Phtr lgc C (Qui dinh) Bi6u m5u bdo cdo tai nqn giao th6ng duong b9 ...44
+Phu lsc D (Tham khio) Bi6u m5u di€u tra hu h6ng mit dudng b0 ............. .47
+Phr,r luc E (Tham khio) Phdn loaid6nh gi6 ch6t lugng dudng b0............. .........66
+PhU lUc F (Tham khdo) Hufng d5n ddnh gi6 vd nghigm thu c6ng t6c bio duong thuong xuy6n duong
+bO theo chSt luEng thuc hi€n.. .....74
+3ovser (2024) - eAN euvEn xuAr sAN ruuOc vrEu rEu cHuAr'l cHAr luoNG vrET NAM
+TCVN 14182:2024
+Ldi n6i dAu
+TCVN 14182:2024 do CUc Dudng ba Viet Nam bi6n soqn, BQ
+Giao th6ng vQn tdi dA ngh!, Uf ban Ti6u chuin Do luong Chdt
+luEng Qu6c gia thSm dinh, B0 Khoa hec vd C6ng nghg c6ng b6.
+4
+Cdp ph6p srl dr;ng cho: Khu Quan Lf Dudng B0 ll
+Dia chi: 58 Phan Ding LrnI, TP Vinh NghC An, Tlnh Nghi An - ViQt Nam
+Kh6ng duoc in, sao chqp TCVN ndu chr"n duoc ph6p cta ViCn Tieu chudn Chdt luong Viet Nam
+TIEU cHUAN oUOc GIA TCVN 14182:2024
+Bio dw0ng thuong xuy6n dulng b0 - YGu cdu ki thuqt
+Road Routine Maintenance - Specifications
+1 Phgm vi 5p dqng
+1.1 Ti6u chu6n ndy quy dinh cdc y6u cAu kg thuat vd cung cAp mQt s6 huOng d5n d6i vdi c6ng tdc quin
+lf vir thLrc hien bdo du0ng thudng xuy6n c5c tuy6n duong bO.
+1.2 Ti6u chuAn nAy 5p dung cho dudng 6 t6 theo TCVN 4054 vir cdc loai cAu, hAm dudng b9 kh6ng c6
+quy trinh bdo tri ri6ng. C6 th6 tham khdo 6p dung ti6u chu6n ndy cho dudng dO thitheo TCVN 13592 vd
+duong giao th6ng n6ng th6n theo TCVN 10380.
+1.3 Ti6u chuAn ndy kh6ng 6p dung cho c}u vi hAm dudng bO y6u cAu co quy trinh bdo tri ri6ng.
+1.4 Ti6u chu6n ndy kh6ng 5p dung O6i vOi c6ng tdc s&a ch0a clinh k!' vd st}a chira dgt xudt c6c tuy6n
+duong n6i chung.
+1.5 Ti6u chu6n nAy kh6ng 5p dung 06i vOi duong 6 t6 cao t6c theo TCVN 5729.
+2 Tii lieu viQn d5n
+C6c tdi lieu vien d5n sau r5t cAn thi6t cho viec 5p dung ti6u chuAn ndy. D6i voi c6c tiri lieu viQn d5n ghi
+ndm c6ng b6 thi 6p dung phi6n bdn dugc n6u. D6i voi c5c tdi lieu vien d5n kh6ng ghi nim c6ng b6 thi
+5p dung phi6n bin moi nh6t, bao gdm cd c6c srla OOi, UO sung (n6u c6).
+TCVN 4054, Dtrong O tO - YOu cAu tni6t X6;
+TCVN 5729, Dvong 6 tO cao t6c - YOu cAu thi6t k6;
+TCVN 7887, Mdng phdn quang ding cho bi6n b6o hieu dtwng b0;
+TCVN 8786, Son tin hiQu giao thOng - Son vqch duong hQ nuoc - YOu cd,u ki'thuat vd phuong phitp
+thir;
+TCVN 8787 , Son tin hiQu giao thOng - Son vqch duong hQ dung mOi- Ydu cAu k!'thuQt va phvong phdp
+thtl;
+TCVN 8788, Son tin hiQu giao thOng - Son vqch duong hQ dung mOi vd hQ nuoc - Quy trinh thi cOng vd
+nghiQm thu;
+5ovser (2024) - eAN euvEr{ xuAr sAN rHuOc vtEN IEU cHuAru cHAr LUgNG vtEr NAM
+TCVN 14182:2024
+TCVN 8791, Son tin hiQu giao thOng - Vil lieu kd dtrung phdn quang nhiQt d6o - Y€u cAu kI thuat,
+phuvng phdp thtr, thi cOng vd nghiQm thu;
+TCVN 8809, Mqt dttong dd ddm thdm nhQp nhgra nong - Thi cOng vd nghi)m thu;
+TCVN 8816, NhA tuong nh4a dtrong potime g6c axit;
+TCVN 8818-1 , Nhqa duong tdng - Phdn 1: YOu cdu kI thuat;
+TCVN 8857, Lop k6t cdu 6o duong 6 t6 bang cdp ph6ithi6n nhi6n - Vil li€u, thi cOng vit nghiQm thu;
+TCVN 8859, Lop mong cdp pndi dd ddm trong k6t cdu dto duong 0 t0 - Vflt tiQu, thi cOng vit nghi€m thu;
+TCVN 8863, Mqt duong l6ng nhqa n6ng - Thi c6ng vd nghi1m thu;
+TCVN 9504, LOp k6t cdu do duong dd ddm nuoc - Thi cOng vir nghiQm thu;
+TCVN 9505, Mat duong l6ng nhl tuong nhva dvong a xit - Thi cOng vit nghiQm thu;
+TCVN 9974, Vat lieu xdm chdn khe vd v6t nttt, thi c6ng n6ng, ding cho mdtt duvng bO tOng xi mdng vd
+mQt dtrung be tong nhra - Y€u cAu kg thult;
+TCVN 10380, Dudng giao thOng n6ng th6n - YOu cd,u thi6t k6;
+TCVN 1 1193, Nhva dtrong Potyme - Y€u cAu ki thuQt;
+TCVN 12316, Lop phtt mjt daong Micrusurfacing - fhiet kd h6n hqp, thic6ng vd nghi€p thu;
+TCVN 12759-1, BO t6ng nhqa tao nh6m - Thi cOtng va nghiQm thu - PhAn 1: Lop phi si€u mdng tqo
+nhdm;
+TCVN 12759-2, BO tOng nhra tAo nhdm - Thi cOng vit nghiQm thu - PhAn 2: Lop phl si€u tAo nhdm;
+TCVN 13506, Nh7 tuong nhva duong ki1m - Ydu cAu ki thuat;
+TCVN 13592, Duong dO thi- YOu ciu thi6t k6;
+TCVN 13567-1 . 2Q22, Lop mat Cluong bang h6n hgp nhva nong - Thi cOng vd nghiOm thu - PhAn 1:
+Be tOng nhVa chdt sir dUng nhya dttong th1ng thuong;
+ASTM D3910, Standard Practices for Design, Testing, and Construction of Sturry Seat (Ti6u chuiln thqc
+hdnh vO thi6t kC, thi nghiQm vd thic6ng lop phi vha nhqa);
+ASTM D6433, Standard Practice for Roads and Parking Lots Pavement Condition lndex Surveys (Ti€u
+chuAn khdo sdt chi s6 tinh trqng mdt dtrong cho duong o tO vd bei d6).
+3 Thuqt ng(i,, dlnh nghia vd chfr vitit tit
+Trong ti6u chuSn ndy sir dung c6c thu?t ng0 vd dinh nghTa sau
+3.1 Thuit ngii, vi dlnh nghia
+3.1.1 Bio du0ng thulng xuy6n tlulng b9
+Cdp ph6p s0dung cho: Khu Quin Lf Dudng B0 ll
+Dia chi: 58 Phan Odng Lw, TP Vinh NghQ An, linh Ngh€ An - ViQt Nam
+Kh6ng duqc in, sao chup TCVN ndu chua dugc ph6p cria ViQn Ti6u chudn Chdt luqng ViCt Nam6
+TCVN 14182:2024
+Ldr c6c thao t6c kI thuat duqc ti6n hdnh thuong xuy6n vd c5c hoat dOng qu6n lf cAn thi6t nhim phdng
+ngtra vd khic phUc kip thoi nh0ng hu h6ng nh6 trdn dudng vd c5c c6ng trinh tr6n duong. Bio duong
+thuong xuy6n Cl6 han cn6 tOi da sU ph5t tri6n trlr hu h6ng nh6 thirnh c6c hu h6ng l0n. Cdc c6ng vigc ndy
+duEc ti6n hdnh thudng xuy€n li6n tuc, hdng ngiy, trong su5t cd nim tr6n toin b0 tuy6n dulng Oe Oim
+bdo giao th6ng vin tii duong b0 duqc an toin, th6ng su6t va 6m thu?n.
+3.1.2 Co quan quin l9 dulng b9
+CUc Dudng b0 Vi€t Nam, Khu Quin lf duong bq, SA Giao th6ng vin tdi, co quan chuy6n m6n thuOc
+UBND c6p huy€n; 0y ban nhAn d6n c5p x5; don v! duEc BO, co quan ngang BO, UBND c6p tinh phin
+c5p, iy quy6n quin lf dudng b0.
+3.1.3 Doanh nghigp dAu tu x6y dpng vi quin lf khaithic c6ng trinh dulng bQ
+Ld doanh nghiep dr,r 6n O6i t6c c6ng tu (PPP) vd doanh nghiep duEc nhd nu6c giao dAu tu x6y dung,
+quin lf, khaith6c c6ng trinh duong b9.
+3.1.4 Chi s& hii'u c6ng trinh dulng bQ
+Li c6 nhAn, tO cht?c c6 quy6n s& h0u c6ng trinh duong bq theo quy dinh crla phdp lu?t.
+3.1.5 Don v! hay nhi thiu bio duOng thulng xuy6n dudng b9
+Ld c5c t6 chrlc, c6 nhin thr,rc hiQn bdo du0ng thuong xuydn duong b0 theo hEp d6ng kf vdi co quan
+trgc tiep quin lf c6ng trinh duong b0, co quan duEc nhi nudc giao quin ly dup 6n b6o tri cOng trinh
+dudng b0.
+3.1.6 Nguli quin lf, sri dgng c6ng trinh dulng bQ
+Ld ch0 s& h0u c6ng trinh dudng bQ trong trudng hEp chti s& h0u trL^pc tiCp qu6n lf, s[r dlrng c6ng trinh
+duong bQ hoac tr5 ch*c, c5 nhin duEc chO sd hiru c6ng trinh dudng b0 iy quy6n qu6n lf, srl dung c6ng
+trinh duong b0 trong truong hqp ch0 s& h0u kh6ng trUc ti6p qudn lf sr) dqrng c6ng trinh cludng bQ.
+Ngudi qu6n lf , sr? dr,rng c6ng trinh duong b0 do nhd nudc quin lii ld co quan trr,rc ti6p qudn lf c6ng trinh
+dulng b0 hoic co quan don vi duEc 80, co quan trung uong, 0y ban nhAn din cdp tinh giao nhi€m vu
+trLlc tiep quin lf c6ng trinh duong b0; doanh nghiep dugc nhi nudc giao dAu tu x3y dqrng vd qudn lf
+vQn hdnh khaith6c c6ng trinh duong bQ; doanh nghiep dr-r 6n trong thdi hqn qudn lf khaith6c cOng trinh
+duong b0 theo quy dlnh tai hEp dOng drr 5n d6i t5c c6ng tu; nguoi qu6n lf s& dung c6ng trinh dudng
+b0 chuydn dirng ld t6 chrlc, c6 nhAn chrl s& h0u dudng bO chuy6n dtng.
+3.1.7 Tuin du&ng
+Ldr hoat dQng tuAn tra, ki6m tra d6 b6o ve fet c5u ha t5ng giao th6ng dulng bO c0a dcvn vi b6o duOng
+thudng xuy6n, vfn hdnh khaithdc c6ng trinh dudng b0 tr6n tuy6n dudng duEc giao qudn lf.
+3.1.8 Nhdn vi6n tuAn dudng
+Ld c6 nhAn duqc don vi bio du0ng thuong xuy6n, vAn hinh khaithSc c6ng trinh duong b0 giao nhiem
+7ovser (2024) - sAH euvEr{ xuAr aAru ruuOc vrEru rEu cHuAru cuAr lugNc vrEr ruau
+TCVN 14182=2024
+vu tuAn duong.
+3.1.9 Bio duOng thuong xuy6n dudng bQ theo khiii luEng thgc tti
+Ld viQc thuc hien b6o du0ng thuong xuy6n duong b0 theo phuong ph6p vd kh6i luqng c6ng viQc thuc
+t6 duEc quy dinh tai hEp d6ng bio du0ng thuong xuy6n duong bg.
+3.1.10 Bio du0ng thulng xuy6n dudng bQ theo chSt Iuqng thr,rc hiQn
+Ld viec thgc hien bdo du0ng thuong xuy6n ducrng b0 theo cdc ti6u chi chdt luEng, trong mQt kho6ng
+thoi gian vdi mqt s6 tien nnAt Oinn duEc quy dinh tai hqp d6ng bio duong thuong xuy6n duong b0.
+3.2 cnrr vitit tit
+ATGT: An todn giao thOng
+BDTX: Bdo du0ng thuong xuy6n
+BTCT: 86 t6ng c6t tnep
+BTCT-DUL: 86 t6ng cOt th6p dU Ong lqrc
+BTN: 86 t6ng nhqra
+BTNN: Bd t6ng nhqra ngugi
+BTXM: 86 t6ng xi ming
+DBVN: Duong b0 Vi€t Nam
+GTW: Giao th6ng vin t6i
+MBC: Method Based Contract (Hqp d6ng thLrc hiQn BDTX theo kh6i luEng thuc t6)
+MLG: M6c l0 gioi
+MGPMB: M6c giii ph6ng mft bing
+PBC: Performance Based Contract (HEp d6ng thr,rc hiOn BDTX theo ch6t luEng
+thUc hien)
+PC!: Pavement Condition Index (Chi s6 tlnh trqng m{t duong)
+QLDB: Quin lf ducrng bQ
+TNGT: Tai nqn giao th6ng
+TTDB: Thanh tra duong b0
+UBND: 0y ban nhAn d3n
+4 Qui dlnh chung
+4.1 C5c hoqt dQng sau d6y duqc quy dlnh lir hoqt dgng BDTX cia don v! thtrc hign BDTX
+dulng bQ:
+Cdp ph6p srl dr,rng cho: Khu QuAn Ly Dudng B0 ll
+Dia chi: 58 Phan Ddng Luu, TP Vinh Nghe An, Tinh NghQ An - ViCt Nam
+Kh6ng dugc in, sao chvp TCVN ndu chua dugc ph6p c0a Vi6n Ti€u chudn Chdt luong Viet Nam8
+TCVN 14182:2024
+4.1.1 Tr6m c5c vet nut don tr6n mft duong nhqra vi m{t dudng BTXM. Tr6m lai c6c khe n6i mAt
+duong BTXM; xr? !f tr6i, hin t5m BTXM.
+4.1.2 Vd I6ng mft dudng nhga, vd 5 gi trdn mit dudng nhua vd m{t ducrng BTXM.
+4.1.3 V6 6 ga tr6n mit duong bing v?t lieu kh6ng gia c6.
+4.1.4 LAm v0 sinh mit dudng, mdt cAu, ph6t quang cAy c6, don sqch rAc ... tr6n 16 dudng, tr6n dii
+phAn cdch, tr6n tatuy nAn dudng, chAn khay, trl n6n clu trong phqm vi hdnh Iang an toirn tludng b0.
+4.1.5 Sira ch0a ddm bio hinh dqng, dO d6c ngang cria lA d6t, d9 d5c mditaluy.
+4.1.6 Dip !6 duong bi l{n, san gqt 16 duong bi gd l6n, clSp mditaluy bi x6i l&, h6t sr,rt.
+4.1.7 TrOng bir c6 tr6n c6c taluy gia cO b5ng tr6ng c6. S&a ch0a cdc phAn hu h6ng mdt met nh6 c0a
+t<Ct cdu gia c6 taluy n€n dudng bing dd l6t, dA x6y hay BTXM.
+4.1.8 Khoith6ng h0 th5ng rinh ngang, rdnh dqc d6 dim bio tho6t nu6c khitroi mua. Khoitao iluong
+thodt nu0c tai cdc vi tri dgng nudc cUc b0 tr6n dudng eC ddm bdo thodt nudc khi trdi mua. Dgn sqch
+cAy c6, rdc, b0n O6t 6ng dgng ...trong c5ng, crla xd, rSnh thodt nudc dgc, rinh dinh ...
+4.1.9 Srla ch0a ddm bdo hinh dqng, kich thudc, d0 d5c dqc cia rSnh thoSt nudc dgc.
+4.1.10 SOa ch0a c6c hu h6ng nhd c0a rinh dgc x6y, rdnh dqc BTXM.
+4.1.11 St}a ch0a c6c hu h6ng nh6 & tudng dAu, tudng c6nh hay thAn c6ng, srla ch0a gia c6 khSc phtrc
+x6i l& s6n c6ng, c6c hu h6ng nh6 O %n6n m6 cAu, x6i 1& ldng chiy dudi cAu.
+4.1.12 Stla ch0a cdc hu h6ng nh6 c0a k€t c5u bO t6ng, BTCT, ket c5u th6p ... c0a c6ng trinh ciu. BOi
+mO g6i cAu, son lan can cAu, s0a ch0a vd thay th6 khe co giSn ...
+4.1.13 Srla chira cdc hu h6ng nh6 c0a k6t c6u b6 t6ng, BTCT, c6c c6ng trinh thodt nudc ... crla c6ng
+trinh hAm tr6n dudng.
+4.1.14 86o dudng h0 th6ng tho6t nudc lung tudng chin, ddm bdo hoat dOng t6t.
+4.1.15 Srla ch0a c6c hu h6ng nh6 nhu bong bit, vd tr6n bA mit c0a thAn tuong, dinh tudng crla k6t
+cdu tudng chin d5 x6y, tudng chin BTXM, BTXM c5t tn6p...
+4.1.16 86o dudng ludith6p c0a tuong chSn rq dd hay dang ludith6p, Iudidia kI thuit gia c6 taluy ndn
+duong.
+4"1.17 Srla ch0a, b5 sung, thay th€ hay di€u chinh vitri, cao dO, son lai h0 th6ng lan can rdo ch5n, h0
+lan cdc loai.
+4.1.18 Di6u chinh vi tri, cao dQ, son lai he th6ng cgc ti6u, cOt thrly chi, cec H, cQt ki!6m6t, cOt MGPMB,
+cqt MLG.
+4.1.19 LAm sqch, son lqi, s&a ch0a, b6 sung, thay th6 c5c bi6n b5o hiQu giao th6ng.
+4.1.20 SOa chira nh6, thay th6 cdc thiCt bi khdc nhu cec trq d6o phdn ldn giao th6ng, ming phin quang,
+Iovser (2024) - sAN euv€N xuAr eAN rnuOc vtEl't lEu cnuAru cHAr lugt'tc vtET NAM
+TCVN 14182:2024
+t6m/ludi ch6ng ch6i, dinh phdn quang, di€n chiSu s6ng, ddn tln hiQu giao th6ng (bao gdm c6 ddn cdnh
+b6o giao th6ng miu vdng), guong cAu I6i.
+4.1.21 Son lqi, son b6 sung, xoA cAc vach son k6 dudng cU.
+4.1.22 Chim s6c h€ th6ng cAy xanh, vudn hoa, thdm c6 tr6n ddi phin c6ch, tr6n taluy dudng vd trong
+pham vi hdnh lang duong bg.
+4.1.23 X5o xdi, bO sung s6i, cuQi sOng su6i, d6 dim c6 canh trdn, c5t cia dQm giim t6c ... theo thi6t kC
+c0a duong crlu nan.
+4.1.24 Ldm sqch, son lqi, sfra ch0a gi5 long m6n, cQt c5n vuon k6n duong.
+4.2 C5c hogt dpng sau dAy duqc quy dlnh li hoqt dQng quin li cia don v! thr,rc hiQn BDTX
+dulng b9:
+4.2.1 Ti€p nhQn vd qudn lf h6 so c6ng trinh duong b0 trong thoi gian thUc hiQn nhiem vU BDTX dudng
+b9. H6 so c6ng trlnh duong b9 bao g6m: H6 so hoin c6ng, hO so ding kyi, hO so ki6m dinh/ddnh gi6 an
+toin cAu, duong vd c5c c6ng trinh tr6n duong; c6c bi6n bin ki6m tra nghiQm thu, inh chr;p, dla CD,...li6n
+quan diSn ddng kf, ki6m dinh/Cl6nh gi6 an todn cAu, dudng vA cdc c6ng trinh tr6n dudng. ThWc hign luu
+gi0 vd bO sung kip thoi nh0ng thay d6i c0a c6ng trinh vdo hd so qudn lf c6ng trinh dudng b9.
+4.2.1.1 Quin !f h6 so phdi duEc thrrc hien mqt c6ch c6 h0 th6ng, khoa hqc Oe tnuan lEi cho qud trinh
+khaithdc, srl dqrng. Truong hEp c6 phAn mdm quin lf dO lieu duong b0, hC th6ng phdi duEc cap nhOt
+s5 tiQu thuong xuy6n, phdi c6 file luu tr0 du phdng dB phdng truong hEp c6 c6c sqr c6 do he th6ng m6y
+tinh.
+4.2.1.2 Viec cap nhat sO lieu bO sung vdo hd so, tdi lieu phii cfting theo quy dinh vO thoi gian cip nhQt,
+;. I ..^
+ve so lreu.
+4.2.2 Trong c6ng t6c bdo ve hdnh lang an todn duong bO, don vi thr-rc hi€n BDTX thuc hien mQt s6
+nhiQm vu sau:
+: TuAn tra, ki€m tra hdnh lang an todn dudng b0;
+Hdng thSng t6ng hEp vd b6o c5o vA vi pham hdnh lang an toin dudng b0;
+- Ph6i hqp v0i co quan trUc ti6p QLDB, chlnh quyAn dia phuong thUc hiQn nh0ng bi€n ph6p ngin chf n
+nhirng hinh vi vi phqm hdnh tang an todn duong b0; ph6i hEp vdi chinh quyBn dia phuong t0 chrlc
+cuOng cn€ nann vi vi pham;
+Ki€m tra trdn thuc dla vd O6i ctri6u tr6n so d6, ph6i hgp vdi chinh quy6n dia phuong quin lf vd bio
+v0 cgc MGPMB, cOc MLG. Trong truong hEp phdt hien th6y m5t m6c, phii xrl lf ngay hoic phii b6o
+ngay cho chinh quyAn dia phuong vd co quan trqrc ti6p QLDB cl6 c6 biQn ph5p xtl lf.
+H6 so qudn l1f hinh lang an todn duong b0 g6m:
++ Binh dO Ou6itning, th6 hien dAy d0 c5c c6ng trinh l5n chi6m, vi phqm nim trong pham vi hdnh lang
+C6'p ph6p sr] dung cho: Khu Quin Li Dudng B0 ll
+Dia chi: 58 Phan Dang Luu, TP Vinh Nghi An, Tinh NghC An - ViCt Nam
+Kh6ng dugc in, sao chup TCVN ndu chua dugc ph6p coa Vi6n Ti6u chudn Chdt luong ViCt Nam10
+TCVN 14182:2024
+an todn duong b0;
++ H6 so cAp ph6p thi c6ng trong phqm vi hdnh lang an todn duong b0;
++ Cdc bi6n bdn bdn giao vdidia phuong vA cqc MLG;
++ C5c bi6n bin cam f6t fn6ng l6n chi6m, vi pham hdnh lang an todn duong b0 crla c6c hO dAn cu sinh
+s6ng hai b6n duong;
++ C5c bi6n bdn xrl lf vi phqm hdnh lang ATDB cia tuln duong vd cdc co quan th5m quyAn;
++ SO tn6ng k6, theo d6itinh hinh vi pham hdnh lang ATOB.
+4.2.3 Thuc hien trr-rc d6m bdo giao th6ng theo quy dinh d6 dim b6o xir lf c5c tinh hu6ng dQt xuSt
+trong mua b5o, l0 lut hay truong hEp c6 TNGT. g6 trivd di6u hdnh luc luEng xrir lf c5c str c6, ddm bio
+th6ng duong.
+4.2.4 Ding kf cAu, duong: Cdc tuy6n duong khi bit dAu dua vdo khai thSc phdi ti6n hdnh Clang kf
+cAu, dudng vd sau qu6 trinh sr] dung tir 10 d6n 15 ndm c5n ding kf lqi dC x6c dinh tinh trang k! thuqt
+v6n c6 l0c ban dAu vd su thay d6i cdc y6u t5 kg thuat trong qu6 trinh khai thdc. Ngodi ra, khi c6ng trinh
+duEc nAng c5p, cdit4o, thay d6i hudng tuy6n, I trinh thi c[ng cAn ddng kf lai.
+4.2.4.1 H6 so ding kf bao g6m:
+a) Dudng
+Binh d6 du6ithSng, tr6n d6 tn6 hiOn:
++ C5c y6u t6 ninn hgc crla duong (b6n klnh duong cong bing; b6n kinh duong cong dfng; d9
+d5c ngang; si6u cao; d0 d6c dqc; chi6u rgng n6n, mit duong; chiAu ddiduong), ki5t c6u 6o dudng
+(tAng mat vd tAng m6ng), chi6u ddy cdc ldp mit duong, cudng d0 mat dudng ...
++ C5c c6ng trinh kd, tuong chin d6t, ngAm, trdn, ... :Vitri, chi6u dai, kCt cdu ...
++ He th5ng tho5t nuoc (c6ng, rSnh ...): Vitri, chi6u dai, ket c6u ...
++ He th6ng b5o hiOu duong bQ (cqc ti6u, bi6n b6o .. . ) vd ddn chi6u s6ng, ddn tin higu giao th6ng
+(n6u c6);
+So d6 vA nC th6ng MLG, MGPMB, m6c cao d0;
+So d6 thC hiQn c6c s6 lieu v6 tinh trang l5n chi6m, vi pham hinh lang an todn duong b0.
+b) C6u
+Ddng kf cAu theo m5u "H6 so 19 lich c5u" do co quan QLDB qui dinh.
+4.2.4.2 C6c s6 1i0u ding k1i c6u, dudng duEc luu tr0 trong mdy tinh tai dcvn vi thgc hien BDTX dudng
+b0 vi grli v6 co quan trLrc ti6p QLDB (Khu QLDB / Sd GTVT).
+4.2.4.3 Hdng ndm c5c don vithUc hien BDTX duong bO phii b6 sung, c?p nhit nh0ng thay d6ivC tinh
+trqng ki thuit cOa cAu, duong vdo h6 so ddng kf d6ng thoi b5o c5o cho Co quan QLDB trLpc ti6p. Co
+ovser (2024) - eAN euvEt{ xuAr eAN rHuOc vtEru rEu cHuAru cHAr lugruc vlir ruar.l 11
+TCVN 14182:2024
+quan QLOB tryc tiCp chiu trdch nhiem cap nh?t nh0ng thay d6i ndy tr6n c6c phAn mdm qudn lf vi luu
+tr0 theo quy dinh.
+4.2.5 Di6u tra giao th6ng: Tiry thuQc nhiem vu cU th€ duEc phdn c6ng hay theo diAu kien hqp d6ng,
+don vithUc hiQn BDTX dudng b0 c6 th6 thUc hien di6u tra giao th6ng, bao g6m d6m x6c dinh luu luEng,
+thirnh phAn xe vd di6u tra tdi trgng xe. S6 liQu diAu tra giao th6ng duEc l6p thdnh b6o c5o, cip nhit vd
+luu gi0 trong hQ th6ng qudn lf cia don vi.
+4.2.5.1 Di6u tra giao th6ng cAn thr.rc hi6n theo c6ch dO thu duEc c6c s6 liQu dtng vd dai diQn cho dong
+giao th6ng tr€n duong. C6 thC srl dr;ng tram d6m xe chinh vd tram d€m xe phU.
+- Tram chinh: Li tram cti dinh, kh6ng thay Cl6ivitri, dung d6 nghiOn ct}u nh0ng ddc trung vA luu lugng,
+ching loaivd tditrgng xe tr6n m6t doan dudng hoic mQt khu vqrc.
+Tram phu: X6c dinh luu luEng xe cqc b0 tr6n mQt doan duong ngin, khu vqrc hep hoac tr6n nh0ng
+duong c6 luu lugng xe thdp CI6 phUc vu cho c6ng t5c thiCt kC srla ch0a hoflc nAng c5p duong.
+fat ci cdc tram di5m xe cAn duEc b6 tritqo thdnh mang lu0i hEp U.
+Nhirng vitri dat trqm phdithC hiQn luu luEng xe thuong xuy6n cia doqn dulng gi0a hai ngi ba ho{c
+ngd tu fe ti6p nhau. N6n b6 tritram & vitrlthlch hEp Oe Odm b6o s6 liQu thu thip duEc phin 5nh drlng
+luu luqng xe tr6n doqn dudng d6.
+Tr6n cdc dudng truc chinh n6n b5 tritu (30 = 50) km/1 tram. Trdn c6c dudng thr? y6u, duong nh6nh
+nO tritir (50 + 100) km/1 tram"
+Tai b6n phd, cAu phao vi tram thu phi n6n dit c6c tram chinh.
+Co quan QLDB trL/c tiCp dinh k9 rd sodt vi tri, s5 luEng c6c tram d6m xe Oe Oim b6o s6 lieu thu thap
+duEc phdn 6nh d0ng luu luEng xe tr6n duong.
+4.2.5.2 Thoigian d6m xe: TUy thugc nhi€m vu duEc giao hay diAu kien hEp d6ng, c6ng t6c didu tra giao
+th6ng c6 th6 thqrc hiQn theo k6 hoach duEc lap b&i dcrn vi thUc hiQn BDTX ducrng bO vd duEc chdp thuf n
+b&i co quan trqrc ti6p QLDB tai khu vuc don vi thr*rc hign.
+Thdi gian d6m xe tai cdc tram d6m c6 th€ tham khdo hudng d5n sau: trl6i th6ng 1 lAn, m6i tAn d6m 3
+ngdy li6n tuc & m6i tram chinh, dugc thuc hien vdo c6c ngdy 5, 6, 7 trong th5ng. Hai ngiy dAu d6m
+16t24 h (tir 5 h d6n 21 h), ngdy thr? ba d6m 24124 h (tir Oh ngdy h6m trudc d6n 0 h ngdy h6m sau) dO
+x6c dinh luu luEng xe trung binh cria thSng d6, t6ng hqp 12 th5ng l5y trung binh d€ c6 luu luEng xe
+trung binh ngdy d6m/nim. Tram phg c6 thC tO chuc d6m trong 2 ngdry li6n tqc (ngiy 5, 6), vdi ngriy ddu
+d€m 16t24 h (tr:r 5 h cl6n 21 h) vd ngdy thr? hai d6m 24124 h tuong tr,r nhu ngdy thO 3 d tram chinh.
+4.2.5.3 Phuong phdp d6m xe: C6 th6 bing thri c6ng hodc d6m xe tr,r dQng.
+a) DOm tht c6ng do con ngudi thwc hi€n. DGm tr6n cd 2 huong di v6 cia ddng xe tr6n 1 mat cit ngang
+cia duong.
+b) D6m xe tU dOng sr? dr-rng thiCt bi d6m duEc thr-rc hien tuy theo hu0ng d5n cOa tung loaithiCt bi. 56
+Cdp ph6p s0dgng cho: Khu Qu6n Lf Dudng B0 ll
+Dia chi: 58 Phan Ddng Luu, TP Vinh Nghe An, Tinh NghC An - ViCt Nam
+Kh6ng duoc in, sao chup TCVN ndu chua dugc ph6p c&a ViQn Ti6u chudn Chdt lugng Viet Nam
+12
+TGVN 14182:2024
+lieu d6m duEc luu tr0 trong mdy. Khi sr? dUng thi6t bi d6m xe, phii duy tri thuong xuy6n hoat dQng c0a
+tram d6m xe bing thi6t bi chuyGn dung vdi cdc s5 tieu duEc ghi vdo m6y tinh cl6 truy6n dO lieu vC co
+quan QLDB.
+4.2.5.4 ChC CIg b6o c6o vdr t6ng hEp s6 liQu: Theo nhiem vU duEc giao hay diAu kien hEp d6ng. C6 th6
+tham kh6o hudng d5n sau:
+Ngny 10 hing th6ng c6c tram d6m xe grli b5o c6o k6t qud Cl6m xe vA don vi thWc hi€n BDTX dudng
+b0;
+Ngdy 15 hing th5ng c5c don vi thuc hien BDTX duong b0 c6 tr6ch nhiem tOng hEp s6 IiCu, b6o c6o
+k6t qud d6m xe vB co quan trqrc ti6p aLDB (Khu QLDB / S& GTW);
+- Trong 1 ndm, co quan trr,rc ti6p QLDB (Khu QLDB / S& GnfD phAn tich, t6ng hEp s5 tiQu b6o c5o v6
+Cuc DBVN sO tieu d6m xe binh qu6n crla 6 thdng clAu ndm vi s6 lieu binh quAn cd ndm. Thoi gian grli
+b6o c5o vA Cuc DBVN tir ngdy 20 d6n ngAy 30 cOa thdng 7 vA th6ng 1 nim sau;
+Bi6u m5u b5o c5o d€m xe vi phAn loai c6c phuong tiQn theo phuong phdp d6m thi c6ng xem Phqr
+luc B. Khi sir dung thi6t bi d6m xe thi b6o c5o s6 duqc xudt trUc ti6p tu chuong trinh tuong thich vdi
+thict bi.
+4.2.5.5 Di6u tra t6i trgng trqc xe duEc thUc hiQn bing c6n tlnh hay h0 th6ng cAn t\r Clqng. Phuong phdp
+diAu tra tiitrgng truc vi x& lf s6 lieu duEc bao gOm trong k6 hoach diAu tra giao th6ng.
+4.2.6 Theo d6i, th6ng kC TNGT dudng bq: Ph5i hEp tham gia gi6i quyiSt, dO xu6t c5c phuong iin ddm
+bio giao th6ng khi c6 c6c vr.r TNGT dudng bO tr6n c6c tuy6n duong nim trong pham vi don vi duqc giao
+thtrc hien BDTX dudng b9.
+4.2.6.1 Don vithUc hiQn BDTX dudng bO cir nguoi pnOi hEp v0i lqrc luEng cdnh s5t giao th6ng dudng
+b0 vd chinh quyBn dia phuong trong viQc theo d6i, t6ng hEp s6 lieu TNGT xiy ra tr6n dia bdn don vi
+dugc giao thr"rc hien BDTX, t6ng hEp s6 lieu ngudi ch6t vd bi thuong, c5c thi€t hai crla c6ng trinh giao
+th6ng vd b5o c5o co quan QLDB trrrc ti6p.
+4.2.6.2 Ph6i hqp theo y6u clu cia cdnh s6t giao th6ng dudng b0 trong viec lap bi6n bin hiQn truong
+c5c vU tai nan gAy thiet hai cho c6ng trinh giao thOng xAy ra tr6n dia bin don vi duqc giao thqrc hien
+BDTX; pn6i nqp v6i co quan chfc ning trong vi€c d6n d6c chri thC gAy ra TNGT sdm khic phuc c6c
+thi€t hai ctia c6ng trinh giao th6ng.
+4.2"6.3 Thrrc hi€n ch6 dq b6o cdo TNGT theo c6c quy dinh vdr khi duEc y6u cAu. Bi6u m5u b5o c6o
+TNGT dudng bq xem trong Phu luc C.
+Che d0 b5o c5o:
+Hdng th6ng, don vithWc hien BDTX duong bO th6ng k6, t6ng hgp c6c vtl TNGT dudng b9, vio ngdy
+mirng 5 hdng thSng b5o c5o dinh ky vd co quan trqrc ti6p QLOB (Khu QLDB / Sd GTVT);
+- Truong hEp TNGT duong b9 c6 ch6t nguoi hoic thi€t haivat chat tr6n 1 tf d6ng (ggi li TNGT duong
+ovser (2024) - aAru euvEru xuAr sAN rHUOc MEN lEu cHuAru cnAr lugNG vtEr NAM 13
+TCVN 14182:2024
+b9 nghi€m trgng) ph6i b5o c5o ngay vti co quan trqrc ti6p QLDB (Khu QLDB / S& GTVT) vi CUc DBVN;
+- CO 6 th6ng mQt l6n co quan truc ti6p QLDB (Khu QLDB / S& GTW) t6ng hop, b5o c5o TNGT dudng
+b0 ve Cuc DBVN.
+4.2.7 Cin crl s6 tleu th6ng k6 theo d6i vd phdn tich so bO nguy6n nhdn c5c vu TNGT, x5c dinh cdc
+di6m den TNGT dudng bQ vd dO xu5t phuong 5n srla ch0a, cdi tao hay bO sung thi6t bi b5o hiQu duong
+b0 kip thdi de ddm b6o ATGT.
+4.2.8 Nhdn vi6n tuAn duong duEc b6 tri chuyGn trdch & don vithUc hiQn BDTX.
+4.2.8.1 NhAn vi6n tuAn duong co nhiOm vu:
+4.2.8.1.1 O6ivOi c6ng tdc qudn lf, bdo ve f6t c6u ha tAng giao th6ng dudng b9:
+Tuy6n truyAn, van dOng t6 chrlc, c5 nhAn chAp hdnh quy dinh cOa phdp luit vd qudn lf, bdo vO k6t
+c5u ha tAng giao th6ng duong b0, tr,r gi6c chdm dut thwc hiQn hinh vi vi phqm, khic phr;c hQu qud vi
+pham vO qudn lif, sfr dung k6t c5u ha tAng giao th6ng ducrng b0 vd kh6i phuc lai hien trqng c6ng trinh
+ban dAu;
+Ph6t hi€n, ngin chin kip thoi tr5 ch&c, cd nh6n co hinh vi vi phqm vA quin lii, srl dung k€t c6u ha
+tAng giao th6ng duong bQ;
+Lap bi6n bdn x6c nhdn c6c hAnh vi vi phqm quy dinh vA qudn lf, srl dung vd bdo ve f6t c5u hq tAng
+giao th6ng duong b0;
+TOng hEp k6t qud xfr lf, khic phuc vi phqm, c6ng tdc cu0ng ch6 cr]a chinh quydn dia phuong, b6o
+c5o kip thoi don vi BDTX duong b0 ve cdc n6i dung tuy6n truydin, vin dgng, ph5t hi€n, ngin chin n6u
+d tr6n.
+4"2.8.1.2 O5i vOi c6ng t6c kirSm tra, xir lf hu h6ng c6ng trinh ducrng bQ:
+Ph6t hi€n kip thoi cdc hu h6ng, d5u hieu hu h6ng c6ng trinh duong bg, thiet bi l5p dat vdo c6ng trinh
+duong b0 dC b5o c5o dcvn vi BDTX duong bO;
+- O6i vdi cdc hu h6ng inh hu&ng d6n ATGT, an todn c6ng trinh, nhin vi6n tuAn duong c6 tr6ch nhiem
+thUc hien c6c bien ph6p khic phuc kip thoi. Truong hEp vucrt qud kh6 ndng tU thUc hien thi thuc hi€n
+bien ph6p c6nh b5o tam thoi (st? dung b5o hi€u nguy hi€m bing co, ddn, cdi cdnh b5o hoic ra hiOu bing
+tay, khSu l6nh, dit c6c chu0ng ngaivOt d6 nhan bi6t cinh b5o tu xa hoic cdc biOn phdp cAn thiCt khec),
+sau d6 b5o c5o ngay don v! BDTX dudng b0;
+OOi vOi cdc c6ng trinh, bO phin hang mqrc c6ng trinh, thi6t bi l5p dit vio c6ng trinh di c6 d5u hiQu
+hu h6ng, hu h6ng xu0ng c6p chua duEc srla ch0a nhung dang ti€p tuc khai thdc sO dung, nhAn vi6n
+tuin duong c6 trSch nhiQm thuong xuy6n kirSm tra, theo d6itinh trqng ldm viec cia c6ng trinh, bO phin,
+hang muc c6ng trinh, thiCt bi l5p dat vio c6ng trinh; theo d6i c6c di6n bi6n hu h6ng ghi vio nhit k1f tuin
+dudng vd b5o c6o don vi BDTX duong b0; khi hu h6ng ph6t tri6n gdy m6t an todn c6ng trinh vd ATGT
+thi thUc hiQn thi thuc hien biQn phSp cinh b5o tam thdi nhu n6u & tr6n;
+Cdp ph6p stdung cho: Khu Quin Lf Dudng B0 ll
+9ia chi: 58 Phan D6ng Luu, TP Vinh Ngh6 An, Tinh NghC An - ViCt Nam
+Kh6ng dugc in, sao chup TCVN n6u chrn duoc ph6p cria Vign Ti6u chudn Ch6t luong ViCt Nam
+14
+TCVN 14182:2A24
+Theo d6i m0c nudc tai c5c c6ng trinh ngAm, trdn tr6n duong b0, cQt thriy chi khi c6 mua, 10, nudc
+dAnh; c6nh b6o tam thdi cho nguditham gia giao th6ng khi ngim, trdn kh6ng ddm bdo an todn khaith6c
+do mr"rc nudc, vin t6c nudc ldn hon quy dlnh hoic c6ng trinh bi hu h6ng; b6o c6o don vl BDTX
+duong b9.
+4,2.8.1.3 O5i v6i c6ng t5c ddm bdo trit tu ATGT:
+- Th6ng b5o ngay khi co vU tai nan cho c5c t6 chrlc, c6 nhAn sau: lqrc luEng c6ng an noi gin nhdt; crlu
+nan y ti5, cfu h9 giao th6ng (n6u cin); dai dien ngudi qudn lyi, sr? dr,rng c6ng trinh dudng b0; don vi
+BDTX duong b0; co quan QLDB;
+- Tham gia xtl lf khic6 tn t5c giao th6ng, crlu hQ, crlu nan TNGT; hudng d5n tam thoi giao th6ng trong
+truong hEp cin thi6t khi chua c6 cdnh sdt giao th6ng, co quan QLDB; tham gia bio v€ hiQn trudng tai
+nan khi chua c6 lqrc lugng chfc ning;
+- D6i vdi trudng hEp vu tai nqn ldm giy, h6ng h0 lan, lan can cAu, cQt ti6u, bitin b6o, ldm hu h6ng ciu
+vd c5c truong hEp giy thi€t hai c6ng trinh, nhin vi6n tuAn duong bdo ve hiQn truong, th6ng k6 c6c thiet
+hqi vir y6u cAu nguoi diAu khi6n phuong tiQn & lai hien trudng; th6ng b5o cho don vi BDTX dudng b0;
+ph5i nEp vdi chinh quy6n dia phuong hoic ltrc luEng c6ng an tOp bi6n bdn xdc nhOn thiet hai lim cin
+cO y6u ciu thUc hien b6i thuong. Truong hEp tai nan Idm hu h6ng cdc k6t cAu chiu lr,rc c0a c6ng trinh
+duong b0 (cAu, him hoic c6ng trinh kh6c) hoic c6ng trinh hu h6ng nfng c6 dAu hiQu inh hu&ng CI6n
+khi ning khai th6c c0a c6ng trinh phii b5o c5o ngudi qudn lf, st} dqrng c6ng trinh dudng bq dCn lap
+bi6n b6n x6c nh6n thiet hai lim cin crl y6u cAu thuc hien b6ithudng;
+Hdng th6ng, th6ng k6 cdc vu tai nqn vd mrlc d9 thiet hai vB tai sin dudng b0 crla tung vu OC Ep nao
+c6o don vi BDTX, v?n hinh khaithdc c6ng trinh duong b0;
+Ph6t hien cdc tdn tai trong tO ch0c giao th6ng, di6m den, di6m ti6m An nguy co mdt ATGT d6 b5o c5o
+don vi BDTX, vin hinh khaith5c c6ng trinh dudng b0.
+4.2.8.1.4 Khi c6ng trinh duong b9 xiy ra sLr c6 hoAc c6 ddu higu nguy hi6m kh6ng bio ddm an todn
+cho khaithdc srl dung thi nh6n vi6n tuAn dudng c6 trdch nhi€m:
+Th6ng b5o kip thdi cho nguoi qu6n lf sfr dqrng c6ng trinh, co quan QLDB, chinh quy6n dia phuong
+noi gin nhdt, don vi BDTX dudng b0 dC c6nh b6o cho nguditham gia giao th6ng;
+ThUc hi€n c6c bi€n ph6p cAn thi€t O6 Odo dim an todn cho ngudi, tii sdn vd phuong tiQn tham gia
+giao th6ng.
+4.2.8.1.5 Tru6c khi hCt ca tuAn dudng, nhin vi6n tuAn duong c6 trdch nhiem ghi nhQt kf tuAn dudng.
+Trudng hEp tham gia gidi quyet TNGT, sU cO cdng trinh vi c5c truong hEp khdc kh6ng thC ghi nhflt kf
+trong ngdy thi ghi vdo ca tuAn dudng ti6p theo. Nhat ky tuln duong phii phin dnh dAy drl mqitinh trqng,
+| > -j.. X . a ! + !-,-sU c6 xiy ra d6i vdi doan duong, cAu vd c6ng trinh, hdnh lang an todn dudng b0 tr6n tuy6n duEc giao
+nhiem vqr vd phdi duEc luu tr[r tai don vi.
+4.2,8.2 Nhin vi6n tuAn dudng phdi duEc trang bi theo quy dinh tai Phu luc A.
+OVSQI (2024). BAN QUYEN XUAT BAN THU9C VIEN TIEU CHUAN CHAT LUqNG VIFT NAM 15
+TCVN 14182:2024
+4.2.8.3 Nh6n vi6n tuin dudng phii c6 trinh d9 chuy6n m6n tu trung c6p nghA chuy6n ngdnh dudng b9
+hoic cdng nh6n b0c 4 tr& l€n; hi6u bi6t ph6p lufrt, c6 ning h,rc tuy,6n truyiin, ph6 bi6n, hudng d5n vd gi6i
+thich phdp luat vE giao th6ng ducrng b9.
+4.2.9 Thuc hiQn ki6m tra dinh k! c6ng t5c qudn lf vd thuc hien BDTX ducrng bq m6i thdng mqt lAn,
+-1.d6i voi cdc hqng muc cia dudng vA cdng trinh tr6n duong cOng nhu viQc thuc hign vd quin lf thqrc hiQn
+bdo du0ng thuOng xuy6n duong b0. Tham kh6o PhU lUc F.
+4.2.9.1 Ki6m tra dinh k!,th6ng c6ng t6c thr,rc hi€n qudn lf vd BDTX duong bg, bao g6m:
+Ki6m tra vi€c cOp nhat hd so QLDB vd cdc c6ng trinh tr6n dudng;
+Ki6m tra vi6c thuc hign vd cap nhat cdc sO ligu qudn !f theo d6i TNGT, luu luEng vd tdi trong giao
+th6ng, nhit kftudn dudng;
+Ki6m tra hiQn truong clSnh gi6 tinh trang hu h6ng, xu6ng cdp c0a n6n, mft dulng vd c5c c6ng trinh
+giao th6ng khdc tr6n duong;
+Ki6m tra dSnh gi5 ch6t luEng thwc hien BDTX duong bO theo ti6u chi gi6m sdt, nghiQm thu k6t qud
+c6ng t5c BDTX dudng b0 Phu Iuc F hoic quy dinh cria Hsp d6ng).
+4.2.9.2 Ki€m tra clinh k!,nAn dudng vd c6ng tdc thWc hiQn BDTX nAn dudng:
+Ki6m tra cdc vi tri c6 khd ning xdy ra hin, sut l&, cdc doqn duong ddo, d6c cao nguy hir5m, c6c vi tri
+v€ mira mua hay bi ngOp nudc ... ddm bdo c6c hu h6ng phii tluEc srira ch0a hoic n6u chua klp srla
+ch0a ph6i c6 b6 tri dAy d0 bi6n b5o hi6u, rdo chSn pham vi nguy hi6m hoic cim cOt thuf chi vd phdi bdo
+c5o vd lif do kh6ng thqrc hien hoqt dAng srla ch0a;
+Ki6m tra c6ng t6c ph6t cdy (phdt quang), dip phu n6n dudng, B duong...theo quy dlnh; \
+- D6nh gi6 ch5t luEng thr.rc hiQn theo ti6u chi gi6m s6t, nghiQm thu k6t qu6 c0ng t6c BDTX O5i vdi n6n
+duong.
+4.2.9.3 Ki6m tra dinh k!'m{t dudng vd c6ng t6c thuc hien BDTX m{t duong: Ki6m tra x6c dinh Ioai hinh
+hu h6ng mit duong nhu 6 gd, nut vO m6p mit dudng, n&t ran, l0n l6m, sinh [in...vi mfc clq hu h6ng
+cOa m6i loai. Viec theo d6i vd d6nh gi5 m0c d0 hu h6ng c0a m{t duong c6 th6 tham khdo cdc bi6u m5u
+trong Phu lUc D.
+4.2.9.4 Ki6m tra cllnh ki he th5ng thodt nudc vd c6ng t6c thwc hien BDTX he th6ng tho6t nudc tr6n
+dudng:
+Ki6m tra cdc ludi chin r5c, nip dOy h5 thu; ki6m tra khi ning thu nudc tai cdc crla thu, lu6i chin
+rdc, h6 thu crja h9 thSng c5ng thodt nudc;
+Ki6m tra tinh trqng thodt nudc tai cdc c6ng, mrlc dO lSng dqng cr5t c6t & h6 thu nu6c thuEng luu, crla
+c6ng ha luu vd trong ldng c6ng; s\r hu h6ng cria 6ng c6ng, tdm bdn, m6i n6i, tudng dAu, tudng c5nh,
+s6n c6ng, chdn khay ch6ng x6i;
+Cdp ph6p sir dgng cho: Khu Quin Lf Dudng B0 lt
+Dia chi: 58 Phan Deng Luu, TP Vinh Ngh€ An, Tinh Nghe An - Viet Nam
+Kh6ng duoc in, sao chup TCVN ndu chm dugc ph6p c0a ViQn Ti€u chudn Chdt luong ViCt Nam
+16
+TCVN 14182:2024
+Ki6m tra khd ning tho6t nudc c0a he th6ng r5nh, trong d6 dac bi€t luu y d6iv6i doan duong c6 d0
+d6c dqc l6n thuong bi x6i l& sAu gdy nguy hi6m vir m6t 6n dinh c0a nAn duong; ki6m tra sr,r hu h6ng
+cria rinh x6y.
+4.2.9.5 Ki6m tra h0 th5ng b5o hiQu duong bO: Ki6m tra vO s5 luEng vd tinh trqng k! thu6t (cqc ti6u, bi6n
+b5o, guong ciu l6i, gidi phAn cdch t6n s6ng ...). D6nh gi6 chSt luEng h€ th6ng thiet bi b5o hiQu dudng
+b0 theo ti6u chi giSm s6t, nghigm thu k6t qud c6ng t6c BDTX.
+4.2.9.6 Ki6m tra mfc dO 6n dlnh vi c6c hu h6ng crja cdc c6ng trinh kd, tudng chin d5t, nglm, trAn ...
+c6c thi6t bi an todn crSa c6ng trinh nhu cqt thiy chi, cgc ti6u, bi€n b6o .."
+4.2.9.7 Ki6m tra 6n dinh vi c6c hu h6ng crla c6ng trinh cAu:
+Ki€m tra tinh trang lop ph0 mit ciu; tinh trang tho6t nuoc crla mit ciu; c6c khe co d5n c6 bi nut vO,
+d?p n6t; c5c go chin b6nh xe, lan can cAu; cdc thi6t bi kh6c nhu bi6n b5o, cOt ddn chi6u s6ng, tuong
+phdng ve & hai dAu cAu;
+Ki€m tra tinh trang c0a k6t c6u dAm cAu: Sqr cong, v6ng, v6nh, v{n, m6p, m6o hoic giy c0a c5c
+thanh dAm vir dAm th6p; tinh trqng son vd ri crla dim th6p, dac biet c6c li6n t<6t cdu vi cdc bdn n0t li6n
+k6t c6c thanh dAm; ki5m tra cAc bul6ng, dinh t5n li6n k6t vd tinh trang ri s6t c0a c6c b0 phin k6t cdu. Vdi
+X5t c5u BTCT, BTCT-DUL hoic dlm th6p li6n hop, ki6m tra tinh trang nut n6, su,t vO, bong bit cia b6
+t6ng; tinh trang han ri vi hu h6ng cria c6t tnep; tinh trqng thSm nudc, ri nudc dudi c6nh dAm vi bdn
+mit cAu. Vdi k6t cdu vdm, ki6m tra tinh trqng n0t vO, bung mqch v0a vd thSm nudc & d6y vdm;
+Ki6m tra g6i cAu bao g6m: Ki6m tra bi6n dang, mdn, sft m6 cOa con lin, c6c ch6t cOa thot gOi, O9
+dich ngang cia con ldn, d0 nghi6ng l€ch dqc tim ciu cia con ldn & loai gOi tnep; ki6m tra su l5o ho5 vd
+bi6n dqng cOa g6i cao su; ki6m tra d0 bing phing, d0 sach vd th6ng tho6ng c0a g6i cAu; ki6m tra vi€c
+b6i mo g6i ciu tnep;
+Ki6m tra m6, tru ciu bao g6m: Ki6m tra nut vO, bung mqch v0a x6y, bong d6 xdy; su phong ho5 vd
+dn mdn bC t6ng thAn m5, th6n tru; ki6m tra su x6i l& chin m6ng m6, trq; sU nghi6ng lOch, truEt dich, l0n
+c0a m5, tru. Trong tat cd cdc trudng hqp d6u phii ki6m tra nut ngang crla mO tru, dic biQt ch0 f ki6m
+tra trr=r c6 chi€u cao l6n vd cdc trq tr6n dudng cong, ki6m tra phAn cqc bi lO ra do x6i; ki6m tra chAn khay
+vA 1t4 n6n m6; ki6m tra n6n mit dudng sau m6;
+Ki6m tra c6c c6ng trinh phdng h0 vd clidu ti6t ddng chdy, nhu kd hudng ddng, kd 6p m5i niin duong
+d5n, kd m6p sdng v.v... c5n chri f cl6n su On dinh cira c6c c6ng trinh niy (kh6ng bi nut vO, sat l&, nghi6ng
+l0n) vd dSnh gi6 hi€u qui c0a cOng trinh di6u tiCt d6.
+4.2.9.8 Trong truong hEp ki6m tra thqrc hien bdo du0ng srla ch0a thudng xuy6n theo hEp d6ng PBC,
+c6ng t6c ki6m tra, d6nh gi5 s6 thUc hiQn tr6n doan duong !r,ra chqn theo x6c sudt ngSu nhi6n, tuin thrl
+trinh tw vd mt?c thang di6m ddnh gi5 theo d0ng tiri 1i0u hqp d6ng.
+4.2.10 Trudc mia mua b6o vd sau c5c trfn mua l6n hay sau b6o, don vithqrc hi€n BDTX dudng b0
+cin thr,rc hi€n c6ng t6c ki6m tra duong vd cdc c6ng trinh, dac biet li c6c c6ng trinh thoSt nudc
+ovser (2024) - aAN euv€N xuAr aAH rHuOc uiru rEu cuuAn cnAr lugruc vEr uau 17
+TCVN 14182:2024
+tr6n duong.
+4.2.10.1 Ki6m tra trudc mta mua b6o d5ivdi dudng vd cdc c6ng trinh tho6t nudc, cdc c6ng trinh phdng
+h0 tr6n duong: Ki6m tra toirn b9 cdc c6ng trinh tho6t nu0c, bao g6m c6 cdc doan dr.rong trdn - ngAm
+Oe Odm bdo khi ndng tho6t nudc t6i 0a cria c6ng trinh vd s&a ch0a klp thoi cdc hu h6ng cl6 giim thi6u
+su cO do mua l0; ki6m tra cdc doan dudng xung y6u hay xiy ra hign tuEng sUt truEt - theo d6i s6 lieu
+quan trSc sut truEt (ndu c6), ph6t hi€n c6c doan c6 nguy co xdy ra sut truEt trong mira mua l[r.
+4.2.10.2 Ki6m tra trudc mta mua bio CI6ivdic6ng trinh c6u vditrqng tAm ld ki6m tra m6 tru; ch6n khay
+114 n6n m6; nCn duong sau m6; c6c c6ng trinh di6u ti5t Odng chiy ldng s6ng, ldng su6i vd c5c c6ng trinh
+phdng hq kh5c. Phdi ph6t hien kip thdi dC sira ch0a ngay nhirng hu h6ng dO ngdn ngira, gidm thi6u sLr
+c5 do mua l[ gAy ra.
+4.2.10.3 Ki6m tra sau mua bdo d6i voi dudng vA cdc c6ng trinh tho6t nudc, cdc c6ng trinh phdng h9
+tr6n ducrng ld ki6m tra diSn bi6n, c5c sU cO vri k6t qu6 khic phuc su c6 sUt truEt n6n duong; ki6m tra
+di6n bi6n hu h6ng, su c5 vi khic phqrc sr.r c5 hu h6ng c6ng trinh tho6t nudc vd c6ng trinh phdng h9 n6n
+duong tai c5c doan c6 su c5 do mua l0 theo b5o c6o cia tuAn duong.
+4.2.10.4 Ki6m tra sau mUa mua b5o O6i vOl c6ng trinh c5u E ki6m tra nh0ng di6n bi6n nhu sat ld, x6i
+r6ng chAn m6ng cia m6, tru ciu c6 th6 ldm nghiEng lech m5 tru d5n cl6n nghi6ng lQch dAm clu, lin nut
+m6 tru dnh hu&ng truc ti6p d6n an toin c6ng trinh vd an todn vin tii; ki€m tra su thay eOi OOng chiy so
+voi tnrdc mUa mua bio tao n€n sqr b6i, IO xung quanh m6 tru cAu.
+4.2.11 Don vithUc hiQn BDTX tham gia pn6i nEp trong c6c hoqt dgng ki6m tra nhu ki€m tra d6t xu6t,
+ki6m tra dinh k!', ki6m tra dac biet cia co quan truc ti6p QLDB vd co quan QLDB c6p tr6n.
+4.3 C6ng t5c ki6m tra \
+4"3.1 Bao g6m ki6m tra thudng xuy6n ctla don vi thuc hien BDTX duong bQ, ki6m tra dinh k!, ki6m
+tra dOt xuat va ki6m tra dac biet crla co quan trqrc ti6p QLDB. K6t qud ki6m tra ngodi muc dfch phqrc vqr
+ki6m tra ctdnh gid thr,rc hiOn BDTX cdn duEc s& dung d6 ph6n loai, ddnh gi6 dudng vd c5c c6ng trinh
+tr6n dudng, lAm co s& d6 lap kC hoach BDTX vd h5 trq l6p k6 hoach bdo tri O6ivOi c6c ndm sau.
+4"3"2 PhAn loai ddnh gi5 chSt luEng duong cdn cr? vdo tinh trang hu h6ng cria nAn, mft dudng, cudng
+d0 mat dudng, d0 nhdm, d0 bang phing c0a mit duong. Ti6u chuAn dinh gi5 tham kh6o Phu luc E.
+4.3.3 Cdc c6ng trinh tr6n dudng duEc d6nh gi6 tinh trang hu h6ng vd c6 b6o c5o chiti6t cho m6i c6ng
+trlnh.
+5 Ki thuft bio duOng thulng xuy6n du&ng bQ
+5"1 Bio du0ng thudng xuy6n ndn dudng
+5.1.1 N6n dulng phii lu6n dim bio kich thudc hinh hqc vd tho6t nuoc t6t. Cay c6 thuong xuy6n
+duEc phdt quang, dim bio tAm nhin vd m! quan.
+Cdp ph6p sfi dung cho: Khu Quan Li Dirdng B0 ll
+Dia chi: 58 Phan Ddng Luu, TP Vinh NghQ An, Tlnh NghC An - ViCt Nam
+Khdng drroc in, sao chup TCVN n6u chrn duoc ph6p cria Vi6n Ti6u chudn Ch5t luong Viet Nam
+18
+TCVN 14182:2024
+5.1.2 O6ivdi n6n dudng kh6ng c6 gia c5 mSitatuy, BDTX c6 th6 bao gdm:
+5.1.2,1 Dip phu ndn duEc thwc hien tai nh0ng v!tri ndn duong bi thu hep, hin truqt gAy m5t ntGT, OA
+rqng nen duong khdng cdn d0 nhu thi6t k6 ban dAu hoic thu hgp qu6 0,3 m v6 mgt b6n. NAn cluqc dip
+lai bing Oat tnicn hEp hoic c6p ph6i tLr nhi6n, dAm ldn dat d0 chdt y6u cAu vd v6 mdi taluy. Trinh tr,r ti6n
+hinh:
+Dtng nhAn lLlc ph6t den sach ciy, c6 xung quanh khu vlrc n6n bi thu hep;
+D6nh c5p vdi chiAu rgng vi chidu cao m6i c6p > 50 cm;
+D6 v?t liQu (d6t, cdp ph6i... dim bdo ti6u chu5n kV thuat) thinh ttng l6p dAy < 20 cm, san phing;
+DAm n6n sr) dr,rng thiet bithich hEp d6n khi clat d0 ch{t y6u c}u xong moi d5p ti6p Idp kh6c;
+Bat vi v5 mditaluy (tr6ng c6 n6u co y6u cAu theo thi6t k6) vi hodn thien;
+VQn chuy6n c6c vat liQu thdi d6n noi quy dinh.
+5.1,2.2 Khi c6 kh6i d5t d6 sut xu6ng giy tic rdnh dgc, phdi h6t sach, hodn trd lai m6italuy vd kich thu0c
+ban dAu crla rSnh dqc dim bdo thoSt nudc. DAt d6 sut cAn duEc vQn chuy6n vA d6 d6n vi tri thich hEp.
+KhOng san gqt ra 16 dudng lim t6n cao !A dudng, gdy ctgng nudc tr6n mit dudng.
+5.1.2.3 Ph6t cAy, cit c6 vd tia cdnh duEc thuc hien Oe Oim bio tAm nhin, kh6ng che khu6t cgc ti6u,
+bi6n bdo, c$t kil6m6t vir kh6ng ldm inh hu&ng d6n thoSt nu0c. Tr6n !6 dudng, mditaluy Am vA tr6n taluy
+duong c6 chi6u cao < 4,0 m, c6y c6 kh6ng duEc cao qu5 0,2 m. Tr6n taluy duong c6 chi6u cao l6n hon
+4,0 m, kh6ng d0 cAy c6 dudng kinh ldn hon 5,0 cm vi dO x6a cinh xu6ng du0i. TrEn taluy 6m trong
+pham vi 1,0 m tt vai dudng tr& ra vd trong bung dudng cong, ciy c6 duEc ph6t quang, kh6ng duqc ldm
+dnh hu&ng tAm nhin. Tr6n dinh m5i taluy duong, n6u c6 c6y c6 thqr c6 nguy co bi d6 gay g6y 5qh t5c
+giao th6ng phii chat ha. Khi c6 cAy d6 ngang dulng phdi nhanh ch6ng giii quy6t ee Oim bdo giao th6ng.
+5.'1.2.4 R5y c6 trdn !6 duong duEc thr,rc hien khi c6y c6 mec tr6n ld duong 6nh hudng d€n thodt nudc
+tu mit duong vd 16 duong ra rSnh dqc hoic taluy 6m. R5y c6 thLrc hi€n cirng vdi cdng t6c bat 16 dudng
+dO tao d0 d5c ngang 16 Cludng (4 + 6) o/o.
+5.1.2.5 Cdnh cdy, c6 duEc phdt tia phdi v?n chuy6n d6n noi quy dinh. TuyQt OOi fnOng CIC gAn dudng
+ho{c dCrng lt}a dOt, tr5nh gAy ch5y. Tuygt d6i kh6ng duEc sr} dqng c6c thu5c h6a hgc, thu5c diQt c6 thay
+, t.
+cno cat cay co.
+5.1.3 O6i vOi nAn duong c6 gia cO mdi (l6t de khan, x6y 6p m5i, c6c t6m b6 t6ng l5p gh6p...), c6ng
+t6c BDTX bao g6m:
+ChAn khay phAn gia c6 n6u bi x6i, hu h6ng c6n xAy lqi hoic x€p b0 sung bing dd hQc;
+Nh0ng vitri bi khuy6t, vO phdi duEc srla chira bing vat liQu phi hEp vdivat li€u gia c6 mdi taluy c0:
+Trdt bing vira xi ming cdt ving mdc 100, ch6m chdn d6 hQc vdo nh0ng vi tri bi mat Oa hoic thay th6
+c6c t6m b6 t6ng bivO, mdt.
+ovsQr (2024) - eAN euvEr{ xuAr sAN rHU0c vrEN nEu cHuAr,r cHAr luqrue uEr rulu 19
+TCVN 14182:2024
+5.1.4 Khi m6italuy nAn duong c6 thi6t fe Oac biet (n6n d5p cao c6 dii phin 5p, m5italuy nBn ddo c6
+chi6u cao l0n tao thdnh tirng b6c, n6n ctip gia c6 bdng d5t c6 c5t... ), cAn dac bi€t luu f:
+Bdo duong OC edm bdo h€ th6ng tho6t nudc hoat dqng t6t;
+GiO gin ddi phin 6p nguy6n trqng nhu ban dAu, n6u l6p O6t Oap tr6n ddi phdn 5p bi hao hut do thi6n
+nhi6n hay do hoat dOng cfia con nguoi thi phdi dep bt. Trinh tW d6p tuong tLr nhu n6u tai mUc 5.1.2.1;
+O6i vOi n6n dudng gia c6 bing tuong chSn dAt c6 c6t: Theo quy dinh ri6ng ddnh cho bio du0ng stla
+choa tuong chin 05t cO c5t.
+5.2 Bio du0ng thudng xuy6n ld eudng
+5.2.1 LA dudng phii ddm bdo lu6n bing phing, 6n dinh vd c6 d0 d6c tho6t nudc t6t. t-d duong trong
+pham vi gin m6p mit duong kh6ng duEc AC lOi l6m, kh6ng thdp hay cao hon m6p m{t duong.
+5.2.2 O6ivOi 16 cluong kh6ng gia c6, c6ng tdc BDTX g6m c5c hang muc cOng vi€c:
+Dip phu 16: Khi tC dudng bix6ithSp hon so vdi m6p mit duong tr6n 5 cm, ph6i dip phu 16 Oing 05t
+cdp ph6id5 ddm (TCVN 8859), c5p ph6ithi6n nhi6n (TCVN 8857) hay v0t liQu hat crlng (kh6ng clSp bing
+loai d6t c6 ch6t hiru co vi dAt l5n c5c tap chSt khdc). Trinh tu thr.rc hiQn: V6 sinh, cdy xdi dien tich cin
+dip phr;, rdi vit ligu vi san gat ddm b6o kich thudc vd d0 d6c ngang (a + 6) % hu6ng ra phia ngodi,
+ddm dat d0 chat K > 0,95;
+V6t cr6t E ttuong hay bat 16 cludng: Khi 16 duong c6 d5t r5c ling dgng, 16 duong bing d5t cao hcrn
+mit dudng hofc cao hon mit 16 duong gia c6, ho{c kh6ng tlim bio d0 d5c tho6t nudc ngang (do tlSt
+d5 hoic c6 mec ldm cho nudc m{t dudng kh6ng tho5t duEc sang hai bdn) phdiv6t d6t 16 hay bat 16 cldm
+bio d0 bing phtng vd d0 d5c ngang theo quy dinh tu (4 + 6) o/o.
+S.2.3 O5i vOi tC eudng c6 gia cO Oing c5t liQu, c5t tiQu c6 xrl lf nhqra hay BTN, c6ng tdc BDTX nhu
+OOivOi loai mit duong tuong ung.
+5.3 Bio du0ng thulng xuy6n h9 thiSng rinh tho6t nu0c
+H0 th5ng rinh tho6t nudc bao g6m rdnh dgc, rinh ngang, rinh bQc, rSnh dinh... C6c loai rinh g6m c6
+rSnh clAt (hoac d5) tu nhi6n, rinh xAy (bing gqch chi, d6 hqc hoac d6 BTXM) c6 t6m b6 t6ng tt?y nip
+rSnh (rdnh kin) vi kh6ng c6 t6m day (rinh h&). C6c hoat dQng bio du0ng rSnh tho6t nudc bao g6m:
+5.3.1 V6t rSnh: Nao v6t birn d5t, c6 r6c trong ldng rinh, kh6ng Cl6 dqng nudc trong rSnh ldm gidm
+cudng d0 n6n, lA cfuong. D5t, rdc duEc nao v6t phii duEc vQn chuy€n d6n noi quy dlnh, kh6ng duEc
+Oe tr6n m{t dudng, mit 16 hay taluy duong tr6nh tr6i nguEc lai gAy cin tr& thodt nucvc m{t dudng, lA
+duong vd rSnh dqc.
+5.3.2 Khoi rdnh: Khi mua to phii khoi rdnh, loai b6 d5t, d6, c6y c6 roi vdo trong ldng rdnh giy tic
+ddng chiy, ldm cho nudc chiy trdn 16n 16 dudng, dgc theo mft dudng hoic trin qua duong s6 ldm x6i
+l€, x6i mit ducvng, gAy sqt l& taluy im n€n duong.
+5.3.3 Ddo rSnh: Vdi cdc doan rinh d5t thuong hay bi Odt Udi l6p dAy, dsng nudc trong ldng rSnh (dac
+Cdp ph6p sfi dqng cho: Khu Quin Li Dudng BO ll
+Dia chi: 58 Phan Ding Luu, TP Vinh NghQ An, Tinh Nghe An - ViCt Nam
+Kh6ng dugc in, sao chup TCVN ndu chua duoc ph6p cia ViQn Ti€u chudn Chdt lugng viet Nam20
+TGVN 14182:2024
+biQt d6i v0i cdc r6nh dinh), cAn ph6i ddo tri lai kich thu6c hinh hgc vd d0 d6c dqc ban diu crla rdnh d6
+ddm bdo cri ti6t dien tho6t nudc.
+Trinh tU thuc hi0n:
+C5m cqc x6c dinh vitri m6p rSnh thing (tr6n dudng thSng) vd cong cl6u (n6u tr6n duong cong);
+Ddo theo pham vi xdc dinh d6n kich thudc vd theo d0 d6c thi6t kC crla rSnh;
+Vfn chuy6n OAt dao b6 d6n noi quy dinh, kh6ng dC tren ldng duong, lA dudng, c6n tr& tho5t nudc
+mit duong.
+5.3.4 Srla ch0a rSnh xAy bi vO, t5m b6 t6ng d0y nip rSnh bi hu h6ng hoic m6t phdi srla ch0a vdr b6
+sung dim bdo nhu thiCt k6 ban diu.
+KE kich, chdn v0a d6m bio c6c tAm b6 t6ng day nip rdnh kh6ng bi "cflp k6nh".
+Thay th6, b6 sung c5c tAm b6 t6ng bi hu h6ng hoic m5t.
+5.4 Bio duong thudng xuy6n mit duong
+5.4.1 Theo quan di6m qudn lf bdo duOng dudng bO, mit duong duEc phAn thdnh 4 loai:
+Mit duong BTXM;
+Mft dudng nhr.ra (BTN, d6 ddm lSng nhrxa, d6 ddm thSm nhip nhr-ra...);
+M{t clu}ng dd dim;
+M{t duong c6p pn6ivd mit dudng d6t.
+5.4.2 Bio du0ng thuong xuy6n mft dudng BTXM
+5.4.2.1 Ve sinh mit dudng: Tuy theo m0c dq b5n cOa m{t dudng Ae U6 tri s5 lAn v€ sinh tr6n mit dudng
+trong thdng, th6ng thudng khoing tir (4 + 8) lAn/th6ng. C5c doan duong trong khu din cu, dudng dO thi
+vd c5c doan duong co mit dq xe vin chuy,On vOt lieu ldn co thC tO chrlc vQ sinh hdng ngay.
+5.4.2.2 S&a ch0a khe n5it5m mit duong BTXM: Khe n5it6m mit duong BTXM c6 th6 bi giy nut, bong
+bit, hay bi cdc vi6n d5 nh6 co th6 roi vdo cdc khe co din. Trinh tU s&a ch0a khe nOi t5m mdt dudng
+nhu sau.
+Loai b6 v?t liQu trdm khe c0 di nut vO bdng phuong ph5p thich hgp;
+Cay b6 c5c vi6n cl5 ket trong khe co din, dirng ch6i hoic hoi 6p lim sach ddt c6t l5p trong khe co
+din, ddm bdo c5c khe kh6 vd sach;
+Trdm khe bing v?t lieu tr6m khe (TCVN 9974), h5n hqp matit nhwa hay bing mqt vit lieu thich hqp
+& nhiQt d0 quy dinh tiry thuQc vdo loai vat liQu theo hudng d5n cOa nhd sdn xu5t. trliet chit vQt ligu trdm
+bing dsng cu thich hEp dC c6 cao d0 bing vdi bB mit tdm BTXM.
+5.4.2.3 V?t liQu tr6m khe (TCVN 9974) c6 th6 ld vflt lieu bdn sin co chfng nhQn c0a nhd sdn xu5t hay
+bdng h6n hEp mastic bao gOm c6c loai v?t liOu theo tf le: Nhua duong loai 60/70 la 50 % (Phu luc A
+ovser (2024) - sAN euvEr{ xuAr eAr'r rHuOc MEN nEu cHuAru cuAr luqNG vtEr NAM 21
+TCVN 14182:2024
+TCVN 13567-1 : 2022); bQt de 35 o/oi b6t cao su 15 %.
+5.4.2.4 C6c hu h6ng nh6 nhu n0,t, vO hay sut m6p ho{c g6c t6m BTXM cAn ph6i duEc sr}a chCra cdng
+sdm cdng t6t ngay khi moiduEc ph6t hien.
+5.4.2.5 NOu khe nut nh6 vi nhi6u, bO rOng khe nut < 5 mm, dirng nhUa duong dic loai 60/70 (PhU lUc
+A TCVN 13567-1 : 2022) dun n6ng hoic nhua duong dic pha dAu ho6, ti E dAu/nhua lir 25175 theo
+trgng luEng, srl dqng d nhiQt d0 70 'C + 80 "C r6t vdo khe n0,t, sau d6 rdi c6t vdng, dd mat vdo khe vd
+mi6t pnEng bC mat khe. T6t nn6t ta srl dung nhqra duong polime (TCVN 11193) hoic nh0 tuong nhr,ra
+duong polime (TCVN 8816). C6c loai vQt liQu m0i d€ sfra ch0a khe nut c6 th6 duEc sfr dqrng n6u duoc
+ch6p thuin bOi co quan qudn lf.
+5.4.2.6 N6u khe nut c6 bO rOng > 5 mm thi lim sach, sau do tr6m matit nhwa hodc mOt loai v0t lieu thich
+hqp duqc ch6p thuin, tuong tu nhu mvc 5.4.2"2.
+5.4.2.7 N6u t6m b6 t6ng bi sut, vO vfi dien tich nh6 thi tr6m lai c6c vi tri su,t vO bdng h5n hgp matit
+nhua hoic h6n hEp BTNN hat min, BTN cdt hay mgt loai v?t lieu thich hEp khSc duEc chSp thu6n.
+5.4.2.8 Ve 6 gd tr6n mit ducrng BTXM
+a) N6u 6 gd t6n tqi ri6ng 16, klch cO kh6ng tdn thi c6 th6 6p dUng c6ch vd dcrn giin bing v0a xi ming
+theo cdc bu0c sau:
+Ldm sach r6c, bqi bin trong 6 gdr;
+TuOi nuoc ldm 5m 6 gd;
+Pha trOn v[ra xi ming, y6u cAu trOn tl6u;
+Chen chit 6 gd beng v[ra xi mdng vd ldm ph5ng bA mit; bdo du0ng dEi v0a c0ng mcri cho th6ng xe.
+C6 thC srl dr,rng c6c loai v0a xi ming ch6ng co vdithdnh phdn g6m xi mdng, c6t hat trung, phg gia si6u
+d6o, phqr gia polime dqng dung dich (nhu dung dlch keo epoxy) hoic dang bgt (trong trulng hEp niy
+ldng 6 gd di lim sach n6n qu6t 1 l6p dung dich keo dAy 1 mm)"
+b) NOu nhi6u 6 gi (tao thdnh 1 virng 6 ga) thi srira ch0a nhu sau:
+Cit mieng v6 virng 6 gd thinh hinh chCr nhit, canh song song vdi khe ngang vd khe dqc t6m BTXM"
+Duc b6 BTXM c0 d€n dO sAu t6itnieu ld 6,0 cm;
+Duc tao vach nh6m cdc v6ch cit gfXu cU;
+Ldm sach long mi6ng v5, sau d6 tudi nuoc ldm 5m mi6ng v6;
+- TrOn h6n hqp BTXM (h6n hEp BTXM duEc thiCt ke theo ti6u chuSn thi c6ng vd nghiQm thu mit duong
+BTXM);
+O6 n6n hEp BTXM vdo mi€ng v6 vd dAm chat bang dAm rung, chri f tao phing bC mat mi6ng v5;
+Bdo du0ng mi6ng vd, dEi dti cuong d0 moi cho th6ng xe.
+Cdp ph6p s0 dr,rng cho: Khu Quan Ly Dudng B0 ll
+Dia chi: 58 Phan Ding Luu, TP Vinh Nghi An, Tinh Ngh€ An - ViCt Nam
+Kh6ng duoc in, sao chup TCVN n6u chua dugc ph6p cria ViQn Ti6u chudn Chdt lugng ViQt Nam22
+TCVN 14182:2024
+5.4.2.9 St}a ch0a mflt duong BTXM bi bong tr6c, mdi mdn
+Mft dudng BTXM bl bong tr6c, mii mdn c6 th€ Clugc srla ch0a bing c6ch r6i l6p ph0 mdi.
+O6i vOi m{t dudng c6p cao (c6p l, cAp Il theo TCVN 4054), c6 th6 sr} dung l6p ph0 si6u m6ng tqo
+nh6m theo TCVN 12759-1, l6p ph0 si6u tao nh5m theo TCVN 12759-2 hoic ldp ph0 Micro-Surfacing
+theo TCVN 12316;
+O5ivOi m{t dudng kh6ng phii cdp cao, c6 th5 s& dung l6p phr} v0a nhLra theo ASTM D3910.
+Truong hEp mit duong BTXM c0 bi mdi nh5n, tron truEt nhung cdn t6t vd dien tich cin srla chira kh6ng
+l0n thi c6 th6 dirng phuong phdp miitao nh6m hodc soi rSnh tao nhdm bing mdy chuydn dung.
+5.4.3 Bio du0ng thudng xuy6n mit dudng nhUa
+5.4.3.1 Ve sinh m{t dudng: Nhu mvc 5.4.2.1
+5.4.3.2 Ch6ng ch6y nhr.ra mit dudng: Khi mit duong bi chdy nhLra, phiri nhr,ra, trlnh tr-r thUc hien stira
+ch0a nhu sau:
+St} dung d6 mat d6 t6 ra m{t dudng. Thdi di6m thich hEp nhdt dA t6 dA lir khi mit dudng u5t OAu Ui
+chiy nhqra, thudng vio khodng thoi gian tir 11 h d6n 15 h vdo nhirng ngdy ning n6ng. O6 mat y6u cAu
+c6 kich cO (0 + 5) mm vdi hdrm luEng bQt de (hat c6 kich cO nh6 hon 0,075 mm) nh6 hon 10 %;
+g6 tri nguoi qu6t vun luEng d5 bi b5n ra hai b6n m6p duong khi xe chgy, diin thdnh cl6ng d6 t6 trd
+lai mat dudng ti6p tuc trong khodng 7 ngiy sau khi srla ch0a.
+5.4.3.3 V6 6 gd, v6 cdc vet vO m6p mft duong: C6 th6 dirng d5 dim th6m nhip nhua, d6 dim l5ng
+nhqra n6ng, d6 ddm ldng nhO tuong nhr,ra duong, h6n hqp cl5 trOn nhua pha dAu (dd den), h6n hEp
+BTNN, h6n hEp BTN n6ng hoic vit lieu khdc phir hEp t0y thuOc vdo vit li€u mat duong cir.
+V6 6 gd, vA cAc vCt vO m6p mft dudng bing h6n hEp dd trOn nhua pha d6u hoic BTNN: Tiry thugc vio
+loai mit duong vi chi€u s6u hu h6ng, vat liQu srl dung vd trinh tU thUc hiQn srla ch0a s6 kh6c nhau.
+a) V6 6 gi, vd c5c vCt vO m6p mit duong co chi6u sdu < 8 cm tr6n mit dudng BTN sO dUng h5n hEp
+d6 tr0n nhqra pha dAu hoic BTNN theo trinh tLv sau:
+Dirng m5y c5t Ue t6ng cit cho vu6ng thirnh sic canh vd ddo s6u tdid6y ch6 hu h6ng;
+Ldy hCt v?t lieu roi rqc trong khu vqrc vUa cit, qu6t, chdi sach bui dim bdo ch6 vd sach, kh6;
+Tudi nhr,ra dinh bdm (luqng nhua tir 0,5 kg/m2 + 0,8 kg/m2) l6n ch6 v5 sfra, luu f tudi ci dudi ddy
+vd xung quanh thinh ch6 v6. Truong hEp sir dqng nhlra l6ng (TCVN 8818-1) hay nh0 tuong nhqra
+duong (TCVN 8817-1; TCVN 13506), cho nhLra dinh b5m phAn tdch xong;
+Rdi h6n hEp BTNN hay h6n hEp ngugi srl dung nhrra pha dAu, nh0 tuong hay mOt loai h6n hEp nguOi
+duEc chdp thuQn, san ph5ng kin ch6 hdng. Chi6u ddy ldp rii phu thuOc vdo chidu sAu hO dio vd theo
+he s6 ldn 6p 1,3;
+DAm En phin vat liQu rii bing thi6t bithlch hEp dat d0 chat quy dinh.
+ovser (2024) - sAN euv€r{ xuAr sAN ruuOc vrEru lEu cHuAu cuAr luqruc uEr ruau 23
+TCVN 14182:2024
+b) V5 6 gi, vA cAc vCt vO m6p mit duong chi6u sAu < 8 cm trdn mit dudng d6 dim l6ng nhua hoic
+thdm nhqp nhwa sir dung h6n hEp dd trOn nhr,ra pha d5u hoic BTNN, trinh tqr thr,rc hiQn nhu sau:
+DUng cu6c chim, xd beng s&a cho vuOng thinh sic canh vd ddo siu t0i cldy vitri hu h6ng;
+Lay hCt vit Ii€u roi rgc trong khu vqrc vira cu6c, vQ sinh dim bdo h6 dAo sach vA kh6;
+Rii h6n hEp dd trQn nhr,ra pha dAu hoic BTNN vd san phing, chi6u diy san rdi phu thuQc vdo chiAu
+sAu h6 ddo vi theo he sO ldn 6p 1,3;
+Ric d6 mat c6 kich cO (2 + 5) mm hoic cdt san, cdt vdng phri d6u kin l6p h6n hEp d6 nhua dO ch6ng
+dinh, luEng dA (4 + 5) Um2;
+DAm n6n h6n hqp rdi bing thi6t bithich hqp.
+c) V6 6 gA, vd c5c v6t vO m6p mit duong voi chi6u sdu 6 gd, v6t vd > 8 cm tr6n m{t duong d5 ddm
+lSng nhr,ra hoic thSm nhip nhqra, trinh tr,r thr,rc hi6n nhu sau:
+Dtng cu6c chim, xd beng cu5c st}a cho vu6ng thdnh sic canh vd ddo sAu tdi d5y vi tri hu h6ng;
+Qu6t sach c6c vit lieu roi rac vd bui trong pham vi ch6 n6nj Odm bdo sach, kh6;
+Rai de 40160 hodc dd 2Ot4O, san phing vi cin cr? h€ s6 En 6p 1,3 OC Xni dAm chat ldp cl5 dim thi
+mat l6p d6 thdp hon mit dudng c0 khoing 3 cm;
+Dtng dAm c6c dAm chat I6p d6 dim;
+Rdi h6n hqp cl5 trOn nhlra pha dAu hoic BTNN vd san phing, chidu diy san rii phu thuQc vdo chiAu
+s6u cdn lai c0a h6 vd theo he s6 ldn 6p 1,3;
+R5c d5 mat kich cO (2 + 5) mm hoic c6t san, cdt vdng ph0 dAu kin l6p h6n hEp d5 nhr,ra dB ch6ng
+dinh, luEng dA (4 + 5) Um2;
+DAm bdng thi6t bithlch hsp o6 oat d0 chit.
+d) V5 0 gd, vd v6t vO mit dudng bdng d6 ddm thdm nhip nhua n6ng vdi trinh tU thUc hiQn nhu sau:
+Dirng cu6c chim, xd beng ddo todrn bQ c6c vi tri hu h6ng cho vu6ng thirnh s5c cqnh, tao chi6u s6u
+bing voi chi6u s6u crla 6 gd nhung kh6ng nh6 hon 2/3 chi6u ddy kich cO d6 dinh srl dung;
+Qu6t sach cdc v?t lieu rdi rac vd bui trong pham vi ch6 h6ng dim b6o sach, kh6;
+Thwc hien trinh tqr thi cOng l6p dd dim thSm nhip nhua n6ng trong phAn mat duong d5 ddo theo
+TCVN 8809. Thi6t bi dim duEc lLra chen thich hEp v0i di€n tich v6 Oe Odm bio d0 chit y6u cAu.
+5.4.3.4 Srla ch0a mft duong nhUa bi rqn ch6n chim duEc thLrc hien bing phuong phdp l6ng nhqra
+n6ng hoic lSng nh[ tuong nhua duong a xit hoic v?t lieu dinh k6t CluEc chAp thuin. Trinh tW thqrc hiOn
+theo ti6u chuin thi c6ng mit dudng l6ng nhr,ra n6ng TCVN 8863 hoic lSng nhir tuong nhLra dudng a xit
+TCVN 9505 tuong &ng.
+5.4.3.5 Srla ch0a c6c khe nut don tr6n mdt dudng: Cdc khe nut don tr6n mit dulng duEc st}a ch0a
+Cdp ph6p srldr;ng cho: Khu Quin Li Dudng BO ll
+Dia chi: 58 Phan Oing Luu, TP Vinh Nghe An, Tinh Ngh€ An - ViQt Nam
+Kh6ng duoc in, sao chgp TCVN n6u chr.a dugc ph6p c0a ViQn Ti6u chudn Chdt lugng ViCt Nam24
+TCVN 14182:2024
+sfr dUng h6n hqp BTNN hay theo phuong phdp trdm nhua rdi cdt.
+a) Srla ch0a cdc khe nut don sr? d1rng h6n hEp BTNN theo trinh tr-r:
+Duc md rOng v6t nut tao thdnh dang hinh n6m;
+Nao v6t sach v?t liQu roi;
+Tudi nhua l6ng (TCVN 8818-1), nh0 tuong nhya dudng (TCVN 8817-1; TCVN 13506) hodc nhua
+dic (PhU IUcATCVN 13567-1 :2022) d5 dun n6ng vdo khe nut;
+t.
+Trdm v6t nut bdng h6n hEp BTNN hat nh6.
+b) S*a ch0a cdc khe nut don theo phuong ph6p trdm nhua, r6i c6t theo trinh tu:
+Duc m& rgng v6t nut tao thdnh dang hinh ndm;
+Nao v6t sach vOt lieu rdi;
+Tudi nhUa n6ng vdo khe nut;
+Ric c5t vdo khe nut, thdp hon mit duong c0 (3 + 5) mm;
+Tudi nhr,ra l6n th* hai vdo khe nr.rt;
+R5c cdt vdo khe nut cho dAy vd ph0 rgng ra 2 b6n khe nut khoing (5 + 10) cm.
+5.4.3.6 Xrl lli lfn l6m cuc bQ tr6n mit duong:
+Cdc v6t l0n l6m cuc b0 tr6n mdt dudng d5 dim l5ng nhua hay thSm nhAp nhua duEc sfra ch0a tiy thuOc
+vdo chi6u s6u cia v6t l0n.
+a) Truong hEp chiAu s6u hin l6m < 8 cm: X& ly tuong tqr nhu trudng hgp v5 6 gA, v5 vO mep mft
+duong bdng h6n hqp d6 trOn nhua pha d5u hoic BTNN hoic v6 O gd bing dd dim thSp nhOp nhua
+n6ng;
+b) Trudng hEp chidu siu l0n l6m > 8 cm: X& ry beng d6 ddm ti6u chuAn lSng nhqra 3ldp duoi hinh th0c
+nhqra n6ng, luEng nhua 4,5 kg/m2. Trinh tu thr,rc hien theo TCVN 8863. ThiCt bi dAm n6n duEc l\ra chen
+sfr dung thich hEp vdi di€n thi c6ng vd dim bdo d0 chat y6u cAu.
+C5c v6t lrin l6m cUc bQ tr6n mft dudng BTN duEc srla chira bing h6n hqp BTN n6ng, BTNN hoic h6n
+hqp d5 trOn nhr,ra pha d5u.
+5.4.3"7 Xt} ly l[n trdi cOa l0p mit BTN: Truong hEp mat dudng BTN bi hu h6ng dqng !0n, trOi do m6t
+6n dinh h6n hEp: Xi^r ly tuong tlr nhu trudng hEp hu h6ng lrin l6m cqrc bg tr6n m{t duong BTN, nhung
+chidu sAu xfr lf chi d6n net pn5n hu h6ng trong ldp mit BTN. C5ch xr] l!:
+Ddo b6 phAn mat dudng bi hin, trOi den net cnieu s6u l6p mit hu h6ng;
+Rdi vd lu len h5n hqp BTN nong (TCVN 13567-1 :2022) hay BTNN.
+5.4.3.8 M{t duong nhua bi bong troc duqc xr} lf bdng c6ch l6ng nhUa hai l6p dudi hinh thfc nhua
+n6ng theo TCVN 8863 hoic l6ng nhO tuong nhua dudng a xlt theo TGVN 9505.
+ovser (2024) - sAN euvEN xuAr aAru rnuOc vrEN rEu cnuAru cnAr LUqNG vrEr NAM 25
+5.4.3.9 Mdt duong bi mdi mdn c6 th6 duEc s[ra ch0a bing phuong ph5p lSng nhua 1 l6p hoic 2 l0p
+tiry thuQc tuu luEng giao th6ng tr6n duong theo ti6u chuAn thi c6ng mit duong l6ng nhEra. Trudng hqp
+duong c6 luu luEng xe dudi 150 xe/ngdy d6m, thuc hien lSng nhqra n6ng 1 ldp. Trudng hEp dulng c6
+luu luEng xe l6n hon hoic bdng 150 xe/ngdy d6m, thqrc hign lSng nhqra n6ng 2 l6p theo TCVN 8863
+ho{c lSng 2 ldp bing nhO tuong nhLra duong axit theo TCVN 9505.
+5.4.3.10 Mit duong bi sinh l0n cuc b0 duEc xir l1f theo trinh tu nhu sau:
+Ddo b6 phAn mit, m6ng vd nAn ducrng sinh l0n d6n h6t pham vi hu h6ng;
+Dip n6n bdng vit liOu chqn lec, dAm chit d5t n6n ddm bdo K > 0,98;
++ NOu doan nAn & khu vr,rc kh6 r5o vd xir If vdo mira kh6, c6 th6 dip hodn trd nAn duong bi sinh l0n
+bing loai e6t n6n duong c0, dim n6n ddm bdo ti6u chu5n ki thuat. D5p thdnh tung l6p, chi6u diy < 20
+cm, dAm dat d0 chit K > 0,98.
++ NOu doan nAn nim trong khu vuc 5m uot hoic xfr lf v?ro mia mua thi v?t ligu ttip trd n6n duong
+n6n dirng c6t, t6t nnSt ta c6t hat th6.
+Tu!'thuOc t6t c5u do dudng c0, luu luEng vd tditrgng xe, di6u ki€n thiy nhiet cia n6n dudng dO quy6t
+dinh k6t cAu phAn thay th6.
+Ldp mong dudi cOa m{t duong c6 th6 dirng d6 thdi (vdi hdm luEng 05t Oinfr < 6 o/o) chia thdnh tung
+ldp dAy < 20 cm dim chit;
+Hodn trd ldp m6ng tr6n vi l6p mft duong nhu k6t c6u cia m{t duong c0.
+Thic6ng tung l0p m6ng vd mit duong theo quy trinh tuong Ong vdi m6i tOp.
+5.4.4 Bdo duOng thuong xuy6n m{t duong d6 ddm.
+5.4.4.1 Bt phu m{t duong duEc thuc hiOn khivOt lieu nh6 tr6n b6 mflt duong dd dim bi m6t m6t. Thwc
+hien bu phtr c6t san mit duong bing cdch rdi vit lieu hat nh6 (c6t l5n s6i san nh6) vdo long dudng vA
+tudi 5m mit ducvng.
+5.4.4.2 O gi tr6n mit dudng d6 ddm duEc v6 bing vat lieu d5 ddm vdi kich cO thich hEp tiry thuQc
+. .t ^ -:chi6u sAu 6 gd. Trinh ty ti6n hdnh:
+Dtrng cu6c chim, xi beng cu6c s&a 6 gd vu6ng thdnh s5c canh d6n h6t chi6u siu hu h6ng vd kh6ng
+nh6 hon 10 cm;
+Qu6t sach c6c v6t lieu rdi rac vi bui & pham vi ch6 h6ng ddm bdo sach, kh6;
+Rii vd tu ldn theo trinh tr,r thi c6ng mft duong dd ddm nuoc TCVN 9504" ThiCt bi dAm n6n duqc lua
+chgn phir hEp vdi di€n thi c6ng vd ddm bdo d0 chat y6u ciu.
+5.4.5 Bdo du0ng thuong xuy6n m{t duong cdp ph6i vd mit duong ddt.
+5.4.5.1 Bir phrJ mft ducrng duEc thuc hien theo trinh tlr nhu muc 5.4.4.1"
+C5p ph6p srl dgng cho: Khu Quin Li Dudnq B0 ll
+Dia chi: 58 Phan D5ng Luu, TP Vinh Nghe An, Tinh NghC An - Viet Nam
+Kh6ng dugc in, sao chup TCVN n6u chm dugc ph6p cl]a Vi€n Ti6u chudn Chdt luqng ViCt Nam26
+TCVN 14182:2024
+TCVN 14182:2024
+5.4"5.2 Tuoi nudc ch6ng bui duEc thuc hien dO gidm thi6u t6i da m0c d0 bui khi xe chqy & cdc khu
+dAn cu. Tudi nudc ch6ng bUi dugc thuc hiOn vdo nhCrng ngdy hanh kh6. Tu!'theo di6u ki€n thoi ti6t
+thWc hien tudi nudc tOi tnieu 1 lAn/ngiy.
+5.4.5.3 Ch5ng tron 6y mit duong c6p pn5i vA mit dudng d6t bi By lOi duEc thr,rc hien theo trinh tu
+sau:
+San gat b6 lop sinh lAy vir k6t hEp khoith6ng he th6ng thodt nudc;
+Rdi c6p pn5i oa ddm (TCVN 8859), cdp ph6ithi6n nhi6n (TCVN 8857), cdp ph6i cuOi s6i ho{c gqch
+vqn, di thii vio nh0ng vitrl bi sinh l6y;
+Lu ldn bing thi6t bithich hEp"
+5.4.5.4 Mit duong c6p pn5ivd mit duong dat bi gd ghC gqn song duoc xr? lf theo trinh tr,r sau:
+Gat b6 cdc vi tri gcrn s6ng bing m6y san. N6u gEn s6ng nhi6u vd li6n tqc phdi x5o xoi lqi l6p mat &
+ving bi gEn s6ng;
+Dtng m6y san gqt trd lai si6u cao, d0 d6c ngang vd d0 bing phihg cho m{t duong;
+Lu ldn s& dr.rng thi6t bithich hEp vd ddm bio d0 ch{t y6u cAu.
+5.4.5.5 V5 5 gA, l0n l6m cuc b0 tr6n mit duong c6p ph6i vi dudng dat theo trinh tqr sau:
+Ddo vi tri hu h6ng thdnh hinh vu6ng thdnh sic canh vdi chi6u sAu t6i thi6u bing chi6u sAu hu h6ng
+vd kh6ng nh6 hon 10 cm;
+Tuoi nuoc (n6u khu vr-rc 6 gd, hin l6m bi kh6 qu6);
+Rdi cdp ph6i, san phing (h0 s5 En 6p 1,3);
+DAm n6n bing thi6t bithich hqp, cAn thiet phaitudi nudc O6 Odm b6o d0 5m t5t nnat fniOAm.
+5.4.5.6 Xr? lf sinh l0n tr6n m{t duong c6p ph6i vd duong d6t theo trinh tqr sau:
+Oio b6 phdn n€n mit dudng b! sinh l[n d6n h6t pham vi hu h6ng;
+- Oip bU bing v6t lieu chgn lec vd dAm chit, d6m bdo K > 0,95. C6 thC sr? dung phAn dAt n6n ddm bdo
+ti6u chuSn kV thuat ho{c c5t, xi ld v6i, gach vO ... chia thdnh tung l6p ddy < 20 cm, dAm En chit K >
+0,95;
+Rdi lop mit cdp ph6i, chi6u ddy tu (10 + 20) cm dAm len chit K > 0,95 ttdm b6o d9 d6c ngang mit
+duong.
+5.5 Bio du0ng thulng xuy6n ki vir tudng chin d5t
+5.5.1 C6c hoat dgng BDTX kd, tuong ch6n d6t bang cld x€p khan vd r9 dd g6m:
+Phdt quang kh6ng d6 c6y, c6 mqc l5p;
+86 sung th6m dd hQc vdo c6c vi tri bi mdt, thay th6 c5c dAy th6p bi du,t;
+ovser (2024) - aAN euv€N xuAr eAN rHu0c vrEu rEu cnuAr'r cHAr luoruc vrEr runu 27
+TCVN 14182:2024
+Khoi th6ng nu0c kh6ng cho chiy vdo khu vqrc c6 kd, tudng chin O5t.
+5.5.2 C5c hoat dQng BDTX kd, tudng chin d5t bing BTXM vi d6 xAy g6m:
+Gia c5, sfra chira nhCrng hu h6ng crla kd, tuong chin d6t;
+TrAt cilc khe nut bing vira xi ming c6t vdng mdc 100;
+XAy lai c5c vi tri bi vO bing cI5 hOc x6y v0a xi ming c5t vdng mdc 100 hoic dO BTXM c6p d0 b6n
+815;
+Ph5t quang kh6ng d€ cAy, c6 mqc l5p.
+5.6 Bio duOng thulng xuy6n dulng trin vi dulng ngim
+C5c hoat dQng BDTX duong trdn vd duong ngAm bao gdm:
+Tr6t lai c5c ch6 nu,t bing v0a xi mdng cdt vdng m5c 100, xiy lai cdc vi trl bi vO bang d6 hqc xiy vCra
+xi ming cdt vAng mdc 100 tr6n miii d6c;
+Thay th€ hoic kO kich lai cdc t6m BTXM l6t mat ducrng cho bing phing;
+Son k6 cOt thul chi vd cqc ti6u, bi6n b5o dC dA quan sdt mqrc nudc;
+Srla chira thay th6 c6c cec ti6u, bi6n b6o bi giy, m5t;
+Th6ng c6ng, v6t dqn sach d5t d6, cdnh cAy, birn rdc trong long c6ng vi thuEng ha luu ngAm, trdn;
+BO sung d6 hgc vdo phAn gia c6 ch6ng xoi chAn m6i d6c duong trin vd duong ngAm;
+BO sung d6 hQc vdo phAn mit duong ngAm, duong trdn sau m6i lAn nudc ng?p d6i voi duong ng5m,
+duong trdn co mit duong ld d6 hOc x6p khan.
+5.7 Bio du0ng thulng xuy6n tludng him
+Bao g6m cdc hqng mqrc: V6 hdm, h9 thQng tho6t nuOc, hg thOng dien chi6u s6ng"
+5.7.1 Ki6m tra thuong xuy6n v6 him bing tI5 tW nhi6n cl€ phdt hiQn vi tri bivO, bi phong hod hoic c6
+nucyc tu tr6n ng6m xu5ng vd ddnh gi6 mr?c dO hu h6ng, dO xu6t gidi ph5p vi lap k6 hoach s&a ch0a.
+5.7.1.1 Ki6m tra thuong xuy6n v6 hdm bang b6 t6ng, BTCT, d6 xdy, dO phSt hien cdc vilt nut, denh
+d|u vQt nut bing "tem" thpch cao hoic bdng phucrng ph6p thich hEp de theo d6i phdt tri6n hu h6ng.
+N6u c6 nu0c tir phia tr6n ngdm xu6ng cAn nghi6n crlu nguyOn nhAn, ki,3m tra he th6ng tho6t nudc &
+phia tr€n dO srla ch0a ngay n6u bi 5ch tic hay hu h6ng, d6 xuat bien ph6p vd l?p kO hoach srla ch0a.
+C6c hu h6ng nh6 cOa b6 t6ng, dd xiy phdi s[ra ch0a lai nhu ban dAu, ddm b6o m! quan.
+5.7.1"2 86o duOng he th6ng tho5t nuoc trong hAm bao gOm: Rinh dec, rinh dinh, rSnh ngAm. C6c
+hoat dOng b6o du0ng bao g6m:
+Ph5t c6y, den c6, nao v6t, O5t cat lSng dqng trong ldng rinh, h6 tu nudc;
+- Xem x6t tinh trqng thodt nudc c0a rinh ngam, n6u phSt hiQn kh6 ning ti6u tho6t nudc k6m, cin xem
+x6t nguy6n nhAn vi srla ch[ra kip thoi;
+Cdp ph6p srldUng cho: Khu Quin Lf Dudng B0 ll
+Dia chi: 58 Phan Ddng Luu, TP vinh Nghi An, Tinh Nghe An - Viet Nam
+Kh6ng dugc in, sao chup TCVN n6u chm drroc ph6p coa Vi6n Ti6u chudn Chdt lugng ViCt Nam28
+TCVN 14182:2024
+S&a ch[ra c5c b0 phqn cria he th6ng thoSt nudc bing b6 t6ng, dd xay. 85 sung, thay th6 nip rinh
+dgc bing tdm b6 t6ng n6u c6 mdt m6t hay hu h6ng;
+B5o duong, son lqi c5c duong 6ng d5n nuoc hoqc thay th6 cic doqn 6ng d5n nuoc n6u bi han rin{ng ho{c kh6ng d6m bio hoat dQng t6t.
+5"7'1'3 Bio duong thuong xuy6n hq th6ng di€n chi6u sSng bao g6m b6ng ddn, chao ddn, cQt ddn, d6y
+d6n, t0 di€n, cAu dao, mdy phdt, trqm bi6n dp...
+Khi c6 b6ng bi ch5y cAn phdithay th6 ngay, ti l€ b6ng s6ng lu6n lu6n phdi ddm bdo > 90 %;
+c6c c9t ddn, chao ddn n6u bi ri phdi duoc son tai. N6u bi hu h6ng ph6i thay th5 ngay;
+c5c thi6t bidien nhu mdy phdt di€n (trqm bicn 6p), cAu dao, ttl dien d6y d5n... ph6iduEc bdo duong,
+s&a chCra theo quy dinh crla ngdnh dign.
+5'7'2 o6ivoi duong hAm hien dqi, c6ng tdc BDTX tuan thi quy dlnh ri6ng c0a c6ng trinh ham cu th6.
+5.8 Bio du&ng thudng xuy6n dulng xu5ng biin phi
+5'8'1 c6ng tdc BDTX duong xuSng b6n phd tuong t\r nhu o6i voi cdc toai m{t duong tuong &ng.
+5'8'2 c5c hu h6ng tqi cu6l ben (luoi b6n) do x6i ld, do lqrc xung kich crla phuong tien co gi6i l6n xu6ngpha phdi duEc soa choa cdng som cdng t5t ngay khi moi phdt hign hu h6ng. phuong phdp srla chiraphu hEp vdi k6t c5u cOa b6n.
+5.9 Bio duOng thudng xuy6n dulng cftu nqn
+Cdc hoat d6ng BDTX bao g6m:
+Bdo duong h0 th6ng b5o hiOu dudng b0: Ddn lqi mdng phdn quang mat bi6n bdo higu b! md cho
+sdng sia, 16 rdng, son lai vach k6 duong bi mo ... girip cho ldi xe binh tTnh dua xe vdo dudng c&u nqn
+O6 ddng khi gip sr,r c6;
+Bio duong h0 lan vd cdc trang thi6t bi h6 trE ti6u ndng: N5n stifa vd thay th6 c6c doan h0 lan/ trang
+thict bi h6 trq ti6u ning bi hu h6ng; xict rai cdc burOng bi r6ng, b6 sung bu r6ng, 6 cu bi mat;
+DQn sach c5c chuong ngai vat (dat bun, d6 roi...) tr6n mit duong cl}u n7n, dac bi€t luu f doqn ticpgiSp giira dudng chinh v6i duong crlu nqn;
+Khoith6ng rinh tho6t nudc;
+86 sung day di s6i, cugi s6ng su6i, d5 dim c6 canh trdn, c5t crla dQm gi6m t6c ... theo thi6t k6 cga
+duong ct}u nan;
+X5o x6i lai mdt dudng cl}u nan oe odm bdo vat li0u mat duong ct?u nan c6 dO x6p, dri ma sdt theo
+thi6t kc ban dAu.
+5.10 Bio duOng thuong xuy6n cring thoit nu6c
+Cdc hoat dQng BDTX bao g6m:
+ovset (2024) - sAN euyEr{ xuAr aAN rnuOc vrEru lEu cnudru cuAr luoNc vtFr NAM
+29
+TGVN 14182:2024
+5.10.1 Th6ng c5ng khi c6c c6ng bi tic hay truoc mUa mua 10. Trinh tr,r thr,rc hiQn:
+Nao v6t d6t, da, vQ sinh r5c thdi xung quanh crla thu, ludi chin rdc tai c5c vi tri h6 thu dO thu nudc
+dugc d6m b6o;
+Nao v6t d6t, da lSng dqng trong h5 thu nudc thuEng luu, trong ldng c5ng vi ha luu c6ng 06 tnOng
+tho6t nuoc cho c6ng;
+DAt, de duEc nao v6t duEc vQn chuyEn d6n vi tri dO thich hgp, trSnh tl6 trCn mit, lA ducrng hay tr6n
+thdnh n6 tnu nudc s6 bi nuoc cu6n tr6i lai c6ng khitroi mua.
+5.10.2 TrSm lai c5c khe n6i 6ng c6ng bi bong nut, c5c v6t nut tai tuong dAu, tudng cdnh, sAn thuEng
+.{ha luu, m6i vom c6ng bdng v0a xi ming c6t vdng m6c 100.
+5.10.3 XAy lai c5c k6t c6u xAy hoic BTXM bivO bing dd hQc xiy vira xi mdng mdc 100 hoic d6 BTXM
+cdp dO bAn 815 ddm bio hinh dang vd trqng thdi nhu ban dAu.
+5.10.4 Thanh thdi dong chdy thuEng vd hq luu c6ng theo trinh trnr:
+Nao v6t d6t, c5t lSng dgng trong ddng chdy;
+Ph6t quang cdy, c6 d hai b6n ddng ch6y, hai dAu c5ng dim bio tho6t nudc t6t;
+VQn chuyCn d6t, cdt nao v6t vd cAy c6 d6n vitri dO quy clinh.
+5.11 Bio du0ng thuong xuy6n cAu
+C6ng tdc BDTX cAu ld c6c hoat dOng nhim khic phUc kip thoi nh0ng hu h6ng crla c5c b0 phan fet c6u
+c6ng trinh trgc tiep 6nh hu&ng dtln an todn cOng trinh vd ATGT.
+5.11.1 Mat cAu vi he th6ng tho6t nuoc tr6n mit cAu cAn duEc vQ sinh thuong xuy6n. C6c 6ng tho6t
+nudc bi hu h6ng phdi duEc thay th5 ngay khi duEc ph6t hien.
+5.11.2 Son hoic qu6t v6i lai lan can cAu tiry thu0c vdo loai fet c5u cia lan can. Tin su6t thr,rc hi€n phu
+thuQc k6 hoach duqc giao ho{c phir hEp v6i diAu kien hEp d6ng, c6 th6 1} m6i nim mQt lAn hoic (2 + 3)
+nim/1 lAn.
+5.11.3 Bdo duOng thuong xuy6n h0 th6ng diQn chi6u sdng tr6n clu theo qui dinh tai 5.7.1.3.
+5.11.4 S&a ch0a nh6 c6c hu h6ng c0a ldp phO mat clu bao gOm: 0 gi, l0n tr6i BTN, l0n vet b6nh xe,
+bong b?t, bong tr6c trong phqm vi hgp.
+5.11.4.1 V6 6 gd, srira ch0a hin trdi vd l0n vet b6nh xe ldp phri BTN mit cAu trong phqm vi hgp duEc
+thUc hien theo trinh tU:
+X6c dinh pham vi hu h6ng, th6ng thucrng rOng hon m6p h6ng tOi tnieu 5 cm;
+Boc b6 phAn v?t lieu hu h6ng d6n tqn b6n mit cAu;
+Tudi dinh bdm bing v?t liOu thich hEp, ti le tudn thO theo thiCt kC vd tiry thuOc vdo k6t cAu bdn mit
+ciu;
+Cdp ph6p sr] dung cho: Khu QuAn Li Dudng B0 ll
+Dia chi: 58 Phan DSng Luu, TP Vinh Nghe An, Tinh Ngh€ An - ViQt Nam
+Khdng duqc in, sao chup TCVN n6u chla dugc ph6p cria Vi€n Ti€u chudn Chdt luqng ViCt Nam30
+TCVN 14182:2024
+Thr-rc hien v5 6 gd bang vit liQu theo thi6t kO vd tuong tw nhu v5 O gd tr6n mit duong tiry thugc loqi
+vat lieu sfr dr;ng.
+5"11.4.2 S&a chira bong bft, bong troc lop phO BTN mit cAu trong pham vi hgp theo trinh tu:
+Xdc dinh pham vi hu h6ng, th6ng thuong rQng hon m6p h6ng t6itni6u 5 cm;
+Tiy thuOc vAo m0c d0 vi pham vi bong bit, bong tr6c, 6p dung gidi phSp lSng nhr,ra hay dirng h5n
+hEp BTN theo ti6u chu5n tuong Ong hien hdnh.
+5.11.5 BDTX mit clu bdng BTXM bao gOm c5c hoat dgng srla chira c6c hu h6ng nh6 dqng nut vO
+hay sfra ch0a khe co ddn tuong tr-r nhu 06ivOi loqi mit duong BTXM theo qui dinh tai 5.4.2.
+5.11.6 BDTX mit cAu bing 96: Thay th6 ciic bO phan bing 96 bi muc, giy, h6ng; Uit xiet bu l6ng h9
+l.
+v6n mit cAu vd st}a ch0a lai ddm bio chdc chdn.
+5.11.7 BDTX c6c khe co ddn cAu theo trinh tu:
+Den sach vit crlng roi vdo khe co din bing phuong phdp thich hEp;
+Ve sinh sach s6 c6c khe co vi khe din;
+Xi6t cnat c5c bu!6ng li6n k6t khe co ddn v0i dAm, b6 sung c6c nft day (d6i vdi khe co ddn bing cao
+su) vd phdi xrl lf c6c bdn th6p bi cong v6nh (d6ivdi khe co din bing thep bdn).
+5.11.8 86o duOng thuong xuy6n dAm cdu
+5.11.8.1 Bdo duong dAm cAu bing k6t cAu BTCT vd BTCT-DUL:
+Ldm sach cdc vi tri md b6 t6ng bA mat c0a dAm bi l5o ho6 hoic bi r6u m6c do nudc thdm hoic do
+mditruong, qu6t chSt cn6ng th6m hoic v0a xi ming d6 bio v€;
+Qu6t vira xi mdng tai c6c vi tri xuAt hien v6t nut dim nh6 (0,2 mm < A < 0,3 mm). NOu viSt nut co
+chiAu rQng lcvn hon, xem x6t stira chira vCt nut bing phuong ph5p vA sfr dung vit liQu ri6ng vd phii d5n
+"tem" bing thach cao hoic v0a xi mdng dO theo d6i;
+Ldm sach vd tr6t lai nhu hinh dang ban dAu c6c v! tri bB t6ng bi hu h6ng vd khuy6t t?t bing v0a xi
+ming hoic st} dung loaiv?t lieu phi hqp;
+Nh0ng v! tri c6t th6p trong bE t6ng bi h& ra vi bi ri thi phdi ddnh sach ri vd tr6t bing chi6u diy cria
+lop bio vQ ban dAu. C6 th€ dirng keo gi5c Epoxy co pha vdi xi ming (t! l9 theo nhi sdn xudt quy clinh)
+hoic sir dung loqi v?t lieu thich hEp d€ srla ch0a;
+DAm cAu bing k6t cdu BTCT-DUL n6u c6 vdt nut thi phdi ddn "tem" bing thach cao, hoic v0a xi
+ming, hoic mOt phucrng ph6p thlch hEp dC theo d6i.
+5.11.8.2 Dlm, ddn th6p vd th6p-b6 t6ng li6n hop duoc bdo du0ng thuong xuy6n nhu sau:
+Thuong xuy6n ldm ve sinh hai diu dAm (dac biet ld hai dim bi6n) thuong bi cdc t4p chSt roi vdo dE
+giy ri;
+ovser (2024) - sAN Quvir.r xuAr aAN ftuOc vtEH lEu cuuAru cHAr lugnc vtEr runu 31
+TCVN 14182:2024
+Tai c5c nft li6n t<Ct crla dAm, ddn (dac biet la d6i vdi c6c n0t duoi m6 ha) phdi ddm bdo sach s6,
+tho6ng gi6. Tuyet O6i fn6ng d6 nudc dqng tai c6c n0t li€n k6t niy;
+Nh0ng vi tri bi xudc scyn do va quyQt thi phAi son lqi ngay bing son ch6ng ri (2 ldp), sau d6 son lqi
+1 l6p son phri b6n ngoii;
+Nh0ng vi tri han ri cqrc b9 thi phii ldm sAch ri (co th6 dirng birn chdi sitl sau d6 s6 son lai nhu tr6n;
+XiCt lai cdc bu l6ng bi l6ng; thay th6 nhirng bu l6ng, dinh tdn bi hu h6ng bing bu l6ng c6 kich thudc
+vi cudng d0 tuong tu;
+NEu c5c t5m bdn BTCT kO tr6n dAm thep bi "cflp k6nh" thl phii dung n6m bing cao su chdn chat. C6
+th6 ding vira kh6ng co ng6t tU chiy hodc keo g6c Epoxy hay mQt loai vQt li€u thich hEp bom vdo ddy
+t5m dC srla chira. VOi m6i loai vit li€u sfr dung, trinh tU thuc hien vd y6u cAu bdo du0ng cin duEc tuin
+th0 tiry thuQc vio tung loaitheo khuy6n c5o c0a nhd cung c6p.
+5.11.9 86o duong thuong xuy6n g6i c5u: Ve sinh mat g6i cAu vd b6i mO todn bO 96l cau d6i vdi g6i
+ciu bing th6p. TAn su6t thwc hien tiry theo k6 hoach duEc giao hay theo diAu kien hqp d6ng, khuyOn
+c5o thuc hien it nnAt t ldn/ndm.
+5.11.10 Bio du0ng thuong xuy6n m6, trq ciu bao g6m c6c hoat dOng:
+VQ sinh bA mat dinh m6, tru clu;
+- Trdt vd cdc ch6 nut vO, bung mach v0a xiy cuc b0 c0a m6, tru clu vA 1t4 n6n bing v0a xi ming m6c
+100;
+Ph6t quang c6y c6 phAn tuong m6, trCn 114 n6nvd 20 m trong pham vi thuEng vi ha luu cAu.
+Thanh thii ddng chiy du0i c5u, gO ciy tr6i mic vdo m6, tru cau;
+Sfra ch*a bQc l6n xu6ng cAu vi son ch6ng ri c6c thang ki6m tra cAu.
+5.11.11 86o du0ng thuong xuy6n duong dAu cAu bao gOm cdc hoat dQng sau:
+Srla ch0a mit duong ctAu cAu tuong t\r nhu 06i vOi mft duong th6ng thuong;
+Ph6t quang cay c6 tr6n m5i taluy duong d6u clu, m6i b6n 10 m tinh trlr du6i m6 cAu;
+Nin chinh vd b6 sung cdc bi6n b6o hiQu, MLG, m6c cao dQ, tudng hO lan haidAu cdu ... bi nghidng
+l6ch, vO, m6t;
+Son k6 lai c6c bi6n b6o bi mo, 1+3 nim /1 lAn hofc tu!,thuOc di6u ki€n hEp d6ng;
+D5p phu n6n duong dAu cAu bithi€u khuy6t.
+5.11.12 86o du0ng thuong xuy6n he th6ng ke hu0ng ddng, c6c k6t cdu phdng h9:
+Trdt v6 c6c ch5 n0t vO, bung mqnh v0a xAy cuc bq cOa k6 huong ddng bing v0a xi ming mdc 100;
+Ph6t quang ciy c6 quanh khu vr,rc kd hudng ddng, c6c k€t cAu phdng h0.
+Cdp ph6p srldung cho: Khu Quan Li Dudng BQ ll
+Dia chi: 58 Phan Ding Luu, TP Vinh NqhC An, Tinh NghC An - Viet Nam
+Kh6ng duoc in, sao chup TCVN n6u chua dugc ph6p c0a Vi6n Ti6u chu6n Chdt luong Vi6t Nam32
+EilIffJdE
+ffi
+TCVN 14182:2024
+5.12 Bio du0ng thulng xuy6n h9 thiSng b6o higu dulng b9
+BDTX h0 th5ng b6o hieu dudng b0 dim bio cdc thi5t bi b6o hieu lu6n sSng srla, sach s6, c6c kf hieu 16
+rAng, kh6ng bi mo b5n ... ddm bdo nguy6n trang theo thi6t k6 ban diu.
+5,12.1 BDTX bi6n b5o hiQu duong b0 g6m cdc hoat dOng sau:
+Son bi6n b5o (cOt vi mit sau cia bi6n), (1 + 3) n5m /1 l6n tiry thuOc vlo diAu ki€n thuc t6 noac OiAu
+kien hqp tl6ng;
+D6n lai l6p phdn quang (TCVN 7887) tr6n bB mat bi€n b5o bi hu h6ng;
+Thay th6, b6 sung bi6n b6o bi giy, m6t; \
+Nin chinh, tu srla c6c bi6n b6o bi cong, v6nh; dgng lai c6c bi6n b6o b! nghiOng lQch cho ngay ngin,
+dfng vitrivd v€ sinh b6 mit b6o dim sdng s0a, 16 rdng;
+VQ sinh, bdo duOng, xiilt bu l6ng cgt bi6n b5o, gi6 Iong m6n, cQt cin vuon vd bi€n b6o b€n tr€n'
+Phdt c6y, thu dgn c5c chu6ng ngai vflt kh6ng d6 che l5p bi6n b6o.
+5.12.2 BDTX vach kd duong dim bio vach son k6 duong phdi sSng 16, kh6ng bi cdt bUi 6p, son k6
+lai cdc doan vach son md hay bong tr6c. Tty theo k6 hoach duEc giao hoic theo di6u kien hEp ddng vdr
+tiry thugc loai son, cao b6 vqch son c0 vd k6 laivach son mditr6n todn b0 duong (theo TCVN 8788 hay
+TCVN 8791). Khuy6n c6o voi son loqithudng (TCVN 8786, TCVN 8787), son kd lai son 2 Bn/ndm; vdi
+son n6ng phAn quang (son nhi€t d6o, TCVN 8791), tOi tni6u ld (2 + 3) nim/1tin. g6i voi cdc doqn tuy6n
+c6 luu luEng giao th6ng 16n thi thdi gian son k6 lai c6 th€ ngin hon hoic theo di6u kien hEp dOng.
+5.12.3 BDTX gd, 96 gi6m t5c: Srla ch0a c5c vitri su,t vO crla 96 gi6m t6c bing vQt li€u thich hEp; son
+kB lai c6c vQt son go, gd gi6m t5c bi mo; son lai c6c vach son gd, 96 gi6m t5c theo k6 hoach hay theo
+di6u ki€n hEp d0ng.
+5.12.4 BDTX dinh phdn quang:V€ sinh bO mat dinh phdn quang; thay th€ c6c dinh phin quang bi m6t,
+h6ng.
+5.12.5 BDTX grrong cAu l6i: Son k6 lai cqt bi mo; thay th6 cdc tAm b5n cAu bi mo hay vO, m6t; phdt
+quang cdy c6i bdo dim t0m nhin grrong.
+5.12.6 BDTX dio giao th6ng: Chim s6c th6m c6, cAy xanh tr6n ddo hdrng ngiy; st}a chira c6c tdm bi6n
+g5n m0i t6n chi dudng, ti6u phin quang; s&a ch0a cdc vi tri m6p d6o bi hu h6ng do xe va quQt, son hay
+qu6t v6i laithinh d6o giao th6ng vd b6 via d€ dim b6o 16 ring, s6ng s0a.
+5.12.7 BDTX tuong h9 lan bing d6 xiy:
+Qu6t v6itudng h0 lan theo k6 hoach hoic theo di6u ki€n hEp d6ng, t6i tni6u ld 1 lAn/nim;
+V5, s&a nhirng vl tri tudng h0 lan bi sut, vO bing d6 hqc xiy vira xi mdng c6t vdng mAc 100 hoic
+BTXM cdp tIO b6n 815;
+Phdt quang kh6ng dB ciy cd mgc che ldp;
+ovser (2024) - aAN euvEN xuAr eAN rHuOc vrEru rEu cHuAr,r cHAr LUgNG uFr NAM 33
+TCVN 14182:2024
+5.12.8 Bdo du0ng h0 lan t6n song:
+Nin srla vd thay th6 cdc doan bi hu h6ng do xe va quQt;
+Son lai c5c doan t6n s6ng bi ri. Scyn lai todn bq h0 lan luEn s6ng theo kO hoach duEc giao hoic theo
+diAu kien hEp d6ng, tru loai t6n s6ng ma k6m;
+Ve sinh sach s6 c5c "mit phin quang" gin d vitrl cOt;
+Thay th6 cSc "mit phin quang" bi m6t, h6ng;
+XiCt tai cdc bul6ng bi l6ng hoac b6 sung bu l6ng, 6 cu bi m5t.
+5.12.9 Bdo du0ng h0 lan bing ddy cdp, h0 lan con xoay,vd c5c loai h0 lan khdc:
+a) H0lan bing dAy c6p:
+Nin s&a vd thay th6 cdc cQt h0 lan bdng th6p bi hu h6ng;
+Son lai cgt h0 lan;
+Cdng chinh lai c6c doan c5p ching, xi€t tai hoac b0 sung cdc cn6t gi0 bi h6ng hoic m6t m6t.
+b) H0 lan con xoay.
+VQ sinh, ldm sach con xoay vd cdc b0 phOn cOa h0 lan;
+Thay th6 c6c mdng phdn quang tr6n con xoay bi h6ng, k6m d0 phdn quang;
+Xiet tai cdc bulOng bi l6ng, b6 sung bu l6ng, 6 cu bi mAt;
+S[ra ch0a, thay th€ cdc bq ph?n bi hu h6ng (con xoay, thanh ngang ...).
+c) C5c loai hq lan kh6c:
+Bdo du0ng theo hu0ng d5n ri6ng c0a tung loai hoic theo hudng d5n crla nhd sin xuAt.
+5.12.10 BDTX d6i phin c5ch m6m:
+- Scyn k6 lai cdc trU b6 t6ng vA 6ng th6p theo kO hoach duEc giao hoic theo di6u kien hqp ddng, khuy6n
+c6o t6ithi6u 2 ndm/1 lAn;
+Thay thd cdc tru b6 t6ng bi vO, 6ng th6p bi cong v6nh;
+Nin chinh lai c6c doan dii phAn cdch m€m bi x6 lech cho ngay ngin, d(ng vi tr[, dAm bdo m! quan"
+5.12.11 BDTX ddi phin c6ch c0ng bing BTXM:
+Son kE lai c6c vach son bi mo. Son lai toin bq ddi ph6n c6ch c&ng theo k6 hoach hoic theo di6u
+kien hqp tl6ng. Khuy6n c5o t6ithi€u 2 nim/1 lAn;
+Thudng xuy6n vQ sinh sach s6 c6c "mit phdn quang" gin tr6n dinh ddi phin c6ch.
+5.12.12 BDTX cgc tru d6o phin ldn, cgc ti6u, cec H, cgt kil6m6t, cqc MGPMB, cgc MLG .". nOi dung
+gdm c6:
+C6p ph6p srl dgng cho: Khu Qu6n Li Dudng B0 ll
+Dla chi: 58 Phan Deng Luu, TP Vinh Ngh€ An, Tinh NghC An - ViCt Nam
+Kh6ng duoc in, sao chup TCVN ndu chtn dugc ph6p c(]a ViQn Ti6u chudn Chdt luong Viet Nam34
+TCVN 14182:2024
+Nin sfra c5c cgc trU d6o phAn lin, cgc ti6u, cqc H, cOt kil6m6t, cec MGPMB, cgc MLG ... bi nghi6ng
+lech cho ngay ngSn;
+86 sung, thay th6 nhirng cpc bi g6y, mAt;
+Ldm v9 sinh h9 th6ng cec tru d6o ph6n ldn, cec ti6u, cec H, cOt kil6m6t, cqc MGPMB, cgc MLG. Son
+c6c cec ti6u, cgc H, cOt kil6m6t bi mo. Son lai toin b0 h9 th6ng cgc ti6u, cqc H, cOt kil6m6t, cgc MGPMB,
+cqc MLG theo k6 hoach duqc giao hoic theo di6u kiQn hqp ddng, khuy6n cdo t6i thi6u 1 lAn/ ndm;
+Phdt quang kh6ng ct6 c3y c6 che ldp he th6ng cqc ti6u, cec H, cOt kil6m6t, cqt MLG.
+5.12.13 BDTX mAng ph6n quang tr6n c5c thi6t bi b6o hi€u dudng bq:
+Ldm ve sinh mdn phdn quang, dim bdo c6c mdng phdn quang lu6n s6ng 16;
+Thay th6 mdng phdn quang khi bi hu h6ng, bi bong (TCVN 7887). Thay th6 thiCt bi b6o hieu duong
+bO c6 phin quang khi cAn thi6t.
+5.12.14 BDTX t6m ch6ng ch6i:
+Lim ve sinh c6c tdm ch6ng ch6i ddm b6o sach s6;
+XiCt chat c6c tdm ch6ng ch6i, xi6t chat lai hay thay th6 c6c 6c vit, bu l6ng;
+Son ch6ng gi h0 th6ng khung cl0 It nhSt 1 !5n/1ndm;
+Thay th6 t6m ch6ng ch6i khi bi hu h6ng;
+Thay th6 c6c thanh he th6ng khung dO bi hu h6ng.
+5.12.15 BDTX cet thu! chi:
+Nin srla cQt thrly chithing hing, ngay ngin, b6 sung, thay th6 nh0ng cOt bi giy, mit;
+Llrm v€ sinh hQ th6ng cQt thrly chi. Son lai theo kO hoach duqc giao ho{c theo di6u kien hqp d6ng,
+khuy6n c6o t6ithi6u 1 lin/ nim vdo trudc mira mua 10.
+5.12.16 Quy trinh BDTX he th6ng dBn tin hieu giao th6ng (bao g6m ci ddn cdnh b6o giao th6ng mdu
+vAng) duEc quy dinh ri6ng.
+5.13 Bio du0ng thulng xuy6n h9 thiing dign chi6u s6ng tr6n dulng vi tr6n cAu
+DuEc bdo du0ng tuin thrl theo quy dinh crla nginh dign.
+5.14 Bio duOng thudng xuy6n hg th6ng ciy xanh, thim c6, vuln hoa
+5.14.1 BDTX hdng ciy b6n dudng:
+X6n tia cdnh c6y ddm bio tAm nhin, tTnh kh6ng cria duong; chit ha nh0ng cAy bi chi5t, nh0ng cinh
+bi sAu, mqrc c6 nguy co bi gdy vd nh0ng cAy 6nh hudng d6n ATGT. Thuc hien vdo trudc mta mua b6o
+hdng nim;
+Qu6t v6i 2 lAn bing nuoc v6i trSng quanh g6c cAy, chiAu cao qu6t tu (1,0 * 1,5) m tinh tu mdt d6t trd
+ovser (2024) - eAH QuvEN xuAr eAH rHuQc vtEN lEu cHuAru cuAr wgNG vtEr NAM 35
+TCVN 14182:2024
+En. TAn su6t thr-rc hiOn theo k5 hoach duEc giao hofc theo di6u kien hEp d6ng, khuy6n c6o t6i thi6u 1
+lAn/nim.
+5.14.2 Bio duOng hirng cAy trting, thim c6, vudn hoa tr6n dii phAn c5ch trung t6m hay ddi d5t luu
+kh6ng ddnh cho duong:
+Tudi nudc cho cdy, thdm c6, vudn hoa sfr dgng xe tudi nu6c chuy6n dung hoic tudi th0 c6ng. Tu!
+theo diAu ki€n thoi ti6t tung mira d6 tudi cho phi hqp bdo ddm cAy, c6, hoa s6ng vd ph6t tri6n t6t;
+Tr6ng b6 sung nh0ng cAy, hoa, c5c ming thim c6 bi chCt, m6t;
+X6n tia cinh tao ddng cho ciy, hoa vd x6n c6 cl6m b6o m! quan. Kh6ng cho ph6p cdnh ciy, hoa vd
+c6 mgc chom ra ngoii hing via b6 t6ng vd chi6u cao cdy kh6ng qu6 1,3 m k6 t[r cao d0 mit via.
+6 GiSm s6t, nghiQm thu, dSnh gi5 c6ng t6c bio du&ng thudng xuyGn
+6.1 C6ng t6c giSm sdt, nghiQm thu, d6nh gi5 c6ng t5c BDTX phU thuQc vdo hinh th0c hEp diing, theo
+,,cdp qudn lf vd cdc quy dinh hign hdnh.
+6.2 Ngi dung gidm s5t, nghi€m thu, ddnh gi5 c6ng tdc BDTX tham khdo trong PhU lUc F.
+7 Dim bio ATGT trong thqrc hiQn bio du0ng thudng xuyGn dudng bQ
+7.1 Trong khi thrrc hien BDTX dulng b9, phii tuyet d6i dim b6o ATGT cho nguoi thi c6ng, cho ngudi
+s& dqng dudng vi c6c phuong tign giao th6ng tr6n duong.
+7.2 C6ng t6c t6 chrlc giao th6ng vi b6 tri phdng h0 khi thi c6ng tr6n duong dang khaithSc thgc hien
+theo c5c ti6u chudn vd quy dinh hien hinh.
+7.2.1 C6ng nhAn ldm viQc tr6n duong phdi mfc quAn 5o b6o h0 lao dqng c6 phin quang.
+7.2.2 Khi thi c6ng ph6i c6 bi6n b6o c6ng trudng, biSn han ch6 t6c dO hoic biSn di chOm ... dat c6ch vi
+tri thi c6ng tir (50 * 150) m tu!'thuOc t5c d0 xe chqy tr6n duong d6.
+7.2.3 86 tri ngudi hudng d5n di6u hdnh giao th6ng phdi c6 dAy CI0 cd, cdi, phtr hieu.
+7.2.4 Rio chin khu vr,rc thi c6ng" Cdc hoat dOng BDTX vd cdc dqng cq, thiCt bi d6 st}a chira duong
+chi duEc ph6p dat vd di chuyEn trong pham vi di rdo ch5n.
+7.2.5 Ban d6m phdi c6 ddn d6 b5o hieu. Ri6ng tr6n cdc tuy6n duong mat d0 xe c0 dOng hoic t6c d0
+xe chqy cao phii c6 ddn b5o hieu k6 cd khi thi c6ng ban ngdy.
+8 C6ng tic an toin lao dQng trong thr,rc hiQn bio duOng thulng xuy6n duong bQ
+8.1 Khi v6 6 gi, xrl lf sinh l0n, qu6t dudng, son k6 dudng,... tr6n mit dudng b0 vd x6n tia cAy, c6
+tr6n dii phin c6ch phdi ddm bdo ATGT nhu duEc quy dinh trong mqc 7"
+8.2 Khi lirm viQc tr6n taluy cao ph6i mang diy an todn. Khi lim vi€c dudi chAn taluy phii luu f khd
+Cdp phep s0 dr;ng cho: Khu Quin Lii Dudng B0 ll
+Dia chi: 58 Phan Ding Lm, TP Vinh NghQ An, Tinh Ngh€ An - Viat Nam
+Kh6ng dugc in, sao chup TCVN n6'u chm dugc ph6p cfia Vi€n Ti6u chudn Chdt lugng Viet Nam36
+TCVN 14182:2024
+ning clSt sut t& hoic d5t, d6 roi tu do tu tr6n taluy xu5ng.
+8.3 Khidun nhua dudng, cAn luu i:
+8.3.1 Chi duEc ph6p sr? dung c6c thi6t bi n6u nhr*ra duong chuy6n dung.
+5.3.2 Trudc khidO nh\ra duong vAo thi6t bi n6u, thtrng n6u nhr-ra phdiduqc ki6m tra dA tuyet O6i fnOng
+cdn dinh nudc vd d6m bdo thao t6c duEc thuin tiOn. Tuyet e6i mOng d6 nudc roi vio thirng n5u trong
+qu6 trinh dun nhua.
+8.3.3 C6ng nhAn phU tr6ch thiet bi n6u nhua dudng phii duqc trang bi dung cu an todn lao d0ng vd
+ph6i tu6n thO qui trinh theo an todn tiy thugc vAo tung thiCt bi.
+8.3.4 Thirng n6u nhua chi duEc chr?a diy 75 o/o + 80 % th6 tich thirng ct6 Oun nhqra. Nhi€t d0 nhua
+trong qud trinh dun phiidugc ki6m so6t OC fnOng qu5 160 "C.
+8.4 Khivin chuy6n nhwa n6ng, thirng ch0a nhqra n6ng phdi c6 nip day kin.
+8.5 Khi tudi nhga theo phuong phdp thrl c6ng, phdi ki6m tra k! g5o, cdn 96o, quai thtng 6 doa d6
+khi mric nhqra, tudi nhwa duEc an todn. Truong hEp dUng mdy phun v6i vdi cAm tay, nn6t tni6t pnii
+ki6m tra hoat dQng cia m5y vd vdi phun tru6c khitu6i.
+8.6 Khi tu6i nhua phii di giflt liri nguEc hu0ng gi6 th6i. C6ng nh3n phdi duqc trang bi dAy dri cdc
+trang bi phdng h0 (0ng cao su, gdng tay, kh6u trang ...).
+8.7 C6c luu f vA an toin trong khi BDTX c5c hqng muc cAu:
+8.7.1 Nh0ng nguoi bi benh tim mqch, mit k6m, tai di6c hoic suy nhuEc thAn kinh, benh thAn kinh ...
+thi kh6ng duEc ldm viec tr6n cao.
+8"7.2 Khi ldrm sach ri, son, srla ch0a dim, ddn, thanh gidng, khung, g5i cAu ho{c thay th6 mQt s6 chi
+ti6t cria cAu nnat thi6t phai ldm ddr giSo kin O6 ei lai ldm viec vd che chin c5c vit roi; ddr gido phii chic
+chSn an todn drl d0 tin cfy trong qu6 trinh khi st? dqng.
+8.7.3 C6m di gidy de c0ng, gu6c, d6p kh6ng quai hflu ldm vi€c O hiQn truong. Ldm viec tr6n cao phdi
+di giiry bdo hO, cao ri, son, sfra ch0a cAu phdi deo dAy an todn, mang khdu trang, digdng tay.
+8.8 Tu6n thi c6c diAu kiQn an toirn khi st? dUng mdy m6c, thiCt bithuc hien BDTX duong vd c6c c6ng
+trinh tr6n dudng tiry thuqc ddc tinh c0a ttrng loai thi6t bi. MOt s6 quy dinh chung vB an toin:
+8.8.1 fat cd cdc loai mdy, thi6t bi dtrng trong BDTX dudng b0 vd c5c c6ng trinh tr6n dudng cl6u ph6i
+c6 llf lich, bdn hudng d5n b6o quin, sfr dr,rng, s6 giao ca, s6 theo d6itinh trang kI thuat hdng ngdry c0a
+m6y dim b6o cho c6ng nhAn vin hdnh m5y duEc an todn.
+8.8.2 Nh0ng b0 phfln chuy6n dOng c0a m6y (truc chuydn, con l5n, b6nh dai, b6nh ring xich dia ma
+s5t, truc n6i, kh6p n6i ...; phdi c6 che chSn an todn. Cdc thi6t bi an toin cli ghi trong lif lich mdy hoic
+mdi duEc b6 sung phii l5p dir vdo mdy vd bdo ddm ti5t, truong hqp hu h6ng phii srla ngay.
+8.8.3 Khi m6y ldm viec hoic di chuy6n tr6n duong phdicluEc trang bitin hieu 3m thanh hoic 6nh sdng.
+ovser (2024) - eAN QuvEN xuAr aAru rHUOc vtEN lEu cHuAru cHAr luqNc vtEr NAM 37
+TCVN 14182:2024
+Trong pham vi hoat dOng cOa mdy phdi c6 bi6n bdo hoic rdo ngdn c5ch.
+8.8.4 O5i nnfrng m6y vfn hdnh bing dQng co diQn, cAn ph6i:
+N6i det b6o ve cdc phAn kim loai c0a mdy theo quy dinh hien hdrnh;
+DAy d5n dien tu ngu6n tdi m5y phii c6 v6 bqc c5ch diQn an todn vd duEc treo tr6n cOt hoic gid dO.
+NCu di dudi ddt thi phdi l6ng trong 6ng b6o ve;
+C6 hOp dLrng cAu dao vi dat hOp & vi tri thuin ti€n, noi kh6 r5o vd c6 khoS d6 ddm bio an toin.
+Trudng hEp mAt dien phii ngit cAu dao d6 d6 phdng c6c dQng co diQn kh&i ClQng b6t ngo khi c6 diQn
+trd lai.
+8.8.5 Khi mdy dang vQn hAnh c6m lau chUi, tra d5u mO vd sfra chira UAt c* mQt b0 phfln ndo cria mdy.
+8.8.6 Noi dat m6y phdi c6 diy di bien ph6p phdng, ch6ng ch6y theo qui dinh hi€n hinh vA phdng ch6y
+ch0a chdy. Pham vi m6y hoqt dAng phdi duEc chi6u sdng diy cI0.
+8.8.7 C6ng nhin vQn hdnh mdy ph6i duEc hgc vA kg thuQt an todn. Khi ldm viQc phdi c6 cIAy d0 trang
+bi bio hQ lao dOng.
+8.9 Ddm bdo an todn lao dQng trong khaith6c vit ligu phgc vu BDTX dudng b0 tiry thuQc vdo loaivQt
+liQu cAn khaith6c. MQt s6 y6u cAu chung:
+8.9.1 Don vivin chuy6n, bdo qudn, s0 dqng v?t liQu nO Oe khaith6c d6 phditu6n thi cdc quy dinh hien
+hdrnh vO bdo qudn, vAn chuy6n vi sr? dqng vQt lieu n6.
+8.9.2 Khoan 16 vi n0 min nh6t thiCt phai ti6n hinh theo thi6t kO vi h0 chi6u nO min d5 dugc c5p c6
+th5m quy6n ph6 duy€t.
+8.9.3 C6ng nh6n khoan b5n min phii duqc hu6n luygn vd c6p giSy chfng nhQn. Nh0ng ngudi tham
+gia biio qudn, vfln chuy6n vit lieu nO ph6i duEc hqc t0p tfiy d0 vA quy dinh an todn.
+8.9.4 Khi x6p dO vit li€u bing thti c6ng, cAn luu 1i ph6i b5c v?t lieu tu tr6n xuting dudi vA drlng v6 mOt
+phia thAnh xe 6 t6. Luu f kh6ng xtlp cao hon thinh xe d6 tl6 phdng vat lieu roi, gdy tai nan lao dQng.
+8.10 Phdng h0 c6 nh6n trong khi thuc hien BDTX duong bO vi cdc c6ng trinh tr6n dudng cAn tuin
+th0 theo cdc quy dinh hien hdnh.
+9 Bio vQ m6i trulng trong thr,rc hiQn bio du0ng thulng xuy6n dwlng bQ
+9.1 Trong qu5 trinh BDTX duong bO cin tuAn thrl nghidm chinh cdc qui dinh hien hdnh v6 b6o ve m6i
+truong.
+9.2 Khi ti6n hdnh c6c hoat dOng BDTX duong b0, phii thLrc hi€n t6t c5c quy t5c trOt tu v€ sinh, an
+todn, kh6ng giy 6 nhi6m m6itrudng nuoc, kh6ng khi .." C5c phuong tien vin chuy6n vit lieu phdi duEc
+che chin, kh6ng d6 roi viitr6n duong.
+9.3 Tuy€t O5i XnOng dun nhLra duong bing phuong phdp th0 c6ng. Phdi dirng thiCt bi chuyBn dqng
+Cdp ph€p sr] dung cho: Khu Qu6n Ly Dudng B0 ll
+Dia chi: 58 Phan Dang Luu, TP Vinh Ngh€ An, Tinh NghC An - Vi6t Nam
+Kh6ng duqc in, sao chr,rp TCVN n6u chm dugc ph6p crja ViQn Ti€u chuen Chdt lugng Vigt Nam
+38
+ffi
+TCVN 14182:2024
+dO dun nhua dudng voi chSt d5t le dAu hoic ndng tuEng sach thAn thien vdi m6itruong.
+9.4 Kh6ng O6 tri dat thi6t bi dun ndu nhua duong s6t cdc khu din cu, tr6n mit cAu, gAn khu vuc d6
+cnSt oE ch6y, ch6t n6.
+9.5 Han ch6 dtng bign phdp vd 6 gd, lSng nhwa mit duong bing hinh thfc nhqra n6ng tai cdc khu
+dAn cu dgc tuy6n. Phdi dtng c6c gidi ph6p k! thuQt vi vfit li€u thay th5 kh6c it inh hudng d6n m6i trulng
+nhu dtng h6n hEp ngugi hay cdc giii ph6p khdc sr) dung nh0 tuong nhr,ra dudng.
+9.6 Giim thi6u t5i da dnh hu&ng cOa ti6ng 6n, kh6i xA do xe m6y thi c6ng gdy ra trong qu5 trinh
+BDTX tai c5c khu din cu bing c6ch b5 trlthdi gian thi c6ng hEp li.
+9.7 Khi k6t th0c c6ng viOc BDTX phii thu dgn ggn, sach mit bing trong pham vi thi c6ng.
+ovser (2024) - sAN euvEN xuAr sAN rHu0c vtiN nEu cHuAn cnAr luqNG vEr NAM 39
+TCVN 14182:2024
+Phg lgc A
+(QuY dinh)
+Phuong tiQn, trang thi6t b!, trang phqc phUG vr,r c6ng t5c tuin dulng
+A.1 Phuong tiQn, trang thi6t b!
+Phuong tien ditudn dudng ld mO t6, xe mdy hoic 6 t6;
+SO nh?t kf tuAn dudng; tdi lieu cAn thi6t (binh cl6 Ou6i tn5ng tuy6n dudng, quy trinh b6o tri, quy trinh
+vin hinh khai th6c vd cdc tiri li€u cin thi6t khSc); ttii dLrng tdi lieu ch5ng mua;
+Dien thoaith6ng minh k6t n6i internet;
+PhAn mdm quin lf dudng, ph5n m6m tuAn dudng, kCt nOi kh6ng gian dia lf (n6u c6);
+MQt t0i bat dqrng 01 (mQt) m6 l6t, 01 (mQt) dao ph6t cAy, 01 (mgt) thudc cuQn 5m, 01 (mOt) ddn pin,
+01 (mQt) x6ng c6ng binh;
+Thiet bi dung cU an toin khi ldrm viQc nhu dAy deo an todn vd trang bi bdo hO lao d0ng khi ki6m tra
+c6c vi tri b0 ph?n cAn thi6t OC Odo ddm an toirn (ki6m tra dAm, ddn cAu vd c6c bq phOn tr€n cao); don vi
+BDTX, vin hdnh khai th5c c6ng trinh duong b0 b6 tri bi€n cdnh b6o an toin khi dung trdn dudng cao
+t6c d6 ki6m tra.
+4.2 Trang pht;c
+G6m: qu5n 6o d6ng phtrc, quAn iu mdu ghix6m, 5o mdu ghixSm; phia tr6n t0ido b6n tr6i c616 96 "Don
+vi bio tri dudng bO" hoic t6n c6ng ty vd hdng chir'TuAn dulng" miu xanh tim than; 5o gi 16 mdu xanh
+c6 vqch vdng phdn quang dB mac khi lim viec & hiQn truong; giay, 0ng vd trang phqrc di mua.
+Cdp ph6p s[.r dung cho: Khu Quin Lf Dudnq B0 ll
+Dia chi: 58 Phan DAng Lrru, TP Vinh Nghe An, Tinh Ngh€ An - ViQt Nam
+Kh6ng duoc in, sao chup TCVN ndu chrra dugc ph6p cta Vi6n Ti6u chudn Chdt lugng Vi6t Nam
+40
+TCVN 14182=2024
+Phg lgc B
+(Qui dinh)
+PhAn loqi phuong tiQn vi bi6u miu b6o c6o d6m xe
+8.1 Phin loqi phuong tiQn
+Phuong ph5p phin loai xe th6ng nn6t dr,ra tr6n s6 trqc xe, tii trgng, s5 gh6. G6m 19 loai nhu sau
+Xe con/ xe bdn tii/ xe Jip/ xe kh6ch (dudi 12 gh6);
+Xe kh6ch (tir 12 d6n duoi 25 ghC);
+Xe kh5ch (tir 25 d6n dudi 30 ghC);
+Xe kh6ch (ttr 31 gh6 tr& l6n);
+Xe buft (dudi 25 ghC);
+Xe buft (tir 25 gn6 tr& t6n);
+Xe tdi (2 trqrc 4 b6nh; c6 tiitrqng dudi 2tilil;
+Xe tii (2 truc 4 b6nh; c6 tdi trgng tu 2 t6n d6n dudi4 t5n);
+Xe tdi (2 truc 6 b6nh; co tiitrgng trlr 2 t6n d6n dudi4 t6n);
+Xe tdi (2 truc 6 b6nh; c6 t6itrgng tu 4 tdn d6n duoi 10 t6n);
+Xe tdi (2 trqc 6 bdnh; c6 tii trgng tu 10 t6n d6n dudi 18 t6n);
+Xe tdi (3 truc; c6 tii trgng tu 4 t5n d6n dudi 10 tAn);
+Xe tdi (> 3 truc; c6 tditrqng tu 10 tdn d6n dudi 18 tdn);
+Xe tii (> 3 truc; c6 tii trqng tu 18 t5n tr& l6n);
+Xe dAu k6o k6o so mi - rcy mo6c (> 3 truc)/ xe ch& hing bdng container 20 feet);
+Xe dAu k6o k6o so mi - ro mo6c (> 3 trUc)/ xe ch& hing bdng container 40 feet);
+M6y k6o;
+Xe m6y/ xe m6y diQn;
+Xe dqp/ xe dap dien/ xich 16/ xe s0c v?t k6o).
+8.2 Bi6u miu b5o c6o c6ng tic d6m xe
+8.2.1 Bi6u m6u d6m xe duEc thC hiQn trong Bdng 8.1 sau diy:
+ovser (2024) - sAN euvEt'r xuAr eAN rHuOc vtEN nEu cHuAH cHAr lugtlc vtEr ruau 41
+Duong s6 Lf trinh:
+Hudng xe chay tir D6n
+Ngdy.... th6n9......ndm.... ThO trong tuAn: ..
+. . .7. -X -'!nor gran Dat oau oem Thoi gian f6t tn0c ocm:
+1. Xe con/ xe b6n tdi/ xe Jip/ xe khdch (dudi 12 ghC);
+2. Xe kh5ch (tir 12 d6n dudi 25 gh6);
+3. Xe kh6ch (tir 25 d6n dudi 30 ghe);
+4. Xe kh5ch (tir 31 gh6 tr& l6n);
+5. Xe buft (dudi25 ghe);
+6. Xe buft (tir 25 gne tr& l6n);
+7. Xe t6i (2 truc 4 bdnh; c6 tdi trgng dudi 2 t5n);
+8. Xe tii (2 truc 4 b6nh; co tii trgng tu 2 t5n d6n duoi 4 t6n);
+9. Xe tdi (2 truc 6 b5nh; c6 tiitrgng tu 2 t5n tf6n dudi4 t6n);
+10. Xe tdi (2 truc 6 b6nh; c6 tdi trqng tu 4 t6n d6n dudi 10 tdn);
+11. Xe tii (2 truc 6 b6nh; c6 tdi trgng tir 1O tdn cl6n du0i 18 t5n);
+12.Xetdi (3 truc; c6 tditrgng tu 4 t6n d6n dudi 10 t5n);
+13. Xe (> 3 truc; c6 tditrqng tu 10 t5n d6n dudi 18 tdn);
+14.Xetai (> 3 truc; c6 tiitrqng tir 18 t5n trd l€n);
+15. Xe dAu k6o k6o so mi- ro mo6c (> 3 trqc)/ xe ch& hdrng bing container 20 feet);
+16. Xe diu k6o k6o so mi- ro mo6c (> 3 truc)/ xe ch& hing bdng container 40 feet);
+17. M6y k6o;
+18. Xe m6y/ xe m6y diOn;
+19. Xe dap/ xe dap di€n/ xich 16/ xe sfc vOt k6o)
+TCVN 14182:2024
+Bing 8.1 - Bi6u miu diim theo phin loqi phuong tiQn
+T6 tru&ng tO tl6m xe
+Cdp ph6p s0 dung cho: Khu Quin Li Dudng B0 ll
+Dia chi: 58 Phan Ddng Lutr, TP Vinh NghQ An, Tinh NghC An - ViCt Nam
+Kh6ng dugc in, sao chup TCVN ndu chua dugc ph6p crla Vien Tieu chudn Chdt luong Vi6t Nam42
+Nguligi6m sit
+TGVN 14182:2024
+Etr.o:ro
+o)?
+.E :0'
+5!t
+:(E.
+;o,$
+o)E
+ol ol9C C(O
+P'8E
+Ee'EP H ong 98.9 9's
+* E g EE
+9c
+t r .5 ie tBt E E t; s
+t t 6 ic act E E5; s
+rE .o q:O pS P a*ssBBe"Ee
+Icfi eErs- Egg gg Ps . ^. o€*3'sg'EseEE
+ng."EtEEreE=c\l ,ao:@ -c;d = .
+i gE'E$e E6
+9-.,a'i . -: ^
+$.3ErEH€86$o -'=e - $
+fisE.Hil:€EG
+u*tteEG
+.> ro .9
+i EE 6x-o):>._ 6f€_cxt=o)
+,? eR
+-c-^P
+,? E !"E Frvo)
+,t $ $.,u e€
+x$s'gee
+E.r q 9 t:a'9oo->.{5 5 o)
+* I E =*f gSE.Co.cL.-
+.6'+
+Fv
+o)CC.o ,o
+F}
+rirr riBurrirr ru(r r rrnrrn rrrir rau 43ovser (2024) - eAN euvir.t xuAr eAN rHu0c
+ox
+E.{,E.o
+tt
+.{,ll
+CL
+b.
+C')
+(O
+r(E
+E
+,:9
+o
+I
+N
+tri
+CD
+tr
+^G
+o
+:o'.(E (J
+o'89
+o
+EE;5C
+EUoboo
+E:)(E :
+^(s:o:,(! :
+or:c:.(E
+si(o:
+.j:
++9
+o)F
+.Eg
+=^(5
+E'E
+'.J Y(l)
+.8 -=oooo-c.(s 0)
+-oco- 19
+bfE K(U
+o)EC
+€ "61
+o) i5Cr
+^(5 
+I
+oo! m(\t o,
+"i "EoE)
+TCVN 14182:2024
+Phg lgc C
+(Qui dinh)
+Bi6u miu b6o c5o tai nqn giao th6ng dulng bQ
+Bing c.l - Bi6u miu b5o c6o tai nqn giao th6ng dulng bg hdrng th6ng
+DON V! THUc HIEN BDTx DUCING Be cgNG HoA xA HQI cHU NGHIA VIET NAM
+S5: /BC-TNGT Dgc lfp - Tg do - Hgnh phtic
+B5o cio t6ng hqp tai nqn giao th6ng du&ng bQ thing
+Kinh grli:
+Nhin x6t vd ki6n nghi d6i voi c5c vi tri hay xiy ra TNGTI
+ngay..." th6ng ... nim
+Daidien don v!
+Cdp ph6p s& dgng cho: Khu Qu6n Li Dudng B0 ll
+Dia chi: 58 Phan Ding Lw, TP Vinh NghQ An, Tinh NqhQ An - Vigt Nam
+Kh6ng dudc in, sao chup TCVN n6u chtra dugc ph6p crla ViCn Ti6u chudn Ch5t luong ViCt Nam
+TT
+TNGT ducrng b0 (vu)
+Nguy6n nhin x6y ra
+(theo k6t luan cia CA)
+Thiet hai
+Ghi chri
+56 nguoi Gi5 tri (trieu d6ng)
+T6n
+dudng
+Vitri,
+lf trinh
+-R Ir ong so vu
+xiy ra
+Do
+duong
+Do
+ngudi
+Do phuong
+ti0n
+chct
+Bi
+thuong
+CAu,
+dudng
+Phuong
+ti0n
+QL.
+Km
+Km
+QL.
+Km.
+TL.
+Km..
+Km.
+c0ng
+44
+Km.
+TCVN 14182:2024
+Bing c.2- Bi6u m5u b6o c6o tai nqn giao th6ng dudng bg 6 th6ng vi ci ndm
+DON VI THUC HIEN BDTX DI.rCTNG BO
+S6 /BC-TNGT
+B5o c6o t6ng hqp tai nqn giao th6ng dulng b9 6 th6ng/ci nim ..
+Kinh grli: ..
+Nhqn x6t vA ki6n nghi tl5i vdi c5c vi tri hay xdy ra TNGT
+ngay.... thdng... nim
+Dqidign don v!
+cQNG HoA xA HQr cHO NGHIA vrEr NAM
+Dgc lqp - Tr,r do - Hqnh phtic
+TT
+Qu6c l0
+(hoac duong clia phuong )
+56 nguoi
+chBt
+S5 nguoi
+bithuong
+S5 phuong tign
+hu h6ng
+Ghi chri
+c0ng
+ovser (2024) - eAN euvEr'r xuAr eAH rHUOc UEN rEu cHuAru cHAr luqNG uEr NAM 45
+TCVN 14182:2024
+Bing C.3 - Bi6u m5u b6o c6o ngay sau khi TNGT dulng bQ nghiGm trgng xiy ra
+DCIN V! THUG HIEN BDTX Dr.roNG Bg
+56: /BC-TNGT
+86o c6o tai nqn giao th6ng dulng bQ nghiGm trgng
+Kinh g&i: ..
+Nhin x6t vi ki6n nghi d6i v6i c5c vi tri hay xdy ra TNGT:
+ngay.... thdng ... ndm
+Dqi dien don v!
+cQNG HoA xA HQ! cHO NGHIA vrEr NAM
+DQc l4p - Ty do - Hqnh phric
+Cdp ph6p srl dr,rng cho: Khu Quin Li Dudng B0 ll
+Dia chi: 58 Phan Dang Luu, TP Vinh NghC An, Tinh NghC An - Viot Nam
+Kh6ng duoc in, sao chup TCVN n6u chua duoc ph6p cia Vi€n Ti6u chudn Chdt luong Viet Nam
+TT
+Thdigian
+(ngdy,
+gio)
+Dia di6m
+(lf trinh,
+huyQn,
+tinh)
+Qu5c I0
+(Tinh l0)
+Nguy6n nhAn
+xiy ra TNGT
+theo k6t luin
+c0a CA
+Thi€t hai
+S5 nguoi
+Gi5 tri thi€t hai
+(trieu d6ng)
+Bi
+thuong
+CAu,
+duong
+Phuong
+tien
+46
+chct
+(E
+a.
+tr
+E')
+tr,oL
+lo
+)o.
+E
+ED
+tr(U.
+tr
+G
+,(o
+ro
+5g
+.(o
+o
+ED
+CD
+c
+^Go
+c
+.9
+tr
+:gIE
+o)C(o
+19
+,(U
+o)tr.o
+5bO)+c )(u.
+,OFt-
+3E,(E.otr(s
+o--.qt
+E ,0)
+,O;>c1-.o.: -c o)
+=.o..6ro(o 3rrE
+9o.5'e5*EP',E8
+gE;
+.ffi co P
+S$ssEJ c.i ar'+'E'rr-r E
+(5
+5.-c
+E<o
+oiox
+-c g-
+-lF lrJ.i,O -c cX -o E.o.-o
+.*g r,5€ 5c cI b5
+==3Hl. .o(OF-@O)s
+o)c6o)
+q.s8'i --E (E
+- 
+,) 
+- 
+L
+'E.b *.6 Itr- - c -c:6 F^9tsE 5ts-o-E
+'t- .ti .t- .l- .t-.3.f.f.f.f
+zzzzz
+-Gic'i+ri
+tr=-:0-P'=o=- s,\=I
+I
+!\
+E
+Ri.\F
+.G
+.- =.-idPtYg,},8.8
+E '6,L?:gE E I
+EESST
+Ei*+s
+.oPE^5a
+n55
+=E
+c<(}a-
+OE PO)S ^Oc ()_cxoEF
+(s
+L
+)iO
+rd
+:5
+5
+ct)
+z
+GL
+)iO
+lO
+,(5
+o)z
+c(s.
+oo
+CxO
+)
+o)E
+^O.C
+=E
+:q-c
+x(U
+fx
+.C
+.o
+E
+:qo
+.O?
+:^E
+=ts
+oos
+ba
+TCVN 14182:2024
+(!L
+?
+e
+ID(o. trlt ,o
+PE'e fi.J?rotr
++. tE
+'lE' rJEo
+A69Prr ^(s ^= A.
+3.!=.tcrr-Cf.==trtu-._l-
+o-trgr(!
+iJ-
+t)J
+'((l .E
+E.E
+=6ELIF
+6eEud
+t-
+)
+19
+o
+47ovser (2024) - sAr{ euvEr{ xuAr aAru rHuOc vrEru rEu eruAr,r cuAr luqNG vrFr NAM
+TCVN 14182:2024
+Bi6u miu O.2- C5c loai hinh vi m0c dQ hu h6ng cria mit dudng nhpa
+I Nlrt rqn mai rta
+(L): C5c v6t nu,t dim nh6 dqc
+theo chi6u xe. chqy, d6 c6 hi0n
+tuEng k6t n6i vdi nhau. Mit
+duong chua bi bong vO.
+(M): C5c v6t nu,t da ket n6i
+thdnh mang ludi nh6 tai vet
+b6nh xe, Oit dAu c6 hiOn tuEng
+bong vd nhe.
+(H): VCt nu,t k6t n6i lan rQng gAn
+h6t mAt dudng, d6n gAn B
+duong. Mit dudng bong vO khi
+c6 tdi trgng xe chqy qua.
+2 Nut lu6i l6n
+(L):
+vCt
+Nut hinh kh6i, chi6u rgng
+nut < 13 mm.
+(M): Nut hinh kh6i voi chi6u
+rQng v6t nut tu 13 mm cl6n 19
+mm.
+(M):VCt nu,t chua hay di duEc
+trdm vd nhung xung quanh c6
+xuSt hien cdc v6t nut thrl c6p rdi
+r5c. T6ng chi€u rgng vet nut
+@ao g6m ci nu1 thr? c5p) d6n
+75 mm.
+(H): Nut hinh kh6ivdi chiAu rgng
+v6t nut > 19 mm.
+(H): VCt nut chua hay di dugc
+tr6m v6 nhung hign tuEng nut
+9," .5?.IaV j, nghi€m trsng.T0ng chi6u rgng vet nut lbao
+gbm cd nut thr? c6p) d6n 100
+mm.
+3 N0,t don dgc vi ngang
+(L): VCt nOt < 10 mm chua
+duEc trSm v6 hay v6t nut b6t
+k!'di trSm vd.
+Cdp ph6p srldgng cho: Khu QuAn L]i Dudng Bg ll
+Dia chi: 58 Phan D6ng Luri, TP Vinh Nghe An, Tinh Nghe An - ViCt Nam
+Kh6ng dugc in, sao chr,rp TCVN n6u chua dugc ph6p cia ViQn Ti6u chudn Chdt lugng ViQt Nam48
+TCVN 14182:2024
+4. Nwt phin 5nh
+(L): Vet nut don c6 chi6u rgng
+< 10 mm chua duqc trdm v6
+hoic v6t nut bdt ki'da duEc
+trSm v5.
+(M): Vet nut c6 chiBu r6ng > 10
+mm, bit dlu c6 hiQn tuEng nut
+th0 c6p xung quanh. Chi6u
+rgng-cd nut chinh vA nu,t thu
+cap oen /5 mm.
+(H): VCt nut c6 chi6u rqng ldn vd
+nu,t thr? c5p nghiBm trgng, chi6u
+rOng c6 v6t nu,t chinh vi nut th0
+c6p, 100 mm.
+(H): Chi6u rOng v€t nu't > 40 mm
+hoic khu v\vc nut di bi bong vO.
+5 Ntrt hinh parabol
+(L): ChiAu rQng v€t nut trung
+binh < 10 mm
+6 Lfn v6t binh xe
+(L): Chi6u sdu vQt lfn tu 6 mm
+d6n 13 mm.
+(M): Chi6u rQng vQt nut tu 10
+mm d6n 40 mm, hofc xung
+quanh vCt nut c6 hien tuEng
+bong bCIt hodc co nut th0 c6p.
+(M): Chi6u siu v€t lfn tir 13 mm (H): ChiAu s6u vQt hin > 25 mm
+d6n 25 mm.
+ovser (2024) - sAN euvEt{ xuAr eAN rHUOc UEN lEu cHuAH cnAr lugtlc uEr rueN 49
+ffi
+:T=-%-,"... Xtw,&
+,.:.-.ii:l' lW -d
+TCVN 14182:2024
+7 Lfn l6m cgc bg
+(L): Chi6u sAu v6t hin cUc bQ
+ti^P 13 mm d6n 25 mm.
+8 udii lom
+(L): Hign tuEng lOi lOm dnn
+hu&ng d6n chdt luEng chqy xe
+tr6n dudng. Ngudi di6u khi6n
+phuong ti€n b5t dAu nhOn thSy
+mit dudng x6c.
+9 D6y tr6i nhr,ra, dd;n nhr,ra
+(L): Mqt duong nhua bi dAy
+tr6i, ddn nhqra, nhung kh6ng
+dnh hu&ng dCn chSt luEng
+chqy xe.
+(M): Chi€u s6u v6t ltin cuc b0 tu
+25 mm d6n 50 mm.
+(H): ChiAu s6u v6t hin cuc b0l6n
+hon 50 mm.
+(M): Hien tuEng tOi lOm 6nn
+hu0ng d6n ch6t luEng ch4y xe.
+Nguoi di6u khi6n phuong tiQn
+th6y kh6 chiu do mit duong bi
+x6c"
+(H): HiQn tuEng tOi tOm dnn
+hudng nghi6m trgng d6n ch6t
+luEng chqy xe. L6ixe kh6ng th6
+chay vdi t5c d0 cao tr6n c6c
+doan !6i lom.
+(M): Mat duong bi ctSy tr6i OOn
+nhua, dnh hu&ng d6n chSt
+luEng chqy xe. Ldi xe thdy kh6
+chiu do x6c.
+(H): Mat dudng biclAy tr6i, nhLra
+d6n cao, 6nh hu&ng nghiBm
+trgng d6n chSt luEng chqy xe.
+L5i xe kh6ng th6 chay v0i t6c d0
+cao do x6c.
+C5p ph6p st dUng cho: Khu Quan Li Dudng B0 ll
+Dia chi: 58 Phan Ddng Luu, TP Vinh NqhQ An, Tinh NghC An - ViCt Nam
+Kh6ng duqc in, sao chup TCVN n6u chua dugc ph6p cia ViQn Ti6u chudn Chdt luong ViCt Nam
+ldl
+,,']r,:,;l
+l1
+50
+10 Luqn s6ng
+(L): LuEn s6ng 6nh hu&ng it
+d6n chdt luqng chay xe.
+Nguoi l6ixe bit dAu nhan thAy
+mit dudng xoc.
+11 6ga
+(L): Vet v6 v5n duy tri & tinh
+trqng t6t, ch5t luEng chay xe
+tu mfc tOt 0Cn trung binh.
+(M): LuEn s6ng dnh hu&ng d6n
+chSt luEng chqy xe. Nguoi l6i
+xe th6y kh6 chiu do mit duong
+x6c.
+TCVN 14182:2024
+(H): LuEn s6ng 6nh hudng
+nghi6m trgng d6n chdt luEng
+chqy xe. Ngudi l6i xe kh6ng th6
+chay vcrit6c dO cao.
+Mrlc d0 hu h6ng O6i vOi 6 gA duEc dSnh gi6 phq thuQc vio chi6u sAu vd d0 r0ng c0a 6 gi nhu sau:
+12 VQtcitv6
+(M): Vet v6 dd hu h6ng, chSt
+luEng chay xe bi 6nh hudng.
+Ngudi l5i xe th6y kh6 chiu do
+mit duong x6c.
+(H): Vgt v6 hu h6ng nghiOm
+trgng, cin duqc thay th6. Chit
+luqng chqy xe bi dnh hudng
+nghiEm trgng. L6i xe kh6ng th6
+chay v0i t6c dQ cao.
+Chi6u sAu l6n
+nnAt c0a o ga
+Dudng kinh trung binh c0a 6 gd (mm)
+100 - 200 200 - 450 450 - 750
+13 mm - 25 mm (L) (L) (M)
+25mm-50mm (L) (M) (H)
+>50mm (M) (M) (H)
+ovser (2024) - eAN euvEN xuAr sAN rHuOc vtiru lEu cHuAru cnAr luqruc uEr runu 51
+TCVN 14182:2024
+13 Chiy nhr,ra mit duong
+(L): Hien tugng chdy nhUa chi
+quan s6t duqc vdo m5y ngdy
+ning n6ng, mdng nhya chua
+li6n tuc, v5n quan sdt duEc
+mat cl6. Chua c6 hien tuEng
+dinh nhua vAo l6p xe hay dinh
+vdo giSy khi di b0.
+14 Bong bit vir bong tr6c mit dudng
+(M): Hien tuEng chdy nh1ra c6
+th6 quan s6t th6y trong mgt vii
+tuAn vdo mira n6ng, mdng
+nhua li€n tuc tr6n mit duong.
+(M): COt tiQu hay cdc ming
+nhqra bong tr6c kh6i bE mat
+dudng tao bA mat gh6 gn6. Cdc
+v€t bong kich co l6n hon d6ng
+xu.
+(H): Hi€n tuEng chdy nhua c6
+th6 quan sdt th0y trong nhi6u
+tuAn vdo mDa n6ng, mdng
+nhUa !i6n tuc tr€n m{t duong.
+C6 hi€n tuqng dinh nhua vdo
+lOp xe hay dinh vdo giiy khi di
+b0.
+(H): Bong tr6c tung mdng c6
+duong kinh d6n 100 mm vd
+chi6u s6u nh6 hon 13 mm (chua
+phii ld 6 ga).
+(L): C6t ligu hay nhqra duong
+n5t oau bi bong bat kh6i bc
+mit duong. BA mat duong
+cdn cfng, c6c v6t bong ldn
+nh6t c6 kich co bing d6ng xu.
+15 Ntrt vO m6p mit tlulng
+(L): V6t nut nhe ho{c vira,
+chua b! vO vi bong bft.
+(M):VCt n0,t vira, mOt s6 cn6 0a
+bi vO vd bong bQt.
+(H): M6p mft dudng bi vO vA
+bong bat nghiCm trqng.
+Cdp phdp st] dung cho: Khu Quin L! Dudng B0 lt
+Dia chi: 58 Phan D6ng Luu, TP Vinh Nghe An, Tinh Nghe An - Vi6t Nam
+KhOng dugc in, sao chup TCVN n6u chta dugc ph6p c0a ViQn Ti6u chudn ChAt luong ViCt Nam
+la*t *.
+52
+*.&
+.}\.
+,,&,
+16 Ch6nh cao mft dudng vir B duong
+(L): D0 ch6nh cao gi0a m{t
+dudng vd 16 dudng tir 25 mm
+d6n 50 mm.
+(M): O0 ch6nh cao gi0a m{t
+dudng vd 16 duong tir 50 mm
+d6n 100 mm.
+TGVN 14182:2024
+(H): O0 ch6nh cao gi[ra mit
+duong vi 16 duong > 100 mm.
+OVSQI (2024}. BAN QUYEN XUAT BAN THUgC VIEN TIEU CHUAN CHAT LUqNG UFT NAM 53
+TCVN 14182:2024
+Bi6u miu D.3 - X6c cllnh tli6m khSu tr& cho m5i lo4i hinh hu h6ng mit dudng nhr,ra
+roo
+90
+BO
+to
+n0
+50
+t0
+I0
+-:0
+10
+o
+L
+J
+Y(U
+Elz
+E
+19
+o
+llliii ilillill lliltil il
+I I ltl iitt tit !i ,fr
+I I I AI t)
+il I
+'t"/ t,'/l t
+ri
+I II -4' I
+I i|./ I I
+L-- .4ll lli;il;
+il I rir II
+-ili I II itir ' llrrl i
+1 1{} tOO
+Ti l0 hu h6ng (%)
+I Nrlt rqn mai rta
+ilii I I I i|l lilt rli
+!
+i i I I I
+I it !I
+llt il I
+li I il li
+I il
+I
+I ir
+I
+I lri lil I * )
+ll li i
+a
+i !t
+I I
+..{i:tlir Iiltl
+I
+I lriil
+1 ro 100
+Ti le hu h6ng (%)
+2 Nwt lu6i l6n
+I
+tiir I rlll il
+I ttl il
+I lil
+I
+!
+iy
+./l
+I I
+t ll
+I
+I I
+I
+I il
+it I lil I rl ir
+rt lilt lt I I ilttlt
+I iil l
+i
+I ft
+f
+I
+I
+tt aI !I
+I I t-4 I ),- I
+I
+I I iilit
+rroto
+Ti l€ hu h6ng (%)
+3 Nwt don dgc vi ngang
+lt Itri!! Ilill tlllll l i ilit
+iilil lilir II l
+I
+I i II I iil, il I i t. li
+iilir I I II ti v t I
+ii
+l.l I ti I
+I iij
+,
+I I II
+i llilii I I li
+I ii I -ii
+I ll
+t to 100
+Ti le hu h6ng (%)
+4 Nwt phin 5nh
+, ,0 100
+Ti le hu h6ng (%)
+5 Nri,t hinh parabol
+H
+M
+L
+100
+90
+0
+H
+L
+J
+x(5
+Elz
+E
+T9
+o
+M
+L
+c
+,
+)
+!
+I
+!
+10
+0
+90
+g0
+70
+50
+5{}
+a0
+so
+!.0,1
+100
+90
+c
+100
+90
+o
+H
+,}
+L
+3r(U
+-c.Y
+ExO
+o
+H.3
+5rO
+-v
+E
+Iqo
+M
+L
+)
+l
+'
+T
+)
+zrl
+10
+s
+M
+L
+o
+o
+I
+10
+0
+0.1
+100
+90
+80
+70
+60
+50
+ao
+,o
+20
+t!
+0.
+,5
+L
+=YG
+.Clz
+ExO
+o
+100
+H
+H
+,5
+L
+f,{O
+-ctz
+E
+19
+o
+M
+L
+M
+L
+t0
+o
+o., t lo loo
+Ti l0 hu h6ng (%)
+6 L[n vQt bSnh xe
+Cdp ph6p s[rdung cho: Khu Qu6n Lf Durdng B0 ll
+Dia chi: 58 Phan Ding Luu, TP Vinh NghQ An, Tinh NghQ An - ViQt Nam
+Kh6ng dugc in, sao chqp TCVN n6u chua dqc ph6p cria ViQn Ti6u chudn Chdt lugng ViCt Nam
+iil i Ii I I llltl!
+ii
+I
+i
+I
+I II
+It
+I
+I x
+I I
+I / ' j i I li
+I 1t I li
+I I llil i
+T-./ I I
+5
+I V ij
+illli
+I
+I
+I i It
+lt
+t
+I
+I h Iij
+*I il
+il _/
+I il I
+J I il tl
+itt l,l,lt
+54
+0,r
+0!l
+I
+llil
+I
+I
+kr i
+I 
+-.- itil
+t
+--_ 
+|
+TCVN 14182:2024
+Bi6u miu D.3 - X5c dlnh di6m khdu tr& cho m5i toqi hinh hu h6ng mit dulng nhr,ra
+fi6p theo)
+ro0
+-0
+0
+0
+0
+D
+*0
+t0
+10
+,
+l-t ,5
+M ..e
+-c,_.:zL- ExO
+o
+70
+60
+Ed
+aa
+30
+20
+r0
+o.
+L
+,\ottz
+ExO
+o
+,5
+=xG
+-c.Y
+ExO
+o
+to0
+90
+EO
+70
+go
+r0
+30
+2U
+l0
+,5
+L
+fxO
+lz
+ExO
+o
+sO
+.5
+L
+fx(5
+-c-:z
+Ex(l)
+o
+roO
+90
+s$
+7E
+fo
+50
+*o
+3n
+td
+t0
+0
+,5
+L
+=!(U
+-c.Y
+E
+Tq
+o
+r00
+9a
+H
+t,
+L
+0-1o-1 r 10 'iqc
+Ti le hu h6ng (%)
+7 L(n l6m cqc b9
+0.1 10 r00
+Ti le hu h6ng (%)
+8 tOl lOm
+ti ii
+I , ri l I I I
+t
+I I ii I xi t
+illii l I
+ai I
+i!
+,i; i
+ri 1 l,{
+t.
+iilt I I! i irl t/ )tlil rlliil E i rll.i
+I
+I
+I I a L
+it * I
+-4: --r il IIi I llltii
+I 10 1QO
+Ti l€ hu h6ng (%)
+10 Luqn s6ng
+H M Asphajt 13
+ro
+Ti le hu h6ng (%)
+11 6ga
+tl0loa
+Ti le hu h6ng (%)
+12 Vgtcitv6
+Pothofes
+109
+90
+o
+L
+o
+o
+q
+o
+o
+0.o"r
+10
+0
+0.t
+r r0 r00
+Ti le hu h6ng (%)
+I DAy tr6i nhr,ra, d6n nhr,ra
+f.'l
+irt iii;lI iiil il;il
+It II !i
+I I rlI I
+,i
+I !l il t ii
+I
+I
+I tIi
+It II ;I
+t.
+i
+il
+irl
+I
+1
+,)!: rlrtI
+1tlllt i irI I !iii:ill
+lj ti ! it itl
+I t i lti I I lll
+I il vili
+I rrl 1 lt
+I l/I Ktlt
+tt ilri t1 ,/ I
+ri I !fit
+I i ll{l ,/r
+I I I
+II I il t Hi il
+I I I
+I
+I
+ti I I ll M irti
+I
+f I
+I
+Irw t til
+I I
+L---,I
+d
+I il
+, tiil I
+iill iii til
+iiii' t l. I 1,
+, ti it I ttt,
+il ii I i lfl I it
+ii v I i ilt r i; l1
+tt 2 il I I iiti
+-r, I /i; l!rI t !i| tt
+ti J
+! I iiiiill/iti rllli 'r ll: I ti I
+II tlt,li. )llf i t {il) ril
+t riI il it
+I
+il,J il i
+itlt t t:;t I u
+tl Iii I i t
+t I
+'!lril I I l-L'l
+| _-- illIL il I I
+i -L-r-r I IIF- -lt il;t
+ovser (2024) - aAN euvEn xuAr eAN rHuOc UEN nEu cHuAru cnAr ugruc ufi rulu
+0,!
+55
+"t
+0
+1
+1
+,
+l
+i
+I
+I
+,
+il
+t II
+il
+lt il
+It
+it II
+lil il
+TCVN 14182:2024
+Bi6u m6u D.3 - X5c dinh di6m khdu tr& cho m5i loqi hinh hu h6ng mit dulng nhrpa
+$et thrtc)
+rtltll Ii l:i I Ii
+tl t I t itj I il
+liitl rl .:t! I I I tI I;
+Ii l tii
+!i
+il I Illii
+il
+I
+r 1ri li II I
+ii I I ti
+t lir il IA !flti tli / tit". I li
+irlliili I lit MII II
+ri itii i I
+Ll il i
+l il rirI ll
+luo
+ts
+IOO
+3p
+H ,5e
+L
+f?{O
+-ctML
+E)xo
+Lot
+zO
+t0
+o
+,} 7o
+L
+rio!(U
+E50tzeaOE
+Tq so
+o
+20
+10
+0
+c.r t ltl 80
+Ti l€ hu h6ng (%)
+13 Chiy nhqra mit dulng
+t ls too
+Ti le hu h6ng (%)
+15 Nwt vO m6p mit dulng
+o-, 'r st 15 1oo
+Ti 1€ hu h6ng (%)
+16 Ch6nh cao mat dulng vi lii dulng
+too
+90
+ao
+ilil i;il iiriiili; ijlllttiijli llriillii:1i l I
+ili I : I Itrt
+lilit I
+I I
+I
+I
+il rilfll Jlitl I I I
+I
+I
+I
+!
+'illi il/ |llt! I il liil I II
+itlil i
+I
+t ! I
+f I rl llt I i!::
+I
+I
+Ir I I
+il
+I
+I
+I
+I I llil il
+I
+I it
+lltl ttrl
+I I I Ir
+I I iit r ii
+I I I
+1
+,
+I I
+'l
+I
+I
+I I
+H
+M
+L
+70
+50
+50
+.O
+20
+'to
+o
+,5L
+J
+xO
+.C
+-:a
+E
+:!q
+o
+loo
+90
+ao
+'C 70
+:, 60x(U
+f50
+E40x(l)
+ii ro
+2i
+:to
+0
+o,t r 10 E0
+Ti le hu h6ng (%)
+14 Bong b4t vir bong tr6c mit dudng
+Cdp ph6p sr? dr*rng cho: Khu Quin Li Dudng B0 ll
+Dia chi: 58 Phan Dinq Luu, TP Vinh NghQ An, Tinh Ngh€ An - ViQt Nam
+Kh6ng dugc in, sao chup TCVN ndu chrra duqc ph6p cia vign TiCu chudn Chdt luqng ViCt Nam
+:iilrllI II
+l;iit,lii: ll {
+I f
+r llI ',lI lliiii
+/:littlt
+I
+iiI ; i iiI t, !:
+I lry'iiiit l./..i1
+,I I il !i
+l,i
+IItl ititi
+I
+ii
+r l:
+i l!
+1 I t r:. tl ;1 I
+56
+o.,
+I
+ri
+ll
+/l
+I it/Ii
+t/
+,--' 1'
+I-
+ll
+I
+il
+I
+! I
+Ii ;li
+-
+I
+:t
+{
+i-
+I
+Bi6u miu D.4 -D6nh gi6 tinh trqng mit duong BTXM
+TCVN 14182:2024
+Bing ghis6 liQu tinh trqng mit dudng BTXM
+Tuy6n .. Doqn . .. . . . .. 56 t5m trong doan kh6o s5t .
+....... Ngdy khSo s5tNgudi khdo s5t .
+Loai hinh hu h6ng
+Phdc hqa
+'t0
+I
+8
+7
+6
+5
+4
+3
+2
+1
+1 2 3 4
+1. Rqp vO bO mit
+2. Nu,t vO g6c t6m
+3. Nut chia t5m
+4. Nut om t5m
+5. L(n gi0a cdc tdm
+6. Hu h6ng khe n6i
+7. Chdnh cao t6m mdt
+dudng vd 16 duong
+8. Nut don t6m b6
+t6ng kh6ng c5t tnep
+9. Nut don t6m b6 t6ng
+c6t tnep
+10. Mi6ng v6 l6n
+11. Mi6ng vd nh6
+12. Nu't vO mit duong
+13. Nu't rgn, bong m{t
+dudng
+M.Vel g6c t6m
+15. Bong vO vit lieu khe
+n6i
+Loai
+hinh hu
+h6ng
+Mr?c d0
+nghi6m
+trgng
+IAM DE
+t6ng s6
+Mat d0
+hu
+h6ng
+^.rulem
+khAu
+trir
+ovser (2024) - aAN euv€N xuAr aAN rnuOc UEH rEu cuuAn cnAr luqNc vtEr NAM 57
+TCVN 1418222024
+Bi6u m5u D.5 - C6c loai hinh vi mftc dQ hw h6ng c0a mit dulng BTXM
+1 Rgp vO bC mit
+(L): Rqp vd gAy inh hu&ng it
+d6n chSt luEng chqy xe.
+2 Nrrt vO g6c tdm
+(L): Nut tai g6c t6m, b€ rgng
+vCt nut < 13 mm, tdm kh6ng
+l(n.
+3. N['t chia tAm
+(L): Nut chia tAm ldm 2 hay 3
+phdn.
+(M): RQp vO inh hu&ng Cl6n chdt
+IuEng chqy xe, l5i xe th6y x6c.
+(H): RQp vd, dnh hu&ng nghi6m
+trgng d6n chdt luEng chqy xe, xe
+kh6ng chay duEc t6c dq.
+U): V6t nut rOng tir 13 mm d6n
+50 mm, hay v6t nut b6t k!'vi tdm
+c6 hiQn tuEng l[n taivitri nut.
+(H): VCt nut ldn, nut thrl c6p
+rQng > 50 mm, c6 hien tuEng l[n,
+bong taivitri nut.
+(M): Nut chia tdm ldm 4 + 6 (H): Tdm bi nut vd thinh nhi6u
+ph6n. mi6ng nh6 (>6 phAn).
+Cdp ph6p sft dr,rng cho: Khu Quin Ly Dudng BO ll
+Dia chi: 58 Phan DAng Lw, TP Vinh Nghe An, Tinh Ngh6 An - ViQt Nam
+Kh6ng dugc in, sao chqp TCVN n6u chrra dugc ph6p c0a Vi6n Ti€u chudn Chdt lugng ViCt Nam
+di. 
+ari\'i::lr ri:;rrii \iNe j:d]\.*ffi&m&s*ssw*Ni$;&.!*i:.
+58
+f i':r'i&,6*,.5j.. : -.. .4.:r.l:..!.rl:i:N:3'*I !i
+t
+4 Nwt om tim
+(L): Nut om (nu,t lwfii) < 15 o/o
+dign tich t6m. HAu h6t c6c
+mdnh nut cdn dinh vdi nhau.
+(L): Sai khdc cao d9 giira hai
+tdm tu 3 mm d6n 10 mm.
+(M): Nu,t om > 15 % di€n tich t6m
+v6i hdu h6t c6c minh nu't vO roi
+rqc, bong bit. Hoic nut om > 15
+% dien tich t5m vdi c6c m6nh
+nut cdn dinh chSc voi nhau.
+(M): Sai kh6c cao dQ gi0a hai
+tAm tu 10 mm d6n 20 mm.
+TCVN 14182:2024
+(H): Nut om > 15 % diQn tich tdm
+vi hAu h6t cdc mdnh vO rdi rqc,
+bong bQt.
+(H): Sai khdc cao d9 gi0a hai
+t6m tir > 20 mm.
+5 Gh6nh cao dQ giira c6c t5m do lfn (ndn yiiu), do x6ivQt tiQu, hay do u5n viing tim
+6 Hu h6ng khe n5i
+(L): VQt liQu chdn khe v5n cdn
+t6t nhung c6 hiQn tuEng bong
+tdch v0t lieu vd thinh khe n6i.
+(M): Vqt ligu chdn khe bit diu bi
+hu h6ng vA mQt phAn cti bi bong
+tr6c vi mat met kh6i khe n6i.
+(H):Vat IiQu chen khe bi hu h6ng
+vri m5t m6t gAn h6t, cin duoc
+s&a ch0a, thay th€ ngay.
+ovser (2024) - eAN euyim xuAr aAN rHuOc vrEn rEu cnuAru cHAr luoNG vtET NAM 59
+f
+TCVN 14182:2024
+7 Ch6nh cao gi0oa t5m b6 t6ng mit du&ng vi G ttudng
+(L): Ch6nh cao gi0a mat
+duong vd 16 tu 20 mm d6n 50
+mm.
+8 V6t nu,t thing (t5m b6 t6ng mit dulng kh6ng ciit tn6p;
+(L): VCt nut don thing, chi6u (M):VCt nu't rgng 13 mm d6n 50
+rgng v6t nut < 13 mm, kh6ng mm, l0n tAm < 10 mm.
+l[n.
+9 Viit nt* thing (t5m b6 t6ng c5t th6p mit dudng)
+(L): V€t nut don thtng, tir 3 (M): VCt nut rQng 25 mm d6n 75
+mm d6n 25 mm, vQt lieu chdn mm, lfn t5m < 10 mm.
+khe t5t, tdm kh6ng l[n.
+10 Miiing vi l6n, vQt vi 2 0,5 m2
+(M): Ch6nh cao gi0a mit dudng
+vd B tu 50 mm d6n 100 mm.
+(H): Ch6nh cao gi0a mit dudng
+vd Id > 100 mm.
+(L): Vgt v6 chSt luEng t6t, gAn
+nhu chua c6 hu h6ng.
+(M): Vet vd bit dAu bi hu h6ng,
+quanh m6p v5, vit 1i0u Uit OAu Oi
+rqp vO.
+(H):V6t nu,tthing rQng > 50 mm,
+l0n tAm > '10 mm.
+(H): Nut rQng > 75 mm, ltin tdm
+> 10 mm.
+(H): V€t v6 h6ng nghidm trsng,
+cAn phdithay th6 mi6ng v6 khdc.
+Cdp ph6p si.t dqng cho: Khu Quin Ly Dudng B0 ll
+Dia chi: 58 Phan Ding Luu, TP Vinh Nghe An, Tinh NghC An - Viet Nam
+Kh6ng dugc in, sao chup TcvN ndu chua dugc ph6p crla ViQn Ti6u chudn Chdt lugng ViQt Nam60
+TCVN 14182:2024
+1'l Miiing vi nh6, v$t vi < 0.5 m2
+(M): Vet vd b5t dAu bi hu h6ng,
+quanh m6p v6, vQt liQu Oit d6u bi
+rqp vO.
+12 Nwt vO mit dudng
+Mtlc d0 nut vO duoc phin chia phu thuAc mr?c d0 crla vQt nu,t (muc 8) vd s5 luEng mi6ng vO bl ph|n
+chia
+{3 Nftt rqn, bong mit du}ng
+(L): Vet vd chdt luEng t5t, gAn
+nhu chua c6 hu hdng.
+(L): HAu net toan b0 mat bi
+n&t rqn, nhung m{t dudng
+v5n d tinh trqng tOt, chi c6
+mOt s5 minh vO nh6.
+(H): VQt v6 h6ng nghiCm trgng,
+cin phdithay th6 mi6ng vd kh6c.
+(M): Toin b0 mat dudng b! nut
+rqn, khodng < 15 % dien tich
+mft dudng bi bong vO.
+(H): Todn b0 mat duong bi nut
+rqn, khodng > 15 % dien tich
+m{t duong bi bong vO.
+Mr?c d0 nghiEm
+trgng crja v6t nut
+56 luEng mi6ng vO
+2+3 4+5 >5
+L L L M
+M L M H
+H M H H
+ovser (2024) - sAN euviru xuAr eAN THUOc vtEN TtEu cnuAru cHAr luoNc vtET NAM
+61
+{.
+j
+1
+I
+TCVN 14182:2024
+14 VO g6c t5m
+Mrlc d0 vO g6c t5m phq thuqc vdo chidu sAu vd kich thudc minh bong vO
+15 Bong vO vflt lieu khe ntii
+Mr?c d0 bong vO vit !i,Qu chdn khe n5i pnU thuOc vdo tinh trang vi kich thudc mdnh bong vO
+ChiAu s6u vO
+Kich thudc mdnh bong vO
+130 x 130 mm d6n 300 x 300 mm > 300 x 300 mm
+<25mm L L
+25 mm d6n 50 mm L M
+>50mm M H
+Tinh trang c6c mdnh bong vO Chi6u rQng crlam6nh bong vO Chi6u ddicrla minh bong vO(< 0,5 m) (> 0,5 m)
+Cdc minh vO d trang thSi chit, kh6ng
+O6 Odng bj bong ra (c6 th6 bong mat
+mQt vii mdng).
+< 100 mm
+> 100 mm
+L
+L
+L
+L
+C5c minh rdi rqc, c6 th6 bong roi d6
+rdng, nhitiu ming dd mdt vdi chiAu
+s3u < 25 mm.
+< 100 mm
+> 100 mm
+L
+L
+M
+M
+HAu het c6c mdng vO bi bong rdi < 100 mm
+> 100 mm
+L
+M
+M
+H
+Cdp ph6p sri dung cho: Khu Qu6n Li Dudng B0 ll
+Dia chi: 58 Phan Dang Lw, TP Vinh NghQ An, Tinh Nghe An - Vi6t Nam
+Kh6ng duoc in, sao chup TCVN n6u chta duqc ph6p cia Vi6n Ti6u chu6n Chdt lugng ViQt Nam
+62
+TCVN 14182:2024
+Bi6u miu D.6 - X6c dlnh di6m kh6u trr) cho m6i lo?i hinh hu h6ng mit dudng BTXM
+r00
+90
+10
+0
+I ,
+'r-z I
+ii
+I I
+,/l tli,/
+/ I
+I i
+I
+I tri
+I I
+i
+I
+I
+I I
+A
+I
+!
+E IIi
+30 ro so Bo 70 80 90 10{)
+Ti le hu h6ng (%)
+4 Nut om t5m
+l I
+I
+1
+i
+t
+.4- I
+roI
+aa
+,3
+L
+=xO
+Eta
+E
+19
+o
+,3
+L
+=<(E
+Elz
+E
+Tg
+o
+M
+L
+H
+M
+L!0
+10
+o
+!o la so 60 ?g 8s 90 'too
+Ti l0 hu h6ng (%)
+1 ROp vO bG mit
+z0 go 40 50 0o 79 Eo 9o roo
+Ti le hu h6ng (%)
+2 Nut vO g6c t6m
+o to 20 30 .0 50 60 70 ao 90 roo
+Ti l0 hu hdng (%)
+5 . Ch6nh cao dQ giii'a cic t6m do lfn (n6ny6u), do x6ivit liQu, hay do u6n v6ng tim
+o10?o2d10o
+90
+o
+o
+H
+M
+L
+roo
+90
+80
+'c 70
+fs0
+<([
+.c50lz
+E(oxo
+o
+e0
+10
+o
+H
+u
+L
+.)
+L
+=<(s
+-c-Y
+Ex(l)
+o
+0
+0
+o
+-0
+10
+o
+roo
+90
+80
+,5 r'o
+f60{o.c50iz
+aO
+Exo 30
+o 20
+to
+0
+to0
+I
+| --- I -)*
+/7
+,// I
+Mr?c hu h6ng L M H
+Di6m khAu trir 2 4 8
+H
+M
+L
+o 10 2o 30 40 50 fO 7o 0o 90 1o0
+Ti l0 hu h6ng (%)
+3 Ntrt chia t6m
+I I
+I
+I
+I
+-t-1./r' IIt
+/, I
+/,r-
+I
+ovser (2024) - aAN euv€N xuAr eAN rHuOc UEN nEu cttuAru cuAr luqNG vtEr NAM
+6 Hu h6ng khe n5i
+63
+I l/
+TCVN 1418222024
+Bi6u miu D.6 - Xic dlnh tti6m khdu tr& cho m6i loq: hinh hu h6ng mit dudng BTXM
+(i6p theo)
+too
+90
+o
+a
+o
+toc
+90
+0
+0
+M
+L
+3
+]
+)
+)
+l0
+a
+I
+Irl I I
+I
+I
+1
+l
+I
+I
+I I
+I -l--
+I
+4 '-'-
+I I
+1
+i ltli
+II ,I I 1
+I i !
+*'--1
+I
+I
+I I i
+/2,
+.2,
+I I
+rfll
+I I
+I i I
+I
+I
+I
+I
+--a-/-
+I l
+roo
+90
+to
+TO
+i I
+I I I
+,l I
+I
+I
+I
+,
+I
+I
+,5
+L
+fr(U
+-c-v,
+E
+:9o HM
+L
+H
+M
+o
+0
+c
+,
+,0
+o
+io
+;o
+|0
+ro
+zO
+10
+o
+,5
+=x(U
+.C.Y
+E
+Tq
+o
+o :0 20 so .o 50 60 ?o 00 90 ,00
+Ti l€ hu h6ng (%)
+7 Ch6nh cao giCra tdm b6 t6ng mit dudng
+vi Ei dudng
+0 to 20 3(, ao 50 60 70 ao po xlo
+Ti le hu h6ng (%)
+11 Miiing v6 nh6, vQt vi < 0,5 m2
+2A 30 .o 50 50 70 80 {} roo
+Ti l€ hu h6ns (%)
+12 Nut vO mit dudng
+'r00
+!oO
+90
+80
+to
+30
+,o
+rO
+lo
+lo
+IO
+6
+,}L
+J
+\(\,
+.Clz
+E
+:qo
+H
+90
+to
+.=
+*: to
+..e io
+-clz ro
+Eio(O
+oro
+t0
+o
+H
+M
+L
+M
+L
+o lo 2A 30 .o 30 60 70 8{' 90 loo
+Ti le hu h6ng (%)
+8 Viit ntn thing (t5m bG t6ng mit dulng
+kh6ng c6t th6p)
+9 Viit nu,t thing (t5m BTCT mit dulng)
+ra0
+'to0
+90
+I
+I I
+I ! )----
+I
+I
+I
+I
+I
+I
+L,,-, I I
+l0
+'o
+io
+'0
+o
+0
+o
+to
+o
+H,}L
+f{(U
+-clz
+E(l)
+o
+,5
+L
+=!O
+.Crz
+E(O
+o
+H
+M
+I
+o ro ao 30 .o 50 60 ln 8o 90 roo
+Ti le hu h6ng (%)
+10 Miiing v6 l6n, vQt vi 2 0,5 m2
+10 29 SS 40 50 60 70 ao 90 160
+Ti l0 hu h6ng (%)
+13 Nr?t rqn, bong mit dulng
+o
+Cdp ph6p sfi dqng cho: Khu Quin Lf Dudng B0 ll
+Dia chi: 58 Phan Ddng Luu, TP Vinh Nghe An, Tinh NghC An - Vi6t Nam
+Kh6ng duqc in, sao chup TCVN n6u chua dugc ph6p cia ViQn Ti€u chuAn Chet luqng ViCt Nam
+i i j
+i l t I
+-J-
+I
+I
+.4
+I I
+/4 I i
+/./, I i
+{/
+64
+I /,./
+I
+t
+I
+I
+I
+?--
+I
+I
+TCVN 14182:2024
+Bi6u miu D.6 - X6c dlnh di6m khdu tr& cho m6i loqi hinh hu h6ng mit dulng BTXM
+(ket thlc)
+o ro 20 30 .0 30 ao 7o Eo so r0o
+Ti le hu h6ng (%)
+14 VO g6c tdm
+tl
+M
+L
+r0o
+go
+70
+50
+10
+30
+2A
+10
+o
+,}
+a{OsL
+E
+Tq
+o
+100
+9C
+80
+50
+40
+30
+20
+1O
+o
+,5L
+r(U
+-c-!z
+E
+19
+o
+H
+M
+L
+0 10 2Q 30 .O 50 50 lO 80 50 too
+Ti le hu h6ng (%)
+15 Bong vO vflt liQu khe niii
+I
+I I
+t I-1
+ililii
+t
+i
+,
+I
+I
+I
+I I I
+I I
+II
+I
+I
+I
+I
+!
+I
+ovser (2024) - sAN euvEr{ xuAr aAN rnuOc vtEru rEu cttuAru cnAr lugruc vtEr NnN4 65
+i
+I
+ir
+TCVN 14182=2024
+Phr,r h,rc E
+(Tham khio)
+Phdn loqi dSnh gi6 ch5t luqng dulng bQ
+E.1 Cdn ct? vio m*c dO hu h6ng c0a m{t ducrng, cuong d0 mat dudng, dO nh6m, dO bdng phing
+c6 th6 phin loqi d6nh gi5 ch6t lugng ducrng b0 theo B6ng E.1.
+Bing E.l - PhAn lo6i d6nh gi6 ch6t luqng cludng b9
+TT Ph6n loaiduong
+BTXM, BTN
+Dd ddm !5ng
+nhr,ra, thdm
+nhQp nhwa
+D6 dim,
+cAp ph5i tu
+nhi6n
+I
+Lo4itiit
+Lir nh0ng dudng c6 n6n duong 6n dinh, kh6ng
+sut I&, b6 rQng nhu ban dAu, c5ng rdnh th6ng
+su6t kh6ng hu h6ng. M{t dudng cdn nguydn d9
+d6c ngang, kh6ng rqn nft, kh6ng c6 sinh hin.
+- 0 gi, nut vO m6p mit duong tOi 0a
+- Chi s6 lRt
+- Cudng d0 (so vdi Evca,)
+- DO nh6m (Hu) Ong vdi t6c d0 80< V <120 km/h
+0%
+tRl <2
+100 o/o
+0,45<Htu< 0,8
+0 o/o
+tR! <4
+100 o/o
+0,5 0/o
+tRt<6
+2
+Loqitrung binh
+NAn duong 6n dinh, kh6ng sat ld, cdn nguy6n bd
+rQng, c6ng rSnh th6ng su6t khOng hu h6ng. Mit
+dudng cdn nguyEn d0 d6c ngang, kh6ng ran nut
+ldn, di xuat nien sinh l(n nhung dien tich kh6ng
+qu5 0,5 o/o chi rqn nut dem (bA rQng v6t nut < 0,3
+mm) vi chi nu,t tr6n tirng vtng (2 = 3) m2.
+- O gd, nut vO m6p mit duong t6i Oa
+- Chi s6 tRl
+- Cudng dq (so vdi Ev"ar)
+-D0 nhdm
+0,1 0/o
+2 < lRl <4
+90 o/o + 99 o/o
+0,5 0lo
+4<lRl < 6
+90 o/o + 99 o/o
+1,0 0/o
+6<lRl <9
+3
+Loqi x6u
+N6n duong bi sat taluy, lB duong bi lfin l6m, mit
+dudng bi ran nu,t li6n tqc, nhung bE rOng v6t nut
+tir 0,3 mm + 3 mm. DOng thdi xuit hi€n sinh l0n
+m{t duong tir 0,6 Vo + 1,0 o/o
+Cdp ph6p s0 dsng cho: Khu Qu6n Lf Dudng B0 ll
+Dia chi: 58 Phan Dang Luu, TP vinh NghC An, Tinh Nghe An - ViCt Nam
+Kh6ng duqc in, sao chup TCVN ndu chua dugc ph6p cia ViCn TiCu chudn Chdt lugng ViCt Nam66
+fCt c5u mit duong
+TCVN 14182:2024
+E.2 D6nh gi6 tinh trqng mft duong theo ASTM Dil33
+E.2.1 D5nh gi5 tinh trqng mft dudng theo PCI: Hinh E.1
+T6t
+Khe
+Trung binh
+K6m
+n5t rem
+Hu h6ng nghi6m trgng
+Hu h6ng hoAn todn
+Hinh E.l - D6nh gi6 tinh trqng mit dulng theo PGI
+E.2.2 Tlnh to6n PClc0a mit ducvng nhLra
+E.2.2.1 Do kh6i luEng hu h6ng theo trlrng loai hinh hu h6ng vd theo 3 mfc d0 nhu duqc m6 ti d tr6n.
+TT PhAn loaiduong
+f6t cdu mit dudng
+BTXM, BTN
+Dd dim I6ng
+nhqra, th6m
+nhap nhua
+D6 dim,
+c6p ph6itu
+nhi6n
+- O gd, nut vO m6p m{t dudng t6i ea
+- Chi s6 tnt
+- Cuong d0 (so vcyi Ev.au)
+- D0 nh6m
+0,3 0/o
+4<lRl <6
+8O o/o + 89 o/o
+I o/o
+6<lRl < 8
+80%*89%
+3 o/o
+9<lRI <12
+4
+Loqi rdt x5u
+N6n duong b! v6ng, taluy n6n sat ld. M{t duong
+- t,rqn nut nang, v6t nut ddy vd l6n hon 3 mm.
+Vdi mit duong lSng nhqra, d6 dim, cdp pn5i O5t
+dAu bong bit tung virng.
+- O gd, nut vO m6p mdt dudng t6i Oa
+- chi s6 tRt
+- Cuong d0 (so v0i Evca,)
+- D0 nh6m
+0,5 0/o
+6<lRl <8
+<80%
+3 o/o
+8<tRl <10
+< 8Q o/o
+5 o/o
+12 < IRI <15
+OVSQI (2024} - BAN QUYEN XUAT BAN THUOC VIEN TIEU CHUAN CHAT LUgNG VIFT NAM 67
+85
+))
+40
+:5
+10
+0
+TCVN 14182:2024
+Kh6i luEng hu h6ng c6 th6 tinh bing m6t vu6ng, m6t ddi hay s6 lin xu6t hien hu h6ng tiry thu6c loai
+hinh hu h6ng.
+E.2.2.2 X6c dinh sO phln trim hu h6ng bing c5ch chia kh6i luEng hu h6ng cho t6ng kh5i luEng dogn
+don vi diAu tra. X6c dinh sO Oi6m khSu tru cho m6i loai hinh hu h6ng theo mrlc d0 vdr kh5i luEng hu
+h6ng theo c6c bi€u db trong Bi6u m6u D.3 tuong rlng vdi m6i loai hinh hu h6ng.
+E.2.2.3 Tinh to6n s6 luqng s6 m5u trir cho ph6p theo c6ng thrlc:
+m=t + (9/98)(100- HDV) <t0 (E.1)
+trong d6:
+m: 56 tuEng s5 fnau trir cho ph6p duEc tinh vdo s6 XnAu tru t6ng hEp (s10); (n6u m tinh theo
+c6ng tht?c tr6n nhi6u hon s6 luEng sO XnAu tru sin c6 thi t6t cd s6 lugng sO fnSu tru s5n c6 duoc sfr
+dqng dC tinh to5n);
+HDV (Highest lndividual Deduct Value): Gi6 tri s6 OiCm khSu tru lon nhSt trong s6 c5c di6m kh5u
+trir tuong Ong vdi c6c loai hinh hu h6ng x5c dinh duoc.
+E.2.2.4 Sip x6p s6 OiCm khAu tru theo th0 tu gi6m dAn voi s5 luEng s6 mrdu tru cho ph6p duoc tinh
+to6n. VI du, ta c6 s6 cli6m kh6u tru sip x6p theo thr? tqr gi6m dln bao g6m:
+25.1;23.4; 17.9; 11.2;7 .9;7.5; 6.9; 5.3; 4.2; 3.5
+36 m duEc tinh to6n theo c6ng thrlc (E.1):
+m = 1 + (9/98X100 -25.1) = 7.9 < 8
+SO fnau tru dua vdo tinh to6n ld a s6 fnau tru c6 gi5 tri lon. C6c sO m5u tru tu 1 d6n 7 l6y todn bq gi6
+tri kh6u tri, ri€ng s6 tn* 8 l5y bing (gi6 tri khSu tru x 0.9) = (5.3 x 0.9) = 4,8 v6i 0.9 la pnin sO tnqp
+ph6n c0a 7.9. Nhu vQy ddy s6 fndu tru dua vdo tinh to5n ld:
+25.1;23.4; 17 .9; 11 .2;7 .9;7.5; 6.9; vi 4.8
+E.2.2.5 X6c dinh s5 Oiem khiu tru tOng hgp c6 hieu chinh (CDV-Corrected Deduct Value) theo trinh trt
+nhu sau:
+E.2.2.5.1 Tinh t6ng s5 Oi6m kh5u tru, theo vidu lir:
+25j + 23.4 + 17.9 + 11.2 + 7.9 + 7.5+ 6.9 + 4.8 = 104"7
+X6c dinh q lir s6 khSu tru c6 gi6 tri ldn hon 2 (trong vi dqr ndy ld 8), tra bi6u dd ra s6 diCm kh6u tru t6ng
+hqp hi€u chinh bi6u Od ninfr E.2, kCt qu6 duoc 51.
+Cdp ph6p s& dUng cho: Khu Quin Lf Dudng B0 ll
+Dia chi: 58 Phan DAng LLtu, TP Vinh NghQ An, Tinh NqhQ An - ViBt Nam
+Kh6ng duoc in, sao chup TCVN ndu chtna dugc ph6p cria Vien Ti6u chudn Chdt lugng ViCt Nam
+68
+TCVN 14182:2024
+gs -1w
+T6ng sii OiCm khdu trrl
+Hinh E.2 - Bi6u dil xic illnh sti tli6m khdu trr) t6ng hgp higu chinh mit duong nhr.ra
+E.2.2.5.2 Gi6m bot s6 luEng di6m khdu tru di 1 Ong vdi gi6 tridi6m khdu tru nh6 nh6t trong d6y s5. Liy
+gi6 tri kh6u tru crla s5 cu6i Uing 2 n6u > 2vd l5y nguy6n gi5 tri khdu tru niSu.2. Ti6p tuc tinh t6ng s6
+di€m kh3u tru vd s6 q.
+E.2.2.5.3 Ti6p tUc gi6m cho d6n khi chi con sO fn6u tru c6 gi6 tri di6m lon nnat. Qu6 trinh tinh toSn theo
+vi dU ndy dugc tfre nien trong Hlnh E.3.
+E.2.2.6 X6c dinh s6 Oiem khAu tru tOng hEp gi6 tri ldn nhSt (Max CDV)
+8,2.2.7 Tinh todn PCltheo c6ng thr?c:
+PCI = 100 - Max CDV (E.2)
+E.2.2.8 D5nh gi5 tinh tr4ng m{t duong theo chi s6 pCl (Hinh E.1)
+E.2.3 Tinh to5n PCI c0a m{t duong BTXM
+E.2.3.1 Vdi m6i loai hinh hu h6ng vi muc d0 hu h6ng, xdc dinh s6 t5m hu h6ng ung voi m6i loai hinh
+hu h6ng.
+E.2.3.2 X5c dinh ti le hu h6ng cho m6i loai hinh hu h6ng bing c5ch chia sO tAm c6 xu6t hign loqi hinh
+hu h6ng do cho t0ng s6 t6m trong doan khio s5t.
+E.2.3.3 Xdc dinh s6 diem khSu tru cho m6i loai hinh hu h6ng cdn ct} m0c d0 hu h6ng vi ti le hu h6ng
+sir dung cdc bi6u d6 trong Bi6u m5u D.6.
+o
+((I
+CL
+b.
+ED
+(O
+t
+.(E
+.Y
+.(o
+o
+9 = s5 khiu tr} c5 gi5 tr! tfn hon 2
+ovsQr (2024) - eAN euv6r.r xuAr aAN rHuOc vrEru lEu +ruAu cnAr LUqNG vtET NAM 69
+30&sffi
+TCVN 14182:2024
+Max CDV = 51
+PCI = 100 - Max CDV = 49
+DSnh gi6 tinh trgng mqt duong theo chi sO pCl: K6m (poor)
+Hinh E.3 - Vi dV tinh toin t5ng sii ali6m khdu tr& vi s5 q cho mit dulng nhga
+E.2.3.4 X6c dinh sO Oiem khAu tru t6ng hEp theo trinh tu nhu O5i vOi mit duong nhua (E.2.2.5), srl
+dung bieu d6 Hinh E.4 sau cfay d6 x5c dinh cli6m kh6u tru t6ng hEp hieu chinh cho mdt duong BTXM.
+T6ng sti oiem khSu trr)
+Hinh E.4 - Xic dlnh si5 di6m kh6u trir t6ng hgp hiQu chinh mit dulng BTXM
+o
+((r.
+o.
+o..E
+E')
+tr(O
+,3
+.(U
+.Y
+.@
+q,
+Cdp ph6p sr?dung cho: Khu Qu6n Lf Dudng 89 ll
+Dia chi: 58 Phan Ding Lni, TP Vinh Ngh6 An, Tinh NghQ An - ViQt Nam
+Kh6ng dlroc in, sao chqp TCVN n6u chua dugc ph6p cta Vi6n Ti6u chudn Ch6t lugng ViQt Nam
+m = 1 + t9l98) (100-25.11 = 7.9. g
+0.9x5.3=4.8
+5t,o
+Ciic giii td khiu trw# q
+Y.5 6,3 6 rot? II a5.t e3..I 11.f .,t.1" 7.'
+tr5 63 2 lot.3 12
+3
+2s.t 23,Ll r?.3 'f..3 ?.9
+x5,, $.\ r?.9 rt.z a3 ,L6 ?, 2 9s.o 6
+4
+5
+6
+7
+15,1 ?3.1 rv.3 It.?, ?.5 L to.5 5
+{s.o
+25,t 23.q tY.3 rrz 2 2 2 ?. trrc q
+75.t 33"!t r.3 z z ?. L 2. ?5.{ 3
+25. I ? { 2 L z z A 7 59.5 1
+38.oI 25,' z ? 2.Z 7, L L 3X. I I
+I
+10
+9 = s5 khdu tr} c5 gi6 tr! l6n hon 2
+70
+? hhoin kl}iu rnicao nhit vi oF khoin
+th&tim
+Sridgng
+khiudr
+I0ng coY
+50.0
+?, 2 rr?.o
+rg.o
+.{*,c
+t{s
+TCVN 14182:2024
+E.2.4 Tinh to6n PCI cia mQt doan ducrng
+E.2.4.1 NOu c6c dcvn vi m5u diAu tra duqc lqra chen ngSu nhi6n cho doan dflc trung, PCI crla doan
+(PCls) dugc tinh to6n theo ti trgng dign tich doan di6u tra theo c6ng th0c binh quAn gia quy6n.
+PCIs-mr= O (E.3)
+trong d6:
+PC!, : PC! cia doan dic trung;
+ffi: PCI binh quAn gia quy6n theo diQn tich crla don vi m5u diAu tra;
+PCIr : PCI c0a doan m5u ngSu nhi6n th* i;
+Ar : Dien tich c0a doan m5u ngSu nhi6n tht? i;
+n : SO doan m5u ngSu nhi6n duEc diAu tra.
+E.2.4.2 Truong hgp c6 doan di6u tra bO sung (mqc E.2.5.8), s6?,(J, duqc tinh to6n nhu sau:
+(E.4)
+trong d6:
+PCl, : PCI cia doan dudng di6u tra c6 doan diAu tra b6 sung;
+FeI; : PCI binh quAn gia quy6n theo di€n tich cia dcvn vi m5u didu tra tr6n Cloan dic trung -
+tinh theo c6ng thrlc E.3;
+PClai : PCI c0a doan b6 sung tht? i;
+Aai : DiQn tich crla doan m5u b6 sung thr? i;
+A : TOng di€n tich crla doan dic trung;
+m : 36 lugng doan m6u don vidi6u tra b0 sung.
+fAofcl,ecq : PCI binh quAn gia quy6n cria (c5c) doan di6u tra b6 sung (muc E.2.5.8) duEc
+tlnh theo c6ng thuc sau:
+D'^r _ ncr.1e-xE1Aail+PcL(xl_1rA"i)ruls - A
+PCIo:ffi (E.5)
+E.2.5 56luEng m5u CIi6u tra xdc dinh chi sO tinn trang mit dudng duEc x6c dinh nhu sau:
+E.2.5.1 X6c dinh tuy6n dudng cin di6u tra, phin chia tuy6n duong thdnh cdc doqn tuy6n d{c trung
+cin cf: f6t c6u 6o dudng thiCt kC, c6c dic di6m vO lich sO xiy dr.rng dudng, di6u kien giao th6ng vi
+dac di6m tinh trang mit duong theo quan s6t vi dSnh gid so b0.
+E.2.5.2 PhAn chia doan mit dulng dfc trung thdnh c6c don vi m5u diAu tra. Ri6ng O5i vOi mit dudng
+@VSQI (2024). BAN QUYEN XUAT BAN THUgC UEN NEU CHUAN CHAT LUqNG VIFT NAM 71
+TCVN 14182:2024
+BTXM, n6u c6 chi6u ddi t5m BTXM m{t duong l0n hon 8 m, thi don v! m5u di6u tra c0ng chi 6y t6i 0a
+bing 8 m.
+Don vi m5u di6u tra duEc x6c dinh bing son & m6p mft dulng hay cgc tr€n B dudng d6 gifp nguoi
+diAu tra x5c dinh chinh xdc doan duong ld m5u di6u tra.
+E"2.5.3 SO luEng doan m5u di6u tra don vit6itni6u duEc x6c dinh dim bdo d0 tin c?y 95 %, theo c6ng
+thfc sau dAy:
+n - Nsz /((e2 /4)(N - 1) + s2) (E.6)
+trong d6:
+n : 56 doan m5u di6u tra don vi;
+e : Sai s6 c6 th6 chdp nhQn duEc trong dlr tinh PCI cia doan, th6ng thuong bdng t5 di6m
+PCI;
+s : D0 lech ti6u chuAn crla PCI c0a m6i m6u so vcvi cdc m5u di6u tra trong cUng mqt doan
+dfc trung. Khiti€n hdnh khio s6t ban d6u, d0 l€ch ti6u chu5n duEc gid thi6t 06i vOi m{t duong BTN la
+10 vi cho mit duong BTXM la 15. Gia thiCt ndy duEc ki6m tra lai sau khi ti6n hdnh di6u tra cdc m5u
+trong doqn d{c trung.Trong cdc di6u tra ti€p theo thi dq lech crla lin di6u tra truoc duEc sfr dung ee tinn
+toSn si5 n;
+N : TOng sO doan don vi trong do4n d{c trung.
+E.2.5.4 TInh todn d0 lech ti6u chuin gi0a c6c doan di6u tra don vi nhu sau:
+s = (XlLr (PCI; - PCI,)2 /@ - t11tt' E.t)
+trong d6:
+s : DO lOch ti6u chuAn vC pCl cia c5c doqn don vi thuc t6 Od duEc didu tra;
+PCli : PCI crla doan di6u tra don vith0 i;
+PC!. : PC! trung binh cOa c5c doqn diAu tra dcvn vi trong doTn dic trung;
+n : T6ng s0 doqn don vi duEc di6u tra.
+E.2.5.5 Tinh todn s5 luEng doan di6u tra don vi t5i tni6u di6u chinh srl dung d0 l€ch ti6u chu6n tinh
+to6n duEc. N6u s6 luEng doan di6u tra t6i thi€u di6u chinh l6n hon s6 tinh todn theo gid thi6t ban dAu,
+cAn chqn th6m doan don vi OC Oieu tra, sau d6 lap lqi qu6 trinh tinh todn cho ddn khi co s6 lugng doqn
+m5u don vit6i thi6u theo gid thiCt ldn hon hoic bdng s6 lugng doan m5u don vi di6u chinh.
+E.2.5.6 Sau khitinh duEc s6 luEng doan m5u don vi O6 OiBu tra, tinh to6n khodng cSch gi0a cdc m5u
+don vi srl dqng c5ch l5y m5u ng5u nhi6n h€ th5ng. Cdc m5u duEc duEc dat v6i khoing cdch nhu nhau
+trong doqn dic trung voi doan don vi dAu ti6n duoc chgn ngSu nhi6n. Khodng c6ch duEc tinh ld sO duEc
+ldm trdn tu sO tinh todn nhu sau:
+i= N/n (E.8)
+Cdp ph6p s0 dr;ng cho: Khu Quan Lf Dudng B0 ll
+Dia chi: 58 Phan Ddng Luu, TP Vinh NghQ An, Tinh Nqhe An - ViCt Nam
+Kh6ng dugc in, sao chup TCVN n6u chua dugc ph6p cia ViQn Ti6u chudn Chdt lugng ViCt Nam72
+TGVN 14182:2024
+trong d6:
+i : Khodng c6ch gi0a c5c doan don vi duEc diAu tra;
+N : T6ng s6 doan don vi trong doqn dfc trung;
+-:n : T6ng s6 doqn don vi m6u di6u tra;
+Doqn m5u di6u tra don vi dAu ti6n ducvc chon ngSu nhi6n tu m5u s6 t Oen m5u s5 i, vd tir do c6
+c5c doan ti6p theo vdi khoing i di duEc x5c dinh theo c6ng thrlc.
+E.2.5.7 Trong mOt s6 trudng hEp kh6c phu thuac vdo tinh trqng chung c0a mit duong vd diAu kign crla
+tung dqr 5n, ti lQ m5u c6 th6 nh6 hon so vditi le m5u d€ ddm b6o dO tin cfy 95 %. Vidu v6 mOt y6u cAu
+crla mQt du 6n trong viQc h-ra chqn s5 luEng doan don vi di6u tra nhu sau:
+T6ng s5 dogn don v! cho trong doqn dic trung 55 Ooqn don v! miu didu tra
+1 d6n 5 doan don vi 1 doan m5u diAu tra
+6 d6n 10 doan don vi 2 doan m5u di6u tra
+11 d6n 15 doan don vi 3 doan m5u di6u tra
+16 d6n 40 doan don vi 4 doan m5u di€u tra
+> 40 doan dcvn vi 10 o/o
+E.2.5.8 Ngoii sO luqng m5u y6u cAu nhu tr6n, m5u bO sung cho c6c doqn kh6ng dai diQn cAn y6u ciu
+b6 sung khi mdr trong doqn chia dic trung c6 c5c doan dic bi€t, hoic ld r6t f6m (k6m hon 16 rQt so vdi
+dac di6m d{c trung) hoic li r5t t6t hon, hoic bao g6m hu h6ng dic biQt, kh6ng d{c trung cho doqn chia.
+Trong truong hop niy, tlnh to6n x6c dinh PC! cho doan dic trung cAn duEc b6 sung (xemE.2.4.2)
+ovser (2024) - sAr{ euvfN xuAr eAN rHuOc vrEu rEu cHuAn cnAr luqruc vrEr runu 73
+(,\)(!
+s.Y
+EL
+EEELg
+e'eo9
+(E=
+.D
+:5
+F
+o) o) k(D ';- ccc-Yy(5,b.olaf
+a 5 'g& r€6 ;'9:z-!!u
+- ()'(E ()Y'o.(E-o
+'E '8' ! P'g;t o P'0 o6?;=!:so,
+e d 's ,:'8 P"5
+t,p,i 5.a'E E
+E -.; g p p-p
+-(OJ^-\p->(s-OUOEET
+ooc.>I ::' <(u lz-c-cf.-o- o-# _c
+Oa"rEY
+HE'ge_ v _xOr-_-LlzgE E u)-''=' C E'=I].(U'E or-9 5
+-rJ.L
+.Eg :5.5:o-'ob;):E o,*,!V!rr!L
+o"--,:b:a -C ,(5 f <O,(E.Y >EY
+E"
+c.3
+CL.|!ro
+(O.
+Eo.3
+=
+EiPP .G B -; >PP
+gE:i E,='E^E8B
+EgE gEi€€E
+:g EE, E$g€gE
+E: E €"3 E: E.g *
+**ESgiiigEE
+[trE i:EiaEc
+L L L
+.([ .(E 4U 2' ,L L
+*)d"o'c -c#o(Utr-O)
+5^3 :g E .5
+E3.s3[a'E€-oEqr:9 I o o)
+E:^a'E E
+or:qE'^t: iC -C Or'f .t5'
+'9 e'5€
+'a .? -E :e .fc-!zr(U (J ^(5 j
+=.=.>,f: FLat - L
+'g €^ig 
+*E,
+.f pPE'8€,E,Bt.E^-#boo
+E"Et'q"$;E-?Pg,dl c c,b-x
+^:9 :Q 5 -=
+CD
+=tr,rG A.o3
+='E .E
+EDO
+€.8
+,O. =Zr>
+.Y
+oc"(5 <(l)
+"(E>'E
+r
+c!:s,(5(s-c
+ocor :!9E-CfE.C,^ -=-'tsb -.8 =E()6ct
+()E'(5 .Oo:
+,(5
+;"8
+o.t €S,(E(5-c
+ocor !9c-c
+J
+E-C.^ -=--Eb 
+-:
+.3 +E()rrct
+'>rO-bOrCCO)
+-(sdc(u(()c
+^E.H*o 9 a='B €J>.gE'tr
+3B*9= e "*PT€ €,8 E E 8.8
+o.(U 0,C,o
+5
+-!?t-
+.6 "(sOE
+FF r o!
+(O
+x
+ED
+,b
+L
+ED
+rba.
+!t
+o
+^|!tt
+E')
+c(O.
+ro
+(E.
+o
+:5
+.:5
+E
+6.
+tr,(o
+(,
+CL
+or(!
+v
+o".o
+CL
+o
+(,
+.g
+ED
+:5
+,.U
+C')
+.3
+CL.(E
+E
+(O.
+ro
+o.3
+tr
+c;
+b.3
+..(E
+Eco .(5
+^fTr(E. :(J
+=.(E-r>PJ,6-(),q! 'io'9
+J
+(O '('' *O
+TD
+,OI
+-atF.4llrol!
+F
+:9.
+F
+oL
+?
+*,
+E,,F
+o.3
++ar((!l
+?
+o
+ooF
+ir,
+(O.
+It
+E')?
+,oLJ
+E
+?
+(O
+J
+x
+E')?
+,oa-tl ^H -c
+3.!E,L
+=' H,9-Jo-trEvo
+o(!
+-o(,
+.rE
++a
+cD?
+(O
+o
+J
+-*.
+E
+:9'?
+cn?
+,(E
+:Eo,
+F
+F
+r$rl,
+?
+l(G
+!,
+ct)F
+.b
+LJ
+I
+TCVN 14182:2024
+Cdp ph6p st dgng cho: Khu Quin Li Dudng B0 ll
+Dia chi: 58 Phan Ding Luu, TP vinh Ngh€ An, finh Ngh6 An - ViCt Nam
+Kh6ng duoc in, sao chup TCVN n6u chua dugc ph6p c(ila Vi€n Ti6u chudn Chdt luong Vi6t Nam74
+o
+E
+E'c(E.
+TCVN 14182:2024
+(,
+.rlE
+.Y
+IL
+EE.lLg
+8,9(r9
+.E =.
+ED
+:5
+F
+PE E.5 ,id -o
+AP.-
+E3n
+9'go- e.P .,H P
+:Y,(5,:.8 P
+.6 or=,i .- V
+.Y .b .o
+'9f+
+i6 '6. I
+1.s E 
+'E-oo.!<-c
+:= o o.-E 5 ,O O
+=,(,)='ca>-c
+geBiE E;
+g E g; E *T'6 6 E :9);6
+:.8"E;E F^3-E=€*r= .Eg:F6 P,E
+9,x ?E s r s :
+tE?;J-El -O-O
+ED
+tr.a
+CL.(E
+E
+(O.
+Et.3
+=
+€.EB €'ge, .E'E.8 E.8'EU ES Er^b o*o-o E-o
+.E'8"3€ E'P: glI :ifl
+.o) 6 "6 'E
+fi.€9H "EFf, EE5 ;:E,r'!!.:E> ;^gH E-Ex E-co
+EIgc EEH EEF EE;=,Es'P.g s-=eaEB; 3€F-g
+c E E E o E E- E .q "3 .o E'- *'.4 e u
+$EiEaEEEEH..i g1EPEEi6: E"E: A Hs.=.9 ;EE,8 E g f:
+sIBgEx+sEEf aaE ++afi
+^(S()O-tr()C
++'8P& i 8.8g ; g g H -p.E
+$€:* H € 3
+E &'8.e 3 'P E'= E o E,E oE
+^-]^H 
+q F,E ,H E
+,B"q ;E E E 9H
+,i'ittEEsp
+eC:l€sP"!E
+E E E q $ EE g
+U--E"EE 3eE
+_H g9;"-q E g E
+E;HEeggAfE;gPbe€
+- '1O <0) <iD I n l' .cs(5DEXE.O=.C
+ln
+=c,(tE b.(J3
+3
+'E .E
+tDo
+E .E.
+.OEZr>
+.Y
+.(s .>t;
+]J) r(E
+..i e$c
+tsE^A 'o
+ooroqtu
+E 6 .oi'
+65oc.=O)tc
+.H +t(J ob
+(,
+E
+E')
+tr
+G"
+ox
+Ex(I)
+o
+FF (or
+75OVSQI (2024} . BAN QUYEN XUAT BAN THUQC VIEN TIEU CHUAN CHAT LUqNG VIFT NAM
+o\,{E
+.Y
+IL
+:E.ELg
+8,9o9
+.E -o.
+CD
+:5
+F
+,(0
+o)c
+o
+'99
+ttE
+u, !O)cto.O .--C ^(5lzs o-
+((8" ,(S
+-c o)(JC
+o,5.O#C x(D
+o- -Y
+o(U.O ^f-oocr, >c,$(oE
+-C .t
+E*pl C.6,(s(OtXo)o:
+,i PEEo!
+"oE')vJ
+>.-9 c.(!-(5
+P& +rOrO O
+o >'= o o) (Cr'x_ c-c,(Et.(Ec-YiY(EO Or- (J (O >l a f
+fi I € E .i, Ff t
+fi s-E,eIP i.i^H
+E€:e 5E EgE d
+*gEEEEFEB€c'.. E P€ E a e g 
+"
+ct
+tr.5
+e.lU
+rtr
+(O.
+E(,.3
+=
+oo)-coo,jE.>co).(5 C g :,.^(5 \:/ (s:(5 C
+:'q E:"- =e,^i+ '8
+i"E, .Bq,g', E;g: g:E g'.8 EE"E3 €
+Xa E#H i=*5 E
+,Bp +'g.Eg,E3,iE E
+E.E 1=E,E'5.-3E"r ^l
+B€ i5E.='€;ta ^3
+ri gAgEiiE: .E
+gE .i?.89=;gE: ft>P €E.sg,=5EE 3
+^36 ,EiieEE;I.-E
+gf E;E;E:,gtE PO.
+EE-E:3Hg:l;*;EEEai8 aE 5'9 U-E E Pd o 3
+o o c cL\ o.= G .() .tU. E (U
+=;*f8 gg .g
+sEc Iu €pt..R.c 5tr cn(
+aE; ee EsEPEE eg +ei
+ee g EE- Ef €
+E $ r =:g r E-E qg.r(o ^ F .(s.tf, o ^ lz,-v4--c(t,c
+E,="8 E:E 5-E E
+EtsoE"f;5;€ E
+= 
+EgE E E E }E B
+CD
+3C,{! b.()3
+J
+'E .E
+EDOtr
+= 
+rG.
+.OEZr>.x
+(f) o o) o) (s (o.^'^(ECC-C-O1'.1 .o ,b ,o
+]=i;E 3:i^E.E;gee
+6:9t85.6.1c
+P 3 P;;S Ef,E(U^5Earb
+,P.IE.p,3 o,e
+fr i5 -c -_E g) o
+8 'g '9 9'E.E g
+I- (5Fc.i 'A O.r g7
+<o FIEol=^E'E
+-..---!VIO!
+"SEE'E()0)'P!
+m-C O -C
+5s g E
+.P PE- 3o'Ubo
+I 'g^I E
+o
+E
+CD
+G.
+ocDc,(U(E.oo)n(8c,(E>-CGco S .9 .o 'a'P
+= 
+= 
+- .o,"t - E
+c,(5cvo)
+^(tr -c ,h O) C
+d'eEEgEEe
+o
+n(U
+-o }.FE:O
+^CI <i6.Fots<
+FF s rO
+TCVN 14182:2024
+Cdp ph6p s0dung cho: Khu Quen Li Dudng B0 ll
+Dia chi: 58 Phan Ding Luu, TP Vinh Ngh€ An, Tinh Ngho An - ViCt Nam
+Kh6ng duQc in, sao chup TCVN n6u chua dugc ph6p cr)a ViQn Ti€u chudn Chdt luqng ViCt Nam76
+TCVN 14182:2024
+(,
+r(E
+,EJ
+CL
+EE.CLa
+e'so9
+.E -o.
+ED
+;5
+F
+.8e pEOqlr
+6 : 'g€'8 s ,F.gOUr
+8.5 .Hfi
+su g ", t=.8 I.6 o 5.:l=p0() .(E al, Lr .6
+:xcl15:5.oi-'
+;::qspE'a{5 -C ^ -\ I(5(J-Y-O.=.=
+'X I c (5.(U^([ (5.vuxo-ox
+E.E'e iE,a= E
+.8!pE:=E g
+:8:;gE-' E
+:E= B"q'E* BE'8;3:O- p,P :a'S
+eE,PEl;:iE,B
+^.6 LO ^<(5 'X .(U d - E(5(Jr-O();()i:(J-Y
+C"
+tr.3
+EL.(E
+E
+(Q.
+ro
+n.3
+=
+H;5> "o5'6e5^F :E:i-E ; d =EE 
+= ; .H 1^E=,:E 'S .3 P ;- E -{OEr= 5. ^=b.d.
+^tlJ 5 x O--Co >,b (5 9 t:
+3€.9 6,:.=r.) o-a E.d o6.o et (o= o.- -c = -c _s(!-co'9:?-C--=E "8 H;
+E dE aE i
+B 
+'-u 
+-P 9 E€ B-!'8 5'3-.E
+"EE P e:,EE.r,.r -C ^9 9) E, : oF-c-9 -.o.F].
+*.E.=E.ftf*-
+S'E B i Bs PEFE-;Eo,g'8P
+^u(U <t) I a l(E <(D Ioc'j:ts-O?o>.=
+.B E : ,g .E' H"5 .E -E
+E,E e.; iI.gi .;Pd ,a^d El;E- t:E Fp. g*.g: fi'dE E 7;'E "39 qP=g :
+Ea ex Eiit *
+frg=i=t =EfE EPEgEE E: gE3 ;P
+=Es:sI E.EEa €E
+H,5:Ea* Hr:E f FEr^i E i,-.9 {f i; $ q^E(5E=-o-Erz()EE'EEEU
+ED
+=tr,.lE 6.(J3
+J
+,g .H
+cDo
+= 
+((E
+rQ. 
+=Zr>
+.Y
+,(s r:, -C
+o t6'
+"rg ]$.9 u
+e.38.J
+v_Y#
+Ol >'^bc_#f ^= (s.Ex@i
+lo.8 {.8--o)E
+5'E=P
+oE"j'3:E E,tsY E
+3-9.ft
+X,E"E
+^Jsx
+E''F Ef-,>,ar-Y.-7 0
+'gEE'3
+E 3E E
+o
+tr
+C'I
+tr(E.
+E O.>rf ="tE .!9 - orO U)"5 OxHg
+e P'8 E4.9-^.-
+FgEEE.E
+o-='8-9 P(u <o ,o.b a 5
+-b
+:Q E.il)<co
+FF @r T,*
+77ovsQr (2024) - sAr{ QuviN xuAr aAu rnuOc vtEu rEu cHuAru cHAr lugruc vtEr runpt
+(,rG
+.Y
+CL
+EECLa
+e's(ro,.
+.SI -o.
+ED
+;5
+F
+() C:i((l) Ol-O'Y lZ OE>\7--C
+E EBJ ,r
+E E;"g€
+€E=Eg"c P"t c.6 P
+g'g 3"9. i f
+;E P.5: E ic o 5.6 rOFtsroO'.jF
+'=(s(trts r5 ,f --t
+.e€ 
+= =i^g '9 .so (,.i6 L
+E 'f.e e
+aaPE:9r-;,.bto'g
+ItF!ctr
+E S'e:x.- 9)tsaL!
+-uJV!LL+9#L
+ED
+tr.3
+CL
+.(E
+E
+(O.
+E
+o.3
+=
+IEL
+tr
+CD
+tr.!E
+(E
+a
+ED
+.O
+(O
+lt
+ID
+,oe.
+o
+O) c q F 6r) g1;; O) c c f O) sC .rl) .!E .I E q P' C x(D .(U (OF E -
+.-3EeE :,3;*:.[=H 
+E
+HEIEE EgEgEgISE iE E=g €.8
+Egiggggggal:ggig
+gEFEEEE:.EEfgEEEg
+i siIE rSt;rE 3;EEEFa'a*#8€a'8EEE'ei8Ea!
+E
+E
+roc)
+(O
+(,)
+c(O
+L
+(O.
+b.oo.t-.:
+C
+<o
+.oo
+o)C(O
+.C.Y
+o,E,b
+5E
+)(U'
+E
+c(0)
+L
+ED
+,{E b.(J3
+J
+,9 .H
+CDO
+€ '5'
+.OEZr>J
+'6.
+-cc
+,O'
+fo
+oo
+,(E
+o, (f)
+*o crj
+.o st
+>ri
+ro
+ai
+nlo'6.
+.CC
+tO'
+fcr
+oo.E
+^]X
+o
+tr
+ED
+(E.
+'s's E 'H
+^(U(oou)
+EE O-.A
+s g'E E I
+oo)9kvo)
+{JC': ^o
+C
+:tD .5 b
+FF (\t Ic! cYrc.i
+TCVN 14182:2024
+z
+oF
+ooE
+o)C
+b.
+5
+J
+5
+o,C(O
+co-c
+^o
+C
+E
+-c.9
+o.(5
+.C
+'6
+E
+o)c
+b.5
+f
+5
+.oo
+,([
+Co.E
+:5
+!
+o)c
+lo
+-!a
+tE
+16'
+(o
+r5
+.Co
+(U
+n]
+U)
+o
+o.3tc
+(,)
+c,b
+5ro
+o)c,o
+3b
+)O.
+E
+(r)
+Crb
+5o
+o
+^(Sd)
+N$
+i8ll.$
+C5p ph6p s0dung cho: Khu Qu6n Lf Dudng B0 tl
+Dia chi: 58 Phan DAng Ltru, TP Vinh NghQ An, Tinh NghO An - Vi6t Nam
+Kh6ng dugc in, sao chup TCVN n6u chrra duqc ph6p cia ViQn Ti6u chudn Chdt luong Vi6t Nam
+78
+TCVN 14182:2024
+(,
+rr(E
+.Y
+EL
+3EELg
+8,9(r9
+(E=
+E')
+:5
+sF
+-:(s(EgE E e
+E^e'9g# 6;6 E
+E .r F'e"9 A P€
+.(I} ^! O ,(5
+=: pPE ge:xo)i'=.b h 5
+V!LLSpgL
+o o)o c'l .5 '8 "E
+.i5e P
+38 ts'Q ox'6.o16 q
+5:€EBO.Y L Ctr \ v -(Oo6 =*.9.E;E,SE5=: c o,
+'E e='EE
+-lz
+'E 'O 
+'E 'S'U
+(JO)UEf
+'6. I ;ti. IL ; L
+-li .O E .O,r-c oYlz9v(5'=-H>l*
+,i'S= PE L'i.Ooo E 5Cr
+= 
+g, .e' 'E
+!LhJ
+c.o Y'
+r<g P .3 "'b E O Pdo*r,bb'!-5"oE 5 5()-o:=bE
+E"
+tr.3
+CL.(u
+E
+(O.
+E
+(J
+.3
+=
+.()
+c
+:glE
+so
+'q '5
+ui6
+5-o5q)
+.. ,o9 L
+q'dE;6
+61 Ecc(OL
+-colz u)
+.Eo
+L(J
+5-cC)(s EEo,*.5
+=6<0) {tr.
+i5E
+PE'.8,qE;
+'55.3:bdE-.-o
+,=i H.I'9b;'5r.:6
+E.E P-E :
+r E ;e 5+,'r E o !
+EE €= 5
+E,Es?'F.e I €'='s S
+E 'E o,.b 'E '3
+"63€!'E'g'(-rE\Far(E
+u) (o = z, .i-r b
+e;sgs:3aE a E a'9
+2=,BE '9.XmO E .i6-= '. (s. b.E 5g; .=
+E,3E,T :I:6,66 '=
+E;EE E
+,E EE E E "i;:Laic-x
+.HA 5.:q'E Eir\-c'ioErz
+q 3 E,s i q.o
+= s S o ,: o--E E pE E €*^3
+dE B f E s'P
+[e E EE :3P R: ;E I..
+.BgE E: : S
+i.5 E-xE Y P
+^ -C O -E ,tU ^.O
+(,)
+c,o
+5bp
+,([
+(5
+,5
+o,
+.Co.(U
+oc.(5
+Eo-
+;6E
+.(E
+o
+E
+^Oo)
+o(E
+-o
+o)c,o
+5b
+)(S.
+E')
+,.tE O.(r3
+'i .E
+aDo
+€ .E.
+rQ. 
+=Zr>
+.Y
+-J()'>\(U()If)OO)O-O)\..(tr- \)6.O.O C.h C(r)o^\=Olo-C(o:,h
++ c x E E -: ! g,E
+E fr 5 E H E H ,F"5 ,E
+E BE,B F ; s:"P:
+EE;AeflEEsEe
+! .= ! (5 E lf )(U',f O'!'r:- 5*o C,).O s O .C -c f tr
+(o
+c"j
+nro
+'(o.
+-q
+Fo;>rf (r)
+u$
+8ri5]->q
+^\$i ..r;
+'6.
+cE
+'6'
+)U
+oo-g
+(f
+>I
+G?
+"\$xd
+r
+c.i
+nlo'6.
+EC
+'6'
+)uo
+c)E
+^]x
+(,
+tr
+TD
+o.
+-
+E,(5tso> 'J ,tECtrTo
+tuq)
+>'= tE'd
+r= 'E .H .i" EX tr OEY
+E€ g€E.s
+.-"e E : P E,
+-:-'93E
+i? E€ 5 E,s
+C
+;E
+U)
+)(5.
+E
+.Cca
+<o'}
+FF
+a?
+r
+c.i
+a
+c.i
+u?
+r
+^i
+q
+r
+c.i
+79ovser (2024) - sAr'r euvEr'r xuAr aAru rnuOc vtiru rEu cHuAru cHAr luglc vtEr nnu
+(,
+rr(E
+.Y
+CL
+'9 '6.
+ELg
+o,€
+oo
+rE=
+ED
+:5
+F
+c:q
+.(5
+.Co-
+Ev
+,5
+(c)
+l<
+,o
+cT,
+ro
+c
+:gl
+-c
+.(!
+.Co-
+Eta
+,}
+(OY
+:Q
+o)
+$o
+i
+:gl
+!
+.(5
+!
+o-
+!
+.Y
+,l
+(O
+Y
+,(E
+o)C
+r-o
+>r()C.'g 8 ..hEg o)
+n-.E Sb E'8 eo)cbY.5P=d> 5'H' s)
+P 'E ]'EiE e ==
+.= E:E .5
+: €:!E e's.EtLl,cS
+5'9.:
+P.io .=.9 s'e
+-.EEI--v
+E.E BS-o-cti .- r+*-C--lz
+lu=G^=(U:AU'E
+H pEg
+CD
+.3
+CL.(E
+E
+.Q.ro
+(,.3
+=
+.P
+=.(EE=.Fo..os
+v#
+^<(6 E fo b.(5^(E'E o)-o o
+q EE,g,
+$rs E.Bb O)xO
+or.E E Z'c'X o).\
+s;€s
+-q'6 -(sv.x:!l
+#.:.E s.o 9E c
+,i Fe E
+3'B p"Hg5,Q P
+:€d:
+E!'EiE .e.6 EO.()Etr
+o.(E
+o,
+(O
+o
+:5
+(5
+O-:E.do:=b* .(5.
+;ii. >>J.- xO(tr -ccDol-# ((S
+o)>.5?
+= <or
+5E.88<) ;:
+3€EcL=-c.,8 ..-c l-YOt-
+c-k
+5-cg
+o)c,b
+5to
+xs
+E
+E(O
+L
+.(5()
+-qo(J-C
+k(D (u
+E.O
+=-c:q "6!
+i.*o
+- )(8.
+.3P(J-
+9*Bts'oo-jo :!9$(5 --ccY :tlr
+^!
+-oE
+o-
+:9
+o
+5.L
+([oE
+o)ttf
+o)E<o
+.Clz
+o.(s
+-c.Y
+rb
+.CCr(E
+E
+o.(5
+o
+o
+J.
+co_,'ornuts Y
+?<6E
+.td. q.>=
+<(E =t(L
+.(6. E-o c)
+or5
+36
+5' ^P
+t) *
+.5=-c o)lzco^9o-E56-c-c (oF
+-:< ro
+ior(s'f
+o)Eol.oG
+E;ci
+I -Y r<(U
+i.r 
+=
+!J
+-Y tl9o --o3S"
+C
+I
+rQ
+L
+o)
+^O.C
+5
+!
+.Q.
+b().5
+E.O ro
+:dUt- l.(s
+-x(l) c
+c(o:qE
+*O"qoxl'((1) :1.
+Ese(LCc,Pb
+?5
+PE.6 E J.5.F o_'.o sVY
+C, -x(6 E f'rr, C) b.(U"(U
+e'g o)-o o,E.8 FE.E
+^O
+'5 
+gts E'E
+o) ro o)xo
+-avt-c o)-= co c'= o).\'$'g!.=o-
+;96= i8
+Et'Ec-io6.!.P:e
+;#.H: .E s
+.E,;i t €' E
+g $E r^3JLqtc o i +
+EEEEEgE.B'EE
+F
+CI
+o.o
+o,C(O
+o
+:6
+([oE
+ob
+((S
+'a
+o,c
+o)c.o
+5-co()
+--o-
+oD(E
+.C
+Y
+o
+ED
+,(o O.(r3
+.E .E
+tDo
+E ,E.
+.OtZr>
+.Y
+.D
+c
+)(E
+E
+x
+E')
+(O
+(O
+lt
+CD
+,6
+o
+^ic!
+n
+rtr)
+"6.
+-cE
+,O'
+f,uo
+o)
+5c.i>nl
+"5 tfXri
+nc!
+Rrf)
+"6.
+sEto'
+)ooo)i-
+=Nbs
+^5loX.[
+._i
+ntf)
+'6.
+EC
+E'
+fuoo
+^)x
+o
+E
+E)
+(E.
+o)c,o
+=b
+O,Qo-OcC r($ (J
+;,'6, g;ooxEf
+{J.3
+C
+x(l)
+^]x
+)GF
+E
+!
+co)'-v, s,o
+Itl) 5>E
+FF (\l(\t ..iN N.iC\t cf).l'N
+TCVN 14182:2024
+Cdp ph6p sir dpng cho: Khu Qu6n Lf Oudng B0 ll
+Oia chi: 58 Phan Ddng Lw, TP Vinh Ngh€ An, Tinh NghA An - Vi6t Nam
+Kh6ng dugc in, sao chup TCVN ndu chua durgc ph6p cl]a ViQn Ti6u chudn Chdt luong Viet Nam
+80
+c
+:!q.C
+.(5
+to-
+E
+-:z
+,5
+x().Y
+.o
+o,
+o
+TCVN 14182:2024
+(,\rlE
+.cl<
+EL
+'9 '8.
+CLa
+9'9oo
+rE=
+ED
+;5
+F
+q
+:qc
+.(!
+.Co-
+=.Y
+L.)
+((l)
+tz
+,o
+o)
+$o
+i:9
+!
+.(U
+co-
+E.Y
+(O
+.Y
+,(E
+t,)
+r-o
+q. .E
+-o- o
+oEr(Ul
+!
+i<6
+to
+-c ,(Eo- o)c
+P,oEo
+o)L
+.(o ,bo)>'- ()) -:
+€ 5:bl-L
+9.G:a PETE.bo-E-_c.
+-voE,(5*.r(U J o) o-
+-cE'O'--g.g ?
+e- E;;I-LL
+9oE'PA! r q,d PhLJ
+C ='.O = bg9 g'H p
+'6 P.a $ .9
+I-.LFS
+'d Pffi.9LL
+:<oE(orrE(JX -!z!1v16'--
+,:$dE,
+-c L'= <o,(J
+_eEyLT.=!r-
+; P.q'8c,oY'
+'E 3'B "E oo*e,bb'!-5^oE = 5()-o:=btr
+f oro."g 5P,oPo)
+3h.EoE, ia< !
+E* iP:€8:E.ab-c q)f' >r r-
+-cff\o- o)o
+.,8 !, g5 <(5 ,o)< o)>
+tr)
+.5
+CL\G
+E
+(O.
+E(,.3
+=
+. 
+-.:b\ob
+E'
+:f
+g
+((5.
+.i<o
+-co
+((5.
+o)C.O
+b
+.(5
+b
+{O
+b
+f-c
+L
+=.CC
+o)C,o
+5b
+)fs
+E
+E(O)
+ts
+.(5 ,i
+5E
+'8 .B
+f-c
+9.6-E
+6.o
+o 'P'!(trY
+.-f:l .ttr
+EEo- jlo'(l}s(s:-ccY:9
+a-Coc
+()
+5.L
+(E
+oE
+c)
+b
+o)C(O
+-c.Y
+:6
+o.(s
+-C.Y
+rb
+-cC
+^(5
+E
+o.(5
+o
+oFl'oa|-o<EEYo-
+^xOo'E
+'R-O)O(J
+=c-c.(s=.oo€or I P;EF.6:4
+E^H ^E E'F.o!P€ 3fi'E.e,E g; E 3Ed.Irs.,d
+.6,oiPiE!><o=
+g;,f:E
+o-Y(s(o)
+P:3E^il=*tr's.5lE
+E *E E E,d'-Ei-o:or or.-,I H
+"o.F.pt;'8 
+=;^q 
+3orF'9 6 o)c.uJ.!c
+E.E eg,=)<i-co-c
+,H E.oE-E 9,.8E<o loS t-lo O)
+'E8tA'6'oo)
+=(Ec
+= 
+6rE<o - .y,L LL
+-(50)c-c c
+E: E
+-,b c.:rfo
+U) xOl(o E lf
+5 c9
+,t *O '9.Xtoci5 <c)
+"; P+8"5 5)()\C
+b.E c5,oE€ (:
+9^h P<o >.,9!.(UfY orb
+Cro.- O\
+=u)io.b .o
+J
+.Eu
+-C) oL L
+Ed-c o)CC,(5 (o
+-C .C
+L
+*0 .i
+As.(5 .=-coo-c
+E.9UP
+=c+ .0.} O)L.-
+',/, o ,5
+. !
+€E'd9E5.OO EStr)Lb.a-C
+-5.9A o-(oC
+-C E <()\./ lo =
+P.6.
+'dspE.o q)
+^.o(o5r5c'6o
+o
+H'so,6
+-o-'$
+;6rct.(E ,(S
+ooc
+'e .E
+8'8-ov(J
+orFgJ
+.ob
+LJ L,,
+EC)
+ffi. .g 'q
+F!!
+Z-Y-Y
+.D
+,.o O.(r3
+='E .E
+CDO
+= 
+(tE.
+C)!
+rO. EZt>
+.Y
+:g
+tr
+-
+.(o
+CL
+CL.(!
+o
+)G
+E
+.G
+ro
+.D
+c,oL
+o
+N
+-q
+nro
+'6.
+.CE
+,lo'
+fuoo
+5ri>q
+^rr !tXri
+-nsro'6.
+-cL
+t6'
+ft
+ooc
+a)
+x
+qr,
+a|r)
+'6.
+-cc
+E'
+luoo.C
+^]x
+rq€.8
+"q ,3 .-
+-gL
+"E{ olsxO C(O (A x()b.--CoEc).\ xo
+=-ooEe.BI61 c
+L
+.]'g ,E
+FE.J
+o
+E
+CD
+(!.
+c! .6.
+--o,Eg
+(oo
+s€
+c.= 4(l)
+o).1 xO
+o)
+^\E*'o
+C.f
+.CC
+@
+xs
+E
+.Cco)'-a s,o
+rlr}3>b
+Ft- c'i)N .'iN N"iN (f)"lN ncoGi
+81ovser (2024) - eAN euv€H xuAr eAN rHuOc UEN nEu cnuAN cuAr luqruc ufi Hm,t
+,i'98=
+:€ € a
+"] >Sl "
+,f; 'P.d 
+=
+O-r !,OeO()*9 ol"b -L h -o*oct'Y - E.ForEo
+=Cx(U.(5:oo(J
+Ju
+5"o.H'p,b.A .E -O z'=
+tr 0:E 'S Pql=oco-
+9E6€
+J
+HHco:o
+BE
+5E.e(5' rr tf)).O.C
+9lo oF oc!
+Eds,L t,,,o
+'g^F;L
+E.=t
+f-o
+o)C.o
+tf)
+L
+oL
+xO
+-
+(s
+.C
+(5
+r5
+-Eo
+$.e^J o)@E
+ED
+.3
+EL.a!
+E
+(O.
+E
+(J
+.3
+=
+^8:E-o -o
+El-
+^h 'P'bE
+g'8 .E
+oribC ,(E ,(E
+'8r L
+.E.E 'S+o!- - ^(5'=C()
+!S,gt='Ro U)x
+8.5€c=.itrx(D-l/)
+5 6c
+E,E 3>\tO -
+{6 L ^(6E or€
+'g g'E
+U-
+^g"E xdIi5'.J
+<() ij> :!uE-O(O
++ .h.
+x:
+P-;.p E_
+)cL!g
+o '=.
+.(!5O)v
+-.(E.h()-o E'
+'9Hci+(O.OI-L
+.-ti*-c*o)YdE
+LU
+b o)sl,c(J
+- .(s )(t,'*ao(sE'
+;E E()o'x
+,_ ^(U a!-o P>E.5JI-
+Il il) -Y
+J
+o
+o)c
+b ._:
+d'9(l}t
+.O-'-(U
+;,=.EE
+-Y ^3-aOo
+ap.
+€E- ^(U
+Bl'r x(U
+.dtrEEO,
+€^E!
+o
+^(u f-o -tr
+E.H
+^(s EO '6'
+'6.
+-c
+16'
+)u
+oo.C
+C
+:qE
+oI1.N
+Flf)
+'6.
+EE,6'
+J
+u
+oo-c
+c:q.C
+N(J.
+};N
+!
+Fro
+'6"
+.C,
+C
+16'
+)u
+ooE
+c:q.C C\
+oI5.N
+-rFro
+o
+tr
+CD
+o.
+o.(s
+-o
+c
+T9
+m
+^o ,o-Y o)
+C
+B dS
+L
+t.b t(E.\^(I,
+>6'o)
+Ji () O)
+t E"E,EOTL Jo(rrnb
+E>J([i =^a?^o(Jg1Y' o. o .!(E(J o ot
+FF (or Ncri (f)c"t
+TCVN 1418222024
+o)C.(s
+o
+J
+:!P
+IJ
+o)cxO
+-
+(O>
+s
+,(5
+FoF
+o)cxO
+.C
+.(I}
+o)c
+b.
+5
+x(E
+E.o
+-Co
+f<o
+tr
+c?
+lJ.
+Cdp ph6p s&dr,rng cho: Khu Quin Li Dudng B0 ll
+Dia chi: 58 Phan Ding Lrru, TP Vinh NghG An, Tinh NghC An - ViCt Nam
+Kh6ng dugc in, sao chup TCVN ndu chm dugc ph6p cia Vi6n Ti6u chudn Chdt lugng Vi0t Nam
+orr(E
+.Y
+TL
+EFQs
+O ,.O
+(r9
+lE=
+ED
+;5
+F Etr,oo
+o:1.Co-
+o.)(E
+-j
+o.o
+=o- :Q
+oo)-c rt()N
+-.(5.(s+o) o)
+'O ,6!-
+F=
+E"tr.3
+CL.(v
+E
+(O.
+E
+I
+=
+o.o
+5E
+o)
+ob
+o)C,b
+5t(,
+)(U.
+E
+<Db
+o,c(O
+-Y
+ED
+,{! b.o3
+,a .H
+ED(,
+= 
+r(E.
+.o- =Zr>
+.Y
+(O
+.C.Y
+.Cc(E
+.c
+,(s
+o)C
+o)cr5
+.Cc
+P.H.E €€'g
+E i; .iE,B
+eEe fE^i.EE.e E g:5
+EI6E€E€e"d € -E e E d?-o"q 5:- E = = E;E;:A;r; sl< o--o o F > -o E
+(,
+E
+o)tr
+(U.
+o,c
+=E
+(O.
+- (,)
+.H .E
+o=
+FF
+ro
+"tN
+82
+u
+.tr
+CL
+o\r(E
+J
+CL
+EE.cLso,€
+o
+tr
+.g
+ED
+;6
+F
+E')
+,rG b(r3
+='E .E
+EDO
+= 
+((g
+.OiZr>
+.Y
+TGVN 14182:2024
+o.oog
+oi9.(s -c-oso'F,3' E_
+!E
+o) lz
+^O ,Oto)-ci r.o!o
+oo))'-
+e.9oo)$(5 c
+Y.:
+o.(U
+oco:9.(U -c-oyo'9
+'8' *o
+l-C
+o) -Y
+"o ,(5-c. o)
+l,oSO
+9o)).e
+ta'g
+()o)r)o c-EoY":
+o.(!
+oio !!9.(U -c-oeo'9'g -o
+l-t
+o) lz
+"O ,(U-c. o).E2losO
+oo))'-
+8,9oo).)(U E.CoY-b
+o.(s
+oco !91.(s -c-O*
+o'9
+'g' -o
+-c=o-v
+^o '(U-c o)
+^CJ(o!o
+9o))'-ta'9
+oo).)(S c-coYE
+;E.85
+o--o)q,:U 5!- o)E.o\(\1 Y
+6-E'
+PO)O-
+'E .E .E
+C m-Y
+g 5,Ec;:o-
+"(S .>\ ()o-.(E
+;6^i Ezo(so b:
+I C&
+c-o)os((s : q^(U ct ,!. ro -o 'Eclo-c-v
+E + g^E 9-Y aPb.be P;.8 o
+E' E E: q.o-PC=g,OE^tEv
+0)'r () L
+g l;E^P o.: :o i E->k x o-E: P="O^EH E,gE,+O).Y-C^O.-g.O-C,b
+'S E^9.=n13 .F ["9.;,e E5di5
+; 
+.TE,BE
+*.; s 3i's s
+^(5FclJ
+fPfiE=Eg
+^,tg ^ = o r- =(5-o -o-co<b
+5o)o-c
+- C^(5 C:- .o -o 'E-C .C
+E *fi P
+>-_;'8J9r-a
+oFiiu)o),9 tr
+LJJ.r-LLa
+'5F^8:o:6;A^7> = a2tfo--.oY'.X E'x o=^9P,) E'} 6'
+€EE,g.r^d E 9<o (){o L
+-oO"oo
+.EE;'8€ tF ,3. .R
+l.o;o-o
+;"Et ss
+E eE u B'
+8E€KB
+5 o)o-ca c^(u c.- ^O o 'E-c -c
+E Efi E'
+>-_;'8J9r.fi
+;,b: Pcf==..-i-L-
+'5F"8:o:6;A^7
+> = E2r=o--.oE'.i c'x o=^QP,> E' 6'
+€EE,e;'ta E Ix(D o{O L-OOFOOc 5 5.'!q((SE a v
+€ 'P ,H. .Rr.OAO!
+;"E f; s I-o --Y v 9)
+E P'F I' ,E
+8f€kB
+O) ^O .(U O,c()=c'9 ,ts o'P
+rg,ts'3€
+.il' s .E '9
+e it a
+E H.H'9 =2oEi6.P!-c(OttfiX
+L().ovv
+'Y or^Q g.Er-\JF
+'!'P o,t o'
+3=_.E,rECF'-.O E := -'O
+5'P'ii8.:
+6;;sEUfEE.=c.r
+8 E :E EeE.5E-s
+"EP^?.rBql(J()-()
+.EE
+.Ofl
+O*
+g,'3(O(E
+-c9-:zL
+-i=
+6b-o cic<o((U. X
+E.OLro
+'8_ g
+o).oco.(E
+oo-c .hY
+orJcL.P .E
+ijo
+-L J<O - i(5
+=^Hbo-o c'geE
+P€P'P ."6d^8s
+'d.
+.C,
+C,6'
+J
+u
+oo.C
+C
+:q.C
+.r oQ
+5.N
+L
+Fto
+'6.
+.CE,6'
+fu
+oo-c
+:q-E (:)
+oI5"N
+!
+Flf)
+'6.
+.C
+-E .";
+>-
+ESos(l)
+-E l()-N
+r-r
+:o. trj
+on3.N
+Flo
+'6.
+.Cclo'
+=u
+oor
+.N
+Er
+:g) riso95.N
+!
+Flo
+'6.
+.CE
+'6'
+:,u
+oo-c
+c
+:gl.C
+o
+EolFto
+)(O
+(J
+o'o
+,(E
+(O.
+-o
+is
+(O.
+-c o)
+orE
+.do\E
+E9
+c-c i.o)o)^(EcYtCct'6 H"9 0g-!
+J
+6-o)
+9 - _€..Ho^(str.of
+- f, -C..= -C i(5z. u o:Y (J (J
+EOo(E'8 'o,
+o
+Etgo--o)(sci6 ,5 .O
+O'6,5
+J
+.=o6.
+o)
+ol "9
+,o
+L L
+dE
+a(a rOc.j q(f) F-ri @c"i
+83ovser (2024) - aAru euvEru xuAr sAN rnuOc vtEr rEu cHuAH cHAr luquc uEr Hapt
+(,
+IL
+oirlE
+.E.Y
+CL
+'9 'a
+cLso,o
+(,
+tr
+.E
+ED
+;5
+F
+ei-a [E-g e
+;P; -=p"B B
+EgF EEF o
+^$=oB eEE'3I
+* n e I"t,xE, -",g
+E p; 3* f p,;,8,EEE '9.=-.9 i E
+a- or or;. E - o = = o):.5^5P ^P'E.E 15(E>-C-Y-OCy-()E
+.E .E .,8 ;E
+S!-l-
+O-O-!#
+.fri E 5:9
+g F ,HF E.
+'d8 ;T=
+E E HT"tL+
+^8i' "IE'q
+iq,u qE E(! u.c -o o_ o)
+ED
+.3
+o..6to
+(O.
+Eo.3
+=
+E €€*o 1- E o^5g ie'E;EI
+6 .E EE;d :E.ftII
+.o ^(6 Ix b"E.HP
+..c .- (OO) r5 O^15rgEX-E
+'9 o .6 o,k
+;P 5 'E P'E
+* *- € 5"o.>r
+i:e E,s^E
+HgEEEil:Es P;3E'eEEig
+^Rr6 'g E 5 ;
+t e * xE r
++ E "Po, E
+X 3 E,E €>.= u ,0(t .$
+;;g'i-6 iisE Eq B-o i't o^R i =.EeJ-=b
+E^E ES !.fE s
+,d,* Fft E g* IPEofo-o1:oo -Y .= u glr ut^9 !q
+;g3EEE=Si E E E .F:,^E E
+e E *E i5E .B u
+EE t € E g s i E
+g^39^igE.Bs,E
+-a-.(U^a-C(5-c-Oooi:YEi:
+ED
+=tr,.G b.(J3
+=,E .E
+EDO
+E ,E.
+,O. iZr>
+.Y
+'(5-
+sc
+16'
+=u vOJ(l)'.
+-c lf)
+co?:qI-c rtr)
+9Nl
+Fro
+'6.
+.Cc,6'rri
+;r. N
+J-
+uui
+oo$5ct
+cI:gl to
+- (Y)
+I e.i
+='.-rFto
+(,
+E
+ED
+(!.
+,(U
+o-'€6
+b
+J
+PE
+.ffio
+E
+.a .E
+i5()
+(E
+.6E
+f,^g
+FF N.f
+TCVN 14182:2024
+-C(E
+x
+((U
+o()
+"oa
+E,(E
+o
+,(s
+().o
+5E
+.(U
+o
+!
+o,c,b
+5tt
+E{Oc
+o,cb5
+-((5
+!
+o
+-Co
+J
+:c)
+F
+a
+Ir'
+i,(5
+(,)
+C
+tg ;69
+E €.Eo olA
+^fl.aEg
+;6 c E'S
+ts q fi
+EgET
+E P '8 E-.e
+E,E g c SE;EEP
+^)I^=,O
+:62 -c
+5.E .8rr:t
+is E
+^(5 - O,
+3E s ;gs'9 Pec!'Y
+5E:.fi
+Ci-O;
+'9ts o, ;
+EBSE,g
+E Ag E E
+SEEtpI'B:fi4.E o'E ; P
++.8 P ,E .P
+o*-9;=.(5 9rY <O:
+1[.E ?E(trl= -O a
+'6.
+!
+c
+16'
+f,u
+oo.E
+E
+:q-c oi
+9-P*Flo
+fccDx(DE C'= <o
+,\-!
+PS E -"9 -cnE
+=o)-asr .E :d'-EI(,-c5
+o?
+(f)
+84
+Cdp ph6p s0 dung cho: Khu Quin Lf Dudng SO rr gm*9
+Dia chi: 58 Phan Deng Luu, TP Vinh Ngh0 An, Tinh Ngh€ An - ViQi ruam ffiHffi
+Kh6ng dr-roc in, sao chup TCVN ndu chm dugc ph6p cli|a ViQn Ti6u chudn Chdt luong ViCt Nam Hffi
+TCVN 14182=2024
+(,
+s
+EL
+(,t{E
+v
+EL
+3E'cLg
+e'9o
+tr
+.g
+ED
+,6
+.E
+F
+;E .e
+=c',*E
+o$Cr
+'P o)3Et, ,o
+4 or.d
+L
+"sg*r., c, -E
+orJo
+"5at?o\
+l"E'dEYEolob-
+8E g
+9.H .io P $
+E e3, 'A;#,-,(5()E
+'5! P q'9 ig 
+=S i E'H9tn.:'89.6
+ieH €E$E='i =--.ge
+;;; € E: ErO C > -:Z -)(U.tP,'96I "E'E H
+.rH 5:b:a EE'8,
+Pfr.16 g E.bto 'drz
+i=*B Ril
+€=\ 'd.e(UUO)our:r($cb-!u-c
+E gE o.5c6^oo)^(5 .= c
+es E.o E iEE E,.b E _ 9*
+P,5:: P'FEq) >e.5 ^6 E EL or'] E -c <gI
+.,8 5'6,i EE g
+PE i. PE'9-o-P 9-o-
+I=,I ;PP-O Pg
+= f .i, oro(5(s!)o 5 ^xE9'>E ii'Y'd'$E^ teE:'E€ A 1
+:3'g s H pr(Ur C ._ tr-C,OxOtrsfo)>b:x E-c v-V ^O
+,\?..ttP.rE E:g}8 5.b
+EDg.3
+o..G
+rE'
+(O.
+E(,.3
+=
+P &;g.o :d 'o-
+'3 1.E aCritri. E (J) xoE (I,.C€LE,b*
+o- E 5*q'9 :9otc-O(E._.-. ^J '(E.p -oo5
+; .38 Eo) 5 d'-CFf,O ; x5. ,9 ,<l)
+ALEJ-
+6 E lor*
+_ tf)
+.oSol-o)
+ocr.tUAq
+I E .3r E
+:Bi E,ae
+=9.5E'PE9B.9E5 .H :9 .g.B
+,,^!(E .:< -O*O i
+,ao-c.EqE
+PE Eo ((U. o)rocco_f
+€ 8.x()(-)-b .(5 :=5 0'v
+:^at PC*(O(o--cE O)Y
+- .E .:.
+or6*9
+o:o)
+- L
+= ^!Q ^6oles
+E '8.=
+;.EE^O ,. O) -.:
+:.E.EKL.+L
+g"6 l< r'v b xO x(5
+;raB€
+o,C<o
+s.Y
+=^(U.C(J
+o,c.oE
+a!
+L
+cr(E
+()
+.(E
+o)
+.16. $
+-(8. L
+t'<
+- .l)
+(,, .-
+c_c.o lz5o)ECO.5
+'8 .ftorPCL
+-g ((E
+Yo)
+9;6L
+fi -o-
+^p€(U
+cf
+^(U Ctoo)>c.(5=o)x
+.(tr. li;r*6 g.oooO*E
+Pp €.O*O E
+-; *iE .(u.xiEE:E -- .16.
+c o)>,E^5 
+P,(s ! ,(5> .-. _o
+,.!-
+'6 or'9'E?i
+€P;(E. j,oa
+,E ^E E.!-
+o_E6
+E')
+,q! b.oa
+.9, .E
+EDOtr
+E ,E.
+(OEZr>
+.Y
+'(5.
+C
+'6'
+fcr
+oo
+C
+:q.C
+(J
+\.E^lF1r,
+'6.
+Ect6'
+=u
+oo-g
+C
+:q-c
+oar-
+Ec?Ftr)
+'6.
+v
+-cC
+6'
+fu
+oo7
+c
+:!g
+-C
+o
+Eq.Fro
+'6.
+-cc,6'
+fo
+oo-c
+E
+:19'
+.C
+o\.
+= 
+<?)
+Flf)
+o)
+,o
+5E
+<oJ
+o-c.o;'H.tr o b
+." ='H s9
+€ P.6 - tn
+P.E E gE
+o-Eo\{sc.bE
+'E 
+=E
+,(!
+b
+€ P.E P.6
+P.EE,EE
+o)CxO
+o
+,(5
+J
+E
+<o
+I
+FF (f)rt a\f lOs @$
+85OVSQI (2024). BAN QUYEN XUAT BAN THUQC VIEN TIEU CHUAN CHAT LUONG VIFT NAM
+o
+E
+fDtr
+(U.
+(,
+CL
+(,\xE
+.Y
+o.
+9'a
+CLa
+o,(o
+-tP()
+tr
+.g
+CD
+;5
+F
+o;'8 :E
+o:EEoo-)(u.'=o'i,-c=cn€
+^O ,(U.co)-cJ r.-
+oo)
+JF
+ta'9
+oo)9GCEOYE
+o:'8 :E
+o5EE()o-,(8. '=o=
+O,P
+^O ,(tr-c o)-cJx
+9t:)
+),F
+t- '9
+oo)D(5 C-coYE
+ED
+.5
+CL.(E
+ro
+(Q.
+E
+o.5
+=
+g.E, E i€e.uE: 9"9'f=E k
+uEu 
+=EHf 
+i
+5 fi E *E'r?.8
+E [,= gEHsE
+3E E E,*,; E 
+,E
+tl.E E'.--3 E
+.BEt it,E,E€i qr.6 : E P*o, e
+3iI FEEiEg: .: 5 g E,i g
+^ ^j -C ^*(S ^}Y O).O(s()O--O()=C()
+,oP .6a') Y
+-cE c(),o
+3^g IAC+o ts.= b.(/' .5 "6<olE b>;6 o)
+g,t ^5,b ^O =-
+I-
+o)c-c c ^(5
+-= ^9 o)-^rc
+\rO
+!-!
+.=o 5{= '(E -C
+ol a- 'xC().O.h Eo=c)q)tri6.:: o)o o)!v'Cc
+:sE'8c o)r '=!
+F.b,6.Y
+a-C O(5Y-C -O
+ID
+,(G b.o3
+,9 .H
+EDO
+= 
+(tU.
+rGEZr>!
+'6.
+.EC
+E'
+J
+u
+oo-c
+C((l}
+Ec!
+ooQ
+=}r!
+l- ro
+'6.
+!
+C,E'
+f,(,
+oo-
+c:9-r
+",d>=!
+Flo
+(,
+E
+cn
+co.I
+'8 P ,H. 's,r(5 O ll
+-c -o -cctrEG rz
+gro o)o
+:b.a'8.,f EL)rZ=-O-Y
+o{)o-o
+-c ((E
+.cfxE"g g
+Po,Eg6
+FF |f, Nri
+TCVN 14182:2024
+o.6
+-c.Y
+.Cq
+L
+o)c(O
+C)
+o.(E
+()
+,(E
+J
+i(S(J
+o)c
+o.5
+x(5
+!
+o
+-Co
+J
+()
+tr
+lo
+l!'
+Cdp ph6p srJ dung cho: Khu Qu6n Li Dudng B0 ll
+Dia chi: 58 Phan Ddng Lw, TP vinh Ngh6 An, Tinh Nqh€ An - viet Nam
+Kh6ng duoc in, sao chup TCVN n6u chua dugc ph6p cia Vi6n Ti€u chudn Chdt luong ViCt Nam
+(,
+ct
+oeG
+.Y
+CL
+'9 '6.
+CLa
+O,.O
+(J
+.g
+E"
+'=,o
+-trF i:9
+-C
+.E ,E E ,g i6 P.E'o. P t -E bP *o-
+-(Y1 !5=
+e?=: 5q!fi.5'PE 'd lg
+siE*€ *;s
+E*'88 g€EE
+-'g i t ,: 'ts'E Eo d - 9.!Q 'P o-#
+S3.IE,B;€EE
+ED
+tr.3
+o..G
+E
+(9.
+E(,.3
+=
+EoO)o*.
+E 8"5 5.E',
+^e.= E P.;P.c.O-O
+LL!
+'E E^6 :^=^$
+gE:; E EE
+95 r E,E 8{U dt q, Ct} O) O
+tE= oEtu
+IBE €E]:EE6 ,g EEcY.^orF*'9;ts -c,5 EJ L 
+'1(E: .X"i(Y)
+:;;;s'E:ie
+I: nE E*'B'.BLFs-l--E(E :il?=x E"6.11 ;'6 o
+.eg5'i.:a:gO o = c O.Ai>,^ ^(S .(l} !O a -C <(5(5-o'{=t .cl o-o
+E')
+ftr,.lE b.o*
+f,9 .fi
+EDO
+€'g
+,O. =Zr>
+-Y
+'6.
+.Cc,6'
+au
+oo-c
+C
+:gl.C
+o
+}!t
+L
+Fro
+o
+E
+cttr(9.
+<(E
+()
+o)CxO
+!*-c
+EE
+FF \\r
+86
+TCVN 14182:2024
+(,
+CL
+(,.rlE
+.Y
+CL
+'9 '6.
+ELq
+o,o
+()
+.g
+ED
+;5
+F
+.8 :6 io(J-o)
+.gE:5
+-o L
+,8. :q :9o!-s.E6o)!-s Ll- a
+^O .=!-
+lz=
+i t.n
+3 P .i":E .e"e-c.. (,ro) oc)o-> c o c ?clcD-()u)ED(5 
+= 
+o q o*d
+v'^!)<E(5-Y-Otr
+No
+o)C,o
+o)coL
+P:6^Ot_.(s3-c-c o-
+oJlz-co- ,f
+u(5 ,io
+-g o)Yc
+o;'8 :E
+o5EEoo)(8. '=ot
+,3o)P
+^O ,(U-c o)-c2 r'-
+-o(Jo)
+t-'9
+o(,,e(S C-coY.:
+CD
+.3
+CL.Gro
+(Q.
+Eo.a
+=
+'8eE's
+o-o5-c<(EOCo X.,t E
+P;o.,,
+;^E "E 'Eoro-fo
+:E:5.H o.b E
+-ocE,(5or:9 or9
+-II-
+€'e€E*.:*o
+;F no f ^(E
+=!
+E_ o= F
+E 3'gE
+E P P.E
+E,€ 3 l-'b"q*g
+"g 3 l's..
+"i"E 3E go = c o-<L
+o)=f.o)='=ci(s -= C .O?
+!10 F= ^88.(5(, --= _o
+i,q'BE ^E$
+TH .gE B:6E oi .= c
+.fi€ ^B'g E.q
+;e Eq sg-8,^E -EE €3b ji -o;
+3^E ,- g E 'E ,-6
+-=EE'9; c-c
+E Pa:E P g-..^E.o E o- E-c
+gEgB$ .q$
+rE;:,=E e€
+EEE-.38-- ;E 
+=1-E 'fr l"e '5 1"a'B(5-0=-O(JxO(JC
+"8EP8-o tr .o '6)
+E.bao
+!-ot .:6 .o.#E.gEE € = I,E()E.Y'-a '6 E >:d i g ^=E.E u ,=- ;3P = -o- P.e:"d: I EP
+H;= € E.H-DiOcE+E ,E='S+.3'5 5 c ?"1 ko P>-R:8.8.q EE.s= E^o:!::::€ .q.d "E.E E 3
+i,s. I3.E^:E;E 5 $.b-jf orbS trc
+€:PEEP8.3
+AL J Y(tr<o -oE oE E=
+i. I (O)
+:4 "15 tC.booc "6 'rq*-Y
+5'sEo ^h;6P5'.E qPY.h.6
+PtI E.5"b q
+5b!
+€ o116'co
+E^B P-o-cc-c -c Sl
+,=^E P
+o,iQ Pcv.ovJo.i5I
+oro;c.o=(E.o,=
+.: g1.=rCO)TrOC,i -c .oF.Y(J
+C,,
+,.o 6.(r3
+=,9 .fi
+EDOtr
+= 
+r(8.
+.OtsZr>5
+'6.
+-cc
+'6'
+>P
+J
+ur
+I ri_
+5q
+l-F
+$ ,r;-
+o\3.r-c-Fro
+'6- co
+!r
+.9. riE
+>\Ef<ouo
+o(r)$
+S-
+.E.''=
+rorr5.rr-rrFlolo
+'6.
+E.C
+E'
+)ct
+ooE
+C<(l!
+r- (\
+sI
+J
+!
+Flf,
+o
+E
+E"
+tr(E.
+lg "doro )oi6 1!o or;.
+€ "d"E
+d'g
+=x(S
+to
+(r)
+c
+fi. 'P
+>d
+.H',S e.?.gpo,6
+-cEii o-c=tQ ,O xo)<E(J
+FF (t?lo Yr.c) U?ro
+87OVSQI (2024). BAN QUYEN XUAT BAN THUQC VIEN TIEU CHUAN CHAT LUgNG UFT NAM
+TCVN 14182:2024
+Cdp ph6p s0 dung cho: Khu Quin Lf Dudng 86 [
+Dia chi: 58 Phan Ddng Luu, TP Vinh Ngh6 An, Tinh NghO An - Vidt Nam
+Kh6ng duoc in, sao chup TCVN ndu chta drroc ph6p cl]a ViQn Ti6u chudn Chdt luong ViCt Nam
+I
+CL
+orrtE
+.Y
+CL
+'9 '4.
+CLe
+o,o
+(,
+.gE'
+;5
+F
+o:'8 :E
+o:EE(Jo.)(s.'=ot
+org
+^O ,tSE(,)-Pn*
+9o))'--a'9
+oo)u(5 E-coYE
+o-'8 :E
+ofEEoo.)(s'=ot
+or.?
+rO ,(U
+-c o)-cPr--ooo)
+:C
+-o '9
+(Jo)r(5 cE,c,Y.:
+os.(5 .O)
+oE
+Oe.(E'(E_o -go-o"_r(S .co-Yc,3
+o)P
+^o ,(5-c. o)_cJ r.o!o
+9o)ta '9
+(Jo)
+'(E E.coYE
+ED
+.3
+CL.lE
+ro
+rQ.
+Eo.3
+=
+"]x
+.ox
+Eox
+g,"e P
+^b 0^oF#!
+;P 5>E,or^1
+;,E5s.5o=tr-c cni 6-:< E-c xpE.=€
+3€€ B
+=pP.eE^3E,;
+F-L
+oE-c€a
+€^E^E P
+P'B E €5.e€ &
+o,?-IE'!2c,(tr!5'e'=o.= o)* O,
+- C ODEF(OC
+Ef'96
+it9
+"b "9!
+- \.>-cr"5.or-x
+3P.E.F< E
+E^g I-!*oE.-b
+L
+E8'Eo<o
+IEg.do;6e' o) -cr-co_
+b'€ P'= ()iO
+t$(sb
+o-
+:ot q!.(5!
+c'='fr,(5. - O-c o)o)gcc
+no'9tro='o
+o^O^OE.oC
+cO)L
+r3E'E .I*O O^5.b.(ox3occ b"o
+.iE ^J fox(,E oltr
+5 EE3;:'8o)y o-
+.5 k '5"8fO'-OE .(U ,O .(5
+--o s o,(U.E;O
+E & =-XorLr-
+^E 9:Oi6L
+-.(5!
+"E 3 E E({J:O L =a -C a,(U
+E,,
+3tr,..! b.(r3
+='E .E
+EDO
+€'g
+.O. !Zr>
+.Y
+to
+ri'6.
+-cE
+'6'
+f,uoo
+c:9-o3.
+-cF
+(o
+'d'6.
+.CE
+lO'
+J
+uooc
+c:q.C
+o3.
+!
+F
+F*
+tri
+'6.
+.Cc
+16'
+fuoo
+c
+:gl.C
+o5.cF
+t
+E
+C"
+c(E.
+-
+c.)(U
+-co
+o)c,o
+.5 a.lF.Y
+c,(E-
+ts"8
+(,)
+C
+9or!c.9 .o
+6d
+(O
+-o
+o)g
+,o
+5E
+Ex(5
+I
+FF (ort t-ri @d
+88
+TCVN 14182:2024
+F.2 Hu6ng d5n vG gi5m s6t, nghiQm thu, dinh gii c6ng t6c BDTX dudng b9 theo chdt luEng
+thr,rc hiQn
+F.2.1 Quy dlnh vd giSm sit
+F.2.1.1 Co quan duqc giao quin lf tdisdn f6t cdu ha t6ng giao th6ng duong bQ c6 trdch nhiem t6 chfc
+vigc giSm sdt, nghiQm thu hoat d0ng BDTX dudng b0 theo ch6t luEng thUc hien c0a nhd thiu.
+F.2,1.2 Ngidung giSm sdt
+a) Th6ng b5o cho nhi thAu BDTX dudng b0 vA nhi€m vg, quyBn han cia cdc cd nh6n trong he th6ng
+qu6n lyi ch6t luEng cia co quan duoc giao qu6n lf tdi s6n fet c6u hq tang giao th6ng dudng b0, dai dien
+c0a co quan duEc giao qu6n lf tdi sin fet c6u ha ting giao th6ng duong bg, nguoi thwc hien nhiQm vu
+gi5m s5t 0e pn6i hqp thuc hien.
+b) Ki6m tra d5i chi6u nhin Iqrc, thi6t bi thi c6ng, he th6ng qudn lf ch6t luEng cia nhd thAu BDTX tr6n
+thwc tG vdicSc quy dinh c0a hEp d6ng BDTX ducrng bQ.
+c) Gi6m srit chSt luEng thr-rc hi€n hoqt dgng bdo du0ng tdi sin crja nhd thiu theo c5c ti6u chichAt lugng
+quy dinh trong hEp d6ng, phdt hien c5c t6n tai v6 ch5t luEng thr,rc hiQn; lap bi6n bin hofc c6 vin bin
+th6ng b6o vdi dai dien nhd th6u y6u cAu khic phuc c6c t6n tai theo quy dinh; hCt thdi hqn khSc phuc cho
+ph6p, tO chrlc ki6m tra viec khic phuc crla nhd thlu.
+d) Dinh ki,tSithieu 01 tuAn, giSm sdt phdi ki6m tra k6t qu6 thuc hien crja nhdthAu (bao g6m ci c6ng t6c
+quin lf vi bdo du0ng); ki6m tra dQt xudt. Tqm dung thi c6ng O5i vOi nhdr thAu BDTX khi x6t th5y chdt
+luEng thi c6ng x6y dr,rng kh6ng dim bio ydu cAu kV thuit, bi€n ph6p thi c6ng kh6ng ddm b6o an todn;
+chrl tri, ph5i nqp vdi c6c b€n li6n quan gidi quyet nh0ng vudng mic, ph6t sinh trong qu5 trinh thr,rc hien
+vi ph6i hEp xrl lf, khic phuc sqr c6 theo quy d!nh.
+d) 86o c6o kip thdi co quan duEc giao qudn lf tdi sdn c5c tdn tai vudng mic ngodi thAm quy6n, ki6n
+nghi gi6i phdp xCr ly de dam b6o ch6t luEng thuc hiQn.
+e) Hdng thdng, trudc ngiry nghigm thu k6t qud thr,rc hiQn it nhdt 02 ngdy, tr6n co sd k6t qud nghiem thu
+d6nh gi6 nOi b0 cia nhd thAu, k6t qui ki6m tra ngi nghiep vd hi€n trulng; nguoi thLrc hiQn nhiQm vu
+gi6m sdt d6nh gi6 k6t qud thqrc hiQn 06i vOi tung ti6u chi ch6t luEng cria tung hqng mgc cOng viQc trong
+thdng, OA xuSt m0c di6m dat duEc O6i vOi k6t qud thLrc hi€n c0a nhd thlu, cdc tdn tai, nat cap cAn ch6n
+chinh, b5o c5o bing vdn bdn grli co quan duEc giao quin lf tdi sAn hoic dai diQn co quan duEc giao
+qudn !f tii sdn xem x6t, quy6t Oinn.
+g) Ph6t hien c6c sai s6t b5t c?p trong qud trinh tri6n khai thr,rc hien cilng nhu quy dinh hEp d6ng, ki6n
+nghi co quan duEc giao qudn l1i tdi sin tO chrlc diAu chinh hEp d6ng.
+h) ThUc hien cdc ngi dung kh5c theo quy dinh c0a hgp d6ng BDTX.
+F.2.2 Quy dlnh v6 nghiQm thu
+F.2.2.1 Vi€c nghi€m thu chSt luEng thUc hiOn BDTX dudng b0 dugc thUc hien tung th6ng.
+89ovser (2024) - aAH euvEN xuAr eAN rHuOc vrEru rEu cHuAru cHAr lugNG vlEr NAM
+TCVN 14182:2024
+F.2.2.2 Cdc b6n tham gia ki6m tra nghiQm thu gOm: clai di€n co quan duqc giao qudn lf tdi sin (chri
+tri) ph6i hEp vdi nhd thAu thuc hi€n BDTX dudng bq dA ti6n hirnh ki6m tra khi nghigm thu. B6n chrl tri
+c6 th6 moith6m thirnh phAn kh6c tham gia ki6m tra khiti6n hdrnh nghigm thu.
+a) Co cAu tham gia nghigm thu theo quy dinh.
+b) C5c thdnh vi6n tham gia nghigm thu c6 tr6ch nhiQm chdm di6m d5nh gi5 k6t quA thuc hiQn c0a nhd
+thiu trong k!' nghigm thu. Di6m ddnh gi5 trong thSng ld di6m trung binh cQng cria c6c thinh vi6n tham
+gia nghiQm thu.
+c) Nguoitham gia nghigm thu chiu trSch nhiQm cd nhdn vd fet qui thqrc hign c6ng vi6c cia minh.
+F.2.2.3 KOt qui nghi€m thu duqc lap thdnh bi6n bin.
+F.2.2.4 Viec dSnh gi6 k6t qui thuc hign c0a nhd thiu duEc xem x6t tr6n co s&:
+a) B5o c5o k€t qui thr.rc hiQn c0a nhA thlu, bi6n bin nghigm thu, bdng chdm di6m nQi bq c0a nhd thAu;
+b) Bdo c6o, d5nh gi6 nhQn x6t, b6ng chdm di6m, f kiCn OC xudt cria gi5m s6t ct6i v0i k€t qud thuc hien
+crla nhd thAu trong th6ng;
+c) KCt qud ki6m tra nOi nghigp ft6 so qudn Iif BDTX, hd so ding kyi cAu duong, nhQt kf tuin dudng, hti
+so qudn lf hdnh lang an toin dulng b0 vA c6c tii li€u khdc), ki6m tra hign trudng"
+F.2.2.5 OOi vdi c5c t6n tai duoc x6c dinh khi ki€m tra nghiQm thu, nhd thdu BDTX c6 tr6ch nhiOm t6
+cht?c khic phqc ngay c6c tdn tpi vdi thdi han tOi Oa kh6ng qu5 10 ngdy k6 tr:r khi ki€m tra nghigm thu.
+Ngudithr,rc hien nhi€m vqr gi5m s6t cOa co quan duEc giao quin lf tdi s6n c6 tr5ch nhiem ki6m tra, x6c
+nhan k6t qud khic phllc t6n tai crla nhd thdu thrrc hi€n c6ng t6c bio du0ng bing bi6n bdn; bi6n b6n ndy
+ld tii lieu d6 xem x6t k6t qud nghigm thu thSng ti€p theo cho nhi thAu.
+F.2.3 Hu0ng d5n phuong ph5p dinh gi6 ch5t luqng thqrc hiQn
+F.2.3.1 ViQc d6nh gi6 ket qud vigc thr,rc hien BDTX ducrng bO theo chSt luEng thUc hi€n duEc thr,rc
+hiQn theo phuong ph6p chdm di6m. Khung di6m dE lqra chen dSnh giS la 100 di6m (truong hEp c6 nhi6u
+c6ng vi€c dSnh gi5 c6 th6 h,ra chgn khung diem d6 ddnh gi5 Ia 1.OOO diCm) cho tit ci c6ng viQc BDTX
+dudng bQ trong mgt hEp d6ng, mQt g6ith6u.
+F.2.3.2 Nguy6n tdc phAn UO Oiem c0a m6i c6ng viQc bdo du0ng trong khung Cti6m thuc hi€n theo mQt
+trong c6c phuong ph6p sau:
+a) Phuong phSp xdc dinh di6m theo gi6 tri du todn chi phi bdo du0ng dugc duyOt dO x6c dinh di6m cho
+tung c6ng viQc
+Theo phuong phSp ndy, di6m cia m5i c6ng viQc bing 100 di6m (n6u 6p dung khung di6m 1.000 thi thay
+100 di6m bdng 1.000 di6m) nh3n vdi t! s6 giua gi6 tri c6ng vi€c chia cho gi5 tri dr,r to6n cria g6i thiu, cr-r
+th6 dugc x6c dinh nhu sau:
+C5p ph6p st dung cho: Khu Quin Lf Dudng B0 ll
+Dia chi: 58 Phan Ding Luu, TP Vinh Ngh€ An, Tinh NghA An - ViCt Nam
+Kh6n9 dugc in, sao chup TCVN ndu chta dt gc ph6p c0a Vien TiCu chudn Chdt lugng Viet Nam
+90
+Di
+Ni =100x-
+TD
+(F.1)
+TCVN 14182:2024
+(F.2)
+(F.3)
+Trong d6:
+Ni ld di6m s6 c6ng viec th0 i (i = 't+ D, h lA t6ng s6 c6ng viec thuOc g6i thAu);
+Di ld dU to6n c6ng viec thr? i;
+TD la t6ng dU todn goi thAu dugc duyQt cia c5c hqng mgc, c6ng viQc trong g6i th6u 5p dlrng
+BDTX theo ch5t luEng.
+b) Phuong ph6p x5c dinh di6m c6 uu ti6n d6i cho mqt s6 c0ng viOc quan trgng so vdi cdc c6ng viQc kh6c
+thugc goi thAu BDTX
+CIn c& tinh ch6t quan trgng c0a cdc c6ng viQc BDTX d6 x6c dinh m0c di6m cho tirng c6ng viec. C6c
+c6ng viQc quan trgng duEc uu ti6n c6 s6 dii5m cao. Trong trucrng hEp ndy cdn cr? t6t ca cdc c6ng vi€c
+BDTX vi he s6 phdn 6nh mrlc dO uu ti6n c0a hqng mr,rc d6 xdc dinh nhu sau:
+BuOc 1. Xitc dinh cdc cOng viQc uu ti6n, m(rc uu ti€n vd cOng viQc khOng uu ti6n
+Cdc c6ng viQc uu ti6n th0 nnSt g6m bdo duOng v6 6 gd, tr6m v6 vi5t nut, xrl lf lfn l6m mit duong,
+he th5ng qudn lf gi6m s6t, di6u hdrnh duong cao t5c, bio du0ng sira chira mit cAu, khe co gidn, v6 sinh
+hAm, thi6t bj trong hAm, ggi ldr Ai vd duEc uu ti6n thuc hiOn c6 he s6 xaitar 1,5 dln 2. Gi6 tri dr,r toSn
+hqng mqc ndy ld DAi.
+Cdc c6ng vi€c cAn uu ti6n thu hai gdim nao v6t, khoi th6ng c5ng, r6nh thodt nudc, bdo duOng he
+th6ng ATGT, srla ch0a 16 ducrng, nAn duong, phdt hi€n xtl lf vi phqm hdnh lang, d6u n6i trdi ph6p ggi
+ld Bi c6 he s6 Kbitit 1,25 d6n 1,5. Gie tri dLr todn hang mqrc niy lit DBi.
+TuAn duong, c5t c6 vd c6c c6ng viQc cdn lai gqi ld Ci c6 h0 s6 Kci= 1. Gi5 tri dr.r to6n hang muc ndy
+h DCi.
+Bttoc 2. Xac dinh di6m cia c6ng viQc uu ti6n, mfuc uu ti6n vd cOng viQc khong uu ti€n
+^,tDi6m c0a c6ng vi6c Ai:
+DAi
+Ai = 100 x (Kaix ,,_ )
+Di6m c0a c6ng viQc Bi
+DBi
+Bi = 100 x (Kbi" fl_ )
+Di6m cia c6ng viec Ci
+DCi
+Ci = 100 x (Kcix ,.. )
+ovser (2024) - aAru euvEn xuAr sAN rHu0c vrEru rEu cnuAru cHAr luoruc uEr uar.l
+(F.4)
+91
+Trong d6, TL x5c dinh nhu sau:
+TCVN 14182:2024
+TL = Kaix f DAi + Kbix I DBi + Kcix I DCi (F.5)
+c) Trudng hEp g6i thiu k6t hEp hinh thrlc BDTX theo chdt Iuqng thr,rc hi€n vA BDTX theo kh5i lusng
+thrrc t€ thi chi x6c dinh di6m d6 dSnh gi6 vi phAn gi6 tri g6i thAu crla cdc c6ng vi€c 5p dung hinh thr?c
+BDTX theo chdt luqng thtvc hien theo mQt trong hai phuong phSp n6u tr6n.
+d) Trudng hEp mQt s6 tiCu chi cin thrrc hiQn thuOc c6ng t6c qudn li nhung kh6ng duqc UO tri t<inn pfri
+Oe tnr=^rc hien ri6ng hang muc d6 (nhu ti6u chi AlA"LQp, qudn li, h6 so vd cap nhat hd sofdi liQu trong
+thdi gian thUc hien bdo dudng cOng trinh", ti6u chi B ld"Ddm bdo trat tq ATGT'); truong hEp niy di6m
+cia ti6u chiduEc x5c dlnh bing cli6m cOa ti6u chituong tu (ti6u chiA bing di6m cia ti6u chi "Kdm tra,
+cap nhat s6 ti1u cAu dudng", ti6u chi B bdng di6m c0a ti€u chi "Qudn $,hdnh lang an todn dudng b0 vd
+ddu n6l' hoic ti6u chi "Trqc bdo lltt').
+d) Trudng hEp hqng mqrc c6ng viQc c6 OO tri fintr phi nhung kh6ng c6 ti6u chi ri6ng nhu c6ng t6c ddng
+kf duong, c0ng t6c ndy nim trong ti6u chi "LAp, qudn l! hd so vd cap nhat hd so fdi liQu trong thoi gian
+th+tc hi€n bdo dvdng c6ng trinh" thi kinh phi dl6 thUc hiQn c6ng t5c ndy duEc dirng dO x5c dinh di6m c0a
+ti6u chi "LQp, qudn l!, h6 so vd cap nhat h6 so fdi ti€u trong thoi gian thtrc hien b6o duilng cOng trinh".
+F.2.3.3 Hudng d5n chSm di6m theo k6t qud thuc hign
+F.2.3.3.1 Co quan duEc giao qudn lf tdi sin dulng b0 c6 tr5ch nhiQm quy dinh cU th6 vigc chdm di6m.
+Vigc xiy dqrng cdch ch6m cli€m phdi cin cO vio mqc F.1 cia Phu luc F, tinh chSt va c6c y6u ciu d5i vdi
+c6ng viQc, y6u cAu crla tirng ti6u chitrong mqc F.1 crla Phu luc F.
+F"2.3.3.2 Hudng d5n xAy dqrng cdch chdm diSm: DuEc thuc hi€n tr6n co s& d6nh gi6 d6i vdi tirng ti€u
+chichdt luEng cu th6 theo nguydn tic sau:
+a) DOi vdi c6ng t5c qudn l1f, viQc d6nh gi6 di6m crja tung ti6u chi dugc x6c dinh theo cdc mrlc d0 sau:
+Nhd thiu kh6ng thUc hien: Kh6ng cung cap c6c tdi liQu chfng minh k6t qui thttc hign ti6u chi, s6
+tli6m chSm ld 0 di€m;
+NhA thiu c6 thuc hi€n nhung d6 xdy ra tir 03 l6itr& l6n trong c6c l5i thi duEc kh6ng quA25 % di6m
+c0a ti6u chi. Cdc l6i dugc xdc dinh dua tr6n c5c l5i crla nhd th6u kh6ng d6p t?ng mfc d0 y6u cAu, thoi
+gian khic phuc cho ph6p trong ti6u chi chdt luEng c0a hqng mqrc c6ng vi€c, vldu: kh6ng c6 hd so quin
+lf; kh6ng kiSm tra; khOng ph5t hien kip thoi cdc ph6t sinh, bi6n dQng tdi sdn vi tinh hinh hu h6ng, xu5ng
+c6p; kh6ng c?p nhit di6n bi6n ph6t sinh trinh trqng c6ng trinh; kh6ng b6o c6o theo quy djnh; kh6ng xrl
+!f t6n tai;
+Nhi thAu c6 thtrc hign nhung d6 xiy ra 02 l6itrong cdc l6i trCn thi s6 di6m chAm kh6ng qu6 50 % sO
+cli6m t6i da crla ti6u chi;
+Nhd thAu c6 thr,rc hiQn nhung cl6 xdy ra 01 l6i trong cdc l6i trCn thi s6 di6m chAm ld75 o/o s6 diem t6i
+da c0a ti6u chi;
+Nhi thAu thqrc hien dAy d0 c6c y6u cAu chAt luEng: S6 OiCm chdm h 100 yo sO OCm tOiea c0a ti6u chi.
+Cdp ph6p sr] dung cho: Khu QuAn Lf Dudng B0 ll
+Dia chi: 58 Phan Ding Lw, TP Vinh NghQ An, Tinh Nghe An - Viet Nam
+Kh6ng dudc in, sao chup TCVN ndu chm dugc ph6p c0a ViQn Ti€u chudn Chdt luqng Viet Nam92
+TCVN 14182:2024
+b) DSivdi c6ng t6c bdo du0ng, viec ddnh gi6 di6m crla ti6u chiduEc x6c dinh theo c6c m0c dQ sau:
+NhA thAu kh6ng thwc hi0n: s6 Oiem chSm li 0 di6m;
+NhA thAu c6 thr*rc hiQn nhung cl6 xdy ra tu 03 16i trA l6n trong c5c l6i & phAn sau thi d6nh gi6 t6i 0a
+25 % s6 di6m c0a ti6u chi. C5c l6i dugc x5c dinh dlra tr6n c6c l5i crla nhA thiu kh6ng d5p Ong m0c d0
+y6u clu, thoi gian khic phuc cho ph6p trong ti6u chi chSt luEng cria tirng hang muc c6ng viQc, vidu x6c
+dinh di6m c6ng tdc bdo du0ng thrl i trong k!' nghi€m thu x6c dinh tr6n c6c l5i:
++ Bdo duOng kh6ng dAy d0, v5n cdn t6n tai kh6ng ddp fng m*c dq y6u cAu c0a ti6u chi chua
+duEc xir lf;
++ 86o duOng mOt s6 vitri, bO phQn chua dring y6u cAu k! thuat ch6t luEng;
++ Bdo duOng kh6ng d5p rlng thdi gian khSc phuc cho ph6p (trir truong hqp bdt khi khdng nhu
+h6a hoqn, thi6n tai, b6o, dQng dgng vd b6t kha khSng khdc md bio du0ng kh6ng kip thoi);
++ Kh6ng b6o c6o, ghi ch6p vd thuc hign c6c ngi dung c6 li6n quan d6n bdo duong theo quy dinh;
++ Kh6ng thwc hiQn hoic thwc hi€n nhung con nhiiiu tdn tai d6i c6c quy dinh kh6c li6n quan diSn
+c6ng tdc bio du0ng dang xem x6t;
++ Kh6ng thuc hiOn c6c quy dinh vd ddm bdo an todn lao dOng, ATGT, vQ sinh m6itrudng vd c5c
+quy dinh kh6c khi thUc hien hoat dqng bdo duOng trong hEp cl6ng.
+C6 thuc hi6n nhung d6 xdy raO2l6itrong c5c l6itr6n: SO Oi6m ch6m E 50 % s6 Oiem tOl Oa c0a ti6u
+chi;
+C6 thuc hi6n nhung cl€ xiy ra 01 l6i trong cdc l6i tr6n: S6 Oiem chdm ld75 o/o s5 Oi6m tOi 0a crla ti6u
+chi;
+D6p Ong y6u cAu: Thuc hiQn dAy d0 c6c y6u cAu ch6t luqng, sO diCm chSm le 100 % s6 OlCm t6i ea
+cia ti6u ch[.
+c) Viec xdc dlnh 16l crja ti6u chi c6 th6 duEc xdc dinh tr6n todn b0 g6i thAu hoic tr6n mOt doqn tuyCn tUy
+theo tfnh chSt c6ng viQc nhung chiAu ddixem x6t kh6ng n6n nh6 hon 10 km. Vidu CI6ivdi c6ng t6c qudn
+lf duEc xem x6t tr6n todn b0 g6i thAu, d5i vdi c6ng tdc bio du0ng nhu bio du0ng m{t duong c6 th6
+duEc phin loqi theo k6t cdu mit dudng, tinh trang khai th5c, di€u kien tr,r nhi6n - xi hOi crja tung doan
+tuy6n dO phnn doan d6nh gi6 di6m, nhung chi6u ddi crla doan tuy6n d6 xdc clinh l5i kh6ng n6n nh6 hon
+10 km.
+F.2.3.4 O6i vOi c6ng trinh duong bO chua duEc diu tu x6y dqrng theo cip quy dlnh trong ti6u chu5n
+thi6t kC, cOng trinh duong b0 de hu h6ng xu6ng cdp nhung chua duEc srla ch0a kh6i phuc lqitheo thiet
+ki5, co quan duEc giao qudn l! c6ng trinh duong bO xem x6t 6p dung mOt phAn hoic toin b0 cdc quy
+dinh tai Phu luc F khi xAy dung ti6u chi giSm sdt, nghi€m thu k6t qud BDTX theo ch5t luEng thuc hien.
+ovsQr (2024) - aAN euvfN xuAr sAN THUOC vreN rEu oruAr'r cnAr rugruc ugr uaur 93
+Cdp ph6p srJ dung cho: Khu Qu6n Li Dudng BO ll
+Dia chi: 58 Phan D6ng Lr.fir, TP Vinh Ngh6 An, Tinh Ngh6 An - Viat Nam
+Kh6ng dugc in, sao chup TCVN ndu chua dugc ph6p crla ViQn Ti€u chudn Chdt luong Viet Nam
+TCVN L4LB2:2024
+9 lllilillllill
+I
+{
+I
+000
+Vi6n Ti6u chu6n CfrAt tuqng Vi6t Nam chiu trdch nhiQm
+xudt ban, phSt hiinh vd giu bdn quy6n Tieu chuAn Qu6c gia
+(TCVN). Kh6ng duEc in, sao chup TCVN n6u chua duEc
+ph6p c0a ViOn Ti6u chu6n Chdt luong Vi6t Nam.
+Dia chi: Vi6nTi6u chudn ChdttwongVi6tNam
+56 A uoang Qu6cViQt, CAu Gi5y, Ha NOi
+Iel: (84-24) 37 564269137 562807 * Fax: (84-24) 3836177 1
+E-mail: info@vsqi.gov.vn * Website:www.vsqi.gov.vn
+All rights reserved. No part of this publication rnay be reproduced
+or utilized in any form or by any means, electronic or mechanical,
+including photocopying and microfilm, without permission
+in writing from Vietnam Standards and Quality lnstitute fysQr.
+Address: Vietnam Standardsand Quality lnstitute fySO,
+8 Hoang QuocVietstr, Cau Giay dist, Ha Noi, Viet Nam
+Iel: (84-24) 37 564269 I 37 562807 * Fax : (84-24) 3836 I 77 1
+E-mail: info@vsqi.gov.vn * Website:www.vsqi.gov.vn

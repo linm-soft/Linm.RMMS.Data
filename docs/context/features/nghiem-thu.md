@@ -60,5 +60,5 @@ Lookup: `mau-01`…`mau-10` label = [`MAU-10.md`](../../plan/nghiem-thu-mau/MAU-
 
 | lane | phase | status | updatedAt |
 |------|-------|--------|-----------|
-| web | `done` | `in_progress` | `2026-09-30T15:21:58.203Z` |
+| web | `done` | `in_progress` | `2026-11-14T00:08:01.507Z` |
 | mobile | `done` | `done` | `2026-09-19T18:46:56.091Z` |

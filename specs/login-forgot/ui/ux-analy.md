@@ -1,6 +1,8 @@
 # UX analy — login-forgot
 
 > **LIVE LOCK 2026-09-16** — `#sc-forgot` = nav + brand + **1 dòng** «Liên hệ admin để được cung cấp». **Cấm** worker restore phone/OTP/MK từ packet cũ.
+>
+> `/edit-web-mobile` 2026-11-14: phone web hiện tiêu đề **Quên mật khẩu** + nội dung liên hệ admin trong một thẻ trắng (header + content).
 
 **Sources:** `ui/prototype/ios` · `ui/prototype/android` · `ui/design.md` · entry parent `specs/login/ui/prototype/{ios,android}#sc-login`  
 **Brand tokens:** primary `#0C84C0` · success `#3CB448` · danger `#F03C30` · surface iOS `#F2F2F7` · surface Android `#FFFBFE`

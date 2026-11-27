@@ -1,0 +1,264 @@
+# source: ky-hop-bo/ky-11-19/khu-I-2026.11.13_Khu I. 257- Báo cáo tình hình triển khai phần mềm RMMS.pdf
+# part: ky-hop-bo/ky-11-19/khu-I-2026.11.13_Khu I. 257- Báo cáo tình hình triển khai phần mềm RMMS.pdf
+# role: source
+# version: 1
+# versionDate: 2026-11-25
+# sha256: b484236b1a6564ece7c79bd478e3cbc171e3acda0a619fa2a9c17f72ab1ccaf0
+
+CỤC ĐƯỜNG BỘ VIỆT NAM 
+KHU QUẢN LÝ ĐƯỜNG BỘ I 
+Số:              /KQLĐBI-QLBT 
+CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM 
+Độc lập - Tự do - Hạnh phúc 
+Hà Nội, ngày       tháng        năm 2026 
+ 
+BÁO CÁO 
+Tình hình triển khai thực hiện phần mềm hệ thống quản lý, bảo trì kết cấu hạ 
+tầng đường bộ (RMMS) 
+Kính gửi: Cục Đường bộ Việt Nam (qua Phòng Quản lý, bảo trì). 
+Thực hiện Thông báo số 176/TB-CĐBVN ngày 10/11/2026 của Cục Đường bộ 
+Việt Nam về kết luận của Phó Cục trưởng Nguyễn Thanh Hoài tại cuộc họp về phần 
+mềm hệ thống bảo trì kết cấu hạ tầng đường bộ (RMMS), Khu Quản lý đường bộ I đã 
+chỉ đạo các Văn phòng Quản lý đường bộ, các đơn vị bảo dưỡng thường xuyên và các 
+cá nhân có liên quan tiếp tục triển khai thực hiện, rà soát, đánh giá kết quả vận hành 
+phần mềm. Khu Quản lý đường bộ I báo cáo tình hình thực hiện như sau: 
+I. CÔNG TÁC CHỈ ĐẠO, TỔ CHỨC TRIỂN KHAI. 
+1. Công tác chỉ đạo. 
+Khu Quản lý đường bộ I đã ban hành Văn bản số 2480/KQLĐBI-QLBT ngày 
+09/11/2026 về việc triển khai thực hiện công tác tuần đường, tuần kiểm trên phần 
+mềm RMMS, yêu cầu các Văn phòng QLĐB I.1, I.2, I.3, I.4 và các nhà thầu quản 
+lý, bảo dưỡng thường xuyên tổ chức thực hiện nghiêm túc. 
+Trong đó, tập trung chỉ đạo: 
+- Tổ chức thực hiện đầy đủ công tác tuần đường, tuần kiểm trên phần mềm 
+RMMS theo đúng chức năng, nhiệm vụ và phạm vi tuyến được giao quản lý; bảo 
+đảm cập nhật kịp thời thông tin, hình ảnh, vị trí, lý trình và các tồn tại phát sinh tại 
+hiện trường. 
+- Rà soát tài khoản, nhân sự, dữ liệu tuyến đường và phân quyền người sử 
+dụng; xác định đầu mối tại từng đơn vị để phối hợp trong quá trình triển khai. 
+- Tăng cường hướng dẫn, kiểm tra việc sử dụng phần mềm; kịp thời ghi nhận 
+các lỗi kỹ thuật, bất cập về thao tác và những nội dung chưa phù hợp với quy trình 
+nghiệp vụ thực tế để tổng hợp, đề nghị hướng dẫn, hoàn thiện. 
+- Yêu cầu các Văn phòng QLĐB và nhà thầu QL, BDTX phối hợp, phản ánh 
+khó khăn, vướng mắc phát sinh trong quá trình sử dụng; không để việc thử nghiệm 
+phần mềm làm gián đoạn công tác quản lý, tuần đường, tuần kiểm và bảo dưỡng 
+thường xuyên trên tuyến. 
+2. Phạm vi và tiến độ triển khai. 
+- Khu Quản lý đường bộ I đã tổ chức triển khai phần mềm RMMS đến tất cả 
+các Văn phòng Quản lý đường bộ và các nhà thầu quản lý, bảo dưỡng thường xuyên 
+257
+13
+11
+Ký bởi: KHU QUẢN LÝ ĐƯỜNG BỘ I 
+Email: cucqldb1@drvn.gov.vn 
+Cơ quan: CỤC ĐƯỜNG BỘ VIỆT NAM, 
+BỘ XÂY DỰNG
+
+thuộc phạm vi các tuyến đường do Khu trực tiếp quản lý. Các đơn vị được hướng 
+dẫn, tổ chức sử dụng phần mềm để thực hiện công tác tuần đường, tuần kiểm, từng 
+bước đưa việc cập nhật, theo dõi và quản lý thông tin hiện trường lên hệ thống. 
+- Khu tiếp tục chỉ đạo các Văn phòng QLĐB, các nhà thầu QL, BDTX duy trì 
+việc sử dụng phần mềm, rà soát tài khoản, nhân sự, phân quyền và dữ liệu cập nhật; 
+đồng thời tăng cường kiểm tra, đôn đốc, đánh giá kết quả thực hiện, kịp thời tổng 
+hợp những khó khăn, vướng mắc để phối hợp xử lý, hoàn thiện phần mềm. 
+- Đối với Văn phòng QLĐB I.4, tổ chức thực hiện nghiệm thu công tác tuần 
+đường trên phần mềm RMMS từ ngày 15/11/2026. Đối với các Văn phòng QLĐB 
+I.1, I.2, I.3 sẽ tổ chức nghiệm thu từ ngày 01/12/2026. Việc nghiệm thu 
+phải căn cứ vào dữ liệu cập nhật trên hệ thống, kết quả kiểm tra thực tế và hồ sơ 
+nghiệp vụ có liên quan; bảo đảm dữ liệu đầy đủ, chính xác, có thể kiểm tra, đối chiếu 
+và truy xuất khi cần thiết. 
+II. TÌNH HÌNH TRIỂN KHAI CÁC NỘI DUNG CHÍNH. 
+1. Chức năng tuần đường, tuần kiểm. 
+Khu đã chỉ đạo các Văn phòng QLĐB và nhà thầu QL, BDTX tiếp cận, thực 
+hiện các thao tác ban đầu đối với chức năng tuần đường, tuần kiểm trên phần mềm 
+RMMS. Các đơn vị được yêu cầu cập nhật thông tin theo phạm vi, nhiệm vụ được 
+giao; chú trọng thông tin về thời gian, vị trí, lý trình, hình ảnh hiện trường và các tồn 
+tại cần theo dõi, xử lý. 
+Hiện nay, việc sử dụng các chức năng nêu trên đang trong giai đoạn triển khai, 
+hướng dẫn và kiểm tra, hoàn thiện thao tác. Khu tiếp tục theo dõi quá trình thực hiện 
+để kịp thời tổng hợp những nội dung chưa rõ, chưa phù hợp hoặc phát sinh lỗi trong 
+quá trình sử dụng. 
+2. Rà soát dữ liệu tuyến đường, tài sản, công trình và an toàn giao thông. 
+Công tác thu thập, cập nhật dữ liệu kết cấu hạ tầng đường bộ cần bảo đảm tính 
+đầy đủ, thống nhất và độ chính xác của thông tin, đặc biệt đối với dữ liệu vị trí, tọa 
+độ, lý trình của tuyến đường, tài sản và công trình trên tuyến. 
+Thực hiện Văn bản số 7625/CĐBVN-QLBT ngày 09/11/2026 của Cục Đường 
+bộ Việt Nam về việc triển khai lập Báo cáo kinh tế - kỹ thuật hạng mục thu thập, cập 
+nhật dữ liệu kết cấu hạ tầng đường bộ phục vụ công tác quản lý nhà nước, Khu Quản 
+lý đường bộ I sẽ tổ chức triển khai theo nhiệm vụ được giao; đồng thời phối hợp với 
+Công ty cổ phần Công nghệ và Thương mại miền Trung để trao đổi, thống nhất yêu 
+cầu, cấu trúc, phương thức thu thập, chuẩn hóa và cập nhật dữ liệu, bảo đảm khả 
+năng khai thác, sử dụng đồng bộ với phần mềm RMMS. 
+Trong giai đoạn hiện nay, Khu tập trung rà soát hiện trạng dữ liệu, xác định 
+các nội dung cần chuẩn hóa và phối hợp thống nhất phương thức cập nhật; chưa coi 
+dữ liệu đang rà soát, thử nghiệm là cơ sở dữ liệu đã hoàn thiện. 
+3. Đánh giá bước đầu. 
+Việc triển khai phần mềm RMMS bước đầu tạo điều kiện để các đơn vị tiếp 
+
+cận phương thức cập nhật, lưu trữ và theo dõi thông tin tuần đường, tuần kiểm trên 
+môi trường số; hỗ trợ định hướng thống nhất việc ghi nhận thông tin hiện trường, 
+giao nhiệm vụ và theo dõi quá trình xử lý các tồn tại. 
+Tuy nhiên, do phần mềm mới bắt đầu triển khai, còn trong quá trình thử 
+nghiệm, hoàn thiện và người sử dụng đang từng bước làm quen với quy trình thao 
+tác, hiện chưa đủ cơ sở để đánh giá toàn diện hiệu quả khai thác, mức độ đáp ứng 
+yêu cầu nghiệp vụ hoặc khả năng sử dụng dữ liệu phần mềm trong công tác kiểm 
+tra, nghiệm thu BDTX. Khu sẽ tiếp tục theo dõi, đánh giá sau khi các chức năng và 
+quy trình vận hành được hoàn thiện, ổn định. 
+III. TỒN TẠI, KHÓ KHĂN, VƯỚNG MẮC. 
+Qua quá trình triển khai và tổng hợp ý kiến của các Văn phòng QLĐB, nhà thầu 
+BDTX, Khu Quản lý đường bộ I nhận thấy một số tồn tại, vướng mắc chủ yếu như sau: 
+1. Về kỹ thuật và khả năng vận hành phần mềm. 
+- Việc đăng nhập, truy cập phần mềm có thời điểm chưa ổn định, đặc biệt tại 
+các đơn vị tuần đường, tuần kiểm khu vực miền núi có điều kiện kết nối Internet hạn 
+chế; chưa có giải pháp đầy đủ để cập nhật dữ liệu khi mất kết nối và đồng bộ khi có 
+mạng trở lại. 
+- Một số thao tác trên phần mềm còn chưa ổn định đối với lực lượng trực tiếp 
+tuần đường, tuần kiểm tại hiện trường đặc biệt là phần cấp quyền về “vị trí” để định 
+vị (do quyền này thuộc trang web của phần mềm). 
+- Chưa hoàn thiện chức năng chỉnh sửa, hủy thông tin khi cập nhật sai nội 
+dung, sai lý trình hoặc sai hạng mục công việc. 
+2. Về chức năng nghiệp vụ. 
+- Danh mục hạng mục công việc trong chức năng giao việc còn thiếu, chưa 
+phản ánh đầy đủ các công việc thực tế phát sinh trong công tác quản lý, BDTX. 
+- Chức năng tuần kiểm chưa thể hiện đầy đủ các thông tin, công việc của tuần 
+đường để phục vụ công tác kiểm tra, giám sát, chỉ đạo và yêu cầu khắc phục tồn tại. 
+- Chức năng giao việc, theo dõi tiến độ và chấm điểm theo thời hạn hoàn thành 
+chưa được khai thác đầy đủ; chưa có sự liên thông chặt chẽ giữa thông tin phát hiện 
+qua tuần đường với quá trình tiếp nhận, xử lý và xác nhận kết quả. 
+- Chưa có đầy đủ chức năng tổng hợp, thống kê các tồn tại phát sinh theo 
+ngày, theo tuyến và kết quả xử lý; việc trích xuất sổ tuần đường, sổ tuần kiểm và các 
+biểu mẫu phục vụ nghiệm thu, thanh toán BDTX còn hạn chế. 
+- Chức năng nhận diện hình ảnh đối với biển báo và các dạng hư hỏng mặt 
+đường chưa hoàn thiện, cần tiếp tục bổ sung dữ liệu hình ảnh thực tế để huấn luyện, 
+hiệu chỉnh. 
+3. Về dữ liệu và phân quyền. 
+- Chức năng phân quyền trên phần mềm chưa được thiết lập chi tiết theo từng 
+đơn vị thực hiện. Hiện nay, tài khoản của các nhà thầu QL, BDTX có thể xem được 
+
+thông tin, phạm vi tuyến và công việc của tất cả các nhà thầu khác, chưa giới hạn 
+theo phạm vi tuyến và nhiệm vụ được giao. Do đó, đề nghị hoàn thiện chức năng 
+phân quyền, bảo đảm mỗi nhà thầu chỉ được truy cập, theo dõi và cập nhật thông tin 
+liên quan đến phạm vi tuyến đường và công việc thuộc trách nhiệm của đơn vị mình; 
+đồng thời bảo đảm quyền quản lý, giám sát tổng thể của Khu và các Văn phòng 
+QLĐB theo chức năng, nhiệm vụ được giao. 
+- Việc thiết lập tài khoản, phân quyền giữa lãnh đạo Khu, lãnh đạo Văn phòng, 
+cán bộ tuần kiểm, nhà thầu BDTX, Hạt trưởng, Đội trưởng và nhân viên tuần đường 
+chưa thực sự đồng bộ với chức năng, nhiệm vụ của từng đối tượng. 
+- Một số dữ liệu thử nghiệm chưa gắn với khu quản lý hoặc chưa xác định rõ 
+đơn vị thực hiện, có nguy cơ trùng lặp, ảnh hưởng đến việc tổng hợp và khai thác 
+thông tin. 
+4. Nguyên nhân. 
+Phần mềm đang trong quá trình thử nghiệm, hoàn thiện nên một số chức năng 
+chưa đáp ứng đầy đủ yêu cầu nghiệp vụ thực tế. Bên cạnh đó, công tác chuẩn hóa dữ 
+liệu, phân quyền và tổ chức triển khai tại các đơn vị cần có sự phối hợp đồng bộ giữa 
+Khu QLĐB I, các Văn phòng QLĐB, đơn vị BDTX và đơn vị xây dựng phần mềm. 
+IV. NHIỆM VỤ, GIẢI PHÁP TRONG THỜI GIAN TỚI. 
+Để tiếp tục nâng cao hiệu quả triển khai, khai thác phần mềm RMMS, Khu 
+Quản lý đường bộ I tập trung thực hiện các nhiệm vụ sau: 
+1. Tiếp tục chỉ đạo các Văn phòng QLĐB và các nhà thầu QL, BDTX duy trì 
+việc sử dụng phần mềm RMMS trong công tác tuần đường, tuần kiểm; bảo đảm việc 
+cập nhật thông tin, hình ảnh, vị trí, lý trình và các tồn tại phát sinh tại hiện trường 
+được thực hiện thường xuyên, đầy đủ, chính xác, gắn với kết quả thực hiện nhiệm 
+vụ thực tế. 
+2. Tăng cường kiểm tra, giám sát việc sử dụng phần mềm của các Văn phòng 
+QLĐB và các nhà thầu QL, BDTX; rà soát việc thiết lập tài khoản, phân quyền người 
+sử dụng theo chức năng, nhiệm vụ và phạm vi quản lý của từng đơn vị; kịp thời tổng 
+hợp các trường hợp truy cập, cập nhật dữ liệu chưa đúng phạm vi trách nhiệm để 
+phối hợp xử lý. 
+3. Tiếp tục rà soát, chuẩn hóa dữ liệu tuyến đường, lý trình, địa bàn hành 
+chính, tài sản, công trình và các thông tin liên quan; xác định rõ phạm vi quản lý, 
+đơn vị thực hiện, bảo đảm dữ liệu được cập nhật thống nhất, không trùng lặp và phục 
+vụ hiệu quả công tác quản lý, khai thác phần mềm. 
+4. Chủ động phối hợp với Công ty cổ phần Công nghệ và Thương mại miền 
+Trung trong quá trình vận hành, thử nghiệm phần mềm; thường xuyên tổng hợp các 
+lỗi kỹ thuật, bất cập trong thao tác và những nội dung chưa phù hợp với quy trình 
+nghiệp vụ thực tế để đề nghị hướng dẫn, xử lý, hoàn thiện. 
+5. Tiếp tục rà soát, hoàn thiện quy trình thực hiện tuần đường, tuần kiểm trên 
+phần mềm; tăng cường kết nối giữa công tác phát hiện tồn tại, giao việc, tiếp nhận 
+
+nhiệm vụ, theo dõi tiến độ và xác nhận kết quả khắc phục, bảo đảm xác định rõ trách 
+nhiệm của từng cá nhân, đơn vị. 
+6. Phối hợp với đơn vị xây dựng phần mềm rà soát, bổ sung danh mục công 
+việc trong chức năng giao việc; đề xuất hoàn thiện chức năng tổng hợp, thống kê, 
+trích xuất dữ liệu, sổ tuần đường, sổ tuần kiểm và các biểu mẫu phục vụ công tác 
+kiểm tra, nghiệm thu, thanh toán BDTX. 
+7. Tiếp tục phối hợp thu thập, cung cấp hình ảnh thực tế về biển báo và các 
+dạng hư hỏng mặt đường để bổ sung dữ liệu, phục vụ huấn luyện, hiệu chỉnh chức 
+năng nhận diện hình ảnh của phần mềm. 
+8. Tổng hợp đầy đủ các khó khăn, vướng mắc, ý kiến góp ý của các Văn phòng 
+QLĐB và nhà thầu QL, BDTX trong quá trình sử dụng; định kỳ đánh giá kết quả 
+triển khai, báo cáo Cục ĐBVN và đề xuất các nội dung cần điều chỉnh, bổ sung nhằm 
+bảo đảm phần mềm đáp ứng yêu cầu quản lý, bảo trì kết cấu hạ tầng đường bộ. 
+V. KIẾN NGHỊ, ĐỀ XUẤT. 
+Để bảo đảm phần mềm hệ thống quản lý, bảo trì kết cấu hạ tầng đường bộ 
+(RMMS) đáp ứng yêu cầu quản lý, khai thác và bảo trì đường bộ, phù hợp với quy trình 
+nghiệp vụ thực tế, Khu Quản lý đường bộ I kính đề nghị Cục Đường bộ Việt Nam: 
+1. Chỉ đạo đơn vị xây dựng phần mềm khẩn trương hoàn thiện các chức năng 
+theo yêu cầu nghiệp vụ đã thống nhất tại cuộc họp ngày 06/11/2026 và các ý kiến 
+góp ý của Khu QLĐB I, bảo đảm tiến độ hoàn thành trước ngày 26/11/2026 theo 
+Thông báo số 176/TB-CĐBVN. 
+2. Chỉ đạo hoàn thiện giao diện và các thao tác trên phần mềm theo hướng 
+đơn giản, thuận tiện, phù hợp với điều kiện làm việc của lực lượng trực tiếp thực 
+hiện nhiệm vụ tuần đường, tuần kiểm tại hiện trường; bổ sung chức năng cho phép 
+chỉnh sửa, hủy các thông tin cập nhật sai theo thẩm quyền và lưu vết quá trình chỉnh 
+sửa để phục vụ công tác kiểm tra, giám sát. 
+3. Rà soát, bổ sung đầy đủ danh mục hạng mục công việc trong chức năng 
+giao việc, bảo đảm phản ánh các công việc thực tế phát sinh trong công tác quản lý, 
+BDTX; hoàn thiện chức năng giao việc, tiếp nhận nhiệm vụ, theo dõi tiến độ, chấm 
+điểm theo thời hạn và chất lượng hoàn thành, bảo đảm liên thông giữa kết quả tuần 
+đường, tuần kiểm với quá trình xử lý các tồn tại trên tuyến. 
+4. Hoàn thiện chức năng tuần kiểm, bảo đảm cán bộ tuần kiểm có thể theo dõi 
+đầy đủ thông tin, nội dung công việc và các tồn tại do lực lượng tuần đường cập 
+nhật; thực hiện kiểm tra, giám sát, chỉ đạo khắc phục và xác nhận kết quả xử lý trên 
+phần mềm. 
+5. Bổ sung chức năng tổng hợp, thống kê và trích xuất dữ liệu theo tuyến, lý 
+trình, đơn vị và thời gian; hoàn thiện các biểu mẫu sổ tuần đường, sổ tuần kiểm và 
+sổ theo dõi kết quả thực hiện công tác BDTX, bảo đảm thuận tiện cho công tác quản 
+lý, kiểm tra, nghiệm thu và thanh toán theo quy định. 
+6. Khẩn trương hoàn thiện chức năng phân quyền người sử dụng theo từng 
+cấp quản lý và từng đơn vị thực hiện. Trong đó, đối với các nhà thầu QL, BDTX, đề 
+
+nghị thiết lập phân quyền độc lập theo từng nhà thầu, bảo đảm mỗi nhà thầu chỉ được 
+xem, cập nhật và quản lý thông tin, phạm vi tuyến đường và công việc thuộc trách 
+nhiệm của đơn vị mình; không được truy cập, xem dữ liệu và công việc của các nhà 
+thầu khác. Đồng thời, phân quyền cho lãnh đạo Khu, lãnh đạo các Văn phòng QLĐB 
+và cán bộ có liên quan được theo dõi, kiểm tra, giám sát dữ liệu theo chức năng, 
+nhiệm vụ và phạm vi quản lý được giao. 
+7. Rà soát, chuẩn hóa dữ liệu tuyến đường, lý trình, địa bàn hành chính, tài 
+sản, công trình và các thông tin liên quan; bảo đảm dữ liệu thử nghiệm được gắn 
+đúng khu quản lý, tuyến đường và đơn vị thực hiện, tránh tình trạng dữ liệu trùng 
+lặp hoặc không xác định được trách nhiệm quản lý. 
+8. Tiếp tục hoàn thiện chức năng nhận diện hình ảnh đối với biển báo và các 
+dạng hư hỏng mặt đường; phối hợp với các đơn vị quản lý cung cấp hình ảnh thực 
+tế để bổ sung dữ liệu huấn luyện, hiệu chỉnh, nâng cao độ chính xác và khả năng ứng 
+dụng trong thực tế. 
+9. Đề nghị Cục Đường bộ Việt Nam chỉ đạo Công ty cổ phần Công nghệ và 
+Thương mại miền Trung thường xuyên phối hợp với Khu Quản lý đường bộ I trong 
+quá trình triển khai nhiệm vụ thu thập, cập nhật dữ liệu kết cấu hạ tầng đường bộ 
+theo Văn bản số 7625/CĐBVN-QLBT ngày 09/11/2026; thống nhất yêu cầu, cấu 
+trúc và phương thức thu thập, chuẩn hóa dữ liệu ngay từ đầu, bảo đảm dữ liệu được 
+thu thập, cập nhật có thể sử dụng đồng bộ, trực tiếp phục vụ xây dựng, hoàn thiện 
+cơ sở dữ liệu và phần mềm RMMS, tránh trùng lặp, lãng phí nguồn lực. 
+10. Trong thời gian hoàn thiện phần mềm, đề nghị Cục Đường bộ Việt Nam 
+tiếp tục chỉ đạo duy trì việc triển khai thử nghiệm, tổ chức hướng dẫn, tập huấn và 
+hỗ trợ kỹ thuật cho các đơn vị; đồng thời tiếp thu, tổng hợp ý kiến của các Khu 
+QLĐB và đơn vị trực tiếp sử dụng để hoàn thiện phần mềm trước khi triển khai áp 
+dụng chính thức trên phạm vi toàn quốc. 
+Trên đây là Báo cáo tình hình triển khai thực hiện phần mềm hệ thống quản 
+lý, bảo trì kết cấu hạ tầng đường bộ (RMMS) của Khu Quản lý đường bộ I, kính báo 
+cáo Cục Đường bộ Việt Nam xem xét, chỉ đạo./. 
+ 
+Nơi nhận: 
+- Như trên; 
+- Giám đốc (để b/cáo); 
+- PGĐ Ng. Hoàng Linh (để biết); 
+- Văn phòng QLĐB I.1, I.2, I.3, I.4; 
+- Lưu: VT, QLBT. 
+KT. GIÁM ĐỐC 
+PHÓ GIÁM ĐỐC 
+ 
+ 
+ 
+ 
+ 
+Bùi Xuân Trường 
+ 
