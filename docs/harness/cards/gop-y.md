@@ -64,9 +64,9 @@ Chưa có (`docs/harness/LEARNINGS.md` chưa tồn tại).
 ## 7. Nguồn
 | Repo | Branch | Path | sha1 |
 |------|--------|------|------|
-| `Linm.Web.RMMS.Mobile` | `dev` | `src/pages/WebRmmsShell/paths.ts` | `682c50a86e265ddb1cad8dc8832d632bedbc91a3` |
-| `Linm.Web.RMMS.Mobile` | `dev` | `src/index.tsx` | `8b4445973096e361c3ab550c085d2f64a7faedd1` |
-| `Linm.Web.RMMS.Mobile` | `dev` | `src/pages/WebRmmsShell/MeTabPage.tsx` | `3c7ab30adfa4da588e35c032ac096d2cdc7d90a7` |
+| `Linm.Web.RMMS.Mobile` | `dev` | `src/pages/WebRmmsShell/paths.ts` (neo ×1, 1 dòng) | `f5264ab62e1b4a30c496cfd1efaa12eaa4a0fe6b` |
+| `Linm.Web.RMMS.Mobile` | `dev` | `src/index.tsx` (neo ×2, 3 dòng) | `a02d57dfad42309f3938dcee38c18e8c7e19a568` |
+| `Linm.Web.RMMS.Mobile` | `dev` | `src/pages/WebRmmsShell/MeTabPage.tsx` (neo ×1, 3 dòng) | `4d880c85df5c84cbaa4c267bffd9fcfa29d11b54` |
 | `Linm.Web.RMMS.Mobile` | `dev` | `src/pages/WebRmmsFeedback/FeedbackListPage.tsx` | `1406734f61c28b4dfdfcd80f99a3745645adf7b2` |
 | `Linm.Web.RMMS.Mobile` | `dev` | `src/pages/WebRmmsFeedback/FeedbackFormPage.tsx` | `0cd5ea84fcede565be9a2b99af8b7ed6c3f2fa38` |
 | `Linm.Web.RMMS.Mobile` | `dev` | `src/pages/WebRmmsFeedback/FeedbackDetailPage.tsx` | `b446cecf6a1a6b4574510d99efa65513a828e3c1` |
@@ -77,8 +77,8 @@ Chưa có (`docs/harness/LEARNINGS.md` chưa tồn tại).
 | `Linm.Web.RMMS.Mobile` | `dev` | `src/pages/WebRmmsFeedback/lookupStatic.ts` | `0733157c9d867df25f9f11c4e9ab1b9169e23d2d` |
 | `Linm.Web.RMMS.Mobile` | `dev` | `src/services/feedback/endpoint.ts` | `76c833ca233537c41100a53610c459dfba0cfa84` |
 | `Linm.Web.RMMS.Mobile` | `dev` | `src/services/feedback/types.ts` | `c156613e77f45236159719da68d902aae3e00ed3` |
-| `Linm.Web.RMMS.Mobile` | `dev` | `src/services/auth/mimicUser.ts` | `f9530012191c8785dd051eb8bb6586dc449a1b22` |
-| `Linm.Web.RMMS.Mobile` | `dev` | `src/services/incident/endpoint.ts` | `74ce4d5a2868e2ff45e78e70f6341c99e47faddf` |
+| `Linm.Web.RMMS.Mobile` | `dev` | `src/services/auth/mimicUser.ts` (neo ×1, 12 dòng) | `73702b5f31382e5e7b32f38e6a96e0d94171ccc4` |
+| `Linm.Web.RMMS.Mobile` | `dev` | `src/services/incident/endpoint.ts` (neo ×1, 6 dòng) | `3d8b3210f5f1eaf882e50d72ede9d281cb7e5e14` |
 | `Linm.RMMS.WebService` | `main` | `api/src/RMMS.Service.Api/Domains/Integration/Controllers/AppFeedbacksController.cs` | `b077d65eaade74a7c603dbe1a884fa9c81b36cb5` |
 | `Linm.RMMS.WebService` | `main` | `api/src/RMMS.Service.Api/Domains/Integration/Services/AppFeedbackMessageService.cs` | `a6b1dd15e528970b6407a995d571388d4abe806d` |
 | `Linm.RMMS.WebService` | `main` | `api/src/RMMS.Service.Api/Domains/Integration/Services/AppFeedbackService.cs` | `d0da8a536bbce9cc15850fa20939703f667b5bd2` |
@@ -86,6 +86,8 @@ Chưa có (`docs/harness/LEARNINGS.md` chưa tồn tại).
 | `Linm.RMMS.WebService` | `main` | `api/src/RMMS.Service.Api/Domains/Integration/Services/AppFeedbackMessageRules.cs` | `61e67ada207c1fcf15a7a1def53b230357eef535` |
 | `Linm.RMMS.WebService` | `main` | `api/src/RMMS.Service.Api/Domains/Integration/Services/AppFeedbackStatusRules.cs` | `fc8beacdf2ecc9a951effb79dc0814acfac106ad` |
 | `Linm.RMMS.WebService` | `main` | `bff/domains/integration/LINM.RMMS.Integration.Bff/Controllers/AppFeedbacksBffController.cs` | `5df7478d99b1a82dc04d316d695284760e68b948` |
+
+Nguồn có ghi chú «neo»: file dùng chung nhiều tính năng — chỉ băm các đoạn chứa chuỗi neo (xem `anchors` trong file `.json`), nên sửa phần khác của file không làm card lỗi thời.
 
 sourceCommit: `Linm.Web.RMMS.Mobile` @ `936b6b3b6dfd69cb1ded101b86b6130284e02694` · `Linm.RMMS.WebService` @ `88684c306edb862e77fc37cb3470e6a940c19404`
 

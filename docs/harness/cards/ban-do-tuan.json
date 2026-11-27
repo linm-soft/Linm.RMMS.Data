@@ -204,13 +204,22 @@
       "repo": "Linm.Web.RMMS.Mobile",
       "branch": "dev",
       "path": "src/pages/WebRmmsShell/paths.ts",
-      "sha1": "682c50a86e265ddb1cad8dc8832d632bedbc91a3"
+      "sha1": "52f26f415cccd11d938e32017672e367c9e81eea",
+      "anchors": [
+        "patrolMap"
+      ],
+      "span": 1
     },
     {
       "repo": "Linm.Web.RMMS.Mobile",
       "branch": "dev",
       "path": "src/index.tsx",
-      "sha1": "8b4445973096e361c3ab550c085d2f64a7faedd1"
+      "sha1": "47a0ef745bd7a74e359a48795b03755c471e9bb6",
+      "anchors": [
+        "ban-do-tuan",
+        "PatrolMapAliasRedirect"
+      ],
+      "span": 3
     },
     {
       "repo": "Linm.Web.RMMS.Mobile",
@@ -246,73 +255,141 @@
       "repo": "Linm.Web.RMMS.Mobile",
       "branch": "dev",
       "path": "src/services/patrol/endpoint.ts",
-      "sha1": "61e07cdbe164a6e754b65c6ebef28785f76f5614"
+      "sha1": "61e02c1b1264685851651991c08bc6c7fdae14af",
+      "anchors": [
+        "VITE_MOBILE_API_URL",
+        "const BASE =",
+        "getList: async",
+        "getById: async",
+        "getCheckIns: async",
+        "getPlanPoints: async"
+      ],
+      "span": 16
     },
     {
       "repo": "Linm.Web.RMMS.Mobile",
       "branch": "dev",
       "path": "src/services/patrol/types.ts",
-      "sha1": "bd86050c5c4df5d713ec5f2c7af9661d3919b042"
+      "sha1": "e8411f0e2655f388796600408d061f2488cb9b6d",
+      "anchors": [
+        "PATROL_TYPE_INSPECT",
+        "PATROL_STATUS_ACTIVE"
+      ],
+      "span": 1
     },
     {
       "repo": "Linm.Web.RMMS.Mobile",
       "branch": "dev",
       "path": "src/pages/WebRmmsMobileA/sessionView.ts",
-      "sha1": "4578b7c6f79dbc5b7888d7093f8851ad0970e19b"
+      "sha1": "f1fe0283d813274aa89c6811b83b68d8c71bac7b",
+      "anchors": [
+        "const CLOSED_STATUS",
+        "const OPEN_STATUS",
+        "export function isLiveActive"
+      ],
+      "span": 10
     },
     {
       "repo": "Linm.Web.RMMS.Mobile",
       "branch": "dev",
       "path": "src/pages/WebRmmsMobileA/paths.ts",
-      "sha1": "db209dd339e329de8c074e18e558a9cc73719837"
+      "sha1": "53867d31824a0af46bd67e95c35c33ba6fa7ec03",
+      "anchors": [
+        "checkIn:",
+        "checkInDraft",
+        "inspectCheckIn"
+      ],
+      "span": 1
     },
     {
       "repo": "Linm.Web.RMMS.Mobile",
       "branch": "dev",
       "path": "src/pages/WebRmmsShell/FieldDoorsPage.tsx",
-      "sha1": "d0f7a4cc6672028f9f6e48ed689a18f44e135659"
+      "sha1": "a7f17a04002e2067b59eb55b927c586993599e44",
+      "anchors": [
+        "const requireStaff",
+        "paths.patrolMap"
+      ],
+      "span": 7
     },
     {
       "repo": "Linm.Web.RMMS.Mobile",
       "branch": "dev",
       "path": "src/pages/WebRmmsMobileA/PatrolDetailPage.tsx",
-      "sha1": "70f16f520a27756806457316fe8323bd08179b93"
+      "sha1": "d76840465cd33ca3a9e6344c1db9e8bf8556ba52",
+      "anchors": [
+        "patrolMap",
+        "new URLSearchParams({ sessionId"
+      ],
+      "span": 2
     },
     {
       "repo": "Linm.Web.RMMS.Mobile",
       "branch": "dev",
       "path": "src/pages/WebRmmsSupervise/SuperviseDetailPage.tsx",
-      "sha1": "abb7a29b6644bfee2b043aa67c129a955e149ba6"
+      "sha1": "4e4c23021de7fce8872eecc3c52fe1f9a0841d90",
+      "anchors": [
+        "paths.patrolMap",
+        "qs.set("
+      ],
+      "span": 1
     },
     {
       "repo": "Linm.Web.RMMS.Mobile",
       "branch": "dev",
       "path": "src/services/shell/chrome.ts",
-      "sha1": "94550a9db7fa00950a26ea27a164f7afa7700b8a"
+      "sha1": "439f85a828d7276cc39c695dc62d4a92937cc046",
+      "anchors": [
+        "export function hasAccessToken"
+      ],
+      "span": 3
     },
     {
       "repo": "Linm.Web.RMMS.Mobile",
       "branch": "dev",
       "path": "src/shared/device/webDevicePermission.ts",
-      "sha1": "3c092d0eb2b7555c5c308a29239675cd2bced66d"
+      "sha1": "39a16dc1bace1aafe6cce08dcf0803138ac35170",
+      "anchors": [
+        "export function readBrowserGeolocation"
+      ],
+      "span": 30
     },
     {
       "repo": "Linm.Web.RMMS.Mobile",
       "branch": "dev",
       "path": "src/map/gisClipStack.ts",
-      "sha1": "a550572f7c0b4b022c4a2973bbfb483e036576da"
+      "sha1": "2e2db843e8d80cd432f418f95513041183211aa0",
+      "anchors": [
+        "VnClipMap",
+        "routeAlongRoads",
+        "linm-web-map-components"
+      ],
+      "span": 1
     },
     {
       "repo": "Linm.RMMS.WebService",
       "branch": "main",
       "path": "api/src/RMMS.Service.Api/Domains/Patrol/Controllers/PatrolSessionsController.cs",
-      "sha1": "83aa1ffa719bdb4d2d632030852e4993405069d1"
+      "sha1": "ca5fd8fff2730f5fa02d49d66996b1301a98e7ff",
+      "anchors": [
+        "api/v1/patrol/sessions",
+        "patrol.sessions.read",
+        "GetList(",
+        "GetById(Guid id",
+        "{id:guid}/check-ins",
+        "{id:guid}/plan-points"
+      ],
+      "span": 4
     },
     {
       "repo": "Linm.RMMS.WebService",
       "branch": "main",
       "path": "api/src/RMMS.Service.Api/Domains/Patrol/Services/PatrolSessionService.cs",
-      "sha1": "1964a7128cbed205fe7761c062569280d5a07cd2"
+      "sha1": "d76ecac6f9c4c0ed3bd034fe9352f896c55db960",
+      "anchors": [
+        "private static IQueryable<PatrolSessionEntity> ApplyAudience"
+      ],
+      "span": 30
     }
   ],
   "watchDirs": [

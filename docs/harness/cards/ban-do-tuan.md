@@ -62,25 +62,27 @@ Chưa có (`docs/harness/LEARNINGS.md` chưa tồn tại).
 ## 7. Nguồn
 | Repo | Branch | Path | sha1 |
 |------|--------|------|------|
-| `Linm.Web.RMMS.Mobile` | `dev` | `src/pages/WebRmmsShell/paths.ts` | `682c50a86e265ddb1cad8dc8832d632bedbc91a3` |
-| `Linm.Web.RMMS.Mobile` | `dev` | `src/index.tsx` | `8b4445973096e361c3ab550c085d2f64a7faedd1` |
+| `Linm.Web.RMMS.Mobile` | `dev` | `src/pages/WebRmmsShell/paths.ts` (neo ×1, 1 dòng) | `52f26f415cccd11d938e32017672e367c9e81eea` |
+| `Linm.Web.RMMS.Mobile` | `dev` | `src/index.tsx` (neo ×2, 3 dòng) | `47a0ef745bd7a74e359a48795b03755c471e9bb6` |
 | `Linm.Web.RMMS.Mobile` | `dev` | `src/pages/WebRmmsPatrolMap/PatrolMapPage.tsx` | `9d037f16f8e26194a85b946e2643c963ae890747` |
 | `Linm.Web.RMMS.Mobile` | `dev` | `src/pages/WebRmmsPatrolMap/WebRmmsPatrolMapLayout.tsx` | `106d4b63c9bfec728006beb94aed6d7905fc7438` |
 | `Linm.Web.RMMS.Mobile` | `dev` | `src/pages/WebRmmsPatrolMap/aliasRedirects.tsx` | `4b38e69e34f16c3683c6931c0a0bbfdec25cf6b2` |
 | `Linm.Web.RMMS.Mobile` | `dev` | `src/pages/WebRmmsPatrolMap/paths.ts` | `2a090c7110a0a9ffa3b1a1737d8d4629e8af48d3` |
 | `Linm.Web.RMMS.Mobile` | `dev` | `src/pages/WebRmmsPatrolMap/lookupStatic.ts` | `d437e808eec7c51a2243f3b1e22568b3c72e23e7` |
-| `Linm.Web.RMMS.Mobile` | `dev` | `src/services/patrol/endpoint.ts` | `61e07cdbe164a6e754b65c6ebef28785f76f5614` |
-| `Linm.Web.RMMS.Mobile` | `dev` | `src/services/patrol/types.ts` | `bd86050c5c4df5d713ec5f2c7af9661d3919b042` |
-| `Linm.Web.RMMS.Mobile` | `dev` | `src/pages/WebRmmsMobileA/sessionView.ts` | `4578b7c6f79dbc5b7888d7093f8851ad0970e19b` |
-| `Linm.Web.RMMS.Mobile` | `dev` | `src/pages/WebRmmsMobileA/paths.ts` | `db209dd339e329de8c074e18e558a9cc73719837` |
-| `Linm.Web.RMMS.Mobile` | `dev` | `src/pages/WebRmmsShell/FieldDoorsPage.tsx` | `d0f7a4cc6672028f9f6e48ed689a18f44e135659` |
-| `Linm.Web.RMMS.Mobile` | `dev` | `src/pages/WebRmmsMobileA/PatrolDetailPage.tsx` | `70f16f520a27756806457316fe8323bd08179b93` |
-| `Linm.Web.RMMS.Mobile` | `dev` | `src/pages/WebRmmsSupervise/SuperviseDetailPage.tsx` | `abb7a29b6644bfee2b043aa67c129a955e149ba6` |
-| `Linm.Web.RMMS.Mobile` | `dev` | `src/services/shell/chrome.ts` | `94550a9db7fa00950a26ea27a164f7afa7700b8a` |
-| `Linm.Web.RMMS.Mobile` | `dev` | `src/shared/device/webDevicePermission.ts` | `3c092d0eb2b7555c5c308a29239675cd2bced66d` |
-| `Linm.Web.RMMS.Mobile` | `dev` | `src/map/gisClipStack.ts` | `a550572f7c0b4b022c4a2973bbfb483e036576da` |
-| `Linm.RMMS.WebService` | `main` | `api/src/RMMS.Service.Api/Domains/Patrol/Controllers/PatrolSessionsController.cs` | `83aa1ffa719bdb4d2d632030852e4993405069d1` |
-| `Linm.RMMS.WebService` | `main` | `api/src/RMMS.Service.Api/Domains/Patrol/Services/PatrolSessionService.cs` | `1964a7128cbed205fe7761c062569280d5a07cd2` |
+| `Linm.Web.RMMS.Mobile` | `dev` | `src/services/patrol/endpoint.ts` (neo ×6, 16 dòng) | `61e02c1b1264685851651991c08bc6c7fdae14af` |
+| `Linm.Web.RMMS.Mobile` | `dev` | `src/services/patrol/types.ts` (neo ×2, 1 dòng) | `e8411f0e2655f388796600408d061f2488cb9b6d` |
+| `Linm.Web.RMMS.Mobile` | `dev` | `src/pages/WebRmmsMobileA/sessionView.ts` (neo ×3, 10 dòng) | `f1fe0283d813274aa89c6811b83b68d8c71bac7b` |
+| `Linm.Web.RMMS.Mobile` | `dev` | `src/pages/WebRmmsMobileA/paths.ts` (neo ×3, 1 dòng) | `53867d31824a0af46bd67e95c35c33ba6fa7ec03` |
+| `Linm.Web.RMMS.Mobile` | `dev` | `src/pages/WebRmmsShell/FieldDoorsPage.tsx` (neo ×2, 7 dòng) | `a7f17a04002e2067b59eb55b927c586993599e44` |
+| `Linm.Web.RMMS.Mobile` | `dev` | `src/pages/WebRmmsMobileA/PatrolDetailPage.tsx` (neo ×2, 2 dòng) | `d76840465cd33ca3a9e6344c1db9e8bf8556ba52` |
+| `Linm.Web.RMMS.Mobile` | `dev` | `src/pages/WebRmmsSupervise/SuperviseDetailPage.tsx` (neo ×2, 1 dòng) | `4e4c23021de7fce8872eecc3c52fe1f9a0841d90` |
+| `Linm.Web.RMMS.Mobile` | `dev` | `src/services/shell/chrome.ts` (neo ×1, 3 dòng) | `439f85a828d7276cc39c695dc62d4a92937cc046` |
+| `Linm.Web.RMMS.Mobile` | `dev` | `src/shared/device/webDevicePermission.ts` (neo ×1, 30 dòng) | `39a16dc1bace1aafe6cce08dcf0803138ac35170` |
+| `Linm.Web.RMMS.Mobile` | `dev` | `src/map/gisClipStack.ts` (neo ×3, 1 dòng) | `2e2db843e8d80cd432f418f95513041183211aa0` |
+| `Linm.RMMS.WebService` | `main` | `api/src/RMMS.Service.Api/Domains/Patrol/Controllers/PatrolSessionsController.cs` (neo ×6, 4 dòng) | `ca5fd8fff2730f5fa02d49d66996b1301a98e7ff` |
+| `Linm.RMMS.WebService` | `main` | `api/src/RMMS.Service.Api/Domains/Patrol/Services/PatrolSessionService.cs` (neo ×1, 30 dòng) | `d76ecac6f9c4c0ed3bd034fe9352f896c55db960` |
+
+Nguồn có ghi chú «neo»: file dùng chung nhiều tính năng — chỉ băm các đoạn chứa chuỗi neo (xem `anchors` trong file `.json`), nên sửa phần khác của file không làm card lỗi thời.
 
 sourceCommit: `Linm.Web.RMMS.Mobile` @ `95c9981db8e6e6d31f9994aa9d43136cf1b1a931` · `Linm.RMMS.WebService` @ `26a7465ea5709c338ac496ee2cb70822912bb285`
 watchDirs: `Linm.Web.RMMS.Mobile` `src/pages/WebRmmsPatrolMap` (7 file)
