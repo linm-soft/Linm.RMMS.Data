@@ -9,3 +9,4 @@ Tài liệu của tính năng: `docs/tinh-nang/{mã}-{slug}/` (`docs/tinh-nang/R
 | alias | routes | title | roles | apis | status | updatedAt |
 |-------|--------|-------|-------|------|--------|-----------|
 | `gop-y` | /toi/gop-y /toi/gop-y/moi /toi/gop-y/:id | Góp ý hệ thống | user (góp ý của mình) · platform admin (mọi góp ý, đổi trạng thái, Dev thread) | 6 | fresh | 2026-11-28T00:00:00Z |
+| `ban-do-tuan` | /ban-do-tuan /patrol-map /field/map | Bản đồ tuần | người đã đăng nhập (ca của chính mình · `audience=self`) | 4 | fresh | 2026-11-27T21:27:41Z |
