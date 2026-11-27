@@ -1,0 +1,175 @@
+[
+  {
+    "alias": "ban-do-tuan",
+    "title": "patrolMap",
+    "routes": [
+      "/ban-do-tuan"
+    ],
+    "mfe": "D:\\AI-QLBD\\MFE-Source\\Linm.Web.RMMS.Mobile",
+    "specsDir": "specs/ban-do-tuan"
+  },
+  {
+    "alias": "camera-tuan",
+    "title": "camPatrol",
+    "routes": [
+      "/camera-tuan"
+    ],
+    "mfe": "D:\\AI-QLBD\\MFE-Source\\Linm.Web.RMMS.Mobile",
+    "specsDir": "specs/camera-tuan"
+  },
+  {
+    "alias": "cham-cong",
+    "title": "attendance",
+    "routes": [
+      "/cham-cong"
+    ],
+    "mfe": "D:\\AI-QLBD\\MFE-Source\\Linm.Web.RMMS.Mobile",
+    "specsDir": "specs/cham-cong"
+  },
+  {
+    "alias": "cong-viec",
+    "title": "work",
+    "routes": [
+      "/cong-viec"
+    ],
+    "mfe": "D:\\AI-QLBD\\MFE-Source\\Linm.Web.RMMS.Mobile",
+    "specsDir": "specs/cong-viec"
+  },
+  {
+    "alias": "cuc",
+    "title": "cuc",
+    "routes": [
+      "/cuc"
+    ],
+    "mfe": "D:\\AI-QLBD\\MFE-Source\\Linm.Web.RMMS.Mobile",
+    "specsDir": "specs/cuc"
+  },
+  {
+    "alias": "dot-tuan",
+    "title": "waveD",
+    "routes": [
+      "/dot-tuan"
+    ],
+    "mfe": "D:\\AI-QLBD\\MFE-Source\\Linm.Web.RMMS.Mobile",
+    "specsDir": "specs/dot-tuan"
+  },
+  {
+    "alias": "giam-sat",
+    "title": "supervise",
+    "routes": [
+      "/giam-sat"
+    ],
+    "mfe": "D:\\AI-QLBD\\MFE-Source\\Linm.Web.RMMS.Mobile",
+    "specsDir": "specs/giam-sat"
+  },
+  {
+    "alias": "gop-y",
+    "title": "feedbackSystem",
+    "routes": [
+      "/toi/gop-y"
+    ],
+    "mfe": "D:\\AI-QLBD\\MFE-Source\\Linm.Web.RMMS.Mobile",
+    "specsDir": "specs/feedback"
+  },
+  {
+    "alias": "luu-tru",
+    "title": "offline",
+    "routes": [
+      "/luu-tru"
+    ],
+    "mfe": "D:\\AI-QLBD\\MFE-Source\\Linm.Web.RMMS.Mobile",
+    "specsDir": "specs/luu-tru"
+  },
+  {
+    "alias": "nghiem-thu",
+    "title": "nghiemThu",
+    "routes": [
+      "/nghiem-thu"
+    ],
+    "mfe": "D:\\AI-QLBD\\MFE-Source\\Linm.Web.RMMS.Mobile",
+    "specsDir": "specs/nghiem-thu"
+  },
+  {
+    "alias": "phan-anh",
+    "title": "reflect",
+    "routes": [
+      "/phan-anh"
+    ],
+    "mfe": "D:\\AI-QLBD\\MFE-Source\\Linm.Web.RMMS.Mobile",
+    "specsDir": "specs/phan-anh"
+  },
+  {
+    "alias": "thong-bao",
+    "title": "ops",
+    "routes": [
+      "/thong-bao"
+    ],
+    "mfe": "D:\\AI-QLBD\\MFE-Source\\Linm.Web.RMMS.Mobile",
+    "specsDir": "specs/thong-bao"
+  },
+  {
+    "alias": "toi",
+    "title": "me",
+    "routes": [
+      "/toi"
+    ],
+    "mfe": "D:\\AI-QLBD\\MFE-Source\\Linm.Web.RMMS.Mobile",
+    "specsDir": "specs/toi"
+  },
+  {
+    "alias": "trang-chu",
+    "title": "home",
+    "routes": [
+      "/trang-chu"
+    ],
+    "mfe": "D:\\AI-QLBD\\MFE-Source\\Linm.Web.RMMS.Mobile",
+    "specsDir": "specs/trang-chu"
+  },
+  {
+    "alias": "tuan-duong",
+    "title": "field",
+    "routes": [
+      "/tuan-duong",
+      "/tuan-duong/ghi-nhan",
+      "/tuan-duong/lich-su"
+    ],
+    "mfe": "D:\\AI-QLBD\\MFE-Source\\Linm.Web.RMMS.Mobile",
+    "specsDir": "specs/tuan-duong"
+  },
+  {
+    "alias": "tuan-kiem",
+    "title": "peerInspect",
+    "routes": [
+      "/tuan-kiem"
+    ],
+    "mfe": "D:\\AI-QLBD\\MFE-Source\\Linm.Web.RMMS.Mobile",
+    "specsDir": "specs/tuan-kiem"
+  },
+  {
+    "alias": "van-de",
+    "title": "incident",
+    "routes": [
+      "/van-de"
+    ],
+    "mfe": "D:\\AI-QLBD\\MFE-Source\\Linm.Web.RMMS.Mobile",
+    "specsDir": "specs/van-de"
+  },
+  {
+    "alias": "web-rmms-cam-view",
+    "title": "camView",
+    "routes": [
+      "/web-rmms-cam-view"
+    ],
+    "mfe": "D:\\AI-QLBD\\MFE-Source\\Linm.Web.RMMS.Mobile",
+    "specsDir": "specs/web-rmms-cam-view"
+  },
+  {
+    "alias": "web-rmms-feedback",
+    "title": "feedback",
+    "routes": [
+      "/web-rmms-feedback"
+    ],
+    "mfe": "D:\\AI-QLBD\\MFE-Source\\Linm.Web.RMMS.Mobile",
+    "specsDir": "specs/web-rmms-feedback"
+  }
+]
