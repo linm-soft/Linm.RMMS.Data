@@ -1,6 +1,6 @@
 # View và quyền menu — App PCTT trên layout RMMS
 
-> **Nguồn:** `ky-hop-bo/ky-11-19/Đề án định hướng xây dựng App PCTT Đường bộ trên cơ sở Sổ tay vận hành, khai thác ngày 11.11.2026.pdf` (27 trang)
+> **Nguồn:** `ky-hop-bo/2026-11-19-trao-doi-rmms/tinh-nang/pctt/Đề án định hướng xây dựng App PCTT Đường bộ trên cơ sở Sổ tay vận hành, khai thác ngày 11.11.2026.pdf` (27 trang)
 > **Raw:** `docs/context/_raw/files/ky-hop-bo__ky-11-19__Đề_án_định_hướng_…pdf.v1.20261124T045206Z.txt`
 > **Peer:** `docs/context/so-tay-pctt-duong-bo.md` · `docs/plan/ky-11-19/MAP-PCTT-CONFIRM.md` · tờ `layout-10-11`
 > **Code hôm nay:** `RoleCapsResolver` (4 view) · `RmmsMobileRoleCatalog` · hub `/cuc/thien-tai`

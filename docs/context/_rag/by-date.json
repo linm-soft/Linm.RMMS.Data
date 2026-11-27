@@ -1297,16 +1297,6 @@
     "archive_raw/tai-lieu/Thông tư 72_BXD_31.12.2025_Sửa đổi Thông tư 41.2024 quy đinh về quản lý, vận hành, khai thác, bảo dưỡng đường bộ.pdf",
     "data-import/Sổ sách, biểu mãu trình LĐ Cục/2026.08.20_P BT. Tổng hợp góp ý.docx",
     "docs/hdsd/TRÌNH TỰ RMMS TRÊN ĐIỆN THOẠI.docx",
-    "ky-hop-bo/bao-cao-cuc-11-06/bao-cao-danh-gia-rmms-20261001-20261105.pptx",
-    "ky-hop-bo/bao-cao-cuc-11-06/tuan-duong-tuan-kiem/2025 Thông tư 72-BXD .pdf",
-    "ky-hop-bo/bao-cao-cuc-11-06/tuan-duong-tuan-kiem/Bao_cao_chuc_nang_nhiem_vu_cong_tac_tuan_kiem.docx",
-    "ky-hop-bo/bao-cao-cuc-11-06/tuan-duong-tuan-kiem/Bao_cao_nhiem_vu_cong_tac_tuan_duong_Khu_QLDB_I.docx",
-    "ky-hop-bo/bao-cao-cuc-11-06/tuan-duong-tuan-kiem/Chuc_nang_nhiem_vu_tuan_duong_duong_cao_toc.docx",
-    "ky-hop-bo/bao-cao-cuc-11-06/tuan-duong-tuan-kiem/Tuan duong - tuan -kiem 2024 Thông tư 41-BGTVT.pdf",
-    "ky-hop-bo/ky-11-19/Báo cáo tóm tắt Sổ tay PCTT đường bộ ngày 11.11.2026.pdf",
-    "ky-hop-bo/ky-11-19/khu-I-2026.11.13_Khu I. 257- Báo cáo tình hình triển khai phần mềm RMMS.pdf",
-    "ky-hop-bo/ky-11-19/khu-II-2026.11.19 Báo cáo phục vụ họp phần mềm RMMS (S).docx",
-    "ky-hop-bo/ky-11-19/Đề án định hướng xây dựng App PCTT Đường bộ trên cơ sở Sổ tay vận hành, khai thác ngày 11.11.2026.pdf",
     "ref-repo/khu-2-app/Ban hành QĐ/2026.08.20_P BT. Tổng hợp góp ý.docx",
     "ref-repo/khu-2-app/Ban hành QĐ/Sổ sách, biểu mãu trình LĐ Cục/2026.08.20_P BT. Tổng hợp góp ý.docx",
     "ref-repo/khu-2-app/docs/BDDT_QL1_VPII.4_Km641+000-Km672+000.pdf",
@@ -1428,5 +1418,17 @@
     "specs/web-rmms-mobile-a/ui/design.md",
     "docs/img/layout/2023.05.02 DRVN B.X.Truong TP.png",
     "docs/tai-lieu/02-so-sach-bieu-mau/BDTX-danh-sach-hang-muc.docx"
+  ],
+  "2026-11-28": [
+    "ky-hop-bo/2026-11-06-trao-doi-rmms/bao-cao/bao-cao-danh-gia-rmms-20261001-20261105.pptx",
+    "ky-hop-bo/2026-11-06-trao-doi-rmms/tinh-nang/04-patrol/2025 Thông tư 72-BXD .pdf",
+    "ky-hop-bo/2026-11-06-trao-doi-rmms/tinh-nang/04-patrol/Bao_cao_chuc_nang_nhiem_vu_cong_tac_tuan_kiem.docx",
+    "ky-hop-bo/2026-11-06-trao-doi-rmms/tinh-nang/04-patrol/Bao_cao_nhiem_vu_cong_tac_tuan_duong_Khu_QLDB_I.docx",
+    "ky-hop-bo/2026-11-06-trao-doi-rmms/tinh-nang/04-patrol/Chuc_nang_nhiem_vu_tuan_duong_duong_cao_toc.docx",
+    "ky-hop-bo/2026-11-06-trao-doi-rmms/tinh-nang/04-patrol/Tuan duong - tuan -kiem 2024 Thông tư 41-BGTVT.pdf",
+    "ky-hop-bo/2026-11-19-trao-doi-rmms/dau-vao/khu-I-2026.11.13_Khu I. 257- Báo cáo tình hình triển khai phần mềm RMMS.pdf",
+    "ky-hop-bo/2026-11-19-trao-doi-rmms/dau-vao/khu-II-2026.11.19 Báo cáo phục vụ họp phần mềm RMMS (S).docx",
+    "ky-hop-bo/2026-11-19-trao-doi-rmms/tinh-nang/pctt/Báo cáo tóm tắt Sổ tay PCTT đường bộ ngày 11.11.2026.pdf",
+    "ky-hop-bo/2026-11-19-trao-doi-rmms/tinh-nang/pctt/Đề án định hướng xây dựng App PCTT Đường bộ trên cơ sở Sổ tay vận hành, khai thác ngày 11.11.2026.pdf"
   ]
 }

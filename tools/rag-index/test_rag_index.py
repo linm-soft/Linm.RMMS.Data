@@ -28,9 +28,9 @@ class RagIndexTest(unittest.TestCase):
         self.root = Path(tempfile.mkdtemp())
         (self.root / "tools" / "rag-index").mkdir(parents=True)
         (self.root / "tools" / "rag-index" / "config.json").write_text(json.dumps(CFG), encoding="utf-8")
-        make_docx(self.root / "ky-hop-bo" / "Thông tư 41 tuần đường.docx", "Nhật ký tuần đường ghi ý kiến xử lý của lãnh đạo")
+        make_docx(self.root / "archive_raw" / "Thông tư 41 tuần đường.docx", "Nhật ký tuần đường ghi ý kiến xử lý của lãnh đạo")
         (self.root / "local-script" / "x").mkdir(parents=True)
-        shutil.copy(self.root / "ky-hop-bo" / "Thông tư 41 tuần đường.docx",
+        shutil.copy(self.root / "archive_raw" / "Thông tư 41 tuần đường.docx",
                     self.root / "local-script" / "x" / "Thông tư 41 tuần đường.docx")
         make_docx(self.root / "ref-repo" / "Mẫu sổ sách BDTX.docx", "Sổ trực bảo đảm giao thông và xử lý sự cố")
         (self.root / "docs").mkdir(exist_ok=True)
@@ -54,7 +54,7 @@ class RagIndexTest(unittest.TestCase):
         dups = {m["src"] for m in p["dup"]}
         self.assertIn("local-script/x/Thông tư 41 tuần đường.docx", dups)
         ing = {m["src"]: m["dst"] for m in p["ingest"]}
-        self.assertEqual(ing["ky-hop-bo/Thông tư 41 tuần đường.docx"],
+        self.assertEqual(ing["archive_raw/Thông tư 41 tuần đường.docx"],
                          "docs/tai-lieu/01-van-ban-phap-ly/Thông tư 41 tuần đường.docx")
 
     def test_referenced_file_is_kept(self):
@@ -83,7 +83,14 @@ class RagIndexTest(unittest.TestCase):
         log = sorted((self.root / "docs/context/_rag").glob("moves-log-*.json"))[-1]
         self.run_cmd("undo", log.relative_to(self.root).as_posix())
         self.assertFalse(dst.exists())
-        self.assertTrue((self.root / "ky-hop-bo/Thông tư 41 tuần đường.docx").exists())
+        self.assertTrue((self.root / "archive_raw/Thông tư 41 tuần đường.docx").exists())
+
+    def test_ky_hop_bo_protected_and_feature(self):
+        rel = "ky-hop-bo/2026-11-06-trao-doi-rmms/tinh-nang/04-patrol/Thông tư 41.docx"
+        self.assertTrue(ri.is_protected(rel, CFG))
+        self.assertEqual(ri.feature_of(rel), "patrol")
+        self.assertEqual(ri.feature_of("ky-hop-bo/2026-11-19-trao-doi-rmms/tinh-nang/pctt/a.pdf"), "pctt")
+        self.assertEqual(ri.feature_of("ky-hop-bo/2026-11-19-trao-doi-rmms/dau-vao/a.pdf"), "")
 
 
 if __name__ == "__main__":

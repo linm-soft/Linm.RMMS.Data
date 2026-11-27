@@ -1,8 +1,8 @@
 # Plan thay đổi — feedback Khu I (13/11) và Khu II (19/11/2026)
 
 > Nguồn:
-> - Khu II: `Linm.RMMS.Data/ky-hop-bo/ky-11-19/khu-II-2026.11.19 Báo cáo phục vụ họp phần mềm RMMS (S).docx`
-> - Khu I: `Linm.RMMS.Data/ky-hop-bo/ky-11-19/khu-I-2026.11.13_Khu I. 257- Báo cáo tình hình triển khai phần mềm RMMS.pdf` (6 trang, số 257/KQLĐBI-QLBT, Phó Giám đốc Bùi Xuân Trường)
+> - Khu II: `Linm.RMMS.Data/ky-hop-bo/2026-11-19-trao-doi-rmms/dau-vao/khu-II-2026.11.19 Báo cáo phục vụ họp phần mềm RMMS (S).docx`
+> - Khu I: `Linm.RMMS.Data/ky-hop-bo/2026-11-19-trao-doi-rmms/dau-vao/khu-I-2026.11.13_Khu I. 257- Báo cáo tình hình triển khai phần mềm RMMS.pdf` (6 trang, số 257/KQLĐBI-QLBT, Phó Giám đốc Bùi Xuân Trường)
 > - Sổ tay PCTT: `docs/context/so-tay-pctt-duong-bo.md` (tóm tắt Quyết định 845/QĐ-CĐBVN, 11/11/2026). Context nghiệp vụ. Không đưa vào lát 26/11 và không thêm slug tracking.
 > Đối chiếu: `Linm.Web.RMMS.Mobile` · `Linm.RMMS.WebService` · catalog `data-import/Sau-sat-nhap/gov/sets/gov-vn/road_routes.csv`
 > Đây là backlog thay đổi cho app hiện trường. Cột «Trả lời» ở cuối phục vụ họp, không viết thành công văn trong file này.

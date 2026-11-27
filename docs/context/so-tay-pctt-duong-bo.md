@@ -1,6 +1,6 @@
 # Sổ tay PCTT đường bộ — bản chi tiết từ báo cáo tóm tắt 11/11/2026
 
-> **Nguồn:** `ky-hop-bo/ky-11-19/Báo cáo tóm tắt Sổ tay PCTT đường bộ ngày 11.11.2026.pdf` (19 trang)
+> **Nguồn:** `ky-hop-bo/2026-11-19-trao-doi-rmms/tinh-nang/pctt/Báo cáo tóm tắt Sổ tay PCTT đường bộ ngày 11.11.2026.pdf` (19 trang)
 > **Raw:** `docs/context/_raw/files/ky-hop-bo__ky-11-19__Báo_cáo_tóm_tắt_Sổ_tay_PCTT_đường_bộ_ngày_11.11.2026.pdf.v1.20261121T081609Z.txt`
 > **sha256:** `82bcf75b1b0eb5248f57835190e20d5dee4acb1e0e8e44212f1979cbc3e1b97e` · version 1 · quét 2026-11-21
 > **Văn bản gốc:** Quyết định 845/QĐ-CĐBVN ngày 20/7/2026. Sổ tay là hướng dẫn kỹ thuật, không phải văn bản quy phạm pháp luật.

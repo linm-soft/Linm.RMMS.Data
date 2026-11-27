@@ -136,6 +136,9 @@ def feature_of(rel: str) -> str:
         return parts[1]
     if rel.startswith("docs/context/features/") and rel.endswith(".md"):
         return Path(rel).stem
+    # ky-hop-bo/{yyyy-mm-dd}-{ky}/tinh-nang/{ma-hang-muc}-{slug}/… → slug
+    if parts[0] == "ky-hop-bo" and len(parts) > 4 and parts[2] == "tinh-nang":
+        return re.sub(r"^\d{2}[a-z]?-", "", parts[3])
     return ""
 
 

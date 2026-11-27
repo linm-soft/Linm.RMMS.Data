@@ -1,12 +1,35 @@
-# Archive / ingest plan — 2026-11-25T13:55:02.827Z
+# Archive / ingest plan — 2026-11-27T20:25:49.288Z
 
 Chuẩn hoá: PDF/office gom về `docs/tai-lieu/<nhóm>/` (nguồn chính). Bản trùng → `_archive/dup/`.
 Chạy `python tools/rag-index/rag_index.py apply` (hoặc `apply-archive.cmd`) sau khi user confirm.
 
-## Gom về docs/tai-lieu (0)
+## Gom về docs/tai-lieu (23)
 
 | Nguồn | Đích | Ghi chú |
 |---|---|---|
+| `archive_raw/Hồ sơ xin ý kiến chuẩn hóa sổ sách/10_Cục. 111-TB KL của CT Cục ĐBVN.pdf` | `docs/tai-lieu/02-so-sach-bieu-mau/10_Cục. 111-TB KL của CT Cục ĐBVN.pdf` | 02-so-sach-bieu-mau |
+| `archive_raw/Hồ sơ xin ý kiến chuẩn hóa sổ sách/11_Cục. 3858- Rà soát đánh giá sự thống nhất và các bất cập trong công tác ghi chép sổ sách nội nghiệp đối với công tác QL, BDTX.pdf` | `docs/tai-lieu/02-so-sach-bieu-mau/11_Cục. 3858- Rà soát đánh giá sự thống nhất và các bất cập trong công tác ghi chép sổ sách nội nghiệp đối với công tác QL, BDTX.pdf` | 02-so-sach-bieu-mau |
+| `archive_raw/Hồ sơ xin ý kiến chuẩn hóa sổ sách/2_Cục. 4930- Xin ý kiến chuẩn hóa mẫu sổ sách.pdf` | `docs/tai-lieu/02-so-sach-bieu-mau/2_Cục. 4930- Xin ý kiến chuẩn hóa mẫu sổ sách.pdf` | 02-so-sach-bieu-mau |
+| `archive_raw/camera-anninh/YC cac tinh nang phan mem.docx` | `docs/tai-lieu/03-tinh-nang-de-cuong/YC cac tinh nang phan mem.docx` | 03-tinh-nang-de-cuong |
+| `archive_raw/camera-info/DS-2DF6C632IWG1-ELW(B)_Datasheet_20260730.pdf` | `docs/tai-lieu/07-thiet-bi/DS-2DF6C632IWG1-ELW(B)_Datasheet_20260730.pdf` | 07-thiet-bi |
+| `archive_raw/camera-info/bc-thuyet-minh/Thuyet minh BCKTKT - A4 - 18.9.backup-2026-10-10.docx` | `docs/tai-lieu/07-thiet-bi/Thuyet minh BCKTKT - A4 - 18.9.backup-2026-10-10.docx` | 07-thiet-bi |
+| `archive_raw/camera-info/bc-thuyet-minh/Thuyet minh BCKTKT - A4 - 18.9.ra-soat.docx` | `docs/tai-lieu/07-thiet-bi/Thuyet minh BCKTKT - A4 - 18.9.ra-soat.docx` | 07-thiet-bi |
+| `archive_raw/camera-info/bc-thuyet-minh/yeu-cau/final/Lua chon cau hinh may chu NAS va the nho - ban sao video.docx` | `docs/tai-lieu/07-thiet-bi/Lua chon cau hinh may chu NAS va the nho - ban sao video.docx` | 07-thiet-bi |
+| `archive_raw/camera-info/bc-thuyet-minh/yeu-cau/final/Thuyet minh BCKTKT - A4 28-10 - review.docx` | `docs/tai-lieu/07-thiet-bi/Thuyet minh BCKTKT - A4 28-10 - review.docx` | 07-thiet-bi |
+| `archive_raw/camera-info/bc-thuyet-minh/yeu-cau/final/Thuyet minh BCKTKT - A4 28-10.docx` | `docs/tai-lieu/07-thiet-bi/Thuyet minh BCKTKT - A4 28-10.docx` | 07-thiet-bi |
+| `archive_raw/context/_extract/huong-dan-copy.docx` | `docs/tai-lieu/00-chua-phan-loai/huong-dan-copy.docx` | 00-chua-phan-loai |
+| `archive_raw/gioi-thieu-ung-dung/phan-mem-cam-ai-tren-rmms-09-08-2347.docx` | `docs/tai-lieu/00-chua-phan-loai/phan-mem-cam-ai-tren-rmms-09-08-2347.docx` | 00-chua-phan-loai |
+| `archive_raw/gioi-thieu-ung-dung/phần mềm cam AI tren RMMS.doc` | `docs/tai-lieu/00-chua-phan-loai/phần mềm cam AI tren RMMS.doc` | 00-chua-phan-loai |
+| `archive_raw/gioi-thieu-ung-dung/tai-lieu-ky-thuat/thiet-ke-may-chu-rmms.docx` | `docs/tai-lieu/00-chua-phan-loai/thiet-ke-may-chu-rmms.docx` | 00-chua-phan-loai |
+| `archive_raw/hdsd/export/RMMS-HDSD-PHAN-HE-TUAN-DUONG.pdf` | `docs/tai-lieu/04-huong-dan-su-dung/RMMS-HDSD-PHAN-HE-TUAN-DUONG.pdf` | 04-huong-dan-su-dung |
+| `archive_raw/hdsd/export/RMMS-HDSD-PHAN-HE-TUAN-KIEM.pdf` | `docs/tai-lieu/04-huong-dan-su-dung/RMMS-HDSD-PHAN-HE-TUAN-KIEM.pdf` | 04-huong-dan-su-dung |
+| `archive_raw/tai-lieu/2026.11.02 Hạ tầng giao thông - Khu QLĐB II.pdf` | `docs/tai-lieu/06-ha-tang-du-lieu/2026.11.02 Hạ tầng giao thông - Khu QLĐB II.pdf` | 06-ha-tang-du-lieu |
+| `archive_raw/tai-lieu/TCVN 14182_2024 Bảo dưỡng thường xuyên đường bộ - YCKT.pdf` | `docs/tai-lieu/01-van-ban-phap-ly/TCVN 14182_2024 Bảo dưỡng thường xuyên đường bộ - YCKT.pdf` | 01-van-ban-phap-ly |
+| `archive_raw/tai-lieu/Thông tư 72_BXD_31.12.2025_Sửa đổi Thông tư 41.2024 quy đinh về quản lý, vận hành, khai thác, bảo dưỡng đường bộ.pdf` | `docs/tai-lieu/01-van-ban-phap-ly/Thông tư 72_BXD_31.12.2025_Sửa đổi Thông tư 41.2024 quy đinh về quản lý, vận hành, khai thác, bảo dưỡng đường bộ.pdf` | 01-van-ban-phap-ly |
+| `archive_raw/tinh-nang/RMMS_Intro.pdf` | `docs/tai-lieu/03-tinh-nang-de-cuong/RMMS_Intro.pdf` | 03-tinh-nang-de-cuong |
+| `archive_raw/tinh-nang/Thuyet minh BCKTKT - A4 27-10.docx` | `docs/tai-lieu/03-tinh-nang-de-cuong/Thuyet minh BCKTKT - A4 27-10.docx` | 03-tinh-nang-de-cuong |
+| `archive_raw/tinh-nang/_tuan-duong-webapp.pdf` | `docs/tai-lieu/03-tinh-nang-de-cuong/_tuan-duong-webapp.pdf` | 03-tinh-nang-de-cuong |
+| `archive_raw/tinh-nang/tuan-duong-tuan-kiem/tuan-kiem-VBHN27 hợp nhật thông tư 41.pdf` | `docs/tai-lieu/01-van-ban-phap-ly/tuan-kiem-VBHN27 hợp nhật thông tư 41.pdf` | 01-van-ban-phap-ly |
 
 ## Trùng → _archive/dup (0)
 
@@ -77,19 +100,19 @@ Chạy `python tools/rag-index/rag_index.py apply` (hoặc `apply-archive.cmd`) 
 | `docs/hdsd/tuan-kiem/captures/06-tuan-kiem-mo-dot.png` | `_archive/dup/docs/hdsd/tuan-kiem/captures/06-tuan-kiem-mo-dot.png` | thư mục protect |
 | `docs/user-doc/ai-kd/captures/01-login.png` | `_archive/dup/docs/user-doc/ai-kd/captures/01-login.png` | thư mục protect |
 | `docs/user-doc/ai-kd/captures/09-login-375.png` | `_archive/dup/docs/user-doc/ai-kd/captures/09-login-375.png` | thư mục protect |
-| `ky-hop-bo/bao-cao-cuc-11-06/bao-cao-danh-gia-rmms-20261001-20261105.pptx` | `docs/tai-lieu/05-bao-cao-ky-hop/bao-cao-danh-gia-rmms-20261001-20261105.pptx` | đang được tham chiếu: D:\AI-QLBD\Linm.RMMS.Data\bc-tien-do\_build-present.js |
-| `ky-hop-bo/bao-cao-cuc-11-06/tuan-duong-tuan-kiem/2025 Thông tư 72-BXD .pdf` | `_archive/dup/ky-hop-bo/bao-cao-cuc-11-06/tuan-duong-tuan-kiem/2025 Thông tư 72-BXD .pdf` | đang được tham chiếu: D:\AI-QLBD\Linm.RMMS.Data\docs\plan\web-rmms-mobile\GAP-TUAN-DUONG-TUAN-KIEM.md |
-| `ky-hop-bo/bao-cao-cuc-11-06/tuan-duong-tuan-kiem/Bao_cao_chuc_nang_nhiem_vu_cong_tac_tuan_kiem.docx` | `_archive/dup/ky-hop-bo/bao-cao-cuc-11-06/tuan-duong-tuan-kiem/Bao_cao_chuc_nang_nhiem_vu_cong_tac_tuan_kiem.docx` | đang được tham chiếu: D:\AI-QLBD\Linm.RMMS.Data\docs\plan\web-rmms-mobile\GAP-TUAN-DUONG-TUAN-KIEM.md |
-| `ky-hop-bo/bao-cao-cuc-11-06/tuan-duong-tuan-kiem/Bao_cao_nhiem_vu_cong_tac_tuan_duong_Khu_QLDB_I.docx` | `_archive/dup/ky-hop-bo/bao-cao-cuc-11-06/tuan-duong-tuan-kiem/Bao_cao_nhiem_vu_cong_tac_tuan_duong_Khu_QLDB_I.docx` | đang được tham chiếu: D:\AI-QLBD\Linm.RMMS.Data\docs\plan\web-rmms-mobile\GAP-TUAN-DUONG-TUAN-KIEM.md |
-| `ky-hop-bo/bao-cao-cuc-11-06/tuan-duong-tuan-kiem/Chuc_nang_nhiem_vu_tuan_duong_duong_cao_toc.docx` | `_archive/dup/ky-hop-bo/bao-cao-cuc-11-06/tuan-duong-tuan-kiem/Chuc_nang_nhiem_vu_tuan_duong_duong_cao_toc.docx` | đang được tham chiếu: D:\AI-QLBD\Linm.RMMS.Data\docs\plan\web-rmms-mobile\GAP-TUAN-DUONG-TUAN-KIEM.md |
-| `ky-hop-bo/bao-cao-cuc-11-06/tuan-duong-tuan-kiem/Tuan duong - tuan -kiem 2024 Thông tư 41-BGTVT.pdf` | `_archive/dup/ky-hop-bo/bao-cao-cuc-11-06/tuan-duong-tuan-kiem/Tuan duong - tuan -kiem 2024 Thông tư 41-BGTVT.pdf` | đang được tham chiếu: D:\AI-QLBD\Linm.RMMS.Data\docs\plan\web-rmms-mobile\GAP-TUAN-DUONG-TUAN-KIEM.md |
-| `ky-hop-bo/ky-11-19/Báo cáo tóm tắt Sổ tay PCTT đường bộ ngày 11.11.2026.pdf` | `docs/tai-lieu/05-bao-cao-ky-hop/Báo cáo tóm tắt Sổ tay PCTT đường bộ ngày 11.11.2026.pdf` | đang được tham chiếu: D:\AI-QLBD\Linm.RMMS.Data\docs\context\so-tay-pctt-duong-bo.md |
-| `ky-hop-bo/ky-11-19/khu-I-2026.11.13_Khu I. 257- Báo cáo tình hình triển khai phần mềm RMMS.pdf` | `docs/tai-lieu/05-bao-cao-ky-hop/khu-I-2026.11.13_Khu I. 257- Báo cáo tình hình triển khai phần mềm RMMS.pdf` | đang được tham chiếu: D:\AI-QLBD\Linm.RMMS.Data\docs\plan\ky-11-19\PLAN-CHANGE.md |
-| `ky-hop-bo/ky-11-19/khu-II-2026.11.19 Báo cáo phục vụ họp phần mềm RMMS (S).docx` | `docs/tai-lieu/05-bao-cao-ky-hop/khu-II-2026.11.19 Báo cáo phục vụ họp phần mềm RMMS (S).docx` | đang được tham chiếu: D:\AI-QLBD\Linm.RMMS.Data\docs\plan\ky-11-19\PLAN-CHANGE.md |
-| `ky-hop-bo/ky-11-19/Đề án định hướng xây dựng App PCTT Đường bộ trên cơ sở Sổ tay vận hành, khai thác ngày 11.11.2026.pdf` | `docs/tai-lieu/05-bao-cao-ky-hop/Đề án định hướng xây dựng App PCTT Đường bộ trên cơ sở Sổ tay vận hành, khai thác ngày 11.11.2026.pdf` | đang được tham chiếu: D:\AI-QLBD\Linm.RMMS.Data\docs\plan\ky-11-19\VIEW-PERM-PCTT.md |
+| `ky-hop-bo/2026-11-06-trao-doi-rmms/bao-cao/bao-cao-danh-gia-rmms-20261001-20261105.pptx` | `docs/tai-lieu/05-bao-cao-ky-hop/bao-cao-danh-gia-rmms-20261001-20261105.pptx` | thư mục protect |
+| `ky-hop-bo/2026-11-06-trao-doi-rmms/tinh-nang/04-patrol/2025 Thông tư 72-BXD .pdf` | `_archive/dup/ky-hop-bo/2026-11-06-trao-doi-rmms/tinh-nang/04-patrol/2025 Thông tư 72-BXD .pdf` | thư mục protect |
+| `ky-hop-bo/2026-11-06-trao-doi-rmms/tinh-nang/04-patrol/Bao_cao_chuc_nang_nhiem_vu_cong_tac_tuan_kiem.docx` | `_archive/dup/ky-hop-bo/2026-11-06-trao-doi-rmms/tinh-nang/04-patrol/Bao_cao_chuc_nang_nhiem_vu_cong_tac_tuan_kiem.docx` | thư mục protect |
+| `ky-hop-bo/2026-11-06-trao-doi-rmms/tinh-nang/04-patrol/Bao_cao_nhiem_vu_cong_tac_tuan_duong_Khu_QLDB_I.docx` | `_archive/dup/ky-hop-bo/2026-11-06-trao-doi-rmms/tinh-nang/04-patrol/Bao_cao_nhiem_vu_cong_tac_tuan_duong_Khu_QLDB_I.docx` | thư mục protect |
+| `ky-hop-bo/2026-11-06-trao-doi-rmms/tinh-nang/04-patrol/Chuc_nang_nhiem_vu_tuan_duong_duong_cao_toc.docx` | `_archive/dup/ky-hop-bo/2026-11-06-trao-doi-rmms/tinh-nang/04-patrol/Chuc_nang_nhiem_vu_tuan_duong_duong_cao_toc.docx` | thư mục protect |
+| `ky-hop-bo/2026-11-06-trao-doi-rmms/tinh-nang/04-patrol/Tuan duong - tuan -kiem 2024 Thông tư 41-BGTVT.pdf` | `_archive/dup/ky-hop-bo/2026-11-06-trao-doi-rmms/tinh-nang/04-patrol/Tuan duong - tuan -kiem 2024 Thông tư 41-BGTVT.pdf` | thư mục protect |
+| `ky-hop-bo/2026-11-19-trao-doi-rmms/dau-vao/khu-I-2026.11.13_Khu I. 257- Báo cáo tình hình triển khai phần mềm RMMS.pdf` | `docs/tai-lieu/05-bao-cao-ky-hop/khu-I-2026.11.13_Khu I. 257- Báo cáo tình hình triển khai phần mềm RMMS.pdf` | thư mục protect |
+| `ky-hop-bo/2026-11-19-trao-doi-rmms/dau-vao/khu-II-2026.11.19 Báo cáo phục vụ họp phần mềm RMMS (S).docx` | `docs/tai-lieu/05-bao-cao-ky-hop/khu-II-2026.11.19 Báo cáo phục vụ họp phần mềm RMMS (S).docx` | thư mục protect |
+| `ky-hop-bo/2026-11-19-trao-doi-rmms/tinh-nang/pctt/Báo cáo tóm tắt Sổ tay PCTT đường bộ ngày 11.11.2026.pdf` | `docs/tai-lieu/03-tinh-nang-de-cuong/Báo cáo tóm tắt Sổ tay PCTT đường bộ ngày 11.11.2026.pdf` | thư mục protect |
+| `ky-hop-bo/2026-11-19-trao-doi-rmms/tinh-nang/pctt/Đề án định hướng xây dựng App PCTT Đường bộ trên cơ sở Sổ tay vận hành, khai thác ngày 11.11.2026.pdf` | `docs/tai-lieu/03-tinh-nang-de-cuong/Đề án định hướng xây dựng App PCTT Đường bộ trên cơ sở Sổ tay vận hành, khai thác ngày 11.11.2026.pdf` | thư mục protect |
 | `ref-repo/khu-2-app/Ban hành QĐ/2026.08.20_P BT. Tổng hợp góp ý.docx` | `docs/tai-lieu/02-so-sach-bieu-mau/2026.08.20_P BT. Tổng hợp góp ý.docx` | đang được tham chiếu: D:\AI-QLBD\Linm.RMMS.Data\specs\_data-analy\csdl-cuc-2026\ANALYSIS-AND-TASKS.md |
 | `ref-repo/khu-2-app/Ban hành QĐ/Sổ sách, biểu mãu trình LĐ Cục/2026.08.20_P BT. Tổng hợp góp ý.docx` | `docs/tai-lieu/02-so-sach-bieu-mau/2026.08.20_P BT. Tổng hợp góp ý.docx` | đang được tham chiếu: D:\AI-QLBD\Linm.RMMS.Data\specs\_data-analy\csdl-cuc-2026\ANALYSIS-AND-TASKS.md |
-| `ref-repo/khu-2-app/docs/BDDT_QL1_VPII.4_Km641+000-Km672+000.pdf` | `docs/tai-lieu/00-chua-phan-loai/BDDT_QL1_VPII.4_Km641+000-Km672+000.pdf` | đang được tham chiếu: D:\AI-QLBD\Linm.RMMS.Data\specs\web-rmms-ph-map\design\2026-11-24-ban-do-doan-tuyen-design.md |
+| `ref-repo/khu-2-app/docs/BDDT_QL1_VPII.4_Km641+000-Km672+000.pdf` | `docs/tai-lieu/00-chua-phan-loai/BDDT_QL1_VPII.4_Km641+000-Km672+000.pdf` | đang được tham chiếu: D:\AI-QLBD\Linm.RMMS.Data\docs\plan\web-rmms-ph-map\2026-11-25-straight-plan-mau10-design.md |
 | `specs/asset-adjust/qa/screens/P6-CORE-2.png` | `_archive/dup/specs/asset-adjust/qa/screens/P6-CORE-2.png` | thư mục protect |
 | `specs/asset-adjust/qa/screens/_maestro_android/android/takeScreenshot/P6-CORE-2.png` | `_archive/dup/specs/asset-adjust/qa/screens/_maestro_android/android/takeScreenshot/P6-CORE-2.png` | thư mục protect |
 | `specs/asset-adjust/qa/screens/_maestro_android/android/takeScreenshot/P6-CORE.png` | `_archive/dup/specs/asset-adjust/qa/screens/_maestro_android/android/takeScreenshot/P6-CORE.png` | thư mục protect |
@@ -881,30 +904,7 @@ Chạy `python tools/rag-index/rag_index.py apply` (hoặc `apply-archive.cmd`) 
 | `specs/web-rmms-vis-capture/qa/screens/QA-20.png` | `_archive/dup/specs/web-rmms-vis-capture/qa/screens/QA-20.png` | thư mục protect |
 | `specs/web-rmms-vis-capture/qa/screens/_probe_login.png` | `_archive/dup/specs/web-rmms-vis-capture/qa/screens/_probe_login.png` | thư mục protect |
 
-## Bỏ qua (chưa commit) (23)
+## Bỏ qua (chưa commit) (0)
 
 | Nguồn | Đích | Ghi chú |
 |---|---|---|
-| `archive_raw/Hồ sơ xin ý kiến chuẩn hóa sổ sách/10_Cục. 111-TB KL của CT Cục ĐBVN.pdf` | `docs/tai-lieu/02-so-sach-bieu-mau/10_Cục. 111-TB KL của CT Cục ĐBVN.pdf` | có thay đổi chưa commit |
-| `archive_raw/Hồ sơ xin ý kiến chuẩn hóa sổ sách/11_Cục. 3858- Rà soát đánh giá sự thống nhất và các bất cập trong công tác ghi chép sổ sách nội nghiệp đối với công tác QL, BDTX.pdf` | `docs/tai-lieu/02-so-sach-bieu-mau/11_Cục. 3858- Rà soát đánh giá sự thống nhất và các bất cập trong công tác ghi chép sổ sách nội nghiệp đối với công tác QL, BDTX.pdf` | có thay đổi chưa commit |
-| `archive_raw/Hồ sơ xin ý kiến chuẩn hóa sổ sách/2_Cục. 4930- Xin ý kiến chuẩn hóa mẫu sổ sách.pdf` | `docs/tai-lieu/02-so-sach-bieu-mau/2_Cục. 4930- Xin ý kiến chuẩn hóa mẫu sổ sách.pdf` | có thay đổi chưa commit |
-| `archive_raw/camera-anninh/YC cac tinh nang phan mem.docx` | `docs/tai-lieu/03-tinh-nang-de-cuong/YC cac tinh nang phan mem.docx` | có thay đổi chưa commit |
-| `archive_raw/camera-info/DS-2DF6C632IWG1-ELW(B)_Datasheet_20260730.pdf` | `docs/tai-lieu/07-thiet-bi/DS-2DF6C632IWG1-ELW(B)_Datasheet_20260730.pdf` | có thay đổi chưa commit |
-| `archive_raw/camera-info/bc-thuyet-minh/Thuyet minh BCKTKT - A4 - 18.9.backup-2026-10-10.docx` | `docs/tai-lieu/07-thiet-bi/Thuyet minh BCKTKT - A4 - 18.9.backup-2026-10-10.docx` | có thay đổi chưa commit |
-| `archive_raw/camera-info/bc-thuyet-minh/Thuyet minh BCKTKT - A4 - 18.9.ra-soat.docx` | `docs/tai-lieu/07-thiet-bi/Thuyet minh BCKTKT - A4 - 18.9.ra-soat.docx` | có thay đổi chưa commit |
-| `archive_raw/camera-info/bc-thuyet-minh/yeu-cau/final/Lua chon cau hinh may chu NAS va the nho - ban sao video.docx` | `docs/tai-lieu/07-thiet-bi/Lua chon cau hinh may chu NAS va the nho - ban sao video.docx` | có thay đổi chưa commit |
-| `archive_raw/camera-info/bc-thuyet-minh/yeu-cau/final/Thuyet minh BCKTKT - A4 28-10 - review.docx` | `docs/tai-lieu/07-thiet-bi/Thuyet minh BCKTKT - A4 28-10 - review.docx` | có thay đổi chưa commit |
-| `archive_raw/camera-info/bc-thuyet-minh/yeu-cau/final/Thuyet minh BCKTKT - A4 28-10.docx` | `docs/tai-lieu/07-thiet-bi/Thuyet minh BCKTKT - A4 28-10.docx` | có thay đổi chưa commit |
-| `archive_raw/context/_extract/huong-dan-copy.docx` | `docs/tai-lieu/00-chua-phan-loai/huong-dan-copy.docx` | có thay đổi chưa commit |
-| `archive_raw/gioi-thieu-ung-dung/phan-mem-cam-ai-tren-rmms-09-08-2347.docx` | `docs/tai-lieu/00-chua-phan-loai/phan-mem-cam-ai-tren-rmms-09-08-2347.docx` | có thay đổi chưa commit |
-| `archive_raw/gioi-thieu-ung-dung/phần mềm cam AI tren RMMS.doc` | `docs/tai-lieu/00-chua-phan-loai/phần mềm cam AI tren RMMS.doc` | có thay đổi chưa commit |
-| `archive_raw/gioi-thieu-ung-dung/tai-lieu-ky-thuat/thiet-ke-may-chu-rmms.docx` | `docs/tai-lieu/00-chua-phan-loai/thiet-ke-may-chu-rmms.docx` | có thay đổi chưa commit |
-| `archive_raw/hdsd/export/RMMS-HDSD-PHAN-HE-TUAN-DUONG.pdf` | `docs/tai-lieu/04-huong-dan-su-dung/RMMS-HDSD-PHAN-HE-TUAN-DUONG.pdf` | có thay đổi chưa commit |
-| `archive_raw/hdsd/export/RMMS-HDSD-PHAN-HE-TUAN-KIEM.pdf` | `docs/tai-lieu/04-huong-dan-su-dung/RMMS-HDSD-PHAN-HE-TUAN-KIEM.pdf` | có thay đổi chưa commit |
-| `archive_raw/tai-lieu/2026.11.02 Hạ tầng giao thông - Khu QLĐB II.pdf` | `docs/tai-lieu/06-ha-tang-du-lieu/2026.11.02 Hạ tầng giao thông - Khu QLĐB II.pdf` | có thay đổi chưa commit |
-| `archive_raw/tai-lieu/TCVN 14182_2024 Bảo dưỡng thường xuyên đường bộ - YCKT.pdf` | `docs/tai-lieu/01-van-ban-phap-ly/TCVN 14182_2024 Bảo dưỡng thường xuyên đường bộ - YCKT.pdf` | có thay đổi chưa commit |
-| `archive_raw/tai-lieu/Thông tư 72_BXD_31.12.2025_Sửa đổi Thông tư 41.2024 quy đinh về quản lý, vận hành, khai thác, bảo dưỡng đường bộ.pdf` | `docs/tai-lieu/01-van-ban-phap-ly/Thông tư 72_BXD_31.12.2025_Sửa đổi Thông tư 41.2024 quy đinh về quản lý, vận hành, khai thác, bảo dưỡng đường bộ.pdf` | có thay đổi chưa commit |
-| `archive_raw/tinh-nang/RMMS_Intro.pdf` | `docs/tai-lieu/03-tinh-nang-de-cuong/RMMS_Intro.pdf` | có thay đổi chưa commit |
-| `archive_raw/tinh-nang/Thuyet minh BCKTKT - A4 27-10.docx` | `docs/tai-lieu/03-tinh-nang-de-cuong/Thuyet minh BCKTKT - A4 27-10.docx` | có thay đổi chưa commit |
-| `archive_raw/tinh-nang/_tuan-duong-webapp.pdf` | `docs/tai-lieu/03-tinh-nang-de-cuong/_tuan-duong-webapp.pdf` | có thay đổi chưa commit |
-| `archive_raw/tinh-nang/tuan-duong-tuan-kiem/tuan-kiem-VBHN27 hợp nhật thông tư 41.pdf` | `docs/tai-lieu/01-van-ban-phap-ly/tuan-kiem-VBHN27 hợp nhật thông tư 41.pdf` | có thay đổi chưa commit |

@@ -1,6 +1,168 @@
 {
-  "createdAt": "2026-11-25T13:55:02.827Z",
-  "ingest": [],
+  "createdAt": "2026-11-27T20:25:49.288Z",
+  "ingest": [
+    {
+      "op": "ingest",
+      "src": "archive_raw/Hồ sơ xin ý kiến chuẩn hóa sổ sách/10_Cục. 111-TB KL của CT Cục ĐBVN.pdf",
+      "dst": "docs/tai-lieu/02-so-sach-bieu-mau/10_Cục. 111-TB KL của CT Cục ĐBVN.pdf",
+      "sha256": "0e01416d7232db05ec0780ce2e6b07fb8560d024a2d6e1d3acedecb0142bf1cc",
+      "category": "02-so-sach-bieu-mau"
+    },
+    {
+      "op": "ingest",
+      "src": "archive_raw/Hồ sơ xin ý kiến chuẩn hóa sổ sách/11_Cục. 3858- Rà soát đánh giá sự thống nhất và các bất cập trong công tác ghi chép sổ sách nội nghiệp đối với công tác QL, BDTX.pdf",
+      "dst": "docs/tai-lieu/02-so-sach-bieu-mau/11_Cục. 3858- Rà soát đánh giá sự thống nhất và các bất cập trong công tác ghi chép sổ sách nội nghiệp đối với công tác QL, BDTX.pdf",
+      "sha256": "9b73da7d8739f9a55a33d8e1341a6bbd644e9d359605a5f28b08d70a35991f06",
+      "category": "02-so-sach-bieu-mau"
+    },
+    {
+      "op": "ingest",
+      "src": "archive_raw/Hồ sơ xin ý kiến chuẩn hóa sổ sách/2_Cục. 4930- Xin ý kiến chuẩn hóa mẫu sổ sách.pdf",
+      "dst": "docs/tai-lieu/02-so-sach-bieu-mau/2_Cục. 4930- Xin ý kiến chuẩn hóa mẫu sổ sách.pdf",
+      "sha256": "9902f0a7e5f55c24db5626450066d4ab655b2021c3f762274abd1e880bb01b10",
+      "category": "02-so-sach-bieu-mau"
+    },
+    {
+      "op": "ingest",
+      "src": "archive_raw/camera-anninh/YC cac tinh nang phan mem.docx",
+      "dst": "docs/tai-lieu/03-tinh-nang-de-cuong/YC cac tinh nang phan mem.docx",
+      "sha256": "e5e644939664ff5369d263988cdce3230c69e0e769146f012670ce854d1cc34d",
+      "category": "03-tinh-nang-de-cuong"
+    },
+    {
+      "op": "ingest",
+      "src": "archive_raw/camera-info/DS-2DF6C632IWG1-ELW(B)_Datasheet_20260730.pdf",
+      "dst": "docs/tai-lieu/07-thiet-bi/DS-2DF6C632IWG1-ELW(B)_Datasheet_20260730.pdf",
+      "sha256": "7ec0e84efebced10d78436fe5355612f6a62a47dfe92be3c6525185567d0a7a9",
+      "category": "07-thiet-bi"
+    },
+    {
+      "op": "ingest",
+      "src": "archive_raw/camera-info/bc-thuyet-minh/Thuyet minh BCKTKT - A4 - 18.9.backup-2026-10-10.docx",
+      "dst": "docs/tai-lieu/07-thiet-bi/Thuyet minh BCKTKT - A4 - 18.9.backup-2026-10-10.docx",
+      "sha256": "6591f05ff0f92533e5797b6496541be9eca3d1247da431d1f7e25345fe764f0a",
+      "category": "07-thiet-bi"
+    },
+    {
+      "op": "ingest",
+      "src": "archive_raw/camera-info/bc-thuyet-minh/Thuyet minh BCKTKT - A4 - 18.9.ra-soat.docx",
+      "dst": "docs/tai-lieu/07-thiet-bi/Thuyet minh BCKTKT - A4 - 18.9.ra-soat.docx",
+      "sha256": "d4a33e1870b628a52cd89d532b7eaa7dc51eaa3f21083d8752ebce94aa7c022c",
+      "category": "07-thiet-bi"
+    },
+    {
+      "op": "ingest",
+      "src": "archive_raw/camera-info/bc-thuyet-minh/yeu-cau/final/Lua chon cau hinh may chu NAS va the nho - ban sao video.docx",
+      "dst": "docs/tai-lieu/07-thiet-bi/Lua chon cau hinh may chu NAS va the nho - ban sao video.docx",
+      "sha256": "0887f72c7f088ef6efeca4d146c39bbcc248f8d42c86271c9c8a69fe97626e7e",
+      "category": "07-thiet-bi"
+    },
+    {
+      "op": "ingest",
+      "src": "archive_raw/camera-info/bc-thuyet-minh/yeu-cau/final/Thuyet minh BCKTKT - A4 28-10 - review.docx",
+      "dst": "docs/tai-lieu/07-thiet-bi/Thuyet minh BCKTKT - A4 28-10 - review.docx",
+      "sha256": "a4d5b6ed39d3b0ea0ad44fb2667caa0223bc6e20eab6b523174f041dc3c42a17",
+      "category": "07-thiet-bi"
+    },
+    {
+      "op": "ingest",
+      "src": "archive_raw/camera-info/bc-thuyet-minh/yeu-cau/final/Thuyet minh BCKTKT - A4 28-10.docx",
+      "dst": "docs/tai-lieu/07-thiet-bi/Thuyet minh BCKTKT - A4 28-10.docx",
+      "sha256": "58a5a775d92564af91f5e086dbcbc0d467cb75773a3f10355c6eefeee8cf6df9",
+      "category": "07-thiet-bi"
+    },
+    {
+      "op": "ingest",
+      "src": "archive_raw/context/_extract/huong-dan-copy.docx",
+      "dst": "docs/tai-lieu/00-chua-phan-loai/huong-dan-copy.docx",
+      "sha256": "17216b8e9c16c7017a714532c58aa5a2c36d39f54d7cc16398930d09c4c21c14",
+      "category": "00-chua-phan-loai"
+    },
+    {
+      "op": "ingest",
+      "src": "archive_raw/gioi-thieu-ung-dung/phan-mem-cam-ai-tren-rmms-09-08-2347.docx",
+      "dst": "docs/tai-lieu/00-chua-phan-loai/phan-mem-cam-ai-tren-rmms-09-08-2347.docx",
+      "sha256": "980faa0e30b7bff94ec377b968e5a530dca671c0a364b3ad28f96ca3e53aa35f",
+      "category": "00-chua-phan-loai"
+    },
+    {
+      "op": "ingest",
+      "src": "archive_raw/gioi-thieu-ung-dung/phần mềm cam AI tren RMMS.doc",
+      "dst": "docs/tai-lieu/00-chua-phan-loai/phần mềm cam AI tren RMMS.doc",
+      "sha256": "dd53f9fe3f2d9411df1eff19230ab1ecacf30c57cc613aa497f786502b2215d3",
+      "category": "00-chua-phan-loai"
+    },
+    {
+      "op": "ingest",
+      "src": "archive_raw/gioi-thieu-ung-dung/tai-lieu-ky-thuat/thiet-ke-may-chu-rmms.docx",
+      "dst": "docs/tai-lieu/00-chua-phan-loai/thiet-ke-may-chu-rmms.docx",
+      "sha256": "928b880b164869f232e20c7d6423f8680672ec6727c0da1fa844eb0291c427c1",
+      "category": "00-chua-phan-loai"
+    },
+    {
+      "op": "ingest",
+      "src": "archive_raw/hdsd/export/RMMS-HDSD-PHAN-HE-TUAN-DUONG.pdf",
+      "dst": "docs/tai-lieu/04-huong-dan-su-dung/RMMS-HDSD-PHAN-HE-TUAN-DUONG.pdf",
+      "sha256": "dbfbf8106b11ac5beff6abfed4b5b3e9486b7facc8d36acef94dc7dba01a4375",
+      "category": "04-huong-dan-su-dung"
+    },
+    {
+      "op": "ingest",
+      "src": "archive_raw/hdsd/export/RMMS-HDSD-PHAN-HE-TUAN-KIEM.pdf",
+      "dst": "docs/tai-lieu/04-huong-dan-su-dung/RMMS-HDSD-PHAN-HE-TUAN-KIEM.pdf",
+      "sha256": "c2f5ae6718ca12de93b997c6dc7c7e05a9b6bc287f4e6e9d537b2a7be9b53ab7",
+      "category": "04-huong-dan-su-dung"
+    },
+    {
+      "op": "ingest",
+      "src": "archive_raw/tai-lieu/2026.11.02 Hạ tầng giao thông - Khu QLĐB II.pdf",
+      "dst": "docs/tai-lieu/06-ha-tang-du-lieu/2026.11.02 Hạ tầng giao thông - Khu QLĐB II.pdf",
+      "sha256": "16f4af2190259b0f69b47614543723c90b6e1da645b18f3d3aee7f67473f337c",
+      "category": "06-ha-tang-du-lieu"
+    },
+    {
+      "op": "ingest",
+      "src": "archive_raw/tai-lieu/TCVN 14182_2024 Bảo dưỡng thường xuyên đường bộ - YCKT.pdf",
+      "dst": "docs/tai-lieu/01-van-ban-phap-ly/TCVN 14182_2024 Bảo dưỡng thường xuyên đường bộ - YCKT.pdf",
+      "sha256": "c684f5bc416140e900c9016ac378c7f479d415e8137caa63ba0308c717054a54",
+      "category": "01-van-ban-phap-ly"
+    },
+    {
+      "op": "ingest",
+      "src": "archive_raw/tai-lieu/Thông tư 72_BXD_31.12.2025_Sửa đổi Thông tư 41.2024 quy đinh về quản lý, vận hành, khai thác, bảo dưỡng đường bộ.pdf",
+      "dst": "docs/tai-lieu/01-van-ban-phap-ly/Thông tư 72_BXD_31.12.2025_Sửa đổi Thông tư 41.2024 quy đinh về quản lý, vận hành, khai thác, bảo dưỡng đường bộ.pdf",
+      "sha256": "3f73ce6b611abfad4e8fd55d30b568ce355dc152b77009f4950a64d098e29b93",
+      "category": "01-van-ban-phap-ly"
+    },
+    {
+      "op": "ingest",
+      "src": "archive_raw/tinh-nang/RMMS_Intro.pdf",
+      "dst": "docs/tai-lieu/03-tinh-nang-de-cuong/RMMS_Intro.pdf",
+      "sha256": "75d9c5a25c5ea88bd79912562993704514f6b3095b4158fefd7ada839574d396",
+      "category": "03-tinh-nang-de-cuong"
+    },
+    {
+      "op": "ingest",
+      "src": "archive_raw/tinh-nang/Thuyet minh BCKTKT - A4 27-10.docx",
+      "dst": "docs/tai-lieu/03-tinh-nang-de-cuong/Thuyet minh BCKTKT - A4 27-10.docx",
+      "sha256": "b223b5183229b20a67bfd962ffc9f495f3a89b1c7da4d5167d29cba112581db6",
+      "category": "03-tinh-nang-de-cuong"
+    },
+    {
+      "op": "ingest",
+      "src": "archive_raw/tinh-nang/_tuan-duong-webapp.pdf",
+      "dst": "docs/tai-lieu/03-tinh-nang-de-cuong/_tuan-duong-webapp.pdf",
+      "sha256": "679e14302ca8d597b178c521e0986add2a71f8e409a27f0f8e51dcbc2ff22f37",
+      "category": "03-tinh-nang-de-cuong"
+    },
+    {
+      "op": "ingest",
+      "src": "archive_raw/tinh-nang/tuan-duong-tuan-kiem/tuan-kiem-VBHN27 hợp nhật thông tư 41.pdf",
+      "dst": "docs/tai-lieu/01-van-ban-phap-ly/tuan-kiem-VBHN27 hợp nhật thông tư 41.pdf",
+      "sha256": "3b679353a90450ae6ee4c937913e4ae963a265c8d0021e91439c6cfc8e819908",
+      "category": "01-van-ban-phap-ly"
+    }
+  ],
   "dup": [],
   "kept": [
     {
@@ -485,83 +647,83 @@
     },
     {
       "op": "ingest",
-      "src": "ky-hop-bo/bao-cao-cuc-11-06/bao-cao-danh-gia-rmms-20261001-20261105.pptx",
+      "src": "ky-hop-bo/2026-11-06-trao-doi-rmms/bao-cao/bao-cao-danh-gia-rmms-20261001-20261105.pptx",
       "dst": "docs/tai-lieu/05-bao-cao-ky-hop/bao-cao-danh-gia-rmms-20261001-20261105.pptx",
       "sha256": "84df4009ac72a9b070bc24c81f50fc5d01cda01449cd9671b49f18146b43838d",
       "category": "05-bao-cao-ky-hop",
-      "reason": "đang được tham chiếu: D:\\AI-QLBD\\Linm.RMMS.Data\\bc-tien-do\\_build-present.js"
+      "reason": "thư mục protect"
     },
     {
       "op": "dup",
-      "src": "ky-hop-bo/bao-cao-cuc-11-06/tuan-duong-tuan-kiem/2025 Thông tư 72-BXD .pdf",
-      "dst": "_archive/dup/ky-hop-bo/bao-cao-cuc-11-06/tuan-duong-tuan-kiem/2025 Thông tư 72-BXD .pdf",
+      "src": "ky-hop-bo/2026-11-06-trao-doi-rmms/tinh-nang/04-patrol/2025 Thông tư 72-BXD .pdf",
+      "dst": "_archive/dup/ky-hop-bo/2026-11-06-trao-doi-rmms/tinh-nang/04-patrol/2025 Thông tư 72-BXD .pdf",
       "sha256": "13b32361daaa8c152b0f82f29191a0b57ade5f8c3eca2882cda91045a1cb19c4",
       "dupOf": "archive_raw/tinh-nang/tuan-duong-tuan-kiem/2025 Thông tư 72-BXD .pdf",
-      "reason": "đang được tham chiếu: D:\\AI-QLBD\\Linm.RMMS.Data\\docs\\plan\\web-rmms-mobile\\GAP-TUAN-DUONG-TUAN-KIEM.md"
+      "reason": "thư mục protect"
     },
     {
       "op": "dup",
-      "src": "ky-hop-bo/bao-cao-cuc-11-06/tuan-duong-tuan-kiem/Bao_cao_chuc_nang_nhiem_vu_cong_tac_tuan_kiem.docx",
-      "dst": "_archive/dup/ky-hop-bo/bao-cao-cuc-11-06/tuan-duong-tuan-kiem/Bao_cao_chuc_nang_nhiem_vu_cong_tac_tuan_kiem.docx",
+      "src": "ky-hop-bo/2026-11-06-trao-doi-rmms/tinh-nang/04-patrol/Bao_cao_chuc_nang_nhiem_vu_cong_tac_tuan_kiem.docx",
+      "dst": "_archive/dup/ky-hop-bo/2026-11-06-trao-doi-rmms/tinh-nang/04-patrol/Bao_cao_chuc_nang_nhiem_vu_cong_tac_tuan_kiem.docx",
       "sha256": "8947d181fb3b728a2edef66b7298241e2fd64fb12e383b5511c428502888b6de",
       "dupOf": "archive_raw/tinh-nang/tuan-duong-tuan-kiem/Bao_cao_chuc_nang_nhiem_vu_cong_tac_tuan_kiem.docx",
-      "reason": "đang được tham chiếu: D:\\AI-QLBD\\Linm.RMMS.Data\\docs\\plan\\web-rmms-mobile\\GAP-TUAN-DUONG-TUAN-KIEM.md"
+      "reason": "thư mục protect"
     },
     {
       "op": "dup",
-      "src": "ky-hop-bo/bao-cao-cuc-11-06/tuan-duong-tuan-kiem/Bao_cao_nhiem_vu_cong_tac_tuan_duong_Khu_QLDB_I.docx",
-      "dst": "_archive/dup/ky-hop-bo/bao-cao-cuc-11-06/tuan-duong-tuan-kiem/Bao_cao_nhiem_vu_cong_tac_tuan_duong_Khu_QLDB_I.docx",
+      "src": "ky-hop-bo/2026-11-06-trao-doi-rmms/tinh-nang/04-patrol/Bao_cao_nhiem_vu_cong_tac_tuan_duong_Khu_QLDB_I.docx",
+      "dst": "_archive/dup/ky-hop-bo/2026-11-06-trao-doi-rmms/tinh-nang/04-patrol/Bao_cao_nhiem_vu_cong_tac_tuan_duong_Khu_QLDB_I.docx",
       "sha256": "2e5992e47d518d97ba32c90be8e671c4eea7bb5ec6bddd93338a50b0ad58a9d1",
       "dupOf": "archive_raw/tinh-nang/tuan-duong-tuan-kiem/Bao_cao_nhiem_vu_cong_tac_tuan_duong_Khu_QLDB_I.docx",
-      "reason": "đang được tham chiếu: D:\\AI-QLBD\\Linm.RMMS.Data\\docs\\plan\\web-rmms-mobile\\GAP-TUAN-DUONG-TUAN-KIEM.md"
+      "reason": "thư mục protect"
     },
     {
       "op": "dup",
-      "src": "ky-hop-bo/bao-cao-cuc-11-06/tuan-duong-tuan-kiem/Chuc_nang_nhiem_vu_tuan_duong_duong_cao_toc.docx",
-      "dst": "_archive/dup/ky-hop-bo/bao-cao-cuc-11-06/tuan-duong-tuan-kiem/Chuc_nang_nhiem_vu_tuan_duong_duong_cao_toc.docx",
+      "src": "ky-hop-bo/2026-11-06-trao-doi-rmms/tinh-nang/04-patrol/Chuc_nang_nhiem_vu_tuan_duong_duong_cao_toc.docx",
+      "dst": "_archive/dup/ky-hop-bo/2026-11-06-trao-doi-rmms/tinh-nang/04-patrol/Chuc_nang_nhiem_vu_tuan_duong_duong_cao_toc.docx",
       "sha256": "e5f509693d62465120f6c195238d01f929a782f409b4e13bd40eedab7ed1cc15",
       "dupOf": "archive_raw/tinh-nang/tuan-duong-tuan-kiem/Chuc_nang_nhiem_vu_tuan_duong_duong_cao_toc.docx",
-      "reason": "đang được tham chiếu: D:\\AI-QLBD\\Linm.RMMS.Data\\docs\\plan\\web-rmms-mobile\\GAP-TUAN-DUONG-TUAN-KIEM.md"
+      "reason": "thư mục protect"
     },
     {
       "op": "dup",
-      "src": "ky-hop-bo/bao-cao-cuc-11-06/tuan-duong-tuan-kiem/Tuan duong - tuan -kiem 2024 Thông tư 41-BGTVT.pdf",
-      "dst": "_archive/dup/ky-hop-bo/bao-cao-cuc-11-06/tuan-duong-tuan-kiem/Tuan duong - tuan -kiem 2024 Thông tư 41-BGTVT.pdf",
+      "src": "ky-hop-bo/2026-11-06-trao-doi-rmms/tinh-nang/04-patrol/Tuan duong - tuan -kiem 2024 Thông tư 41-BGTVT.pdf",
+      "dst": "_archive/dup/ky-hop-bo/2026-11-06-trao-doi-rmms/tinh-nang/04-patrol/Tuan duong - tuan -kiem 2024 Thông tư 41-BGTVT.pdf",
       "sha256": "4a97e058838f573b68242e50578750f289cd8aead7610bc3aa9dae0f7586fe73",
       "dupOf": "archive_raw/tinh-nang/tuan-duong-tuan-kiem/Tuan duong - tuan -kiem 2024 Thông tư 41-BGTVT.pdf",
-      "reason": "đang được tham chiếu: D:\\AI-QLBD\\Linm.RMMS.Data\\docs\\plan\\web-rmms-mobile\\GAP-TUAN-DUONG-TUAN-KIEM.md"
+      "reason": "thư mục protect"
     },
     {
       "op": "ingest",
-      "src": "ky-hop-bo/ky-11-19/Báo cáo tóm tắt Sổ tay PCTT đường bộ ngày 11.11.2026.pdf",
-      "dst": "docs/tai-lieu/05-bao-cao-ky-hop/Báo cáo tóm tắt Sổ tay PCTT đường bộ ngày 11.11.2026.pdf",
-      "sha256": "82bcf75b1b0eb5248f57835190e20d5dee4acb1e0e8e44212f1979cbc3e1b97e",
-      "category": "05-bao-cao-ky-hop",
-      "reason": "đang được tham chiếu: D:\\AI-QLBD\\Linm.RMMS.Data\\docs\\context\\so-tay-pctt-duong-bo.md"
-    },
-    {
-      "op": "ingest",
-      "src": "ky-hop-bo/ky-11-19/khu-I-2026.11.13_Khu I. 257- Báo cáo tình hình triển khai phần mềm RMMS.pdf",
+      "src": "ky-hop-bo/2026-11-19-trao-doi-rmms/dau-vao/khu-I-2026.11.13_Khu I. 257- Báo cáo tình hình triển khai phần mềm RMMS.pdf",
       "dst": "docs/tai-lieu/05-bao-cao-ky-hop/khu-I-2026.11.13_Khu I. 257- Báo cáo tình hình triển khai phần mềm RMMS.pdf",
       "sha256": "b484236b1a6564ece7c79bd478e3cbc171e3acda0a619fa2a9c17f72ab1ccaf0",
       "category": "05-bao-cao-ky-hop",
-      "reason": "đang được tham chiếu: D:\\AI-QLBD\\Linm.RMMS.Data\\docs\\plan\\ky-11-19\\PLAN-CHANGE.md"
+      "reason": "thư mục protect"
     },
     {
       "op": "ingest",
-      "src": "ky-hop-bo/ky-11-19/khu-II-2026.11.19 Báo cáo phục vụ họp phần mềm RMMS (S).docx",
+      "src": "ky-hop-bo/2026-11-19-trao-doi-rmms/dau-vao/khu-II-2026.11.19 Báo cáo phục vụ họp phần mềm RMMS (S).docx",
       "dst": "docs/tai-lieu/05-bao-cao-ky-hop/khu-II-2026.11.19 Báo cáo phục vụ họp phần mềm RMMS (S).docx",
       "sha256": "49f9f177d6703009937a11fbde0def2e1fced31f4160f2116037604ddeecf330",
       "category": "05-bao-cao-ky-hop",
-      "reason": "đang được tham chiếu: D:\\AI-QLBD\\Linm.RMMS.Data\\docs\\plan\\ky-11-19\\PLAN-CHANGE.md"
+      "reason": "thư mục protect"
     },
     {
       "op": "ingest",
-      "src": "ky-hop-bo/ky-11-19/Đề án định hướng xây dựng App PCTT Đường bộ trên cơ sở Sổ tay vận hành, khai thác ngày 11.11.2026.pdf",
-      "dst": "docs/tai-lieu/05-bao-cao-ky-hop/Đề án định hướng xây dựng App PCTT Đường bộ trên cơ sở Sổ tay vận hành, khai thác ngày 11.11.2026.pdf",
+      "src": "ky-hop-bo/2026-11-19-trao-doi-rmms/tinh-nang/pctt/Báo cáo tóm tắt Sổ tay PCTT đường bộ ngày 11.11.2026.pdf",
+      "dst": "docs/tai-lieu/03-tinh-nang-de-cuong/Báo cáo tóm tắt Sổ tay PCTT đường bộ ngày 11.11.2026.pdf",
+      "sha256": "82bcf75b1b0eb5248f57835190e20d5dee4acb1e0e8e44212f1979cbc3e1b97e",
+      "category": "03-tinh-nang-de-cuong",
+      "reason": "thư mục protect"
+    },
+    {
+      "op": "ingest",
+      "src": "ky-hop-bo/2026-11-19-trao-doi-rmms/tinh-nang/pctt/Đề án định hướng xây dựng App PCTT Đường bộ trên cơ sở Sổ tay vận hành, khai thác ngày 11.11.2026.pdf",
+      "dst": "docs/tai-lieu/03-tinh-nang-de-cuong/Đề án định hướng xây dựng App PCTT Đường bộ trên cơ sở Sổ tay vận hành, khai thác ngày 11.11.2026.pdf",
       "sha256": "76c2c982989a73e25ac52d44c5cbca74f924200f29b204060b43ee89592467bc",
-      "category": "05-bao-cao-ky-hop",
-      "reason": "đang được tham chiếu: D:\\AI-QLBD\\Linm.RMMS.Data\\docs\\plan\\ky-11-19\\VIEW-PERM-PCTT.md"
+      "category": "03-tinh-nang-de-cuong",
+      "reason": "thư mục protect"
     },
     {
       "op": "ingest",
@@ -585,7 +747,7 @@
       "dst": "docs/tai-lieu/00-chua-phan-loai/BDDT_QL1_VPII.4_Km641+000-Km672+000.pdf",
       "sha256": "41aa9d256394b1c2becb04cf2c88831492e6ae00b58fe025814c091ad048c814",
       "category": "00-chua-phan-loai",
-      "reason": "đang được tham chiếu: D:\\AI-QLBD\\Linm.RMMS.Data\\specs\\web-rmms-ph-map\\design\\2026-11-24-ban-do-doan-tuyen-design.md"
+      "reason": "đang được tham chiếu: D:\\AI-QLBD\\Linm.RMMS.Data\\docs\\plan\\web-rmms-ph-map\\2026-11-25-straight-plan-mau10-design.md"
     },
     {
       "op": "dup",
@@ -6908,190 +7070,5 @@
       "reason": "thư mục protect"
     }
   ],
-  "dirty": [
-    {
-      "op": "ingest",
-      "src": "archive_raw/Hồ sơ xin ý kiến chuẩn hóa sổ sách/10_Cục. 111-TB KL của CT Cục ĐBVN.pdf",
-      "dst": "docs/tai-lieu/02-so-sach-bieu-mau/10_Cục. 111-TB KL của CT Cục ĐBVN.pdf",
-      "sha256": "0e01416d7232db05ec0780ce2e6b07fb8560d024a2d6e1d3acedecb0142bf1cc",
-      "category": "02-so-sach-bieu-mau",
-      "reason": "có thay đổi chưa commit"
-    },
-    {
-      "op": "ingest",
-      "src": "archive_raw/Hồ sơ xin ý kiến chuẩn hóa sổ sách/11_Cục. 3858- Rà soát đánh giá sự thống nhất và các bất cập trong công tác ghi chép sổ sách nội nghiệp đối với công tác QL, BDTX.pdf",
-      "dst": "docs/tai-lieu/02-so-sach-bieu-mau/11_Cục. 3858- Rà soát đánh giá sự thống nhất và các bất cập trong công tác ghi chép sổ sách nội nghiệp đối với công tác QL, BDTX.pdf",
-      "sha256": "9b73da7d8739f9a55a33d8e1341a6bbd644e9d359605a5f28b08d70a35991f06",
-      "category": "02-so-sach-bieu-mau",
-      "reason": "có thay đổi chưa commit"
-    },
-    {
-      "op": "ingest",
-      "src": "archive_raw/Hồ sơ xin ý kiến chuẩn hóa sổ sách/2_Cục. 4930- Xin ý kiến chuẩn hóa mẫu sổ sách.pdf",
-      "dst": "docs/tai-lieu/02-so-sach-bieu-mau/2_Cục. 4930- Xin ý kiến chuẩn hóa mẫu sổ sách.pdf",
-      "sha256": "9902f0a7e5f55c24db5626450066d4ab655b2021c3f762274abd1e880bb01b10",
-      "category": "02-so-sach-bieu-mau",
-      "reason": "có thay đổi chưa commit"
-    },
-    {
-      "op": "ingest",
-      "src": "archive_raw/camera-anninh/YC cac tinh nang phan mem.docx",
-      "dst": "docs/tai-lieu/03-tinh-nang-de-cuong/YC cac tinh nang phan mem.docx",
-      "sha256": "e5e644939664ff5369d263988cdce3230c69e0e769146f012670ce854d1cc34d",
-      "category": "03-tinh-nang-de-cuong",
-      "reason": "có thay đổi chưa commit"
-    },
-    {
-      "op": "ingest",
-      "src": "archive_raw/camera-info/DS-2DF6C632IWG1-ELW(B)_Datasheet_20260730.pdf",
-      "dst": "docs/tai-lieu/07-thiet-bi/DS-2DF6C632IWG1-ELW(B)_Datasheet_20260730.pdf",
-      "sha256": "7ec0e84efebced10d78436fe5355612f6a62a47dfe92be3c6525185567d0a7a9",
-      "category": "07-thiet-bi",
-      "reason": "có thay đổi chưa commit"
-    },
-    {
-      "op": "ingest",
-      "src": "archive_raw/camera-info/bc-thuyet-minh/Thuyet minh BCKTKT - A4 - 18.9.backup-2026-10-10.docx",
-      "dst": "docs/tai-lieu/07-thiet-bi/Thuyet minh BCKTKT - A4 - 18.9.backup-2026-10-10.docx",
-      "sha256": "6591f05ff0f92533e5797b6496541be9eca3d1247da431d1f7e25345fe764f0a",
-      "category": "07-thiet-bi",
-      "reason": "có thay đổi chưa commit"
-    },
-    {
-      "op": "ingest",
-      "src": "archive_raw/camera-info/bc-thuyet-minh/Thuyet minh BCKTKT - A4 - 18.9.ra-soat.docx",
-      "dst": "docs/tai-lieu/07-thiet-bi/Thuyet minh BCKTKT - A4 - 18.9.ra-soat.docx",
-      "sha256": "d4a33e1870b628a52cd89d532b7eaa7dc51eaa3f21083d8752ebce94aa7c022c",
-      "category": "07-thiet-bi",
-      "reason": "có thay đổi chưa commit"
-    },
-    {
-      "op": "ingest",
-      "src": "archive_raw/camera-info/bc-thuyet-minh/yeu-cau/final/Lua chon cau hinh may chu NAS va the nho - ban sao video.docx",
-      "dst": "docs/tai-lieu/07-thiet-bi/Lua chon cau hinh may chu NAS va the nho - ban sao video.docx",
-      "sha256": "0887f72c7f088ef6efeca4d146c39bbcc248f8d42c86271c9c8a69fe97626e7e",
-      "category": "07-thiet-bi",
-      "reason": "có thay đổi chưa commit"
-    },
-    {
-      "op": "ingest",
-      "src": "archive_raw/camera-info/bc-thuyet-minh/yeu-cau/final/Thuyet minh BCKTKT - A4 28-10 - review.docx",
-      "dst": "docs/tai-lieu/07-thiet-bi/Thuyet minh BCKTKT - A4 28-10 - review.docx",
-      "sha256": "a4d5b6ed39d3b0ea0ad44fb2667caa0223bc6e20eab6b523174f041dc3c42a17",
-      "category": "07-thiet-bi",
-      "reason": "có thay đổi chưa commit"
-    },
-    {
-      "op": "ingest",
-      "src": "archive_raw/camera-info/bc-thuyet-minh/yeu-cau/final/Thuyet minh BCKTKT - A4 28-10.docx",
-      "dst": "docs/tai-lieu/07-thiet-bi/Thuyet minh BCKTKT - A4 28-10.docx",
-      "sha256": "58a5a775d92564af91f5e086dbcbc0d467cb75773a3f10355c6eefeee8cf6df9",
-      "category": "07-thiet-bi",
-      "reason": "có thay đổi chưa commit"
-    },
-    {
-      "op": "ingest",
-      "src": "archive_raw/context/_extract/huong-dan-copy.docx",
-      "dst": "docs/tai-lieu/00-chua-phan-loai/huong-dan-copy.docx",
-      "sha256": "17216b8e9c16c7017a714532c58aa5a2c36d39f54d7cc16398930d09c4c21c14",
-      "category": "00-chua-phan-loai",
-      "reason": "có thay đổi chưa commit"
-    },
-    {
-      "op": "ingest",
-      "src": "archive_raw/gioi-thieu-ung-dung/phan-mem-cam-ai-tren-rmms-09-08-2347.docx",
-      "dst": "docs/tai-lieu/00-chua-phan-loai/phan-mem-cam-ai-tren-rmms-09-08-2347.docx",
-      "sha256": "980faa0e30b7bff94ec377b968e5a530dca671c0a364b3ad28f96ca3e53aa35f",
-      "category": "00-chua-phan-loai",
-      "reason": "có thay đổi chưa commit"
-    },
-    {
-      "op": "ingest",
-      "src": "archive_raw/gioi-thieu-ung-dung/phần mềm cam AI tren RMMS.doc",
-      "dst": "docs/tai-lieu/00-chua-phan-loai/phần mềm cam AI tren RMMS.doc",
-      "sha256": "dd53f9fe3f2d9411df1eff19230ab1ecacf30c57cc613aa497f786502b2215d3",
-      "category": "00-chua-phan-loai",
-      "reason": "có thay đổi chưa commit"
-    },
-    {
-      "op": "ingest",
-      "src": "archive_raw/gioi-thieu-ung-dung/tai-lieu-ky-thuat/thiet-ke-may-chu-rmms.docx",
-      "dst": "docs/tai-lieu/00-chua-phan-loai/thiet-ke-may-chu-rmms.docx",
-      "sha256": "928b880b164869f232e20c7d6423f8680672ec6727c0da1fa844eb0291c427c1",
-      "category": "00-chua-phan-loai",
-      "reason": "có thay đổi chưa commit"
-    },
-    {
-      "op": "ingest",
-      "src": "archive_raw/hdsd/export/RMMS-HDSD-PHAN-HE-TUAN-DUONG.pdf",
-      "dst": "docs/tai-lieu/04-huong-dan-su-dung/RMMS-HDSD-PHAN-HE-TUAN-DUONG.pdf",
-      "sha256": "dbfbf8106b11ac5beff6abfed4b5b3e9486b7facc8d36acef94dc7dba01a4375",
-      "category": "04-huong-dan-su-dung",
-      "reason": "có thay đổi chưa commit"
-    },
-    {
-      "op": "ingest",
-      "src": "archive_raw/hdsd/export/RMMS-HDSD-PHAN-HE-TUAN-KIEM.pdf",
-      "dst": "docs/tai-lieu/04-huong-dan-su-dung/RMMS-HDSD-PHAN-HE-TUAN-KIEM.pdf",
-      "sha256": "c2f5ae6718ca12de93b997c6dc7c7e05a9b6bc287f4e6e9d537b2a7be9b53ab7",
-      "category": "04-huong-dan-su-dung",
-      "reason": "có thay đổi chưa commit"
-    },
-    {
-      "op": "ingest",
-      "src": "archive_raw/tai-lieu/2026.11.02 Hạ tầng giao thông - Khu QLĐB II.pdf",
-      "dst": "docs/tai-lieu/06-ha-tang-du-lieu/2026.11.02 Hạ tầng giao thông - Khu QLĐB II.pdf",
-      "sha256": "16f4af2190259b0f69b47614543723c90b6e1da645b18f3d3aee7f67473f337c",
-      "category": "06-ha-tang-du-lieu",
-      "reason": "có thay đổi chưa commit"
-    },
-    {
-      "op": "ingest",
-      "src": "archive_raw/tai-lieu/TCVN 14182_2024 Bảo dưỡng thường xuyên đường bộ - YCKT.pdf",
-      "dst": "docs/tai-lieu/01-van-ban-phap-ly/TCVN 14182_2024 Bảo dưỡng thường xuyên đường bộ - YCKT.pdf",
-      "sha256": "c684f5bc416140e900c9016ac378c7f479d415e8137caa63ba0308c717054a54",
-      "category": "01-van-ban-phap-ly",
-      "reason": "có thay đổi chưa commit"
-    },
-    {
-      "op": "ingest",
-      "src": "archive_raw/tai-lieu/Thông tư 72_BXD_31.12.2025_Sửa đổi Thông tư 41.2024 quy đinh về quản lý, vận hành, khai thác, bảo dưỡng đường bộ.pdf",
-      "dst": "docs/tai-lieu/01-van-ban-phap-ly/Thông tư 72_BXD_31.12.2025_Sửa đổi Thông tư 41.2024 quy đinh về quản lý, vận hành, khai thác, bảo dưỡng đường bộ.pdf",
-      "sha256": "3f73ce6b611abfad4e8fd55d30b568ce355dc152b77009f4950a64d098e29b93",
-      "category": "01-van-ban-phap-ly",
-      "reason": "có thay đổi chưa commit"
-    },
-    {
-      "op": "ingest",
-      "src": "archive_raw/tinh-nang/RMMS_Intro.pdf",
-      "dst": "docs/tai-lieu/03-tinh-nang-de-cuong/RMMS_Intro.pdf",
-      "sha256": "75d9c5a25c5ea88bd79912562993704514f6b3095b4158fefd7ada839574d396",
-      "category": "03-tinh-nang-de-cuong",
-      "reason": "có thay đổi chưa commit"
-    },
-    {
-      "op": "ingest",
-      "src": "archive_raw/tinh-nang/Thuyet minh BCKTKT - A4 27-10.docx",
-      "dst": "docs/tai-lieu/03-tinh-nang-de-cuong/Thuyet minh BCKTKT - A4 27-10.docx",
-      "sha256": "b223b5183229b20a67bfd962ffc9f495f3a89b1c7da4d5167d29cba112581db6",
-      "category": "03-tinh-nang-de-cuong",
-      "reason": "có thay đổi chưa commit"
-    },
-    {
-      "op": "ingest",
-      "src": "archive_raw/tinh-nang/_tuan-duong-webapp.pdf",
-      "dst": "docs/tai-lieu/03-tinh-nang-de-cuong/_tuan-duong-webapp.pdf",
-      "sha256": "679e14302ca8d597b178c521e0986add2a71f8e409a27f0f8e51dcbc2ff22f37",
-      "category": "03-tinh-nang-de-cuong",
-      "reason": "có thay đổi chưa commit"
-    },
-    {
-      "op": "ingest",
-      "src": "archive_raw/tinh-nang/tuan-duong-tuan-kiem/tuan-kiem-VBHN27 hợp nhật thông tư 41.pdf",
-      "dst": "docs/tai-lieu/01-van-ban-phap-ly/tuan-kiem-VBHN27 hợp nhật thông tư 41.pdf",
-      "sha256": "3b679353a90450ae6ee4c937913e4ae963a265c8d0021e91439c6cfc8e819908",
-      "category": "01-van-ban-phap-ly",
-      "reason": "có thay đổi chưa commit"
-    }
-  ]
+  "dirty": []
 }

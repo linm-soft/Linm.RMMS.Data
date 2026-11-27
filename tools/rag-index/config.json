@@ -19,7 +19,7 @@
   "skipExts": [".xls", ".xlsx", ".csv", ".sqlite"],
   "textExts": [".md", ".txt", ".json", ".yaml", ".yml", ".html", ".htm"],
   "imageExts": [".png", ".jpg", ".jpeg", ".webp"],
-  "protectDirs": ["docs/img", "docs/hdsd", "docs/user-doc", "docs/guide", "docs/gov-icon"],
+  "protectDirs": ["ky-hop-bo", "docs/img", "docs/hdsd", "docs/user-doc", "docs/guide", "docs/gov-icon"],
   "protectGlobs": ["specs/*/qa/**", "specs/*/ui/**"],
   "refScanExts": [".md", ".html", ".json", ".js", ".mjs", ".ts", ".tsx", ".css", ".yaml", ".yml", ".py", ".ps1", ".cmd", ".sh"],
   "refRepos": [],
