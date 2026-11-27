@@ -1,0 +1,153 @@
+{
+  "feature": "web-rmms-ph-patrol-inspect",
+  "ok": true,
+  "method": "_capture_ph_patrol_inspect.mjs",
+  "viewport": "430x900",
+  "cases": [
+    "S0",
+    "S1",
+    "QA-20"
+  ],
+  "sha16": {
+    "S0": "0a6a09444ec1d63c",
+    "S1": "9efed08523579052",
+    "QA-20": "ae5ff464adc4b0e4"
+  },
+  "distinctShaCount": 3,
+  "results": [
+    {
+      "id": "S0",
+      "result": "PASS",
+      "screenshot": "S0.png",
+      "href": "http://localhost:9301/m/hoat-dong/tuan/tuan-kiem",
+      "dump": {
+        "feature": "web-rmms-ph-patrol-inspect",
+        "zones": [
+          "UA-00",
+          "PH-01",
+          "PH-02",
+          "PH-04",
+          "PH-03",
+          "DES-MOB-TABBAR"
+        ],
+        "fields": [
+          "session.picker",
+          "list.search",
+          "emptyState",
+          "errorRetry",
+          "journal.lines",
+          "shell.tab.tabHome",
+          "shell.tab.tabField",
+          "shell.tab.tabIncident",
+          "shell.tab.tabWork",
+          "shell.tab.tabMe"
+        ],
+        "text": "Tuần kiểm Phiên tuần kiểm Chọn phiên tuần kiểm TD-20261114-047 · Quốc lộ 6 · 14/11/2026 TD-20261114-045 · Quốc lộ 1 · 14/11/2026 TD-20261114-035 · CT08 · 14/11/2026 TD-20261114-031 · Cao tốc Lào Cai – Kim Thành · 14/11/2026 TD-20261114-034 · CT08 · 14/11/2026 TD-20261114-025 · CT08 · 14/11/2026 TD-20261113-141 · Cao tốc Tuyên Quang – Phú Thọ · 14/11/2026 TD-20261113-126 · Cao tốc Tuyên Quang – Phú Thọ · 13/11/2026 TD-20261113-125 · Đường Hồ Chí Minh (Phú Thọ) · 13/11/2026 TD-20261113-124 · Đường Hồ Chí Minh (Phú Thọ) · 13/11/2026 TD-20261113-115 · Quốc lộ 6 · 13/11/2026 TD-20261113-103 · Quốc lộ 6 · 13/11/2026 TD-20261113-100 · Quốc lộ 6 · 13/11/2026 TD-20261113-097 · Quốc lộ 6 · 13/11/2026 TD-20261113-016 · Cao tốc Bắc - Nam phía Đông · 13/11/2026 TD-20261113-094 · Tránh Phủ lý, Ninh Bình, Cao tốc PV-CG, CG-NB · 13/11/2026 TD-20261113-046 · Quốc lộ 6 · 13/11/2026 TD-20261113-092 · Quốc lộ 6 · 13/11/2026 TD-20261113-062 · Quốc lộ 6 · 13/11/2026 TD-20261113-093 · Đường Hồ Chí Minh (Phú Thọ) · 13/11/2026 TD-20261113-081 · Đường Hồ Chí Minh (Phú Thọ) · 13/11/2026 TD-20261113-091 · Quốc lộ 6 · 13/11/2026 TD-20261113-071 · Quốc lộ 6 · 13/11/2026 TD-20261113-089 · Quốc lộ 6 · 13/11/2026 TD-20261113-056 · Quốc lộ 6 · 13/11/2026 TD-20261113-088 · Quốc lộ 6 · 13/11/2026 TD-20261113-084 · Quốc lộ 6 · 13/11/2026 TD-20261113-076 · Quốc lộ 6 · 13/11/2026 TD-20261113-079 · Đường Hồ Chí Minh (Phú Thọ) · 13/11/2026 TD-20261113-070 · Đường Hồ Chí Minh (Phú Thọ) · 13/11/2026 TD-20261113-054 · Quốc lộ 6 · 13/11/2026 TD-20261113-066 · Quốc lộ 6 · 13/11/2026 TD-20261113-065 · Đường Hồ Chí Minh (Phú Thọ) · 13/11/2026 TD-20261113-064 · Đường Hồ Chí Minh (Phú Thọ) · 13/11/2026 TD-20261113-061 · Đường Hồ Chí Minh (Phú Thọ) · 13/11/2026 TD-20261113-049 · Tránh Phủ lý, Ninh Bình, Cao tốc PV-CG, C",
+        "href": "http://localhost:9301/m/hoat-dong/tuan/tuan-kiem",
+        "path": "/m/hoat-dong/tuan/tuan-kiem",
+        "hasList": true,
+        "hasDetail": false,
+        "hasHubInspect": false,
+        "hubIsLink": false,
+        "hubPlaceholder": false,
+        "hasPicker": true,
+        "pickerOptions": 50,
+        "sessionSelected": true,
+        "hasSearchInput": true,
+        "rowCount": 0,
+        "hasJournal": true,
+        "hasPatHub": false,
+        "hasTitle": true,
+        "hasPlaceholderLegacy": false,
+        "hasLoadError": false,
+        "hasNeedSession": true
+      }
+    },
+    {
+      "id": "S1",
+      "result": "PASS",
+      "screenshot": "S1.png",
+      "href": "http://localhost:9301/hoat-dong/tuan",
+      "dump": {
+        "feature": null,
+        "zones": [
+          "UA-00",
+          "LAY-PAT",
+          "DES-MOB-TABBAR"
+        ],
+        "fields": [
+          "road",
+          "inspect",
+          "shell.tab.tabHome",
+          "shell.tab.tabField",
+          "shell.tab.tabIncident",
+          "shell.tab.tabWork",
+          "shell.tab.tabMe"
+        ],
+        "text": "Hoạt động Tuần đường và Tuần kiểm đường bộ Tuần đường Ghi nhận, quản lý kết quả tuần đường, xử lý hư hỏng, đảm bảo giao thông › Tuần kiểm Kiểm tra, đánh giá hiện trạng, chất lượng công tác quản lý, bảo trì đường bộ › Trang Chủ Tuần đường Vấn đề Công việc Tôi",
+        "href": "http://localhost:9301/hoat-dong/tuan",
+        "path": "/hoat-dong/tuan",
+        "hasList": false,
+        "hasDetail": false,
+        "hasHubInspect": true,
+        "hubIsLink": true,
+        "hubPlaceholder": false,
+        "hasPicker": false,
+        "pickerOptions": 0,
+        "sessionSelected": false,
+        "hasSearchInput": false,
+        "rowCount": 0,
+        "hasJournal": false,
+        "hasPatHub": true,
+        "hasTitle": true,
+        "hasPlaceholderLegacy": false,
+        "hasLoadError": false,
+        "hasNeedSession": false
+      }
+    },
+    {
+      "id": "QA-20",
+      "result": "PASS_SOFT",
+      "screenshot": "QA-20.png",
+      "href": "http://localhost:9301/hoat-dong/tuan/tuan-kiem/00000000-0000-4000-8000-000000000001",
+      "dump": {
+        "feature": "web-rmms-ph-patrol-inspect",
+        "zones": [
+          "UA-00",
+          "PH-10",
+          "DES-MOB-TABBAR"
+        ],
+        "fields": [
+          "emptyState",
+          "errorRetry",
+          "shell.tab.tabHome",
+          "shell.tab.tabField",
+          "shell.tab.tabIncident",
+          "shell.tab.tabWork",
+          "shell.tab.tabMe"
+        ],
+        "text": "Chi tiết phát hiện Không tìm thấy phát hiện. Thử lại Trang Chủ Tuần đường Vấn đề Công việc Tôi × Phiếu phát hiện 00000000-0000-4000-8000-000000000001 không tồn tại ×",
+        "href": "http://localhost:9301/hoat-dong/tuan/tuan-kiem/00000000-0000-4000-8000-000000000001",
+        "path": "/hoat-dong/tuan/tuan-kiem/00000000-0000-4000-8000-000000000001",
+        "hasList": false,
+        "hasDetail": true,
+        "hasHubInspect": false,
+        "hubIsLink": false,
+        "hubPlaceholder": false,
+        "hasPicker": false,
+        "pickerOptions": 0,
+        "sessionSelected": false,
+        "hasSearchInput": false,
+        "rowCount": 0,
+        "hasJournal": false,
+        "hasPatHub": false,
+        "hasTitle": false,
+        "hasPlaceholderLegacy": false,
+        "hasLoadError": false,
+        "hasNeedSession": false
+      },
+      "soft": "GAP-QA-DATA-FINDINGS"
+    }
+  ],
+  "writtenAt": "2026-11-14T09:42:30.717Z"
+}

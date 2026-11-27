@@ -1,0 +1,59 @@
+# Đưa trang HDSD (docs/hdsd/web-m) thẳng lên {site}/hdsd qua FTP — không qua build Linm.Web.Root.
+# Cấu hình ở repo này (Settings → Secrets and variables → Actions), cùng tên với org SSOT của web root:
+#   vars:   FTP_RMMS_HOST · FTP_RMMS_USER · FTP_RMMS_REMOTE_PATH · FTP_RMMS_PORT · FTP_RMMS_PROTOCOL · FTP_RMMS_SITE_URL
+#           HDSD_REMOTE_PATH (tuỳ chọn — đủ đường dẫn thư mục hdsd khi khác {FTP_RMMS_REMOTE_PATH}/hdsd)
+#   secret: FTP_RMMS_PASSWORD
+# Chỉ upload / ghi đè, không xoá file trên server.
+name: Deploy HDSD
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/hdsd/web-m/**'
+      - '.github/workflows/deploy-hdsd.yml'
+      - '.github/scripts/deploy-hdsd-ftp.cjs'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Chỉ liệt kê file, không upload
+        type: boolean
+        default: false
+
+concurrency:
+  group: deploy-hdsd
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout (chỉ thư mục HDSD)
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            docs/hdsd/web-m
+            .github/scripts
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Upload HDSD
+        run: node .github/scripts/deploy-hdsd-ftp.cjs
+        env:
+          FTP_HOST: ${{ vars.FTP_RMMS_HOST }}
+          FTP_USER: ${{ vars.FTP_RMMS_USER }}
+          FTP_PASSWORD: ${{ secrets.FTP_RMMS_PASSWORD }}
+          FTP_REMOTE_PATH: ${{ vars.FTP_RMMS_REMOTE_PATH }}
+          HDSD_REMOTE_PATH: ${{ vars.HDSD_REMOTE_PATH }}
+          FTP_PORT: ${{ vars.FTP_RMMS_PORT }}
+          FTP_PROTOCOL: ${{ vars.FTP_RMMS_PROTOCOL }}
+          FTP_SITE_URL: ${{ vars.FTP_RMMS_SITE_URL }}
+          FTP_RETRY_MAX: ${{ vars.FTP_RETRY_MAX || '3' }}
+          HDSD_DRY_RUN: ${{ inputs.dry_run && '1' || '' }}

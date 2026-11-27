@@ -1,0 +1,24 @@
+{
+  "feature": "web-rmms-ph-storm-work",
+  "status": "done",
+  "review_confirm": "approve",
+  "verdict": "PASS",
+  "autoApprove": true,
+  "taskId": "task_006b72bd",
+  "contentHash": "sha256:23dc7cffaf60326504b7781ef113d2842321060e4b034a4187a96d717e360631",
+  "hashGate": "skip-unchanged",
+  "skillVersion": "2026.09.05.03",
+  "changeScope": "edit_page",
+  "gates": {
+    "QUERY": "PASS",
+    "SEC": "PASS",
+    "UI-FN": "PASS",
+    "BE-FN": "PASS"
+  },
+  "openGaps": [
+    "GAP-PH-STORM-WORK-API",
+    "GAP-QA-DEEPLINK-CUC"
+  ],
+  "fixGaps": false,
+  "updatedAt": "2026-11-14T12:15:00.000Z"
+}

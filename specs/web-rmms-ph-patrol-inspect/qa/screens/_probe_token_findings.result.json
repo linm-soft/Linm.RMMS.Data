@@ -1,0 +1,12 @@
+[
+  {
+    "status": 422,
+    "url": "https://mobile-bff.rmms.vn/mobile-bff/api/v1/patrol/findings?page=1&pageSize=10",
+    "body": "{\"success\":false,\"message\":\"sessionId bắt buộc.\",\"timestamp\":\"2026-11-14T09:40:35.585Z\"}"
+  },
+  {
+    "status": 422,
+    "url": "https://mobile-bff.rmms.vn/mobile-bff/api/v1/patrol/findings?page=1&pageSize=10&status=Open",
+    "body": "{\"success\":false,\"message\":\"sessionId bắt buộc.\",\"timestamp\":\"2026-11-14T09:40:35.890Z\"}"
+  }
+]

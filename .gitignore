@@ -48,3 +48,4 @@ data/su-co/**/labels/
 
 # RAG index (tai tao duoc)
 docs/context/_rag/index.sqlite
+.superpowers/

@@ -1,0 +1,27 @@
+{
+  "feature": "web-rmms-ph-storm-result",
+  "status": "done",
+  "role": "review",
+  "taskId": "task_6ba06c3c",
+  "packKind": "list",
+  "changeScope": "edit_page",
+  "contentHash": "sha256:be6f06bfbc0421785c8fb9a79a046a972873f4931faaec5f7023ffa952400b78",
+  "hashGate": "skip",
+  "review_confirm": "approve",
+  "autoApprove": true,
+  "verdict": {
+    "QUERY": "PASS",
+    "SEC": "PASS",
+    "UI-FN": "PASS",
+    "BE-FN": "PASS",
+    "outcome": "done"
+  },
+  "softGaps": [
+    "GAP-PH-STORM-RESULT-API",
+    "GAP-QA-DEEPLINK-CUC"
+  ],
+  "findings": "specs/web-rmms-ph-storm-result/review/findings.md",
+  "compact": "specs/web-rmms-ph-storm-result/handoff/review-compact.md",
+  "writtenAt": "2026-11-14T12:40:00.000Z",
+  "skillVersion": "2026.09.05.03"
+}

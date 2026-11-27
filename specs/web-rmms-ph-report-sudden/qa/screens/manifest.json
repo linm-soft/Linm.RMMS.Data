@@ -1,0 +1,36 @@
+{
+  "url": "http://localhost:9301/web-rmms-ph-report-sudden",
+  "productRoute": "/cuc/bao-cao?focus=reportSudden",
+  "twinRoute": "/hoat-dong/bao-cao",
+  "capturedAt": "2026-11-14T14:13:12.540Z",
+  "method": "_capture_ph_report_sudden.mjs",
+  "viewport": "430x900",
+  "steps": [
+    {
+      "id": "S0",
+      "result": "PASS",
+      "screenshot": "S0.png"
+    },
+    {
+      "id": "S1",
+      "result": "PASS",
+      "screenshot": "S1.png"
+    },
+    {
+      "id": "QA-20",
+      "result": "PASS",
+      "screenshot": "QA-20.png"
+    }
+  ],
+  "ok": true,
+  "hashes": {
+    "S0": "35dd2cc75fcc4921",
+    "S1": "35b83e124af030b2",
+    "QA-20": "f1a11dd65bbde8c6"
+  },
+  "sizes": {
+    "S0": 21688,
+    "S1": 18584,
+    "QA-20": 50557
+  }
+}

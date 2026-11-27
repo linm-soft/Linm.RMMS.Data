@@ -1,0 +1,132 @@
+{
+  "feature": "web-rmms-ph-report-period",
+  "cases": [
+    {
+      "id": "S0",
+      "result": "PASS",
+      "screenshot": "S0.png",
+      "href": "http://localhost:9301/hoat-dong/bao-cao?focus=reportPeriod",
+      "dump": {
+        "feature": "web-rmms-ph-report-period",
+        "focus": "1",
+        "placeholder": "1",
+        "tag": "ARTICLE",
+        "zones": [
+          "UA-00",
+          "LAY-RPT",
+          "PH-HUB",
+          "DES-MOB-TABBAR"
+        ],
+        "fields": [
+          "period",
+          "sudden",
+          "stat",
+          "chart",
+          "journal",
+          "inspect",
+          "shell.tab.tabHome",
+          "shell.tab.tabField",
+          "shell.tab.tabIncident",
+          "shell.tab.tabWork",
+          "shell.tab.tabMe"
+        ],
+        "text": "Báo cáo, thống kê Báo cáo định kỳ Chưa có màn hình. Báo cáo đột xuất Chưa có màn hình. Thống kê, tổng hợp Chưa có màn hình. Biểu đồ, phân tích Chưa có màn hình. Nhật ký Tuần đường Chưa có màn hình. Nhật ký Tuần kiểm Chưa có màn hình. Trang Chủ Tuần đường Vấn đề Công việc Tôi",
+        "href": "http://localhost:9301/hoat-dong/bao-cao?focus=reportPeriod",
+        "path": "/hoat-dong/bao-cao",
+        "search": "?focus=reportPeriod",
+        "hasRptHub": true,
+        "hasPeriod": true,
+        "hasPending": true,
+        "hasPeriodLabel": true,
+        "hasHubTitle": true,
+        "hasListNav": false,
+        "hasPeriodHref": false,
+        "focusParam": "reportPeriod"
+      }
+    },
+    {
+      "id": "S1",
+      "result": "PASS",
+      "screenshot": "S1.png",
+      "href": "http://localhost:9301/hoat-dong/bao-cao",
+      "dump": {
+        "feature": "web-rmms-ph-report-period",
+        "focus": null,
+        "placeholder": "1",
+        "tag": "ARTICLE",
+        "zones": [
+          "UA-00",
+          "LAY-RPT",
+          "PH-HUB",
+          "DES-MOB-TABBAR"
+        ],
+        "fields": [
+          "period",
+          "sudden",
+          "stat",
+          "chart",
+          "journal",
+          "inspect",
+          "shell.tab.tabHome",
+          "shell.tab.tabField",
+          "shell.tab.tabIncident",
+          "shell.tab.tabWork",
+          "shell.tab.tabMe"
+        ],
+        "text": "Báo cáo, thống kê Báo cáo định kỳ Chưa có màn hình. Báo cáo đột xuất Chưa có màn hình. Thống kê, tổng hợp Chưa có màn hình. Biểu đồ, phân tích Chưa có màn hình. Nhật ký Tuần đường Chưa có màn hình. Nhật ký Tuần kiểm Chưa có màn hình. Trang Chủ Tuần đường Vấn đề Công việc Tôi",
+        "href": "http://localhost:9301/hoat-dong/bao-cao",
+        "path": "/hoat-dong/bao-cao",
+        "search": "",
+        "hasRptHub": true,
+        "hasPeriod": true,
+        "hasPending": true,
+        "hasPeriodLabel": true,
+        "hasHubTitle": true,
+        "hasListNav": false,
+        "hasPeriodHref": false,
+        "focusParam": null
+      }
+    },
+    {
+      "id": "QA-20",
+      "result": "PASS",
+      "screenshot": "QA-20.png",
+      "href": "http://localhost:9301/m/dang-nhap?next=%2Fcuc%2Fbao-cao",
+      "dump": {
+        "feature": null,
+        "focus": null,
+        "placeholder": null,
+        "tag": null,
+        "zones": [
+          "LG-00"
+        ],
+        "fields": [],
+        "text": "CỤC ĐƯỜNG BỘ VIỆT NAM Vietnam Road Administration AI-RMMS Đăng nhập Tín hiệu Tốt · đồng bộ hệ thống Quên mật khẩu?",
+        "href": "http://localhost:9301/m/dang-nhap?next=%2Fcuc%2Fbao-cao",
+        "path": "/m/dang-nhap",
+        "search": "?next=%2Fcuc%2Fbao-cao",
+        "hasRptHub": false,
+        "hasPeriod": false,
+        "hasPending": false,
+        "hasPeriodLabel": false,
+        "hasHubTitle": false,
+        "hasListNav": false,
+        "hasPeriodHref": false,
+        "focusParam": null
+      }
+    }
+  ],
+  "hashes": {
+    "S0": "201fa58538b2a9e8",
+    "S1": "35b83e124af030b2",
+    "QA-20": "f1a11dd65bbde8c6"
+  },
+  "sizes": {
+    "S0": 21661,
+    "S1": 18584,
+    "QA-20": 50557
+  },
+  "pass": true,
+  "dup": null,
+  "at": "2026-11-14T13:47:13.000Z"
+}

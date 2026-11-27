@@ -1,0 +1,27 @@
+{
+  "feature": "web-rmms-ph-safety-result",
+  "status": "done",
+  "role": "review",
+  "taskId": "task_ec29eae5",
+  "packKind": "list",
+  "changeScope": "edit_page",
+  "contentHash": "sha256:9e11ea07929f46439e8bbe9939f89221a26969d8f862f74b320942761a17235c",
+  "hashGate": "skip",
+  "review_confirm": "approve",
+  "autoApprove": true,
+  "verdict": {
+    "QUERY": "PASS",
+    "SEC": "PASS",
+    "UI-FN": "PASS",
+    "BE-FN": "PASS",
+    "outcome": "done"
+  },
+  "softGaps": [
+    "GAP-PH-SAFETY-RESULT-API",
+    "GAP-QA-E2E-VIS-01"
+  ],
+  "findings": "specs/web-rmms-ph-safety-result/review/findings.md",
+  "compact": "specs/web-rmms-ph-safety-result/handoff/review-compact.md",
+  "writtenAt": "2026-11-14T13:18:00.000Z",
+  "skillVersion": "2026.09.05.03"
+}

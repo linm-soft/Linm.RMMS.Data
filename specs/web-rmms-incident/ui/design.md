@@ -240,6 +240,12 @@ Create body **giữ Live:** Title · RouteName · IncidentType · Status · Requ
 
 Header danh sách: ba cột Khu quản lý, Văn phòng, Phòng/Công ty. Bỏ banner hướng dẫn QL_HAT.
 
+Ảnh hiện trường: user đã xác nhận tuyến thì chỉ hiện tuyến đó, nhãn «Tuyến được giao». Không hiện «Không có tuyến trong vùng này.» hay trạng thái tuyến gần vị trí.
+
+Ghi sự cố có ô «Đã giải quyết / xử lý tại chỗ». Bật thì hiện mục «Kết quả» và bắt buộc nhập kết quả xử lý trước khi tạo. Sự cố đã đánh dấu giải quyết có trạng thái Hoàn thành.
+
+Trạng thái sự cố chỉ dùng mã BE ghi: `new`, `in_progress`, `completed`, `closed`. Bộ lọc đang mở gửi `open`.
+
 ## Version meta
 
 `skillVersion=2026.09.05.03` · `schemaVersion=1` · `contentHash=sha256:d753df685c7334cda81339c1c6daccaa3463c4e8c6350eaff5562a6e41584015` · `rulesVersion=2026.09.25.2` · `updatedAt=2026-09-27T12:26:00.000Z` · `design_confirm=approve` · `autoApprove=ON` · `taskId=task_7da17034`

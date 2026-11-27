@@ -1,0 +1,30 @@
+{
+  "url": "http://localhost:9301/web-rmms-ph-asset-bridge",
+  "productRoute": "/cuc/tai-san?focus=assetBridge",
+  "twinRoute": "/hoat-dong/tai-san",
+  "capturedAt": "2026-11-14T05:52:30.547Z",
+  "method": "_capture_ph_asset_bridge.mjs",
+  "steps": [
+    {
+      "id": "S0",
+      "result": "PASS",
+      "screenshot": "S0.png"
+    },
+    {
+      "id": "S1",
+      "result": "PASS",
+      "screenshot": "S1.png"
+    },
+    {
+      "id": "QA-20",
+      "result": "PASS",
+      "screenshot": "QA-20.png"
+    }
+  ],
+  "ok": true,
+  "hashes": {
+    "S0": "0ebd43d4a2a9c0c0",
+    "S1": "f2cec16de7552386",
+    "QA-20": "d0932fcb7dab7a44"
+  }
+}

@@ -1,0 +1,2222 @@
+# source: archive_raw/Hồ sơ xin ý kiến chuẩn hóa sổ sách/7_Khu II. So hoa cac so QLBDTX.pdf
+# part: archive_raw/Hồ sơ xin ý kiến chuẩn hóa sổ sách/7_Khu II. So hoa cac so QLBDTX.pdf
+# role: source
+# version: 1
+# versionDate: 2026-07-31
+# sha256: 23c4834cd092acaed6f2da364d2b78f99a01e911159f2620affd63c3bc5b308c
+CỤC ĐƯỜNG BỘ VIỆT NAM 
+KHU QUẢN LÝ ĐƯỜNG BỘ II 
+Số:          /KQLĐBII-QLBT 
+V/v báo cáo, rà soát, đánh giá sự thống 
+nhất và các bất cập trong công tác ghi 
+chép sổ sách nội nghiệp, đồng thời 
+nghiên cứu số hoá đối với công tác quản 
+lý, bảo dưỡng thường xuyên. 
+CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM 
+Độc lập – Tự do – Hạnh phúc 
+Nghệ An, ngày        tháng 7 năm 2026 
+ 
+Kính gửi:  
+- Cục Đường bộ Việt Nam; 
+- Khu Quản lý đường bộ I. 
+ Thực hiện văn bản số 3858/CĐBVN-QLBT ngày 25/6/2026 của Cục Đường bộ 
+Việt Nam v ề rà soát, đánh giá s ự thống nhất và nh ững bất cập trong công tác ghi 
+chép sổ sách nội nghiệp phục vụ công tác quản lý, bảo dưỡng thường xuyên; đồng 
+thời nghiên cứu giải pháp số hóa nhằm khắc phục các tồn tại, bất cập, đồng bộ dữ 
+liệu và tạo thuận lợi trong quá trình thực hiện; trên cơ sở đề nghị phối hợp của Khu 
+Quản lý đường bộ I tại văn bản số 1401/KQLĐBI-QLBT ngày 15/7/2026 về việc rà 
+soát, đánh giá và đề xuất giải pháp số hóa công tác ghi chép sổ sách nội nghiệp trong 
+công tác quản lý, bảo dưỡng thường xuyên, Khu Quản lý đường bộ II đã tổ chức rà 
+soát, đánh giá, nghiên cứu và tổng hợp ý kiến như sau: 
+(Chi tiết có các Phụ lục kèm theo) 
+ Trên đây là báo cáo của Khu Quản lý đường bộ II về kết quả rà soát, đánh giá 
+và đề xuất giải pháp số hóa công tác ghi chép sổ sách nội nghiệp trong công tác quản 
+lý, bảo dưỡng thường xuyên; kính báo cáo C ục Đường bộ Việt Nam và g ửi Khu 
+Quản lý đường bộ I để tổng hợp./. 
+Nơi nhận: 
+- Như trên; 
+- Giám đốc (để b/c); 
+- Lưu: VT, QLBT(BT). 
+KT. GIÁM ĐỐC 
+PHÓ GIÁM ĐỐC 
+ 
+ 
+ 
+ 
+ 
+Nguyễn Đức Dũng 
+ 
+ 
+2 
+PHỤ LỤC RÀ SOÁT, ĐÁNH GIÁ VÀ ĐỀ XUẤT GIẢI PHÁP SỐ HÓA 
+CÔNG TÁC GHI CHÉP SỔ SÁCH NỘI NGHIỆP TRONG CÔNG TÁC 
+QUẢN LÝ, BẢO DƯỠNG THƯỜNG XUYÊN 
+(Kèm theo Công văn số ……/KQLĐBII-QLBT ngày …../7/2026 của Khu QLĐB II) 
+I. THÔNG TIN CHUNG 
+- Đơn vị: Khu Quản lý đường bộ II 
+- Tuyến đường quản lý: Cao tốc – CT01 (các đoạn từ Nghi Sơn đến La Sơn); Quốc 
+lộ 1; Đường Hồ Chí Minh; Đường Hồ Chí Minh (nhánh Tây) 
+- Chiều dài quản lý:  
++ Cao tốc - CT01: 452,47 km, trong đó 49,30 km đo ạn Diễn Châu – Bãi Vọt do 
+doanh nghiệp dự án BOT quản lý;  
++ QL1: 676,98 km, trong đó 217,85 km do doanh nghiệp dự án BOT quản lý;  
++ Đường Hồ Chí Minh: 447,62Km;  
++ Đường Hồ Chí Minh (nhánh Tây): 400,07Km. 
+- Số lượng hợp đồng BDTX: 13 Hợp đồng 
+- Người lập báo cáo: Nguyễn Bá Tuấn 
+- Chức vụ: Chuyên viên phòng QLBT 
+- Điện thoại: 0932.269.299 
+- Email: batuanrtc4@gmail.com 
+II. RÀ SOÁT HỆ THỐNG SỔ SÁCH, BIỂU MẪU ĐANG SỬ DỤNG 
+TT 
+Tên 
+sổ/biểu 
+mẫu 
+Căn cứ quy 
+định Đơn vị lập Đơn vị quản lý 
+Tần 
+suất 
+cập 
+nhật 
+Hình thức 
+(Giấy/Exc
+el/ Phần 
+mềm) 
+Đánh 
+giá 
+còn 
+phù 
+hợp 
+Ghi 
+chú 
+1 Sổ nhật ký tuần kiểm 
+khoản 1, đi ều 
+20 và M ục I,  
+Phụ lục VIII, 
+Thông tư 
+41/2024/TT-
+BGTVT 
+Văn Phòng 
+QLĐB 
+Văn 
+Phòng 
+QLĐB 
+Hàng 
+tuần 
+và 
+theo 
+Quy 
+định  
+Giấy Phù hợp 
+QL 
+và 
+Cao 
+tốc 
+2 
+Sổ nhật ký 
+tuần 
+đường 
+Điểm k, kho ản 
+1, đi ều 16, và  
+Mục II, Phụ lục 
+VIII, Thông tư 
+41/2024/TT-
+BGTVT 
+Nhà thầu 
+QL, 
+BDTXĐB 
+Văn 
+Phòng 
+QLĐB 
+Hàng 
+ngày 
+hoặc 
+theo 
+tần 
+suất 
+Giấy Phù hợp 
+QL 
+và 
+Cao 
+tốc 
+3 
+TT 
+Tên 
+sổ/biểu 
+mẫu 
+Căn cứ quy 
+định Đơn vị lập Đơn vị quản lý 
+Tần 
+suất 
+cập 
+nhật 
+Hình thức 
+(Giấy/Exc
+el/ Phần 
+mềm) 
+Đánh 
+giá 
+còn 
+phù 
+hợp 
+Ghi 
+chú 
+trong 
+hợp 
+đồng 
+3 
+Sổ theo 
+dõi đ ếm 
+xe 
+Điểm n, kho ản 
+1, đi ều 16, 
+Thông tư 
+41/2024/TT-
+BGTVT 
+Nhà thầu 
+QL, 
+BDTXĐB 
+Văn 
+Phòng 
+QLĐB 
+Ngày 
+5,6,7 
+tháng 
+đầu 
+Quý 
+hoặc 
+theo 
+quy 
+định 
+Giấy Phù hợp 
+QL 
+và 
+Cao 
+tốc 
+4 
+Sổ theo 
+dõi tai n ạn 
+giao thông 
+Điểm k, kho ản 
+1, đi ều 16, 
+Thông tư 
+41/2024/TT-
+BGTVT 
+Nhà thầu 
+QL, 
+BDTXĐB 
+Văn 
+Phòng 
+QLĐB 
+Định 
+kỳ và 
+khi có 
+phát 
+sinh 
+Giấy Phù hợp 
+QL 
+và 
+Cao 
+tốc 
+5 
+Sổ theo 
+dõi mưa, 
+bão 
+Điểm k, kho ản 
+1, đi ều 16, 
+Thông tư 
+41/2024/TT-
+BGTVT 
+Nhà thầu 
+QL, 
+BDTXĐB 
+Văn 
+Phòng 
+QLĐB 
+Khi 
+có 
+mưa, 
+bão 
+Giấy Phù hợp 
+QL 
+và 
+Cao 
+tốc 
+6 
+Sổ trực 
+đảm b ảo 
+giao thông 
+Điểm k, kho ản 
+1, đi ều 16, 
+Thông tư 
+41/2024/TT-
+BGTVT 
+Nhà thầu 
+QL, 
+BDTXĐB 
+Văn 
+Phòng 
+QLĐB 
+Khi 
+có s ự 
+cố 
+giao 
+thông, 
+thiên 
+tại 
+địch 
+họa 
+Giấy Phù hợp 
+QL 
+và 
+Cao 
+tốc 
+7 
+Sổ ghi 
+chép k ết 
+quả bảo 
+dưỡng 
+thường 
+xuyên 
+Biểu m ẫu s ố 
+02, Phụ lục IV 
+ban hành t ại 
+Thông tư 
+41/2024/TT-
+BGTVT 
+Nhà thầu 
+QL, 
+BDTXĐB 
+Văn 
+Phòng 
+QLĐB 
+Hàng 
+ngày 
+hoặc 
+theo 
+quy 
+định 
+Giấy Phù hợp 
+QL 
+và 
+Cao 
+tốc 
+4 
+TT 
+Tên 
+sổ/biểu 
+mẫu 
+Căn cứ quy 
+định Đơn vị lập Đơn vị quản lý 
+Tần 
+suất 
+cập 
+nhật 
+Hình thức 
+(Giấy/Exc
+el/ Phần 
+mềm) 
+Đánh 
+giá 
+còn 
+phù 
+hợp 
+Ghi 
+chú 
+8 
+Sổ theo 
+dõi gi ấy 
+phép thi 
+công 
+Điểm k, kho ản 
+1, đi ều 16, 
+Thông tư 
+41/2024/TT-
+BGTVT 
+Nhà thầu 
+QL, 
+BDTXĐB 
+Văn 
+Phòng 
+QLĐB 
+Khi 
+có DA 
+triền 
+khai 
+thi 
+công 
+trên 
+tuyến 
+Giấy Phù hợp QL  
+9 
+Sổ ghi 
+chép tu ần 
+đường 
+quản lý 
+giao 
+thông; 
+Mẫu 1 m ục 
+B.1, Phụ lục B 
+TCCS 
+16:2016/TCĐB
+VN 
+Nhà thầu 
+QL, 
+BDTXĐB 
+Văn 
+Phòng 
+QLĐB 
+Hàng 
+ngày 
+hoặc 
+theo 
+quy 
+định 
+Giấy  Cao tốc 
+10 
+Sổ ghi 
+chép đ ối 
+phó sự cố 
+Mẫu 1 m ục 
+B.1, Phụ lục B 
+TCCS 
+16:2016/TCĐB
+VN 
+Nhà thầu 
+QL, 
+BDTXĐB 
+Văn 
+Phòng 
+QLĐB 
+Hàng 
+ngày 
+hoặc 
+theo 
+quy 
+định 
+Giấy  Cao tốc 
+11 
+Phiếu giao 
+ca (Tu ần 
+đường 
+QLGT) 
+Mẫu 2 m ục 
+B.2, Phụ lục B 
+TCCS 
+16:2016/TCĐB
+VN 
+Nhà thầu 
+QL, 
+BDTXĐB 
+Văn 
+Phòng 
+QLĐB 
+Hàng 
+ngày 
+hoặc 
+theo 
+quy 
+định 
+Giấy  Cao tốc 
+12 
+Phiếu giao 
+ca (Trung 
+tâm đi ều 
+hành giao 
+thông) 
+Mẫu 3 m ục 
+B.3, Phụ lục B 
+TCCS 
+16:2016/TCĐB
+VN 
+Nhà thầu 
+QL, 
+BDTXĐB 
+Văn 
+Phòng 
+QLĐB 
+Hàng 
+ngày 
+hoặc 
+theo 
+quy 
+định 
+Giấy  Cao tốc 
+13 
+Ghi chép 
+thông tin 
+Trung tâm 
+điều hành 
+giao thông 
+Mẫu 4 m ục 
+B.4, Phụ lục B 
+TCCS 
+16:2016/TCĐB
+VN 
+Nhà thầu 
+QL, 
+BDTXĐB 
+Văn 
+Phòng 
+QLĐB 
+Hàng 
+ngày 
+hoặc 
+theo 
+quy 
+Giấy  Cao tốc 
+5 
+TT 
+Tên 
+sổ/biểu 
+mẫu 
+Căn cứ quy 
+định Đơn vị lập Đơn vị quản lý 
+Tần 
+suất 
+cập 
+nhật 
+Hình thức 
+(Giấy/Exc
+el/ Phần 
+mềm) 
+Đánh 
+giá 
+còn 
+phù 
+hợp 
+Ghi 
+chú 
+định 
+14 
+Bình đ ồ 
+duỗi th ẳng 
+tuyến 
+Điểm k, kho ản 
+1, đi ều 16, 
+Thông tư 
+41/2024/TT-
+BGTVT; Điểm 
+a, Mục 4.2.4.1, 
+TCVN 
+14182:2024 
+Nhà thầu 
+QL, 
+BDTXĐB 
+Văn 
+Phòng 
+QLĐB 
+Cập 
+nhật 
+khi có 
+thay 
+đổi tài 
+sản 
+đường 
+bộ  
+Giấy/Auto
+cad/Pdf 
+Phù 
+hợp 
+QL 
+và 
+Cao 
+tốc 
+15 Lý l ịch cầu 
+Điểm k, kho ản 
+1, đi ều 16, 
+Thông tư 
+41/2024/TT-
+BGTVT; Điểm 
+b, Mục 4.2.4.1, 
+TCVN 
+14182:2024 
+Nhà thầu 
+QL, 
+BDTXĐB 
+Văn 
+Phòng 
+QLĐB 
+Khi 
+có 
+thay 
+đổi v ề 
+KC và 
+tình 
+trạng 
+khai 
+thác 
+cầu 
+Giấy/Wor
+d/VBMS 
+Phù 
+hợp  
+16 Sổ theo dõi cầu 
+Điểm k, kho ản 
+1, đi ều 16, 
+Thông tư 
+41/2024/TT-
+BGTVT 
+Nhà thầu 
+QL, 
+BDTXĐB 
+Văn 
+Phòng 
+QLĐB 
+Định 
+kỳ, 
+khi có 
+phát 
+sinh 
+hư 
+hỏng 
+và 
+trong 
+quá 
+trình 
+được 
+chữa  
+Giấy Phù hợp  
+17 
+Phiếu 
+kiểm tra 
+cầu 
+thường 
+xuyên 
+Văn b ản s ố: 
+808/TCĐBVN-
+QLBTĐB ngày 
+25 tháng 02 
+năm 2016 c ủa 
+Nhà thầu 
+QL, 
+BDTXĐB 
+Văn 
+Phòng 
+QLĐB 
+Hàng 
+ngày Giấy 
+Khôn
+g phù 
+hợp 
+ 
+6 
+TT 
+Tên 
+sổ/biểu 
+mẫu 
+Căn cứ quy 
+định Đơn vị lập Đơn vị quản lý 
+Tần 
+suất 
+cập 
+nhật 
+Hình thức 
+(Giấy/Exc
+el/ Phần 
+mềm) 
+Đánh 
+giá 
+còn 
+phù 
+hợp 
+Ghi 
+chú 
+Tổng C ục 
+ĐBVN. 
+18 
+Phiếu 
+kiểm tra 
+cầu đ ịnh 
+kỳ 
+Điểm k, kho ản 
+1, đi ều 16, 
+Thông tư 
+41/2024/TT-
+BGTVT 
+Nhà thầu 
+QL, 
+BDTXĐB 
+Văn 
+Phòng 
+QLĐB 
+Định 
+kỳ và 
+theo 
+các 
+quy 
+định 
+khác 
+Giấy Phù hợp 
+Đề 
+xuất 
+ban 
+hành 
+biểu 
+mẫu 
+chun
+g 
+19 Lý l ịch Hầm 
+Điểm k, kho ản 
+1, đi ều 16, 
+Thông tư 
+41/2024/TT-
+BGTVT; 
+Khoản 1, đi ều 
+5.1.5 Quy trình 
+quản lý, khai 
+thác và b ảo trì 
+Hầm; đi ểm a, 
+khoản 1.3, điều 
+9 H ợp đ ồng 
+QL, BDTX. 
+Nhà thầu 
+QL, 
+BDTXĐB 
+Văn 
+Phòng 
+QLĐB 
+Khi 
+có 
+thay 
+đổi v ề 
+KC và 
+tình 
+trạng 
+khai 
+thác 
+Hầm 
+Giấy/ 
+Word 
+Phù 
+hợp 
+QL 
+và 
+Cao 
+tốc 
+20 
+Sổ nhật ký 
+vận hành 
+Hầm 
+Điểm k, kho ản 
+1, đi ều 16, 
+Thông tư 
+41/2024/TT-
+BGTVT 
+Nhà thầu 
+QL, 
+BDTXĐB 
+Văn 
+Phòng 
+QLĐB 
+Hàng 
+ngày Giấy Phù hợp 
+QL 
+và 
+Cao 
+tốc 
+21 Sổ Tuần tra hầm Quy trình b ảo trì hầm. Nhà thầu QL, BDTXĐB Văn Phòng QLĐB Hàng ngày Giấy Phù hợp Cao tốc 
+22 Sổ bố trí nhân lực Quy trình b ảo trì hầm. Nhà thầu QL, BDTXĐB Văn Phòng QLĐB Hàng ngày Giấy Phù hợp Cao tốc 
+23 Sổ theo dõi vi Điểm l, kho ản 1, đi ều 16, Nhà thầu QL, Văn Phòng Định kỳ và Giấy Phù hợp QL  
+7 
+TT 
+Tên 
+sổ/biểu 
+mẫu 
+Căn cứ quy 
+định Đơn vị lập Đơn vị quản lý 
+Tần 
+suất 
+cập 
+nhật 
+Hình thức 
+(Giấy/Exc
+el/ Phần 
+mềm) 
+Đánh 
+giá 
+còn 
+phù 
+hợp 
+Ghi 
+chú 
+phạm 
+HLATĐB 
+Thông tư 
+41/2024/TT-
+BGTVT; M ục 
+4.2.2 TCVN 
+14182:2024; 
+BDTXĐB QLĐB khi có 
+phát 
+sinh 
+24 
+Biên b ản 
+lập vi 
+phạm 
+HLATĐB 
+Điểm l, kho ản 
+1, đi ều 16, 
+Thông tư 
+41/2024/TT-
+BGTVT; M ục 
+4.2.2 TCVN 
+14182:2024; 
+Điểm l, kho ản 
+1, đi ều 16, 
+Thông tư 
+41/2024/TT-
+BGTVT; 
+Nhà thầu 
+QL, 
+BDTXĐB 
+Văn 
+Phòng 
+QLĐB 
+Khi  
+có 
+phát 
+sinh 
+vi 
+phạm  
+Giấy Phù hợp  
+25 
+Bình đ ổ 
+duỗi th ẳng 
+vi ph ạm 
+HLATĐB 
+Mục 4.2.2 
+TCVN 
+14182:2024 
+Nhà thầu 
+QL, 
+BDTXĐB 
+Văn 
+Phòng 
+QLĐB 
+Khi 
+có 
+phát 
+sinh 
+vi 
+phạm 
+Giấy Phù hợp Ql 
+26 
+Sổ theo 
+dõi công 
+tác quản lý 
+mặt đường 
+Điểm k, kho ản 
+1, đi ều 16, 
+Thông tư 
+41/2024/TT-
+BGTVT 
+Nhà thầu 
+QL, 
+BDTXĐB 
+Văn 
+Phòng 
+QLĐB 
+Khi 
+có 
+phát 
+sinh 
+hư 
+hỏng 
+Giấy Phù hợp 
+QL 
+và 
+Cao 
+tốc 
+27 
+Sổ theo 
+dõi công 
+tác quản lý 
+lề đường 
+Điểm k, kho ản 
+1, đi ều 16, 
+Thông tư 
+41/2024/TT-
+BGTVT 
+Nhà thầu 
+QL, 
+BDTXĐB 
+Văn 
+Phòng 
+QLĐB 
+Khi 
+có 
+phát 
+sinh 
+hư 
+hỏng 
+Giấy Phù hợp 
+QL 
+và 
+Cao 
+tốc 
+28 Sổ theo dõi công Điểm k, kho ản 1, đi ều 16, Nhà thầu QL, Văn Phòng Khi có Giấy Phù hợp QL và 
+8 
+TT 
+Tên 
+sổ/biểu 
+mẫu 
+Căn cứ quy 
+định Đơn vị lập Đơn vị quản lý 
+Tần 
+suất 
+cập 
+nhật 
+Hình thức 
+(Giấy/Exc
+el/ Phần 
+mềm) 
+Đánh 
+giá 
+còn 
+phù 
+hợp 
+Ghi 
+chú 
+tác quản lý 
+nền 
+đường. 
+Thông tư 
+41/2024/TT-
+BGTVT 
+BDTXĐB QLĐB phát 
+sinh 
+hư 
+hỏng 
+Cao 
+tốc 
+29 Sổ theo dõi cống 
+Điểm k, kho ản 
+1, đi ều 16, 
+Thông tư 
+41/2024/TT-
+BGTVT 
+Nhà thầu 
+QL, 
+BDTXĐB 
+Văn 
+Phòng 
+QLĐB 
+Khi 
+có hư 
+hỏng 
+hoặc 
+bổ 
+sung 
+mới 
+Giấy Phù hợp 
+QL 
+và 
+Cao 
+tốc 
+30 
+Sổ theo 
+dõi h ệ 
+thống rãnh  
+Điểm k, kho ản 
+1, đi ều 16, 
+Thông tư 
+41/2024/TT-
+BGTVT 
+Nhà thầu 
+QL, 
+BDTXĐB 
+Văn 
+Phòng 
+QLĐB 
+Khi 
+có 
+phát 
+sinh 
+hư 
+hỏng 
+hoặc 
+bổ 
+sung 
+mới 
+Giấy Phù hợp 
+QL 
+và 
+Cao 
+tốc 
+31 
+Sổ theo 
+dõi đư ờng 
+ngang 
+Điểm k, kho ản 
+1, đi ều 16, 
+Thông tư 
+41/2024/TT-
+BGTVT 
+Nhà thầu 
+QL, 
+BDTXĐB 
+Văn 
+Phòng 
+QLĐB 
+Khi 
+có 
+phát 
+sinh 
+(cái 
+tạo 
+nâng 
+cấp, 
+đẩu 
+nối 
+mới,..,
+) 
+Giấy Phù hợp QL 
+31 
+Sổ theo 
+dõi cọc đất 
+của đư ờng 
+bộ, GPMB 
+Điểm đ, kho ản 
+1, đi ều 16, 
+Thông tư 
+41/2024/TT-
+Nhà thầu 
+QL, 
+BDTXĐB 
+Văn 
+Phòng 
+QLĐB 
+Khi bị 
+mất, 
+hư 
+hỏng 
+Giấy Phù hợp 
+QL 
+và 
+Cao 
+tốc 
+9 
+TT 
+Tên 
+sổ/biểu 
+mẫu 
+Căn cứ quy 
+định Đơn vị lập Đơn vị quản lý 
+Tần 
+suất 
+cập 
+nhật 
+Hình thức 
+(Giấy/Exc
+el/ Phần 
+mềm) 
+Đánh 
+giá 
+còn 
+phù 
+hợp 
+Ghi 
+chú 
+và m ốc l ộ 
+giới 
+BGTVT hoặc 
+thay 
+thế và 
+bổ 
+sung 
+mới 
+33 
+Sổ theo 
+dõi đư ờng 
+cứu nạn 
+Điểm k, kho ản 
+1, đi ều 16, 
+Thông tư 
+41/2024/TT-
+BGTVT 
+Nhà thầu 
+QL, 
+BDTXĐB 
+Văn 
+Phòng 
+QLĐB 
+Khi 
+có hư 
+hỏng 
+hoặc 
+bổ 
+sung 
+mới 
+Giấy Phù hợp QL 
+34 
+Sổ theo 
+dõi kè ốp 
+mái ta luy 
+Điểm k, kho ản 
+1, đi ều 16, 
+Thông tư 
+41/2024/TT-
+BGTVT 
+Nhà thầu 
+QL, 
+BDTXĐB 
+Văn 
+Phòng 
+QLĐB 
+Khi 
+có hư 
+hỏng 
+hoặc 
+bổ 
+sung 
+mới 
+Giấy Phù hợp 
+QL 
+và 
+Cao 
+tốc 
+35 
+Sổ theo 
+dõi tư ờng 
+chắn 
+Điểm k, kho ản 
+1, đi ều 16, 
+Thông tư 
+41/2024/TT-
+BGTVT 
+Nhà thầu 
+QL, 
+BDTXĐB 
+Văn 
+Phòng 
+QLĐB 
+Khi 
+có hư 
+hỏng 
+hoặc 
+bổ 
+sung 
+mới 
+Giấy Phù hợp 
+QL 
+và 
+Cao 
+tốc 
+36 
+Sổ theo 
+dõi c ột 
+thủy chí 
+Điểm k, kho ản 
+1, đi ều 16, 
+Thông tư 
+41/2024/TT-
+BGTVT 
+Nhà thầu 
+QL, 
+BDTXĐB 
+Văn 
+Phòng 
+QLĐB 
+Khi 
+có hư 
+hỏng 
+hoặc 
+bổ 
+sung 
+mới 
+Giấy Phù hợp QL 
+37 
+Sổ theo 
+dõi v ạch 
+sơn phân 
+Điểm k, kho ản 
+1, đi ều 16, 
+Thông tư 
+Nhà thầu 
+QL, 
+BDTXĐB 
+Văn 
+Phòng 
+QLĐB 
+Khi 
+có hư 
+hỏng 
+Giấy Phù hợp QL và Cao 
+10 
+TT 
+Tên 
+sổ/biểu 
+mẫu 
+Căn cứ quy 
+định Đơn vị lập Đơn vị quản lý 
+Tần 
+suất 
+cập 
+nhật 
+Hình thức 
+(Giấy/Exc
+el/ Phần 
+mềm) 
+Đánh 
+giá 
+còn 
+phù 
+hợp 
+Ghi 
+chú 
+làn, g ồ 
+giảm tốc 
+41/2024/TT-
+BGTVT 
+hoặc 
+bổ 
+sung 
+mới 
+sinh 
+tốc 
+38 
+Sổ theo 
+dõi bi ển 
+báo 
+Điểm k, kho ản 
+1, đi ều 16, 
+Thông tư 
+41/2024/TT-
+BGTVT 
+Nhà thầu 
+QL, 
+BDTXĐB 
+Văn 
+Phòng 
+QLĐB 
+Khi 
+có hư 
+hỏng 
+hoặc 
+bổ 
+sung 
+mới 
+Giấy Phù hợp 
+QL 
+và 
+Cao 
+tốc 
+39 
+Sổ theo 
+dõi c ọc 
+tiêu 
+Điểm k, kho ản 
+1, đi ều 16, 
+Thông tư 
+41/2024/TT-
+BGTVT 
+Nhà thầu 
+QL, 
+BDTXĐB 
+Văn 
+Phòng 
+QLĐB 
+Khi 
+có hư 
+hỏng 
+hoặc 
+bổ 
+sung 
+mới 
+Giấy Phù hợp 
+QL 
+và 
+Cao 
+tốc 
+40 Sổ theo dõi cọc H 
+Điểm k, kho ản 
+1, đi ều 16, 
+Thông tư 
+41/2024/TT-
+BGTVT 
+Nhà thầu 
+QL, 
+BDTXĐB 
+Văn 
+Phòng 
+QLĐB 
+Khi 
+có hư 
+hỏng 
+hoặc 
+bổ 
+sung 
+mới 
+Giấy Phù hợp 
+QL 
+và 
+Cao 
+tốc 
+41 
+Sổ theo 
+dõi c ọc 
+Km 
+Điểm k, kho ản 
+1, đi ều 16, 
+Thông tư 
+41/2024/TT-
+BGTVT 
+Nhà thầu 
+QL, 
+BDTXĐB 
+Văn 
+Phòng 
+QLĐB 
+Khi 
+có hư 
+hỏng 
+hoặc 
+bổ 
+sung 
+mới 
+Giấy Phù hợp 
+QL 
+và 
+Cao 
+tốc 
+42 
+Sổ theo 
+dõi đinh 
+phản 
+quang 
+Điểm k, kho ản 
+1, đi ều 16, 
+Thông tư 
+41/2024/TT-
+Nhà thầu 
+QL, 
+BDTXĐB 
+Văn 
+Phòng 
+QLĐB 
+Khi 
+có hư 
+hỏng 
+hoặc 
+Giấy Phù hợp 
+QL 
+và 
+Cao 
+tốc 
+11 
+TT 
+Tên 
+sổ/biểu 
+mẫu 
+Căn cứ quy 
+định Đơn vị lập Đơn vị quản lý 
+Tần 
+suất 
+cập 
+nhật 
+Hình thức 
+(Giấy/Exc
+el/ Phần 
+mềm) 
+Đánh 
+giá 
+còn 
+phù 
+hợp 
+Ghi 
+chú 
+BGTVT bổ 
+sung 
+mới 
+43 
+Sổ theo 
+dõi tư ờng 
+hộ lan 
+Điểm k, kho ản 
+1, đi ều 16, 
+Thông tư 
+41/2024/TT-
+BGTVT 
+Nhà thầu 
+QL, 
+BDTXĐB 
+Văn 
+Phòng 
+QLĐB 
+Khi 
+có hư 
+hỏng 
+hoặc 
+bổ 
+sung 
+mới 
+Giấy Phù hợp 
+QL 
+và 
+Cao 
+tốc 
+44 
+Sổ theo 
+dõi các 
+loại GPC 
+giữa 
+Điểm k, kho ản 
+1, đi ều 16, 
+Thông tư 
+41/2024/TT-
+BGTVT 
+Nhà thầu 
+QL, 
+BDTXĐB 
+Văn 
+Phòng 
+QLĐB 
+Khi 
+có hư 
+hỏng 
+hoặc 
+bổ 
+sung 
+mới 
+Giấy Phù hợp 
+QL 
+và 
+Cao 
+tốc 
+45 
+Sổ theo 
+dõi lư ới 
+chống chói 
+Điểm k, kho ản 
+1, đi ều 16, 
+Thông tư 
+41/2024/TT-
+BGTVT 
+Nhà thầu 
+QL, 
+BDTXĐB 
+Văn 
+Phòng 
+QLĐB 
+Khi 
+có hư 
+hỏng 
+hoặc 
+bổ 
+sung 
+mới 
+Giấy Phù hợp 
+QL 
+và 
+Cao 
+tốc 
+46 
+Sổ theo 
+dõi hàng 
+rào thép 
+gai, B40 
+Điểm k, kho ản 
+1, đi ều 16, 
+Thông tư 
+41/2024/TT-
+BGTVT 
+Nhà thầu 
+QL, 
+BDTXĐB 
+Văn 
+Phòng 
+QLĐB 
+Khi 
+có hư 
+hỏng 
+hoặc 
+bổ 
+sung 
+mới 
+Giấy Phù hợp Cao tốc 
+47 
+Sổ theo 
+dõi đ ảo 
+giao thông 
+Điểm k, kho ản 
+1, đi ều 16, 
+Thông tư 
+41/2024/TT-
+BGTVT 
+Nhà thầu 
+QL, 
+BDTXĐB 
+Văn 
+Phòng 
+QLĐB 
+Khi 
+có hư 
+hỏng 
+hoặc 
+bổ 
+sung 
+Giấy Phù hợp 
+QL 
+và 
+Cao 
+tốc 
+12 
+TT 
+Tên 
+sổ/biểu 
+mẫu 
+Căn cứ quy 
+định Đơn vị lập Đơn vị quản lý 
+Tần 
+suất 
+cập 
+nhật 
+Hình thức 
+(Giấy/Exc
+el/ Phần 
+mềm) 
+Đánh 
+giá 
+còn 
+phù 
+hợp 
+Ghi 
+chú 
+mới 
+48 
+Sổ theo 
+dõi đi ện 
+chiếu sáng 
+Điểm k, kho ản 
+1, đi ều 16, 
+Thông tư 
+41/2024/TT-
+BGTVT 
+Nhà thầu 
+QL, 
+BDTXĐB 
+Văn 
+Phòng 
+QLĐB 
+Khi 
+có hư 
+hỏng 
+hoặc 
+bổ 
+sung 
+mới 
+Giấy Phù hợp 
+QL 
+và 
+Cao 
+tốc 
+49 
+Sổ theo 
+dõi gương 
+cầu lồi 
+Điểm k, kho ản 
+1, đi ều 16, 
+Thông tư 
+41/2024/TT-
+BGTVT 
+Nhà thầu 
+QL, 
+BDTXĐB 
+Văn 
+Phòng 
+QLĐB 
+Khi 
+có hư 
+hỏng 
+hoặc 
+bổ 
+sung 
+mới 
+Giấy Phù hợp QL 
+50 
+Sổ theo 
+dõi đèn tín 
+hiệu đi ều 
+tiết giao 
+thông và 
+đèn c ảnh 
+báo 
+Điểm k, kho ản 
+1, đi ều 16, 
+Thông tư 
+41/2024/TT-
+BGTVT 
+Nhà thầu 
+QL, 
+BDTXĐB 
+Văn 
+Phòng 
+QLĐB 
+Khi 
+có hư 
+hỏng 
+hoặc 
+bổ 
+sung 
+mới 
+Giấy Phù hợp QL 
+51 
+Sổ theo 
+dõi giao 
+nhận (giao 
+nhận tài 
+sản) 
+Điểm k, kho ản 
+1, đi ều 16, 
+Thông tư 
+41/2024/TT-
+BGTVT 
+Nhà thầu 
+QL, 
+BDTXĐB 
+Văn 
+Phòng 
+QLĐB 
+Khi 
+có hư 
+hỏng 
+hoặc 
+bổ 
+sung 
+mới 
+Giấy Phù hợp 
+QL 
+và 
+Cao 
+tốc 
+III. ĐÁNH GIÁ THỰC TRẠNG 
+1. Những nội dung thực hiện tốt 
+ Sổ nhật ký Tu ần đường; Sổ theo dõi VPHLĐB; S ổ theo dõi TNGT; S ổ theo 
+dõi cầu; Các sổ theo dõi Tài sản đường bộ (Cọc tiêu, biển báo, cọc H,…); Sổ quản 
+lý BDTX (sổ nhật ký sản xuất); Sổ theo dõi trực chốt (các nút giao lên xu ống cao 
+tốc). 
+ 
+13 
+2. Những tồn tại, bất cập 
+Đánh dấu (✓) vào nội dung phù hợp. 
+ 
+Nội dung Có Không Mức độ ảnh hưởng 
+Trùng lặp giữa nhiều loại sổ ✓  Cao 
+Một thông tin phải ghi nhiều lần ✓  Cao 
+Biểu mẫu chưa thống nhất ✓  Vừa 
+Khó tra cứu hồ sơ ✓  Vừa 
+Khó tổng hợp báo cáo ✓  Vừa 
+Chưa liên thông dữ liệu ✓  Vừa 
+Chưa có cơ sở dữ liệu điện tử ✓  Vừa 
+Chưa tích hợp GPS/Camera/ITS ✓  Vừa 
+Chưa tích hợp nhật ký tuần đường ✓  Vừa 
+IV. PHÂN TÍCH TỪNG NHÓM SỔ SÁCH 
+Nhóm hồ sơ Hiện trạng Bất cập Đề xuất 
+Nhật ký tuần đường 
+Ghi bằng giấy, 
+nhiều thông tin 
+ghi chép 
+Việc ghi nhận 
+cùng một thông tin 
+từ kết quả tuần 
+đường phải thực 
+hiện trên nhiều sổ, 
+biểu mẫu khác 
+nhau; dữ liệu chưa 
+được liên thông, 
+dẫn đến trùng lặp 
+thao tác, tăng thời 
+gian nhập liệu và 
+khó tổng hợp, khai 
+thác. 
+Chuẩn hóa Nhật ký 
+tuần đường thành 
+nguồn dữ liệu đầu vào 
+chính; áp dụng 
+nguyên tắc “một lần 
+nhập dữ liệu, nhiều 
+lần khai thác”, tự 
+động liên kết và tái sử 
+dụng dữ liệu cho các 
+sổ, biểu mẫu có liên 
+quan; từng bước số 
+hóa Nhật ký tuần 
+đường. 
+Nhật ký BDTX Ghi bằng giấy 
+Nội dung Nhật ký 
+BDTX có phần 
+trùng lặp với một 
+số hồ sơ, sổ theo 
+dõi khác (Nhật ký 
+Tuần đường, sổ 
+theo dõi tài sản…) 
+Rà soát, loại bỏ các 
+nội dung trùng lặp; 
+liên kết kết quả các sổ 
+ghi chép khác với 
+Nhật ký BDTX và các 
+hồ sơ có liên quan; 
+chuyển sang cập nhật 
+điện tử theo nguyên 
+tắc một dữ liệu dùng 
+cho nhiều nghiệp vụ. 
+Nhật ký trực đảm bảo 
+giao thông Ghi bằng giấy 
+Một số nội dung 
+theo dõi trùng lặp 
+với thông tin đã 
+được cập nhật 
+Rà soát phạm vi thông 
+tin giữa hai sổ; tích 
+hợp các nội dung 
+trùng lặp vào Nhật ký 
+14 
+Nhóm hồ sơ Hiện trạng Bất cập Đề xuất 
+trong Nhật ký tuần 
+đường. 
+tuần đường điện tử, 
+đồng thời duy trì các 
+trường thông tin 
+chuyên biệt cần thiết 
+cho công tác trực bảo 
+đảm giao thông. 
+Hồ sơ cầu 
+Bao gồm hồ sơ 
+giấy gồm lý 
+lịch, phiếu kiểm 
+tra ngày, phiếu 
+kiểm tra tháng 
+và cập nhật ở 
+VBMS 
+Hồ sơ cầu gồm 
+nhiều loại ghi 
+chép (Lý lịch cầu, 
+phiếu kiểm tra 
+cầu, hồ sơ quản lý 
+cầu, hệ thống 
+VBMS) gây mất 
+thời gian ghi chép, 
+tổng hợp và tra 
+cứu. Ngoài ra, 
+việc tổ chức tuần 
+đường, tuần kiểm 
+toàn bộ các cầu 
+trên tuyến/01 lần 
+để kiểm tra, cập 
+nhật phiếu theo 
+dõi cầu còn gặp 
+nhiều khó khăn do 
+khối lượng công 
+việc lớn, phạm vi 
+quản lý rộng 
+Tích hợp các thông 
+tin, biểu mẫu liên 
+quan thành Hồ sơ 
+quản lý cầu điện tử 
+bằng phần mềm 
+VBMS và phân quyền 
+đến các đơn vị BDTX 
+để cập nhật. 
+Hồ sơ hầm Ghi bằng giấy 
+Một số thông tin 
+về công tác tuần 
+tra, vận hành và 
+quản lý hầm được 
+cập nhật lặp lại 
+theo ngày hoặc 
+giữa các biểu mẫu; 
+hồ sơ chủ yếu ở 
+dạng giấy nên mất 
+thời gian ghi chép, 
+tổng hợp và tra 
+cứu. 
+Rà soát, chuẩn hóa 
+các biểu mẫu quản lý 
+hầm; tích hợp thành 
+Hồ sơ quản lý hầm 
+điện tử, trong đó dữ 
+liệu tuần tra, vận 
+hành, sự cố và bảo trì 
+được cập nhật một lần 
+và dùng chung cho 
+các nghiệp vụ liên 
+quan. 
+Hồ sơ ATGT Ghi bằng giấy 
+Thông tin về tình 
+trạng công trình, 
+thiết bị và các vấn 
+đề liên quan đến 
+an toàn giao thông 
+có nội dung trùng 
+lặp với Nhật ký 
+tuần đường, sổ 
+Tích hợp dữ liệu quản 
+lý an toàn giao thông 
+với Nhật ký tuần 
+đường điện tử; chuẩn 
+hóa các trường thông 
+tin, hình ảnh và vị trí 
+GPS cần thiết, bảo 
+đảm dữ liệu được cập 
+15 
+Nhóm hồ sơ Hiện trạng Bất cập Đề xuất 
+theo dõi tài sản 
+đường bộ; việc ghi 
+chép nhiều lần làm 
+tăng khối lượng 
+công việc và nguy 
+cơ không thống 
+nhất dữ liệu. 
+nhật một lần và khai 
+thác cho các báo cáo, 
+hồ sơ liên quan. 
+Hồ sơ ITS  Đang trong thời gian tiếp nhận  
+Hồ sơ nghiệm thu  Không Không 
+Hồ sơ thanh toán  Không Không 
+Hồ sơ vi phạm HLATĐB  
+Thông tin về vụ 
+việc vi phạm hành 
+lang an toàn 
+đường bộ có thể 
+phải cập nhật trên 
+nhiều tài liệu như 
+sổ theo dõi, biên 
+bản và bình đồ 
+duỗi thẳng; việc 
+ghi nhận lặp lại 
+làm tăng thời gian 
+xử lý và nguy cơ 
+không đồng nhất 
+thông tin. 
+Tích hợp thông tin vụ 
+việc vi phạm thành 
+một hồ sơ điện tử 
+thống nhất, liên kết 
+biên bản, vị trí trên 
+bình đồ/GPS, hình ảnh 
+và quá trình xử lý; dữ 
+liệu được nhập một 
+lần và khai thác cho 
+các báo cáo, theo dõi 
+xử lý. 
+Hồ sơ thiên tai  Nội dung ghi chép lớn Số hoá điện tử 
+Hồ sơ tài sản kết cấu hạ 
+tầng đường bộ  
+Hệ thống sổ theo 
+dõi tài sản kết cấu 
+hạ tầng đường bộ 
+gồm nhiều nhóm 
+tài sản có cách 
+thức ghi nhận 
+tương đồng; một 
+số thông tin về 
+hiện trạng tài sản 
+được cập nhật 
+trùng với Nhật ký 
+tuần đường, làm 
+phân tán dữ liệu 
+và tăng thao tác 
+ghi chép. 
+Phân nhóm, chuẩn hóa 
+các trường dữ liệu 
+theo loại tài sản; hợp 
+nhất các sổ có đặc 
+điểm quản lý tương 
+đồng thành các nhóm 
+hồ sơ phù hợp và kết 
+nối với Nhật ký tuần 
+đường điện tử, cơ sở 
+dữ liệu tài sản để cập 
+nhật, khai thác thống 
+nhất. 
+V. ĐỀ XUẤT CHUẨN HÓA 
+Đối với từng loại sổ, đề nghị đánh giá theo bảng sau: 
+16 
+TT Tên sổ Giữ nguyên Sửa đổi Hợp nhất Bãi bỏ Lý do 
+1 Sổ nhật ký tuần kiểm ✓     
+2 Sổ nhật ký tuần đường  ✓   
+Bỏ các phần 
+vẽ sơ họa để 
+phù hợp với 
+hướng d ẫn 
+tại m ục 01 
+Phần II, Phụ 
+lục VIII 
+Thông tư 
+41/2024/TT-
+BGTVT 
+3 Sổ theo dõi đếm xe ✓     
+4 Sổ theo dõi tai nạn giao thông ✓     
+5 Sổ theo dõi mưa, bão ✓     
+6 Sổ trực đảm bảo giao thông ✓     
+7 Sổ ghi chép k ết qu ả bảo dưỡng thường xuyên ✓     
+8 Sổ theo dõi giấy phép thi công ✓     
+9 Sổ ghi chép tu ần đường quản lý giao thông; ✓     
+10 Sổ ghi chép đối phó sự cố ✓     
+11 Phiếu giao ca (Tu ần đư ờng QLGT) ✓     
+12 Phiếu giao ca (Trung tâm điều hành giao thông) ✓     
+13 Ghi chép thông tin Trung tâm điều hành giao thông ✓     
+14 Bình đồ duỗi thẳng tuyến ✓     
+15 Lý lịch cầu   ✓  Giảm đầu 
+mục sổ 
+sách, thuận 
+lợi cho việc 
+cập nhật, 
+theo dõi 
+16 Sổ theo dõi cầu   ✓  
+17 Phiếu ki ểm tra c ầu thư ờng    ✓ Trùng lặp, 
+17 
+TT Tên sổ Giữ nguyên Sửa đổi Hợp nhất Bãi bỏ Lý do 
+xuyên khối lượng 
+lớn khó thực 
+hiện 
+18 Phiếu kiểm tra cầu định kỳ   ✓  
+Giảm đầu 
+mục sổ 
+sách, thuận 
+lợi cho việc 
+cập nhật, 
+theo dõi 
+19 Lý lịch Hầm   ✓  Giảm đầu 
+mục sổ 
+sách, thuận 
+lợi cho việc 
+cập nhật, 
+theo dõi 
+20 Sổ nhật ký vận hành Hầm   ✓  
+21 Sổ Tuần tra hầm   ✓  
+22 Sổ bố trí nhân lực   
+✓ 
+ 
+23 Sổ theo dõi vi ph ạm HLATĐB   ✓  Giảm đầu mục sổ 
+sách, thuận 
+lợi cho việc 
+cập nhật, 
+theo dõi 
+24 Biên b ản l ập vi ph ạm HLATĐB   ✓  
+25 Bình đ ổ duỗi th ẳng vi ph ạm HLATĐB   ✓  
+26 Sổ theo dõi cọc đất của đường bộ, GPMB và mốc lộ giới   ✓  
+27 Sổ theo dõi công tác qu ản lý mặt đường   ✓  Giảm đầu mục sổ 
+sách, thuận 
+lợi cho việc 
+cập nhật, 
+theo dõi 
+28 Sổ theo dõi công tác qu ản lý lề đường   ✓  
+29 Sổ theo dõi công tác qu ản lý nền đường.   ✓  
+30 Sổ theo dõi kè ốp mái ta luy   ✓  
+31 Sổ theo dõi cống   ✓  Giảm đầu 
+mục sổ 
+sách, thuận 
+lợi cho việc 
+cập nhật, 
+theo dõi 
+32 Sổ theo dõi hệ thống rãnh   
+ ✓ 
+ 
+18 
+TT Tên sổ Giữ nguyên Sửa đổi Hợp nhất Bãi bỏ Lý do 
+33 Sổ theo dõi đường ngang   ✓  Giảm đầu 
+mục sổ 
+sách, thuận 
+lợi cho việc 
+cập nhật, 
+theo dõi 
+34 Sổ theo dõi đường cứu nạn  
+ ✓ 
+ 
+35 Sổ theo dõi tường chắn ✓     
+36 Sổ theo dõi cột thủy chí   ✓  
+Giảm đầu 
+mục sổ 
+sách, thuận 
+lợi cho việc 
+cập nhật, 
+theo dõi 
+37 Sổ theo dõi v ạch sơn phân làn, gồ giảm tốc   ✓  
+38 Sổ theo dõi biển báo   ✓  
+39 Sổ theo dõi cọc tiêu   ✓  
+40 Sổ theo dõi cọc H   ✓  
+41 Sổ theo dõi cọc Km   ✓  
+42 Sổ theo dõi đinh phản quang   ✓  
+43 Sổ theo dõi tường hộ lan   ✓  
+44 Sổ theo dõi các loại GPC giữa   ✓  
+45 Sổ theo dõi lưới chống chói   ✓  
+46 Sổ theo dõi hàng rào thép gai, B40   ✓  
+47 Sổ theo dõi đảo giao thông   ✓  
+48 Sổ theo dõi gương cầu lồi   ✓  
+49 Sổ theo dõi điện chiếu sáng   ✓  Giảm đ ầu 
+mục s ổ 
+sách, thu ận 
+lợi cho vi ệc 
+cập nh ật, 
+theo dõi 
+50 
+Sổ theo dõi đèn tín hi ệu điều 
+tiết giao thông và đèn c ảnh 
+báo 
+  ✓  
+51 Sổ theo dõi giao nh ận (giao nhận tài sản) ✓     
+VI. ĐỀ XUẤT SỐ HÓA 
+1. Các nghiệp vụ cần số hóa 
+ 
+19 
+Đánh dấu mức độ ưu tiên. 
+Nội dung Mức 1 Mức 2 Mức 3 
+Nhật ký Tuần đường ✓   
+Nhật ký BDTX ✓   
+Quản lý cầu ✓   
+Quản lý hầm ✓   
+Quản lý ATGT ✓   
+ITS/TMC ✓   
+Hồ sơ nghiệm thu  ✓  
+Hồ sơ thanh toán  ✓  
+Báo cáo định kỳ ✓   
+Nhật ký Tuần kiểm ✓   
+Các h ồ sơ qu ản lý hành lang 
+đường b ộ, s ổ theo dõi, ki ểm tra, 
+cập nh ật s ố liệu trong công tác 
+QL,BT đư ờng b ộ được nêu t ại 
+mục III, phần V của phụ lục này 
+✓ 
+  
+2. Thiết bị cần sử dụng 
+- Điện thoại thông minh kết nối internet (Phụ lục A, TCVN 14182:2024:2024). 
+- Máy tính 
+- Camera AI 
+- Flycam 
+- GPS 
+VII. ĐỀ XUẤT CHỨC NĂNG PHẦN MỀM 
+Đề nghị đánh giá mức độ cần thiết. 
+Chức năng Rất cần Cần Không cần 
+Quản lý tài sản đường bộ ✓   
+Quản lý hợp đồng BDTX  ✓  
+Nhật ký điện tử ✓   
+Nhật ký tuần đường trên điện thoại ✓   
+Định vị GPS  ✓  
+Chụp ảnh hiện trường  ✓  
+Video hiện trường  ✓  
+Quản lý cầu ✓   
+20 
+Quản lý hầm ✓   
+Quản lý ATGT ✓   
+Quản lý ITS ✓   
+Quản lý vi phạm HLATĐB  ✓  
+Tự động lập báo cáo ✓   
+Chữ ký số  ✓  
+Liên thông cơ sở dữ liệu ✓   
+VIII. YÊU CẦU KẾT NỐI DỮ LIỆU 
+Đề nghị phần mềm có khả năng kết nối với: 
+- Hệ thống Quản lý tài sản đường bộ  
+- Camera giao thông  
+- ITS/TMC  
+- PMS, VRAM 
+- Cơ sở dữ liệu cầu  
+- Cơ sở dữ liệu hầm  
+- Hệ thống báo cáo của Cục ĐBVN  
+- Khác 
+IX. ĐỀ XUẤT LỘ TRÌNH TRIỂN KHAI: 
+Giai đoạn 1 (2026 - 2027): Hoàn thiện hành lang pháp lý, thống nhất các biểu mẫu. 
+Giai đoạn 2 (2027–2028): Hoàn thiện hệ thống sổ ghi chép và áp d ụng vào các  tuyến 
+quốc lộ, đường cao tốc. 
+Giai đoạn 3 (2028 trở đi): áp dụng đại trà trên hệ thống đường bộ. 
+X. KIẾN NGHỊ  
+ Để khắc ph ục nh ững t ồn t ại, b ất c ập trong công tác ghi chép s ổ sách n ội 
+nghiệp và t ừng bước thực hiện chuyển đổi số trong công tác qu ản lý, b ảo dưỡng 
+thường xuyên k ết cấu hạ tầng giao thông đư ờng bộ, đề nghị Cục Đường bộ Việt 
+Nam nghiên cứu, xem xét: 
+1. Rà soát, chuẩn hóa và tinh gọn hệ thống hồ sơ, sổ sách nội nghiệp 
+ - Rà soát, hợp nhất các loại sổ có nội dung tương đồng hoặc trùng lặp; chuẩn 
+hóa bi ểu m ẫu áp d ụng th ống nh ất trong toàn ngành theo nguyên t ắc "một l ần 
+nhập dữ liệu, nhiều lần khai thác" , hạn chế việc ghi chép l ặp lại và gi ảm khối 
+lượng hồ sơ giấy. 
+ - Chuẩn hóa danh m ục hồ sơ nội nghiệp, quy đ ịnh thống nhất về nội dung, 
+hình thức quản lý, thời gian lưu trữ và phương thức khai thác dữ liệu, bảo đảm phù 
+hợp với yêu cầu chuyển đổi số. 
+21 
+ - Đối với phiếu kiểm tra cầu thường xuyên, đề nghị xem xét quy định chỉ thực 
+hiện kiểm tra, cập nhật đối với các cầu có sự cố, cầu đặc biệt hoặc các cầu có nguy 
+cơ mất an toàn cao. Việc tổ chức tuần đường, tuần kiểm toàn bộ các cầu trên tuyến 
+trong mỗi lần tuần đường, tuần kiểm để kiểm tra, cập nhật phiếu theo dõi c ầu còn 
+gặp nhiều khó khăn do khối lượng công việc lớn, phạm vi quản lý rộng, ảnh hưởng 
+đến hiệu quả thực hiện các nhiệm vụ kiểm tra, quản lý khác. 
+2. Hoàn thiện cơ chế, chính sách và hành lang pháp lý 
+ - Nghiên cứu sửa đổi, bổ sung các quy đ ịnh, quy trình v ề quản lý, b ảo trì và 
+các văn bản có liên quan theo hư ớng chuẩn hóa việc lập, cập nhật, bàn giao, qu ản 
+lý và lưu trữ hồ sơ dưới dạng điện tử trên hệ thống cơ sở dữ liệu dùng chung; từng 
+bước giảm, tiến tới thay thế hồ sơ giấy bằng hồ sơ điện tử khi đáp ứng đầy đủ các 
+điều kiện về pháp lý, kỹ thuật và an toàn thông tin. Đ ồng thời, rà soát, đi ều chỉnh 
+các quy định còn yêu cầu thực hiện, ký xác nhận hoặc lưu trữ hồ sơ giấy, (như tại 
+thông tư 41/2024 /TT-BGTVT của Bộ GTVT (nay là B ộ Xây dựng) có quy đ ịnh 
+về sổ nhật ký tuần đường yêu cầu người thực hiện tuần đường phải ký ghi rõ họ 
+tên; lãnh đạo hạt xác nhận, giao nhi ệm vụ khắc phục theo th ới gian quy đ ịnh, 
+sổ nhật ký ph ải đóng d ấu giáp lai,.. ) để phù hợp với yêu c ầu chuyển đổi số, bảo 
+đảm giá trị pháp lý của dữ liệu điện tử và tránh việc phải thực hiện song song hồ sơ 
+giấy và hồ sơ điện tử. 
+ - Ban hành quy đ ịnh, hướng dẫn thống nhất về giá trị pháp lý c ủa hồ sơ, sổ 
+sách điện tử phục vụ công tác kiểm tra, thanh tra, ki ểm toán, nghiệm thu và quy ết 
+toán. 
+ - Nghiên cứu bổ sung định mức, đơn giá và kinh phí ph ục vụ chuyển đổi số 
+trong công tác quản lý, bảo dưỡng thường xuyên, bao gồm chi phí đầu tư, vận hành 
+và duy trì ph ần mềm, hạ tầng lưu tr ữ dữ liệu, số hóa tài li ệu, thiết bị đầu cuối và 
+các giải pháp công nghệ thông tin. 
+3. Xây dựng và triển khai hệ thống phần mềm quản lý thống nhất 
+ - Nghiên cứu xây d ựng ph ần m ềm qu ản lý b ảo dưỡng thường xuyên th ống 
+nhất trong toàn ngành, đáp ứng các yêu cầu: 
+ + Quản lý nhật ký tuần đường, tuần kiểm và các sổ nghiệp vụ dưới dạng điện 
+tử; 
+ + Quản lý hồ sơ, hình ảnh, video hiện trường gắn với vị trí GPS; 
+ + Quản lý công tác phòng, chống thiên tai và bảo đảm giao thông; 
+ + Tự động tổng hợp số liệu, thống kê, lập báo cáo theo quy định; 
+ + Kết nối, chia s ẻ dữ liệu với hệ thống quản lý tài s ản kết cấu hạ tầng giao 
+thông đường bộ và các cơ sở dữ liệu chuyên ngành khác. 
+22 
+ - Phần mềm cần hỗ trợ nhập liệu trên thiết bị di động, hoạt động ngoại tuyến 
+(offline) và tự động đồng bộ dữ liệu khi có k ết nối mạng nhằm đáp ứng điều kiện 
+thực tế trên các tuy ến đường cao t ốc, hầm đường bộ, đường miền núi và các khu 
+vực có hạ tầng viễn thông chưa ổn định. 
+4. Đ ẩy m ạnh ứng d ụng công ngh ệ số trong công tác qu ản lý, b ảo dư ỡng 
+thường xuyên 
+ - Tích hợp chức năng định vị GPS, tự động xác định lý trình, tọa độ, chụp ảnh 
+hiện trường, nhận d ạng đối tượng và ghi nh ận d ữ liệu theo th ời gian th ực, t ừng 
+bước thay thế phương thức ghi chép thủ công. 
+ - Nghiên cứu áp dụng công nghệ nhận dạng hình ảnh và trí tuệ nhân tạo (AI), 
+như camera hành trình thông minh trên xe tu ần đường, để hỗ trợ phát hiện các hư 
+hỏng mặt đường, biển báo, hộ lan, vi phạm hành lang an toàn đư ờng bộ và các bất 
+thường khác. 
+ - Nghiên cứu tích hợp chức năng nhập liệu bằng giọng nói trên các ứng dụng 
+di động nhằm giảm thời gian ghi chép, nâng cao hi ệu quả công tác tu ần đường, 
+tuần kiểm. 
+ - Xây dựng cơ sở dữ liệu tập trung phục vụ theo dõi, quản lý và x ử lý các sự 
+cố, hư hỏng theo thời gian thực. 
+5. Hiện đại hóa công tác thu thập dữ liệu giao thông 
+ - Nghiên c ứu đ ầu tư h ệ thống đ ếm xe t ự động, truy ền d ữ liệu tr ực ti ếp v ề 
+trung tâm quản lý nhằm nâng cao đ ộ chính xác, giảm nhân công và h ạn chế hồ sơ 
+giấy. 
+ - Đối với các tuyến đường bộ đã được trang bị hệ thống thu phí điện tử không 
+dừng (ETC) hoặc hệ thống đếm xe tự động bảo đảm độ tin cậy của dữ liệu, nghiên 
+cứu s ử dụng tr ực ti ếp ngu ồn d ữ liệu này ph ục v ụ công tác th ống kê lưu lư ợng 
+phương tiện; Đồng thời, cần xem xét, đánh giá l ại phương pháp đ ếm xe th ủ công 
+theo TCVN 14182:2024 :2004. Theo đó, phương ti ện đư ợc phân lo ại thành 19 
+nhóm và th ực hiện thống kê riêng theo t ừng chiều xe ch ạy. Việc này đòi h ỏi số 
+lượng nhân lực, thiết bị và bộ đếm tương đối lớn; đồng thời, đối với các đoạn tuyến 
+có lưu lư ợng phương ti ện l ớn, t ốc độ xe ch ạy cao, vi ệc quan sát, nh ận d ạng và 
+phân loại chính xác t ừng phương tiện theo các nhóm quy đ ịnh là rất khó khăn, d ễ 
+phát sinh sai s ố và ảnh hưởng đến độ tin cậy của số liệu thống kê. Do đó, đề nghị 
+nghiên cứu đếm xe theo các nhóm phương ti ện đang đư ợc phân lo ại, thống kê t ại 
+các trạm thu phí. 
+6. Bảo đảm nguồn lực và lộ trình triển khai 
+ - Tăng cường đào t ạo, tập huấn kỹ năng sử dụng phần mềm, thiết bị số cho 
+23 
+lực lượng tuần đường, tuần kiểm; nghiên cứu bổ sung tiêu chuẩn năng lực phù hợp 
+với yêu cầu chuyển đổi số. 
+ - Từng bước đầu tư h ạ tầng công ngh ệ thông tin, thi ết bị di động, máy tính 
+bảng và các thiết bị đầu cuối phục vụ công tác quản lý, bảo dưỡng thường xuyên. 
+ - Do công tác qu ản lý, b ảo dư ỡng thư ờng xuyên đư ợc tri ển khai r ộng trên 
+nhiều loại hình tuyến đường với điều kiện khai thác khác nhau, đề nghị nghiên cứu 
+triển khai thí đi ểm các gi ải pháp s ố hóa và ph ần mềm quản lý trên m ột số tuyến 
+phù hợp trước khi nhân r ộng trên phạm vi toàn qu ốc; đồng thời ban hành các tiêu 
+chuẩn, quy chu ẩn, quy trình hư ớng dẫn thống nh ất đ ể bảo đ ảm tính đ ồng bộ và 
+hiệu quả trong quá trình áp dụng. 
+XI. ĐỀ XUẤT DANH MỤC SỔ SÁCH SAU KHI CHUẨN HÓA 
+TT Tên sổ hiện nay Kiến nghị sau số hóa Ghi chú 
+1 Sổ nhật ký tuần kiểm Chuẩn hóa và số hóa thành Nhật ký tuần 
+kiểm điện tử. 
+ 
+2 Sổ nhật ký tuần đường Chuẩn hóa và số hóa thành Nhật ký tuần đường điện tử, làm dữ liệu đầu vào chính cho 
+các nghiệp vụ quản lý, bảo trì có liên quan. 
+ 
+3 Sổ theo dõi đếm xe Số hoá dữ liệu điện tử  
+4 Sổ theo dõi tai nạn giao thông Số hoá, liên thống với sổ nhật ký tuần đường  
+5 Sổ theo dõi mưa, bão Số hoá, liên thống với sổ nhật ký tuần đường  
+6 Sổ trực đảm bảo giao thông Số hoá, liên thống với sổ nhật ký tuần đường  
+7 Sổ ghi chép kết quả bảo dưỡng thường xuyên Số hoá, liên thống với sổ nhật ký tuần đường, sổ theo dõi tài sản đường bộ  
+8 Sổ theo dõi giấy phép thi công Số hoá dữ liệu điện tử  
+9 Sổ ghi chép tuần đường quản lý giao thông; Số hoá, liên thống với sổ nhật ký tuần đường  
+10 Sổ ghi chép đối phó sự cố Số hoá, liên thống với sổ nhật ký tuần đường  
+11 Phiếu giao ca (Tuần đường QLGT) Số hoá dữ liệu điện tử  
+12 Phiếu giao ca (Trung tâm điều hành giao thông) Số hoá dữ liệu điện tử  
+13 Ghi chép thông tin Trung tâm điều hành giao thông Số hoá, liên thống với sổ nhật ký tuần đường  
+24 
+TT Tên sổ hiện nay Kiến nghị sau số hóa Ghi chú 
+14 Bình đồ duỗi thẳng tuyến Số hoá, liên thống với sổ nhật ký tuần đường, 
+sổ theo dõi tài sản 
+ 
+15 Lý lịch cầu 
+Hợp nhất thành sổ quản lý cầu; Số hoá, liên 
+thống với sổ nhật ký tuần đường, sổ theo dõi 
+tài sản và phần mềm VBMS. 
+ 
+16 Sổ theo dõi cầu  
+17 Phiếu kiểm tra cầu thường xuyên  
+18 Phiếu kiểm tra cầu định kỳ  
+19 Lý lịch Hầm 
+Hợp nhất thành sổ quản lý hầm; Số hoá, liên 
+thống với sổ nhật ký tuần đường, sổ theo dõi 
+tài sản và phần mềm quản lý. 
+ 
+20 Sổ nhật ký vận hành Hầm  
+21 Sổ Tuần tra hầm  
+22 Sổ bố trí nhân lực  
+23 Sổ theo dõi vi phạm HLATĐB 
+Hợp nhất thành sổ theo dõi vi phạm 
+HLATĐB; Số hoá, liên thống với sổ nhật ký 
+tuần đường. 
+ 
+24 Biên bản lập vi phạm HLATĐB  
+25 Bình đổ duỗi thẳng vi phạm HLATĐB  
+26 Sổ theo dõi cọc đất của đường bộ, GPMB và mốc lộ giới  
+27 Sổ theo dõi công tác quản lý mặt đường   
+28 Sổ theo dõi công tác quản lý lề đường Hợp nhất thành sổ quản lý nền mặt đường; Số hoá, liên thống với sổ nhật ký tuần đường, sổ theo dõi tài sản, sổ ghi chép kết quả bảo 
+dưỡng thường xuyên và phần mềm VRAM 
+ 
+29 Sổ theo dõi công tác quản lý nền đường.   
+30 Sổ theo dõi kè ốp mái ta luy   
+31 Sổ theo dõi cống Hợp nhất thành sổ quản lý hệ thống thoát 
+nước; Số hoá, liên thống với sổ nhật ký tuần 
+đường, sổ theo dõi tài sản, sổ ghi chép kết 
+quả bảo dưỡng thường xuyên và phần mềm 
+VRAM 
+ 
+32 Sổ theo dõi hệ thống rãnh   
+33 Sổ theo dõi đường ngang Hợp nhất thành sổ quản lý đường nhánh; Số  
+25 
+TT Tên sổ hiện nay Kiến nghị sau số hóa Ghi chú 
+34 Sổ theo dõi đường cứu nạn hoá, liên thống với sổ nhật ký tuần đường, sổ theo dõi tài sản, sổ ghi chép kết quả bảo 
+dưỡng thường xuyên và phần mềm VRAM 
+ 
+35 Sổ theo dõi tường chắn   
+36 Sổ theo dõi cột thủy chí 
+Hợp nhất thành sổ quản lý hệ thống 
+ATGT; Số hoá, liên thống với sổ nhật ký 
+tuần đường, sổ theo dõi tài sản, sổ ghi chép 
+kết quả bảo dưỡng thường xuyên và phần 
+mềm VRAM 
+ 
+37 Sổ theo dõi vạch sơn phân làn, 
+gồ giảm tốc 
+ 
+38 Sổ theo dõi biển báo  
+39 Sổ theo dõi cọc tiêu  
+40 Sổ theo dõi cọc H  
+41 Sổ theo dõi cọc Km  
+42 Sổ theo dõi đinh phản quang  
+43 Sổ theo dõi tường hộ lan  
+44 Sổ theo dõi các loại GPC giữa  
+45 Sổ theo dõi lưới chống chói  
+46 Sổ theo dõi hàng rào thép gai, 
+B40 
+ 
+47 Sổ theo dõi đảo giao thông  
+48 Sổ theo dõi gương cầu lồi  
+49 Sổ theo dõi điện chiếu sáng Hợp nhất thành sổ quản lý hệ thống điện; Số 
+hoá, liên thống với sổ nhật ký tuần đường, sổ 
+theo dõi tài sản, sổ ghi chép kết quả bảo 
+dưỡng thường xuyên và phần mềm VRAM 
+ 
+50 Sổ theo dõi đèn tín hiệu điều tiết 
+giao thông và đèn cảnh báo 
+ 
+51 Sổ theo dõi giao nhận (giao nhận 
+tài sản) 
+Số hoá, liên thống với sổ theo dõi tài sản.

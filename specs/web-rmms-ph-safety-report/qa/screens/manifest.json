@@ -1,0 +1,36 @@
+{
+  "url": "http://localhost:9301/web-rmms-ph-safety-report",
+  "productRoute": "/cuc/atgt?focus=safetyReport",
+  "twinRoute": "/hoat-dong/atgt",
+  "capturedAt": "2026-11-14T12:48:07.956Z",
+  "method": "_capture_ph_safety_report.mjs",
+  "viewport": "430x900",
+  "steps": [
+    {
+      "id": "S0",
+      "result": "PASS",
+      "screenshot": "S0.png"
+    },
+    {
+      "id": "S1",
+      "result": "PASS",
+      "screenshot": "S1.png"
+    },
+    {
+      "id": "QA-20",
+      "result": "PASS",
+      "screenshot": "QA-20.png"
+    }
+  ],
+  "ok": true,
+  "hashes": {
+    "S0": "965ab4b225d0d708",
+    "S1": "2fefa3d62fa9a8e7",
+    "QA-20": "f1a11dd65bbde8c6"
+  },
+  "sizes": {
+    "S0": 15590,
+    "S1": 126500,
+    "QA-20": 50557
+  }
+}

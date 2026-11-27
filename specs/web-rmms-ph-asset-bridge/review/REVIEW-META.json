@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "feature": "web-rmms-ph-asset-bridge",
+  "status": "done",
+  "skillId": "agent-review",
+  "skillVersion": "2026.09.05.03",
+  "rulesVersion": "2026.09.05.03",
+  "reviewHash": "sha256:cbc1eb01fc38699aa24e0c98add571309e41498b50ea10bf57a18fb8fc009dfa",
+  "contentHash": "sha256:cbc1eb01fc38699aa24e0c98add571309e41498b50ea10bf57a18fb8fc009dfa",
+  "review_confirm": "accept",
+  "mode": "review_only",
+  "packKind": "list",
+  "changeScope": "edit_page",
+  "findingsP0": 0,
+  "findingsP1": 0,
+  "blocking": false,
+  "waive": [
+    "KindB-shell",
+    "filter-bar",
+    "form-grid",
+    "lookup",
+    "crud-empty",
+    "query-live"
+  ],
+  "openDebt": [
+    "GAP-PH-ASSET-TYPE-CODE",
+    "GAP-PH-LIST-API"
+  ],
+  "taskId": "task_757fa6e6",
+  "generatedAt": "2026-11-14T06:00:00.000Z"
+}

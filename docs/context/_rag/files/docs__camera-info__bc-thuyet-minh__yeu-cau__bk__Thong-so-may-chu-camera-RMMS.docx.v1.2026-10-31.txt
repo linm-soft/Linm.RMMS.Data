@@ -1,0 +1,533 @@
+# source: archive_raw/camera-info/bc-thuyet-minh/yeu-cau/bk/Thong-so-may-chu-camera-RMMS.docx
+# part: docs/camera-info/bc-thuyet-minh
+# role: source
+# version: 1
+# versionDate: 2026-10-31
+# sha256: 56371d842c593af97acc08141ec0e5bf686df20d8a8a469739a7e8ac3389bbea
+THÔNG SỐ MÁY CHỦ
+
+Hệ thống camera trên phần mềm RMMS
+
+Quốc lộ 1  ·  58 trạm  ·  camera đếm 4 MP và camera quay quét 6 MP  ·  giữ hình 30 ngày tại trạm
+
+Chỗ tô vàng là phần khác với hồ sơ tính toán máy chủ ảo hóa, AI, SAN và NAS của tuyến cao tốc.
+
+Kính gửi: Khu Quản lý đường bộ I.
+
+Tài liệu này chốt máy chủ và đầu ghi cho hệ thống camera trên phần mềm quản lý kết cấu hạ tầng đường bộ (RMMS), tuyến Quốc lộ 1, đoạn Hà Nội – Cà Mau, quy mô 58 trạm. Mỗi trạm có một camera đếm iDS-TCM403-BI(G)/G và một camera quay quét DS-2DF6C632IWG1-ELW(B). Số liệu phục vụ theo dõi lưu lượng, tuần đường, tuần kiểm và bảo dưỡng thường xuyên.
+
+Hồ sơ tính toán máy chủ ảo hóa, AI, SAN và NAS lập cho trung tâm điều hành tuyến cao tốc: hình camera đưa về trung tâm để máy chủ đồ họa phân tích, hình 30 ngày đặt trên tủ đĩa trung tâm. Với camera RMMS, camera nhận dạng tại trạm. Trung tâm nhận lượt xe, sự kiện và hình trực tiếp. Hình ghi đủ 30 ngày nằm ở đầu ghi tại trạm.
+
+1. Kết luận về máy chủ
+
+Hạng mục camera RMMS cần đúng ba nhóm thiết bị sau.
+
+Nhóm
+
+Số lượng
+
+Việc của máy
+
+Hình thức
+
+Máy chủ phần mềm và cơ sở dữ liệu
+
+1 máy ảo
+
+Nhận lượt đếm, sự kiện, lập báo cáo và bản đồ
+
+Máy ảo, Linux
+
+Máy chủ hình trực tiếp
+
+1 máy ảo
+
+Phát hình cho ca trực khi có người mở xem
+
+Máy ảo, Linux
+
+Đầu ghi tại trạm
+
+58 bộ
+
+Ghi hai hình camera đủ 30 ngày
+
+Thiết bị vật lý tại trạm
+
+Không bố trí máy chủ đồ họa để phân tích hình. Không đặt tủ đĩa SAN và tủ lưu video trung tâm cho 30 ngày hình của 116 camera. Khối hình 30 ngày là 225 TB, lắp thành 58 ổ 8 TB tại trạm, tổng dung lượng ổ đưa đi lắp là 464 TB.
+
+2. Cách tính dung lượng và đường truyền
+
+Hình ghi chạy liên tục, đủ 24 giờ mỗi ngày.
+
+Một ngày (GB)  =  tốc độ ghi (Mb/giây)  ×  10,8
+
+30 ngày (TB)  =  tốc độ ghi (Mb/giây)  ×  0,324
+
+Trong tài liệu này, 1 TB bằng 1.000 GB. Mức ghi dùng để trình đơn vị: camera đếm 4 Mb/giây, camera quay quét 8 Mb/giây, nén H.265, 25 hình mỗi giây.
+
+Điểm ghi
+
+Tốc độ ghi
+
+30 ngày
+
+Nơi đặt ổ
+
+1 camera đếm 4 MP
+
+4 Mb/giây
+
+1,3 TB
+
+Đầu ghi tại trạm
+
+1 camera quay quét 6 MP
+
+8 Mb/giây
+
+2,6 TB
+
+Đầu ghi tại trạm
+
+1 trạm, cả hai camera
+
+12 Mb/giây
+
+3,9 TB
+
+Một ổ 8 TB
+
+58 trạm
+
+696 Mb/giây nếu cộng cả tuyến
+
+225 TB hình ghi
+
+58 ổ × 8 TB = 464 TB
+
+Ổ 8 TB tại một trạm giữ khoảng 60 ngày theo mức ghi này, đủ 30 ngày và còn chỗ dự phòng. Tài liệu kỹ thuật của camera quay quét cho phép tới 16,4 Mb/giây. Nếu cài ở mức khoảng 16 Mb/giây, riêng camera quay quét hết 5,2 TB trong 30 ngày, cả trạm khoảng 6,5 TB, khi đó mỗi trạm lắp ổ 12 TB và toàn tuyến là 696 TB ổ đĩa. Phương án trình dùng mức 8 Mb/giây.
+
+Thẻ nhớ microSD tối đa 512 GB trên mỗi camera chỉ để đệm khi mất sóng. Camera đếm giữ khoảng 12 ngày hình ghi trên thẻ. Camera quay quét giữ khoảng 6 ngày. Có sóng trở lại thì gửi bù lượt xe và đoạn hình còn thiếu.
+
+Luồng
+
+Một điểm
+
+Cả tuyến khi mở hết
+
+Máy nhận
+
+Hình ghi, để tại trạm
+
+12 Mb/giây mỗi trạm
+
+696 Mb/giây
+
+Đầu ghi tại trạm
+
+Hình xem H.264, 1280 × 720
+
+Tới 2 Mb/giây mỗi camera
+
+232 Mb/giây nếu mở cả 116 camera
+
+Máy chủ hình
+
+Lượt đếm dạng chữ
+
+Nhỏ trên từng lượt
+
+Dưới 5 Mb/giây cho 58 trạm
+
+Máy chủ phần mềm
+
+Ảnh từng lượt, ví dụ 10.000 xe/ngày
+
+Khoảng 4 GB/ngày mỗi camera đếm
+
+Khoảng 7 TB trong 30 ngày
+
+Ổ của máy chủ phần mềm
+
+Đường truyền di động từng trạm thường từ 10 đến 30 Mb/giây. Đường này mang lượt đếm, ảnh lượt xe và hình xem. Hình ghi 4 MP và 6 MP lưu tại trạm. Camera đếm bản /G có SIM riêng cho camera đó. Camera quay quét không có khe SIM, nên sự kiện và hình xem của camera này đi qua bộ định tuyến 4G của trạm.
+
+Số 10.000 xe mỗi ngày là ví dụ để tính ổ ảnh. Trước khi chốt ổ bổ sung của máy chủ phần mềm, thay bằng lưu lượng khảo sát của từng trạm. Ảnh này tính riêng, không cộng vào 225 TB hình ghi.
+
+3. Máy chủ phần mềm và cơ sở dữ liệu
+
+Máy này nhận sự kiện đã xử lý trên camera, ghi cơ sở dữ liệu đếm xe, lập báo cáo lưu lượng và đưa số liệu lên bản đồ theo tuyến, lý trình. Máy không phát hình và không chạy nhận dạng lại.
+
+Hạng mục
+
+Thông số
+
+Số lượng
+
+1 máy ảo.
+
+Hệ điều hành
+
+Linux, bản hỗ trợ dài hạn Ubuntu 22.04 LTS.
+
+Bộ xử lý
+
+8 nhân ảo. Lên 16 nhân ảo khi lưu ảnh từng lượt xe đủ 30 ngày.
+
+Bộ nhớ
+
+32 GB. Lên 64 GB khi lưu ảnh đủ 30 ngày.
+
+Card đồ họa
+
+Không lắp. Nhận dạng biển số, loại xe, người và phương tiện chạy trên camera.
+
+Ổ đĩa
+
+Ổ SSD 2 TB cho hệ điều hành, phần mềm và cơ sở dữ liệu. Thêm khoảng 12 TB nếu giữ ảnh 30 ngày theo ví dụ 10.000 xe mỗi ngày trên mỗi camera đếm.
+
+Mạng
+
+1 Gb/giây. Lượt chữ của 58 trạm dưới 5 Mb/giây.
+
+Cổng nhận
+
+HTTPS cho lượt đếm và sự kiện. Đồng bộ giờ NTP với tủ thiết bị tại trạm.
+
+Dữ liệu vào
+
+Mỗi xe một lượt: thời điểm, làn, chín loại xe, biển số, màu xe ban ngày, ảnh. Sự kiện camera quay quét: người, khuôn mặt, phương tiện, đếm cắt vạch, đếm trong vùng.
+
+Sao lưu
+
+Sao lưu cơ sở dữ liệu theo quy định phòng máy. Không sao lưu 225 TB hình ghi về trung tâm.
+
+4. Máy chủ hình trực tiếp
+
+Máy này phát hình cho ca trực. Hình xem dùng chuẩn H.264, kích thước 1280 × 720, tới 2 Mb/giây mỗi camera, chỉ phát khi có người mở. Camera đếm đưa hình xem bằng luồng phụ. Camera quay quét đưa hình xem bằng luồng thứ ba, vì luồng phụ của camera này chỉ tới 704 × 576. Hình lưu 30 ngày không đặt trên máy này.
+
+Hạng mục
+
+Thông số
+
+Số lượng
+
+1 máy ảo, tách khỏi máy chủ phần mềm để việc xem hình không làm chậm ghi lượt xe.
+
+Hệ điều hành
+
+Linux, Ubuntu 22.04 LTS.
+
+Bộ xử lý
+
+16 nhân ảo.
+
+Bộ nhớ
+
+32 GB.
+
+Card đồ họa
+
+Không lắp. Máy phát hình đã nén từ camera, không giải mã để phân tích.
+
+Ổ đĩa
+
+Ổ SSD 500 GB cho hệ điều hành và phần mềm phát hình.
+
+Mạng
+
+1 Gb/giây. Khi nhiều người mở gần hết 116 camera cùng lúc, lưu lượng hình xem khoảng 232 Mb/giây, khi đó dùng cổng 10 Gb/giây.
+
+Nguồn hình
+
+Trạm có đường truyền ổn định: máy chủ nhận luồng RTSP. Trạm dùng 4G, không có địa chỉ tĩnh: thiết bị tại trạm đẩy hình vào cổng nhận của máy chủ.
+
+Số người xem
+
+Cổng 1 Gb/giây đủ cho khoảng 20 chỗ xem tường hình. Mở đồng thời gần hết camera thì nâng cổng mạng, không nâng card đồ họa.
+
+5. Phần vật lý trên cụm ảo hóa của phòng máy
+
+Hai máy ảo đặt trên cụm máy chủ phòng máy RMMS, không mua một cụm máy chủ riêng cho camera. Máy chủ Dell PowerEdge R760 đã được đánh giá cho phòng máy, bộ xử lý Xeon Silver 4510, 12 nhân, bộ nhớ 32 GB, ổ SSD 960 GB, hệ điều hành Linux, cùng cỡ với máy chủ phần mềm khi chưa lưu nhiều ảnh. Muốn giữ ảnh 30 ngày thì bổ sung ổ và bộ nhớ. Máy chủ hình vẫn là máy ảo thứ hai.
+
+Cách tính lấy theo hồ sơ ảo hóa: một nhân vật lý phục vụ bốn nhân ảo, bộ nhớ vật lý bằng bộ nhớ máy ảo, và cụm chạy ở khoảng 75% công suất. Riêng hai máy camera cần 24 nhân ảo và 64 GB bộ nhớ máy ảo. Sau dự phòng, phần vật lý dành cho hai máy này là khoảng 8 nhân và 96 GB bộ nhớ, cộng ổ SSD 2,5 TB. Phần này nằm trong cụm sẵn có. Hạng mục camera không đề nghị mua thêm sáu máy chủ vật lý, mỗi máy hai bộ xử lý 48 nhân.
+
+Hạng mục
+
+Hai máy ảo camera
+
+Phần vật lý dành riêng
+
+Bộ xử lý
+
+8 + 16 = 24 nhân ảo
+
+Khoảng 8 nhân vật lý
+
+Bộ nhớ
+
+32 + 32 = 64 GB
+
+Khoảng 96 GB
+
+Ổ đĩa
+
+SSD 2 TB + SSD 500 GB
+
+Khoảng 2,5 TB trên kho của cụm
+
+Ổ ảnh, nếu giữ 30 ngày
+
+Thêm khoảng 12 TB
+
+Thêm khoảng 12 TB
+
+Card đồ họa
+
+Không
+
+Không
+
+Hệ điều hành máy ảo
+
+Ubuntu 22.04 LTS
+
+Theo nền ảo hóa của phòng máy
+
+Cơ sở dữ liệu đếm và dịch vụ phát hình đặt trên hai máy ảo riêng. Khi cụm quá tải, không dồn hai việc này vào cùng một máy ảo.
+
+6. Đầu ghi tại trạm
+
+Mỗi trạm một đầu ghi, đặt trong tủ thiết bị cùng hai camera. Đầu ghi nhận hình qua RTSP, cổng 554, trong mạng nội bộ của trạm. Hệ điều hành là hệ đi kèm thiết bị lưu, khác hệ điều hành của máy chủ RMMS. Đây là thiết bị lưu hình 30 ngày.
+
+Hạng mục
+
+Thông số
+
+Số lượng
+
+58 bộ, mỗi trạm một bộ.
+
+Kênh ghi
+
+Hai kênh đồng thời: camera đếm 4 Mb/giây, độ phân giải 2688 × 1520; camera quay quét 8 Mb/giây, độ phân giải 3200 × 1800. Nén H.265 hoặc H.265+.
+
+Thời gian giữ
+
+30 ngày, ghi liên tục suốt ngày đêm. Ổ 8 TB giữ khoảng 60 ngày theo mức ghi đang trình.
+
+Ổ đĩa
+
+Một ổ 8 TB dùng được trên mỗi đầu ghi. Toàn tuyến 464 TB. Có thể chia chỗ trên ổ này thành khoảng 2 TB cho camera đếm và khoảng 4 TB cho camera quay quét. Phương án lắp vẫn là một ổ 8 TB mỗi trạm.
+
+Mạng
+
+Cổng 1 Gb/giây vào bộ chuyển mạch của tủ. Nhánh tới camera quay quét là 100 Mb/giây, đúng cổng mạng của camera này, đủ cho 8 Mb/giây ghi và 2 Mb/giây xem.
+
+Card đồ họa
+
+Không lắp.
+
+Khi mất điện ngắn
+
+Bộ lưu điện tủ nuôi đầu ghi và bộ chuyển mạch để đầu ghi kịp kết thúc đoạn hình đang ghi.
+
+Khi mất sóng
+
+Hình tiếp tục ghi tại trạm. Lượt xe giữ trên thẻ nhớ camera và gửi bù khi có đường truyền.
+
+Một ổ 4 TB cho cả trạm chỉ đủ khoảng 30 ngày khi đĩa gần đầy, hết chỗ cho ngày ghi cao hơn và cho phần vận hành của đầu ghi. Vì vậy mức trình là ổ 8 TB.
+
+7. Tủ thiết bị đi cùng đầu ghi
+
+Thiết bị trong tủ
+
+Thông số phục vụ máy chủ và đầu ghi
+
+Số lượng
+
+Camera đếm
+
+PoE 802.3at, tối đa 15 W. RTSP 554 về đầu ghi. HTTPS về máy chủ phần mềm.
+
+58
+
+Camera quay quét
+
+PoE 802.3bt, tối đa 45 W. Cổng mạng 100 Mb/giây. Không có SIM.
+
+58
+
+Bộ chuyển mạch
+
+Ít nhất một cổng PoE++ cho camera quay quét và một cổng PoE+ cho camera đếm. Cổng PoE+ không đủ công suất cho camera quay quét.
+
+58
+
+Bộ định tuyến 4G
+
+Đường ra dùng chung cho sự kiện camera quay quét và hình xem. Băng thông thông thường 10–30 Mb/giây.
+
+58
+
+Bộ lưu điện
+
+Nuôi đầu ghi và bộ chuyển mạch khi mất điện ngắn.
+
+58
+
+Đồng bộ giờ
+
+NTP trong tủ, cùng mốc giờ với hai máy chủ, để thời điểm ảnh khớp lý trình và lượt đếm.
+
+58 tủ
+
+Hai camera lấy khoảng 60 W qua cáp mạng ở mức tối đa trên tài liệu kỹ thuật. Mức này chưa gồm đầu ghi, bộ chuyển mạch và bộ định tuyến. Đoạn cáp từ bộ chuyển mạch tới camera quay quét dùng cáp đồng trong tủ.
+
+8. Danh mục để chuẩn bị
+
+STT
+
+Thiết bị
+
+Số lượng
+
+Cấu hình chốt
+
+1
+
+Máy ảo phần mềm và cơ sở dữ liệu
+
+1
+
+8 nhân, 32 GB, SSD 2 TB, Ubuntu 22.04 LTS, không card đồ họa
+
+2
+
+Máy ảo hình trực tiếp
+
+1
+
+16 nhân, 32 GB, SSD 500 GB, cổng 1 Gb/giây, không card đồ họa
+
+3
+
+Phần vật lý trên cụm phòng máy
+
+Nằm trong cụm sẵn có
+
+Khoảng 8 nhân, 96 GB, khoảng 2,5 TB SSD dành cho hai máy ảo
+
+4
+
+Đầu ghi tại trạm
+
+58
+
+2 kênh H.265, ổ dùng được 8 TB, ghi 30 ngày
+
+5
+
+Ổ đĩa đầu ghi
+
+58 ổ
+
+8 TB mỗi ổ, tổng 464 TB
+
+6
+
+Bộ chuyển mạch PoE tại trạm
+
+58
+
+1 cổng PoE++ và 1 cổng PoE+
+
+7
+
+Bộ định tuyến 4G tại trạm
+
+58
+
+Đường ra cho sự kiện và hình xem
+
+8
+
+Bộ lưu điện tủ
+
+58
+
+Cho đầu ghi và bộ chuyển mạch
+
+9
+
+Ổ ảnh trên máy chủ phần mềm
+
+Khi có số xe khảo sát
+
+Ví dụ 10.000 xe/ngày: thêm khoảng 12 TB và nâng máy lên 16 nhân, 64 GB
+
+9. Phần của hồ sơ cao tốc không đưa vào hạng mục này
+
+Hồ sơ tính toán máy chủ ảo hóa, AI, SAN và NAS mô tả trung tâm điều hành tuyến cao tốc: khoảng 120 camera cố định và 18 camera dò xe đưa hình về để máy chủ phân tích, cùng các phân hệ thu phí, cân tải trọng, biển báo điện tử và quản trị mạng. Bảng dưới ghi lại các mức của hồ sơ đó và cách đặt cho camera RMMS, để khi ghép thuyết minh không cộng trùng thiết bị.
+
+Hạng mục trong hồ sơ cao tốc
+
+Mức hồ sơ đó đang ghi
+
+Với camera RMMS
+
+Máy chủ phân tích hình
+
+3 máy vật lý, mỗi máy 2 bộ xử lý 48 nhân, 12 thanh nhớ 64 GB, từ 5 card đồ họa NVIDIA L40S
+
+Không mua. Camera đã nhận dạng tại trạm.
+
+Cụm ảo hóa
+
+6 máy chủ, mỗi máy 2 bộ xử lý 48 nhân, tách cụm nội bộ và cụm vùng đệm
+
+Chỉ dành khoảng 8 nhân và 96 GB trên cụm phòng máy sẵn có cho hai máy ảo camera.
+
+Máy ảo ghi hình trung tâm
+
+3 máy ảo, mỗi máy 32 nhân và 64 GB
+
+Thay bằng 58 đầu ghi tại trạm.
+
+Tủ đĩa SAN
+
+1 bộ, từ 220 TB sau RAID, 2 bộ chuyển mạch 10 Gb và 100 Gb
+
+Không chứa 225 TB hình ghi của camera RMMS.
+
+Tủ lưu video trung tâm
+
+1 bộ, từ 200 TB sau RAID, hỗ trợ khoảng 340 camera
+
+Không dùng cho 30 ngày hình của 58 trạm.
+
+Bảng dung lượng camera trong hồ sơ
+
+Hình 1080p, khoảng 2,4 Mb/giây, 15 hình/giây, ghi trung tâm khoảng 171 TB
+
+RMMS ghi 4 Mb/giây và 8 Mb/giây, 25 hình/giây, 225 TB tại trạm.
+
+Công thức dung lượng trong hồ sơ cao tốc cùng dạng với công thức ở mục 2: tốc độ ghi nhân với thời gian rồi ra dung lượng đĩa. Chỗ khác là nơi đặt ổ, tốc độ ghi và độ phân giải. Camera RMMS giữ hình tại trạm vì đường truyền di động của trạm không đủ để chuyển hình ghi của cả hai camera suốt ngày đêm, và vì việc nhận dạng đã xong trên camera, trung tâm không cần nhận hình 4 MP và 6 MP để phân tích lại.
+
+10. Điều kiện để giữ các thông số
+
+–  Hình ghi chạy liên tục 24 giờ mỗi ngày, 25 hình mỗi giây, nén H.265. Camera đếm 4 Mb/giây. Camera quay quét 8 Mb/giây.
+
+–  Mỗi trạm đúng một camera đếm và một camera quay quét. Toàn tuyến đủ 58 trạm trên Quốc lộ 1.
+
+–  Hình ghi lưu tại đầu ghi của trạm. Đường truyền di động chuyển lượt đếm, ảnh lượt xe và hình xem.
+
+–  Hình xem tối đa 2 Mb/giây mỗi camera và chỉ phát khi có người xem.
+
+–  Hai máy chủ trung tâm là hai máy ảo Ubuntu 22.04 LTS. Không lắp card đồ họa cho hai máy này.
+
+–  Khi cài tốc độ ghi trên camera khác các mức trên, tính lại theo mục 2. Mức cao nhất của camera quay quét là 16,4 Mb/giây; khi đó mỗi trạm lắp ổ 12 TB.
+
+–  Ổ ảnh của máy chủ phần mềm chốt sau khi có lưu lượng khảo sát. Mức 10.000 xe mỗi ngày chỉ để minh họa quy mô khoảng 7 TB ảnh trong 30 ngày và khoảng 12 TB ổ đĩa.
+
+Đơn vị dùng danh mục ở mục 8 để chuẩn bị hai máy ảo tại trung tâm, phần tài nguyên trên cụm phòng máy, và 58 đầu ghi tại trạm.

@@ -1,0 +1,272 @@
+# source: archive_raw/Hồ sơ xin ý kiến chuẩn hóa sổ sách/2_Cục. 4930- Xin ý kiến chuẩn hóa mẫu sổ sách.pdf
+# part: archive_raw/Hồ sơ xin ý kiến chuẩn hóa sổ sách/2_Cục. 4930- Xin ý kiến chuẩn hóa mẫu sổ sách.pdf
+# role: source
+# version: 1
+# versionDate: 2026-07-31
+# sha256: 9902f0a7e5f55c24db5626450066d4ab655b2021c3f762274abd1e880bb01b10
+BỘ XÂY DỰNG 
+CỤC ĐƯỜNG BỘ VIỆT NAM 
+ 
+CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM 
+Độc lập - Tự do - Hạnh phúc 
+Số:            /CĐBVN-QLBT     Hà Nội, ngày     tháng 7 năm 2026 
+V/v ý kiến góp ý chuẩn hoá sổ sách và cơ 
+sở dữ liệu trong công tác quản lý, bảo 
+dưỡng để thực hiện công tác chuyển đổi 
+số trong quản lý, vận hành, khai thác và 
+bảo trì kết cấu hạ tầng đường bộ  
+ 
+ 
+Kính gửi:  
+- Các Khu Quản đường bộ I, II, III, IV; 
+- Các Phòng: Quản lý, Tổ chức giao thông ; Kế hoạch - 
+Tài chính; Khoa học công nghệ, môi trường & hợp tác 
+quốc tế; Pháp chế - Đấu thầu; Thẩm định; Quản lý chất 
+lượng. 
+ 
+Trên cơ sở tổng hợp, báo cáo đề xuất chuẩn hoá sổ sách và cơ s ở dữ liệu 
+đường bộ của Khu Quản lý đường bộ I; Báo cáo  số 375/BC-QLGT ngày 
+28/7/2026 của Phòng Quản lý, bảo trì về kết quả rà soát, đánh giá công tác ghi 
+chép sổ sách nội nghiệp trong công tác quản lý, bảo dưỡng thường xuyên và đề 
+xuất giải pháp chuẩn hoá. Cục Đường bộ Việt Nam đề nghị các Phòng tham mưu, 
+các Khu Quản lý đường bộ trực thuộc tham gia ý kiến góp ý về chuẩn hoá mẫu sổ 
+sách và cơ sở dữ liệu trong công tác quản lý, bảo dưỡng thường xuyên  (gửi kèm 
+phụ lục thuyết minh, mẫu sổ sách ghi chép, biểu mẫu cơ sở dữ liệu đường bộ  và 
+các tài liệu liên quan). 
+Đề nghị các cơ quan, đơn vị  gửi ý kiến góp ý bằng văn bản về Cục Đường 
+bộ Việt Nam (qua Phòng Quản lý, bảo trì) trước ngày 05/8/2026. 
+Căn cứ nội dung nêu trên, đề nghị các cơ quan, đơn vị triển khai thực hiện./. 
+ 
+Nơi nhận:   
+- Như trên; 
+- Cục trưởng (để báo cáo); 
+- Các Phó Cục trưởng; 
+- Lưu VT, QLBT (TTT). 
+ 
+                                                          
+KT. CỤC TRƯỞNG 
+PHÓ CỤC TRƯỞNG  
+ 
+ 
+ 
+ 
+ 
+ 
+Nguyễn Thanh Hoài 
+ 
+ 
+2 
+ 
+PHỤ LỤC THUYẾT MINH 
+(Đính kèm công văn số:      /CĐBVN-QLBT ngày       tháng  7 năm 2026) 
+ 
+1. Hiện trạng hệ thống hồ sơ, sổ sách quản lý, bảo dưỡng thường xuyên 
+Qua kiểm tra, rà soát, báo cáo của các Khu Quản lý đường bộ cho thấy hệ 
+thống hồ sơ, sổ sách, biểu mẫu được hình thành trong nhiều giai đoạn khác nhau 
+vẫn còn một số tồn tại, như sau: 
+(i) Chưa thống nhất giữa các biểu mẫu; 
+(ii) Nhiều nội dung ghi chép trùng lặp (có đơn vị quy định 2 loại sổ ghi chép 
+của công tác tuần đường là Sổ Tuần đường và Sổ ghi chép tuần đường quản lý 
+giao thông…); 
+(iii) Chủ yếu quản lý bằng hồ sơ giấy , do đó việc  tổng hợp để lập báo cáo  
+làm tăng thời gian nhập liệu; mặt khác, khó tra cứu lịch sử, chia sẻ thông tin và 
+chưa đáp ứng yêu cầu chuyển đổi số. 
+(iv) Chưa hình thành cơ sở dữ liệu dùng chung : mỗi đơn vị hiện quản lý hồ 
+sơ riêng, chưa có cơ sở dữ liệu tập trung để kết nối với các hệ thống quản lý tài 
+sản, cơ sở dữ liệu kết cấu hạ tầng đường bộ của Cục Đường bộ Việt Nam. 
+2. Sự cần thiết 
+Việc chuẩn hóa hồ sơ quản lý, bảo dưỡng thường xuyên cần được thực hiện 
+đồng bộ với lộ trình chuyển đổi số của Cục Đường bộ Việt Nam , bảo đảm tuân 
+thủ các quy định của Luật Đường bộ năm 2024, Luật Xây dựng năm 2025, Nghị 
+định số 207/2026/NĐ-CP; Thông tư số 41/2024/BGTVT, được sửa đổi bổ sung 
+Thông tư số 72/2025/TT-BXD, các quy định pháp luật liên quan và các quy chuẩn, 
+tiêu chuẩn; đồng thời phù hợp thực tế. 
+3. Danh mục chuẩn hóa các loại sổ  
+Mẫu Tên sổ Căn cứ Nội dụng Ghi chú 
+1 Nhật ký tuần đường 
+điểm k khoản 
+1 Điều 16 
+Thông tư số 
+41/2024/TT-
+BGTVT 
+- Tuần tra, kiểm tra kết cấu 
+hạ tầng đường bộ (mặt 
+đường, lề đường, hệ thống 
+ATGT, thoát nước, hệ 
+thống điện chiếu  sáng và 
+cây xanh, công trình đường 
+bộ); 
+- Công tác quản lý giao 
+thông; 
+- Phiếu giao ca. 
+Mẫu sổ theo 
+Phụ lục VIII 
+Thông tư số 
+41/2024/TT-
+BGTVT  
+3 
+ 
+2 
+Trực bảo 
+đảm giao 
+thông, trực 
+bão lụt; trực 
+hotline 
+Mục 4.2.3 
+TCVN 
+14182:2024 
+- Trực bảo đảm giao thông 
+ngày nghỉ thứ 7, CN; Lễ, 
+Tết; 
+- Trực mưa, bão (thiên tai); 
+- Trực hotline; đối phó sự 
+cố. 
+Mẫu sổ theo 
+yêu cầu thực 
+tế  
+3 Trực chốt Theo yêu cầu thực tế 
+- Trực chốt trên cao tốc; 
+- Trực chốt tại các vị trí xảy 
+ra sự cố trên quốc lộ (ngập 
+úng sâu, sạt lở đứt đường 
+…). 
+Mẫu sổ theo 
+yêu cầu thực 
+tế  
+4 Tổng hợp kết quả đếm xe 
+điểm n khoản 
+1 Điều 16 
+Thông tư số 
+41/2024/TT-
+BGTVT; 
+TCVN 
+14182:2024 
+- Tổng hợp số liệu đếm xe; 
+- Theo dõi và báo cáo 
+TNGT; 
+Mẫu theo 
+Phụ lục C 
+TCVN 
+14182:2024  
+5 
+Quản lý cầu 
+(hầm; công 
+trình phòng 
+hộ) 
+điểm k khoản 
+1 Điều 16 
+Thông tư số 
+41/2024/TT-
+BGTVT; 
+TCVN 
+14182:2024 
+- Quản lý cầu (hầm): 
++ Lý lịch cầu (hầm); 
++ Phiếu kiểm tra cầu 
+(hầm); 
+ 
+Theo mẫu 
+hiện đang 
+dùng  
+6 
+Theo dõi 
+hành lang an 
+toàn đường 
+bộ 
+điểm l khoản 1 
+Điều 16 Thông 
+tư số 
+41/2024/TT-
+BGTVT; 
+TCVN 
+14182:2024 
+- Biên bản vi pham hàng 
+lang ATĐB; 
+- Thống kê theo dõi vi 
+pham hành làng; 
+- Bình đồ duỗi thẳng vi 
+pham hành lang; 
+- Theo dõi giấy phép thi 
+công. 
+Mẫu sổ theo 
+yêu cầu thực 
+tế 
+7 
+Ghi chép kết 
+quả thực hiện 
+các hạng mục 
+bảo dưỡng 
+Thông tư số 
+41/2024/TT-
+BGTVT (được 
+sửa Thông tư 
+72/2025/TT-
+- Ghi chép kết quả thực 
+hiện công tác bảo dưỡng 
+thường xuyên trên tuyến 
+Mẫu Phụ lục 
+III ban hành 
+kèm theo 
+Thông tư 
+72/2025/TT-
+4 
+ 
+BXD) BXD  
+8 Nhật ký tuần kiểm 
+Điều 20 Thông 
+tư số 
+41/2024/TT-
+BGTVT (được 
+sửa Thông tư 
+72/2025/TT-
+BXD)  
+-  Kiểm tra, giám sát việc 
+thực hiện công tác: quản lý, 
+bảo trì kết cấu hạ tầng 
+đường bộ của nhà thầu 
+hoặc tổ chức, cá nhân được 
+giao quản lý, bảo dưỡng 
+công trình đường bộ;  công 
+tác tuần đường 
+Mẫu Phụ lục 
+VIII ban 
+hành kèm 
+theo Thông 
+tư 
+41/2024/TT-
+BGTVT  
+(Gửi kèm các mẫu sổ ghi chép) 
+4. Cơ sở dữ liệu đường bộ  
+Nội dung Căn cứ Biểu mục Ghi chú 
+Cơ sở dữ liệu 
+đường bộ  
+điểm k khoản 
+1 Điều 16 
+Thông tư số 
+41/2024/TT-
+BGTVT 
+- Thống kê phân loại mặt đường; 
+- Thống kê cầu các loại; 
+- Thống kê hầm đường bộ; 
+- Thống kê cống các loại; 
+- Thống kê rãnh các loại; 
+- Thống kê hầm chui dân sinh; 
+- Thống kê hệ thống an toàn giao 
+thông (biển báo, hộ lan, cọc tiêu, 
+cột H, cột Km, giải phân c ách, 
+đinh phản quang, hệ thống điện 
+chiếu sáng, hàng rào bảo vệ, đèn 
+tín hiệu giao thông ...); 
+- Thống kê mốc lộ giới, mốc 
+GPMB; 
+- Thống kê kè, tường chắn; 
+- Thống kê lề đường; 
+- Thống kê cây xanh, thảm cỏ. 
+Thống kê 
+theo hiện tại 
+đang báo 
+cáo 
+(Gửi kèm biểu mẫu cơ sở dữ liệu) 
+Lưu ý: Đề nghị các cơ quan, đơn vị nghiên cứu, rà soát các nội dung, biểu mẫu 
+thống kê số liệu đường bộ để tích hợp với hệ thống cơ sở dữ liệu kết cấu hạ tầng 
+đường bộ.

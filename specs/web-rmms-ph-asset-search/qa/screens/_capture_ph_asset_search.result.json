@@ -1,0 +1,134 @@
+{
+  "feature": "web-rmms-ph-asset-search",
+  "ok": true,
+  "method": "_capture_ph_asset_search.mjs",
+  "viewport": "430x900",
+  "cases": [
+    "S0",
+    "S1",
+    "QA-20"
+  ],
+  "sha16": {
+    "S0": "6a8331a09f14d55a",
+    "S1": "2e601f74777abb9b",
+    "QA-20": "5da3d6154617d212"
+  },
+  "distinctShaCount": 3,
+  "results": [
+    {
+      "id": "S0",
+      "result": "PASS",
+      "screenshot": "S0.png",
+      "href": "http://localhost:9301/hoat-dong/tai-san/tra-cuu",
+      "dump": {
+        "feature": "web-rmms-ph-asset-search",
+        "zones": [
+          "UA-00",
+          "PH-01",
+          "PH-02",
+          "PH-03",
+          "PH-05",
+          "DES-MOB-TABBAR"
+        ],
+        "fields": [
+          "list.search",
+          "list.row",
+          "list.pager",
+          "shell.tab.tabHome",
+          "shell.tab.tabField",
+          "shell.tab.tabIncident",
+          "shell.tab.tabWork",
+          "shell.tab.tabMe"
+        ],
+        "text": "Tra cứu, thống kê tài sản Tìm TS-20261021-002 Cột km Cột Km Tuyến: Đường Hồ Chí Minh TS-20261021-001 Mặt đường Mặt đường Tuyến: Đường Hồ Chí Minh BB-20260928-001 test Biển báo Tuyến: Quốc lộ 1 (Quảng Trị) BB-road_sign_91185 W.239 Biển báo Tuyến: Quốc lộ 12 BB-road_sign_301239 P.130 Biển báo Tuyến: Quốc lộ 1 BB-road_sign_156067 S.501 Biển báo Tuyến: Quốc lộ 3B GL-road_sign_spherical_mirror_464456 Gương cầu Gương cầu Tuyến: Quốc lộ 39 CT-guide_post_522973 Cọc tiêu / cọc H · Ngoài cùng bên phải Cọc tiêu / cọc H Tuyến: Quốc lộ 1 GL-road_sign_spherical_mirror_300855 Gương cầu Gương cầu Tuyến: Quốc lộ 37 KM-km_post_222045 Km936 Cột Km Tuyến: Quốc lộ 1 BB-road_sign_147529 I.439 Biển báo Tuyến: Quốc lộ 17 HL-guardrail_454499 QL.3B Hộ lan / tôn sóng Tuyến: Quốc lộ 3B BB-road_sign_58135 W.202a Biển báo Tuyến: Khác HL-guardrail_432841 QL.Hồ Chí Minh Hộ lan / tôn sóng Tuyến: QL.HOCHIMINH HL-guardrail_671903 QL.16 Hộ lan / tôn sóng Tuyến: Quốc lộ 16 KE-retaining_wall_235661 KE-retaining_wall_235661 Kè / tường chắn Tuyến: Quốc lộ 4D HL-guardrail_306364 QL.279C Hộ lan / tôn sóng Tuyến: Quốc lộ 279C HL-guardrail_221627 QL.40B Hộ lan / tôn sóng Tuyến: Quốc lộ 40B GL-road_sign_spherical_mirror_566518 Gương cầu Gương cầu Tuyến: Quốc lộ 55 GL-road_sign_spherical_mirror_158239 Gương cầu Gương cầu Tuyến: Quốc lộ 3 BB-road_sign_251869 W.207a Biển báo Tuyến: Quốc lộ 279 GL-road_sign_spherical_mirror_474497 Gương cầu Gương cầu Tuyến: Quốc lộ 32 KM-km_post_669650 km66 Cột Km Tuyến: Quốc lộ 48 CT-guide_post_437823 Cọc tiêu · Ngoài cùng bên phải Cọc tiêu / cọc H Tuyến: Quốc lộ N1 HL-guardrail_230748 QL.2 Hộ lan / tôn sóng Tuyến: Quốc lộ 2 KM-km_post_366993 Km32 Cột Km Tuyến: Quốc lộ 17B DX-bus_stops_207533 QL.2C Điểm đỗ / dừng xe Tuyến: Quốc lộ 2C BB-road_sign_166626 I.414a Biển báo Tuyến: Quốc lộ",
+        "href": "http://localhost:9301/hoat-dong/tai-san/tra-cuu",
+        "path": "/hoat-dong/tai-san/tra-cuu",
+        "hasList": true,
+        "hasDetail": false,
+        "hasHubSearch": false,
+        "hasSearchInput": true,
+        "rowCount": 50,
+        "hasAssetHub": false,
+        "hasTitle": true,
+        "hasPlaceholderLegacy": false,
+        "hasLoadError": false
+      }
+    },
+    {
+      "id": "S1",
+      "result": "PASS",
+      "screenshot": "S1.png",
+      "href": "http://localhost:9301/cuc/tai-san",
+      "dump": {
+        "feature": null,
+        "zones": [
+          "UA-00",
+          "LAY-ASSET",
+          "PH-HUB",
+          "DES-MOB-TABBAR"
+        ],
+        "fields": [
+          "road",
+          "bridge",
+          "tunnel",
+          "culvert",
+          "atgt",
+          "other",
+          "assetSearch",
+          "shell.tab.tabHome",
+          "shell.tab.tabField",
+          "shell.tab.tabIncident",
+          "shell.tab.tabWork",
+          "shell.tab.tabMe"
+        ],
+        "text": "Quản lý tài sản kết cấu hạ tầng Tuyến đường Chưa có màn hình. Cầu Chưa có màn hình. Hầm Chưa có màn hình. Cống Chưa có màn hình. Hệ thống ATGT (biển báo, hộ lan, ...) Chưa có màn hình. Tài sản khác (bến, tránh, kè, ...) Chưa có màn hình. Tra cứu, thống kê tài sản Trang Chủ Tuần đường Vấn đề Công việc Tôi",
+        "href": "http://localhost:9301/cuc/tai-san",
+        "path": "/cuc/tai-san",
+        "hasList": false,
+        "hasDetail": false,
+        "hasHubSearch": true,
+        "hasSearchInput": false,
+        "rowCount": 0,
+        "hasAssetHub": true,
+        "hasTitle": true,
+        "hasPlaceholderLegacy": true,
+        "hasLoadError": false
+      }
+    },
+    {
+      "id": "QA-20",
+      "result": "PASS",
+      "screenshot": "QA-20.png",
+      "href": "http://localhost:9301/m/hoat-dong/tai-san/tra-cuu/42dcd469-d296-438a-9fd6-d51d5bbb3a63",
+      "dump": {
+        "feature": "web-rmms-ph-asset-search",
+        "zones": [
+          "UA-00",
+          "PH-10",
+          "DES-MOB-TABBAR"
+        ],
+        "fields": [
+          "detail.pinMap",
+          "shell.tab.tabHome",
+          "shell.tab.tabField",
+          "shell.tab.tabIncident",
+          "shell.tab.tabWork",
+          "shell.tab.tabMe"
+        ],
+        "text": "Chi tiết tài sản Mã TS-20261021-002 Tên Cột km Loại Cột Km Tuyến Đường Hồ Chí Minh KM Km 558 + 0m Trạng thái Chưa phân loại Định vị [19.976441, 105.404709] Cập nhật 26/10/2026 21:33 Xem trên bản đồ Trang Chủ Tuần đường Vấn đề Công việc Tôi",
+        "href": "http://localhost:9301/m/hoat-dong/tai-san/tra-cuu/42dcd469-d296-438a-9fd6-d51d5bbb3a63",
+        "path": "/m/hoat-dong/tai-san/tra-cuu/42dcd469-d296-438a-9fd6-d51d5bbb3a63",
+        "hasList": false,
+        "hasDetail": true,
+        "hasHubSearch": false,
+        "hasSearchInput": false,
+        "rowCount": 0,
+        "hasAssetHub": false,
+        "hasTitle": true,
+        "hasPlaceholderLegacy": false,
+        "hasLoadError": false
+      }
+    }
+  ],
+  "writtenAt": "2026-11-14T08:23:23.164Z"
+}

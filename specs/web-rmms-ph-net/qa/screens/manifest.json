@@ -1,0 +1,29 @@
+{
+  "url": "http://localhost:9301/web-rmms-ph-net",
+  "productRoute": "/cuc/mang-luoi",
+  "capturedAt": "2026-11-13T21:51:19.941Z",
+  "method": "_capture_ph_net.mjs",
+  "steps": [
+    {
+      "id": "S0",
+      "result": "PASS",
+      "screenshot": "S0.png"
+    },
+    {
+      "id": "S1",
+      "result": "PASS",
+      "screenshot": "S1.png"
+    },
+    {
+      "id": "QA-20",
+      "result": "PASS",
+      "screenshot": "QA-20.png"
+    }
+  ],
+  "ok": true,
+  "hashes": {
+    "S0": "dc810c9b4d920bc2",
+    "S1": "9ffd9c17088bf8aa",
+    "QA-20": "1d343cd444fe451d"
+  }
+}

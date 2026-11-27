@@ -1,0 +1,27 @@
+{
+  "scan": ["docs", "specs", "archive_raw"],
+  "ingestRoots": ["archive_raw", "ref-repo", "ky-hop-bo", "data-import", "local-script"],
+  "ingestExts": [".pdf", ".doc", ".docx", ".pptx"],
+  "canonRoot": "docs/tai-lieu",
+  "keepPriority": ["docs/tai-lieu", "docs", "specs", "archive_raw", "ref-repo", "ky-hop-bo", "data-import", "local-script"],
+  "categories": [
+    {"dir": "04-huong-dan-su-dung", "match": ["hdsd", "huong dan su dung"]},
+    {"dir": "07-thiet-bi", "match": ["camera-info", "datasheet"]},
+    {"dir": "08-phap-nhan", "match": ["dang-ky-doanh-nghiep", "dkkd"]},
+    {"dir": "02-so-sach-bieu-mau", "match": ["so sach", "mau so", "nhat ky", "bieu mau", "mau ho so", "chuan hoa", "so-nhat-ky", "nhat-ky", "so hoa ho so", "ban hanh qd", "bdtx-danh-sach"]},
+    {"dir": "01-van-ban-phap-ly", "match": ["thong tu", "tcvn", "vbhn", "nghi dinh", "tccs", "41-bgtvt", "72-bxd"]},
+    {"dir": "03-tinh-nang-de-cuong", "match": ["tinh-nang", "de cuong", "intro", "webapp", "web-app", "yc cac tinh nang", "camera-anninh", "phan cap to chuc"]},
+    {"dir": "06-ha-tang-du-lieu", "match": ["ha tang", "csdl"]},
+    {"dir": "05-bao-cao-ky-hop", "match": ["ky-hop-bo", "bao cao", "de an", "van ban so", "thong bao", "-tb "]}
+  ],
+  "uncategorized": "00-chua-phan-loai",
+  "skipDirs": ["data", "_archive", ".git", "node_modules", "docs/context/_rag", "docs/context/_raw", "docs/superpowers", "tools", "bin", "obj", "dist", "build"],
+  "skipExts": [".xls", ".xlsx", ".csv", ".sqlite"],
+  "textExts": [".md", ".txt", ".json", ".yaml", ".yml", ".html", ".htm"],
+  "imageExts": [".png", ".jpg", ".jpeg", ".webp"],
+  "protectDirs": ["docs/img", "docs/hdsd", "docs/user-doc", "docs/guide", "docs/gov-icon"],
+  "protectGlobs": ["specs/*/qa/**", "specs/*/ui/**"],
+  "refScanExts": [".md", ".html", ".json", ".js", ".mjs", ".ts", ".tsx", ".css", ".yaml", ".yml", ".py", ".ps1", ".cmd", ".sh"],
+  "refRepos": [],
+  "maxTextFileBytes": 2000000
+}

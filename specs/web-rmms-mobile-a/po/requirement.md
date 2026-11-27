@@ -228,4 +228,4 @@ Back trên Chi tiết ca về đúng danh sách đã mở hàng (Hôm nay hoặc
 
 ## Print lock 2026-11-05
 
-Nút In trên nhật ký web mobile mở preview trong khung trang (`frame`), layout `Linm.Web.RMMS.Mobile/src/print/official`. Mỗi nhà thầu một cuốn. Quyển số để dấu chấm, người dùng ghi tay. Dòng in = điểm tuần đang hiện theo bộ lọc đã áp dụng. Tuần đường = Mẫu 2. Tuần kiểm = Mẫu 1. Bìa: `phongName`, không có thì `assigneeOrgName`. Cấm portal `document.body`. Cấm in note ca.
+Nút In trên nhật ký web mobile mở preview trong khung trang (`frame`), layout `Linm.Web.RMMS.Mobile/src/print/official`. Mỗi nhà thầu một cuốn. Quyển số để dấu chấm, người dùng ghi tay. Dòng in = dòng sổ đang hiện theo bộ lọc đã áp dụng. Tuần đường = Mẫu 2, cột tình hình có nhãn Thời tiết, Sự cố, Nội dung. Tuần kiểm = Mẫu 1. Bìa: `phongName`, không có thì `assigneeOrgName`. Bộ lọc tuần đường có ô Tuần đường và Sự cố, mặc định bật cả hai, sổ hiện đủ hai nguồn. Cấm portal `document.body`. Cấm in note ca.

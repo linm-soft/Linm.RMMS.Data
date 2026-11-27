@@ -1,0 +1,44 @@
+# source: ref-repo/khu-2-app/Ban hành QĐ/Mẫu sổ/5. Mẫu_Tổng hợp theo dõi tai nạn giao thông.docx
+# part: ref-repo/khu-2-app/Ban hành QĐ/Mẫu sổ/5. Mẫu_Tổng hợp theo dõi tai nạn giao thông.docx
+# role: source
+# version: 1
+# versionDate: 2026-11-25
+# sha256: 68503e8a99e74152a4bbe6cf5058736c840f9c480c94cc98b40fad0c4e1b9162
+
+MẪU 5: TỔNG HỢP THEO DÕI TAI NẠN GIAO THÔNG
+
+Tổng hợp kết quả đếm xe: Theo Phụ lục C TCVN 14182:2024
+1. Mẫu bìa
+
+
+
+
+
+
+
+
+
+Báo cáo tổng hợp tai nạn giao thông đường bộ 6 tháng/cả năm .......
+(Bảng C.2 – TCVN 14182:2024)
+Mẫu 5
+
+Ghi chú: Trên cơ sở số liệu tai nạn giao thông để đưa vào phần mềm phân tích thống kê “tiềm ẩn tai nạn giao thông”, :điểm đen”
+CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+Độc lập - Tự do - Hạnh phúc 
+---------------
+ 
+TỔNG HỢP THEO DÕI TAI NẠN GIAO THÔNG 
+Nhà thầu quản lý bảo dưỡng công trình đường bộ ............................................
+Lý trình: Km ….......................  QL.............
+Bắt đầu ngày: ......................./.................../................................
+Kết thúc ngày: ..................../..................../..............................
+
+ 
+..........., năm 20 .......
+ 
+STT | Quốc lộ | Số người chết | Số người bị thương | Số phương tiện hư hỏng | Ghi chú
+ |  |  |  |  | 
+ |  |  |  |  | 
+ |  |  |  |  | 
+ |  |  |  |  | 
+ |  |  |  |  | 

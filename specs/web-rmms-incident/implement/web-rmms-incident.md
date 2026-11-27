@@ -114,6 +114,14 @@
 
 - Thẻ list: dòng 1 tên tuyến (`routeName`), dòng 2 lý trình Km (bỏ lặp tên tuyến). Icon lịch cạnh `requestedAt`.
 
+## Notes — xử lý tại chỗ (2026-11-14)
+
+Ghi sự cố: checkbox «Đã giải quyết / xử lý tại chỗ». Bật thì hiện mục «Kết quả», bắt buộc nhập trước khi tạo. Cột `ResolvedOnSite` và `OnSiteResult` trên `rmms_incidents`. PUT bỏ qua hai field khi client không gửi, để form desktop không xóa kết quả đã ghi trên phone. Chi tiết sự cố hiện «Kết quả» khi đã xử lý. Đánh dấu đã giải quyết thì `Status` = `completed` (nhãn Hoàn thành) lúc tạo và lúc sửa. Verify: `yarn typecheck` trong `Linm.Web.RMMS.Mobile` · `dotnet build` API.
+
+## Notes — mã trạng thái khớp BE (2026-11-14)
+
+`AllowedStatuses` và init-data `statuses`: `new`, `in_progress`, `completed`, `closed`. List `status=open` lọc `new` hoặc `in_progress`. Phone không gửi `cancelled`. Nhãn phone vẫn từ lookup. Verify: `yarn typecheck` trong `Linm.Web.RMMS.Mobile` · `dotnet build` API.
+
 ## Debt / note
 
 - GAP-PGC-BE-01 Lat MIG deferred · HasGps only
@@ -121,7 +129,7 @@
 - Nút sheet chỉ Hủy / Lưu · Lưu copy preview rồi gắn `MediaIds` và đóng về `/van-de/moi`
 - Nhận diện AI trên form tạo: để sau · **cấm** mở lại `openPhotoGeoCapture` cho sự cố
 - Chi tiết: `RouteCaptureControl` `mode=view` hiện pin + định vị / khoảng cách / vật thể / tuyến phía trên bản đồ
-- Tuyến chỉ khi người dùng chọn hoặc tuyến ca nằm trong 200 m · chưa xác định thì `RouteName`/`RouteCode` để trống · màn hình hiện `--` · Km không copy mã tuyến
+- Ảnh sự cố (`assignedRoutes`): khi user đã xác nhận tuyến thì chỉ hiện các đoạn đó, nhãn «Tuyến được giao». Không hiện «Không có tuyến trong vùng này.» hay trạng thái tuyến gần GPS. Chưa xác nhận thì không điền tuyến từ GPS.
 - Create/Update sự cố không đối chiếu `RoadRoutes` · mọi mã tuyến đều lưu được
 - Peer INC-V/C/E full screens OOS
 - Header list: Khu quản lý → Văn phòng → Phòng/Công ty. `summary` tính trước `group`. Thẻ hiện khu, văn phòng, tên phòng/công ty. Bỏ banner QL_HAT.

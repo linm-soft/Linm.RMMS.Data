@@ -1,0 +1,21 @@
+{
+  "feature": "web-rmms-ph-patrol-inspect",
+  "status": "confirmed",
+  "autoCreated": true,
+  "review_confirm": "approve",
+  "verdict": "PASS",
+  "taskId": "task_8f344c7e",
+  "contentHash": "sha256:0caee8fee6d06115e7b30f5b7a4d33128ee6b5a88a156f496dede6691d92733a",
+  "gates": {
+    "QUERY": "PASS",
+    "SEC": "PASS",
+    "UI-FN": "PASS",
+    "BE-FN": "PASS"
+  },
+  "p1Blockers": 0,
+  "soft": [
+    "GAP-QA-DEEPLINK-CUC",
+    "GAP-QA-DATA-FINDINGS"
+  ],
+  "writtenAt": "2026-11-14T10:15:00.000Z"
+}

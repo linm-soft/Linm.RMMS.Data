@@ -1,0 +1,36 @@
+{
+  "url": "http://localhost:9301/web-rmms-ph-report-chart",
+  "productRoute": "/cuc/bao-cao?focus=reportChart",
+  "twinRoute": "/hoat-dong/bao-cao",
+  "capturedAt": "2026-11-14T15:15:15.188Z",
+  "method": "_capture_ph_report_chart.mjs",
+  "viewport": "430x900",
+  "steps": [
+    {
+      "id": "S0",
+      "result": "PASS",
+      "screenshot": "S0.png"
+    },
+    {
+      "id": "S1",
+      "result": "PASS",
+      "screenshot": "S1.png"
+    },
+    {
+      "id": "QA-20",
+      "result": "PASS",
+      "screenshot": "QA-20.png"
+    }
+  ],
+  "ok": true,
+  "hashes": {
+    "S0": "f1c6932b3855e014",
+    "S1": "c79b64c701f56f24",
+    "QA-20": "f1a11dd65bbde8c6"
+  },
+  "sizes": {
+    "S0": 20801,
+    "S1": 18603,
+    "QA-20": 50557
+  }
+}

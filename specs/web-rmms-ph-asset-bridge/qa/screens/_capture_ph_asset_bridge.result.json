@@ -1,0 +1,130 @@
+{
+  "feature": "web-rmms-ph-asset-bridge",
+  "cases": [
+    {
+      "id": "S0",
+      "result": "PASS",
+      "screenshot": "S0.png",
+      "href": "http://localhost:9301/m/cuc/tai-san?focus=assetBridge",
+      "dump": {
+        "feature": "web-rmms-ph-asset-bridge",
+        "focus": "1",
+        "placeholder": "1",
+        "zones": [
+          "UA-00",
+          "LAY-ASSET",
+          "PH-HUB",
+          "DES-MOB-TABBAR"
+        ],
+        "fields": [
+          "road",
+          "bridge",
+          "tunnel",
+          "culvert",
+          "atgt",
+          "other",
+          "search",
+          "shell.tab.tabHome",
+          "shell.tab.tabField",
+          "shell.tab.tabIncident",
+          "shell.tab.tabWork",
+          "shell.tab.tabMe"
+        ],
+        "text": "Quản lý tài sản kết cấu hạ tầng Tuyến đường Chưa có màn hình. Cầu Chưa có màn hình. Hầm Chưa có màn hình. Cống Chưa có màn hình. Hệ thống ATGT (biển báo, hộ lan, ...) Chưa có màn hình. Tài sản khác (bến, tránh, kè, ...) Chưa có màn hình. Tra cứu, thống kê tài sản Trang Chủ Tuần đường Vấn đề Công việc Tôi",
+        "href": "http://localhost:9301/m/cuc/tai-san?focus=assetBridge",
+        "path": "/m/cuc/tai-san",
+        "search": "?focus=assetBridge",
+        "hasAssetHub": true,
+        "hasBridgeTile": true,
+        "hasPending": true,
+        "hasBridgeLabel": true
+      }
+    },
+    {
+      "id": "S1",
+      "result": "PASS",
+      "screenshot": "S1.png",
+      "href": "http://localhost:9301/cuc/tai-san",
+      "dump": {
+        "feature": "web-rmms-ph-asset-bridge",
+        "focus": null,
+        "placeholder": "1",
+        "zones": [
+          "UA-00",
+          "LAY-ASSET",
+          "PH-HUB",
+          "DES-MOB-TABBAR"
+        ],
+        "fields": [
+          "road",
+          "bridge",
+          "tunnel",
+          "culvert",
+          "atgt",
+          "other",
+          "search",
+          "shell.tab.tabHome",
+          "shell.tab.tabField",
+          "shell.tab.tabIncident",
+          "shell.tab.tabWork",
+          "shell.tab.tabMe"
+        ],
+        "text": "Quản lý tài sản kết cấu hạ tầng Tuyến đường Chưa có màn hình. Cầu Chưa có màn hình. Hầm Chưa có màn hình. Cống Chưa có màn hình. Hệ thống ATGT (biển báo, hộ lan, ...) Chưa có màn hình. Tài sản khác (bến, tránh, kè, ...) Chưa có màn hình. Tra cứu, thống kê tài sản Trang Chủ Tuần đường Vấn đề Công việc Tôi",
+        "href": "http://localhost:9301/cuc/tai-san",
+        "path": "/cuc/tai-san",
+        "search": "",
+        "hasAssetHub": true,
+        "hasBridgeTile": true,
+        "hasPending": true,
+        "hasBridgeLabel": true
+      }
+    },
+    {
+      "id": "QA-20",
+      "result": "PASS",
+      "screenshot": "QA-20.png",
+      "href": "http://localhost:9301/hoat-dong/tai-san",
+      "dump": {
+        "feature": "web-rmms-ph-asset-bridge",
+        "focus": null,
+        "placeholder": "1",
+        "zones": [
+          "UA-00",
+          "LAY-ASSET",
+          "PH-HUB",
+          "DES-MOB-TABBAR"
+        ],
+        "fields": [
+          "road",
+          "bridge",
+          "tunnel",
+          "culvert",
+          "atgt",
+          "other",
+          "search",
+          "shell.tab.tabHome",
+          "shell.tab.tabField",
+          "shell.tab.tabIncident",
+          "shell.tab.tabWork",
+          "shell.tab.tabMe"
+        ],
+        "text": "Quản lý tài sản kết cấu hạ tầng Tuyến đường Chưa có màn hình. Cầu Chưa có màn hình. Hầm Chưa có màn hình. Cống Chưa có màn hình. Hệ thống ATGT (biển báo, hộ lan, ...) Chưa có màn hình. Tài sản khác (bến, tránh, kè, ...) Chưa có màn hình. Tra cứu, thống kê tài sản Trang Chủ Tuần đường Vấn đề Công việc Tôi",
+        "href": "http://localhost:9301/hoat-dong/tai-san",
+        "path": "/hoat-dong/tai-san",
+        "search": "",
+        "hasAssetHub": true,
+        "hasBridgeTile": true,
+        "hasPending": true,
+        "hasBridgeLabel": true
+      }
+    }
+  ],
+  "hashes": {
+    "S0": "0ebd43d4a2a9c0c0",
+    "S1": "f2cec16de7552386",
+    "QA-20": "d0932fcb7dab7a44"
+  },
+  "pass": true,
+  "dup": null,
+  "at": "2026-11-14T05:52:30.547Z"
+}
