@@ -39,6 +39,7 @@ Set desktop `rmms` không dùng cho điện thoại.
 | `incident:create` `reflect:write` `work:complete` | Ghi | Không | Không |
 | `finding:write` `finding:confirm` `petition:write` | Không | Ghi | Không |
 | `incident:assign` `acceptance:write` `book:sign` | Không | Không | Ghi |
+| `acceptance:confirm-fix` | Không | Không | Theo gói Auth (chưa gắn vai) |
 
 `work:complete` chỉ đơn vị được giao. Quản lý theo dõi, không bấm hộ.
 
@@ -59,6 +60,8 @@ Cổng `IRmmsMobileActionGate`. Cờ `RmmsMobile:EnablePermissionCheck` (env `Rm
 | `POST incident/incidents` | `incident:create` |
 | `POST incident/incidents/{id}/assign` | `incident:assign` |
 | `POST` và `PUT patrol/nghiem-thu` | `acceptance:write` |
+| `POST patrol/nghiem-thu/{id}/defects/{defectId}/after-media` | `acceptance:write` |
+| `POST patrol/nghiem-thu/{id}/defects/{defectId}/confirm-fix` | `acceptance:confirm-fix` |
 | `POST` và `PUT patrol/findings` | `finding:write` |
 | `POST patrol/findings/{id}/recheck` và `feedback` | `finding:confirm` |
 | `POST patrol/findings/{id}/assign-work-order` | `incident:assign` |
