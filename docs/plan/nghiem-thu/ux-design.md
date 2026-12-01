@@ -71,3 +71,15 @@ User approve prototype 2026-12-01 → tất cả **`layout`**.
 
 - Màu chữ phụ dùng `#636366` (token `--rmms-m-muted` #8e8e93 không đạt 4.5:1) — đề xuất thêm token.
 - Số điểm kỳ trên prototype là minh hoạ (ví dụ 1 của TT41), không phải dữ liệu thật.
+
+## Triển khai phần 1
+
+Lệch so với prototype / mục mở (chủ sở hữu quyết, chưa tự quyết):
+
+1. Tab đáy chưa sáng đúng cho `/nghiem-thu` (lỗi #9): `tabOn` của shell sáng «Tuần đường» ở chế độ mặc định.
+2. Quyền `rmms-mobile:acceptance:confirm-fix` chưa cấp cho gói Auth nào.
+3. Seed bảng map loại việc → mẫu chưa có (đang chọn mẫu thủ công).
+4. Đã bỏ khỏi form: người thực hiện, khu vực, ghi chú, ô nhập inspectedAt, liên kết RO.
+5. Chọn mẫu dùng native select (chưa hỏi `choice_control`).
+6. Dòng vị trí ghim nằm trong thẻ ảnh (khác prototype).
+7. Chưa chạy duyệt trình duyệt (browser walk not run) — so khung ListA/F1–F5/FCV chưa thực hiện.

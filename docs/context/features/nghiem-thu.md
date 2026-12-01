@@ -14,7 +14,7 @@
 
 ## 1. Mục tiêu
 
-Module riêng giống tuần kiểm: list + Create/Edit + **10 công việc BDTX** (`mau-01`…`10` · label pháp lý MAU-10) + chỉ số Đạt/Không đạt/Khấu trừ + upload ảnh/video + thông tin hiện trường. **Cấm** gộp `maintenance` WO / P2 stub / `kcht-cong-trinh` / `csdl-so-08`.
+Module riêng giống tuần kiểm: list + Create/Edit + **10 công việc BDTX** (`mau-01`…`10` · label pháp lý MAU-10) + chỉ số Đạt/Không đạt/Khấu trừ + upload ảnh/video + thông tin hiện trường. Phiếu **Công việc** (`Kind=cong_viec`) liên kết phiếu giao việc `done` qua `WorkOrderId`; ký **ký số** (chữ ký đăng ký + PIN); tồn tại có hạn 5 ngày + `confirm-fix`. **Cấm** P2 stub / `kcht-cong-trinh` / `csdl-so-08`.
 
 ## 2. Upload (HARD)
 
