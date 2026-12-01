@@ -34,8 +34,15 @@ ol.tl{list-style:none;margin:0;padding:0 0 0 4px}
 .st h3{margin:0;font-size:1.05rem;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .st h3 a{color:var(--ink);text-decoration:none}
 .st p{margin:6px 0 0;font-size:.93rem;color:#3a3a3f}
-.st p.ready{display:flex;gap:8px;background:#eef8f1;border-radius:10px;padding:8px 10px;color:#1d5e36;font-size:.88rem}
-.st p.ready .i{color:#1f9d55;margin-top:2px}
+.ready{background:#eef8f1;border-radius:12px;padding:10px 12px;margin-top:10px;color:#1d5e36;font-size:.9rem}
+.ready .rh{display:flex;align-items:center;gap:8px;margin:0;font-weight:700;color:#1d5e36}
+.ready .rh .i{color:#1f9d55;font-size:1.1rem}
+.ready ol{margin:6px 0 0;padding-left:22px}
+.ready li{margin:6px 0 0;color:#1f3b2a}
+.ready li>span{display:block}
+.ready .chk{margin-top:3px;font-size:.85rem;color:#3d5a48}
+.ready .rl{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
+.ready .rl a{font-size:.8rem;font-weight:600;background:#fff;border:1px solid #cfe6d7;border-radius:999px;padding:3px 10px;text-decoration:none;color:var(--brand)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .chip{font-size:.85rem;background:#eef5fa;color:var(--brand);border-radius:999px;padding:5px 12px;text-decoration:none}
 .chip:hover{background:#dcebf5}
@@ -93,7 +100,7 @@ dialog::backdrop{background:#fff}
   <section id="bat-dau">
     <h2>Bắt đầu<span class="acts"><button type="button" class="copy" data-qr="bat-dau"><svg class="i"><use href="#qr"/></svg><span class="t">Mã QR</span></button><button type="button" class="copy" data-copy="bat-dau"><svg class="i"><use href="#link"/></svg><span class="t">Sao chép liên kết</span></button></span></h2>
     <ol class="tl">
-<li class="st"><span class="n">1</span><div class="card"><h3><a href="cai-dat/">Chuẩn bị thiết bị</a> <span class="tag">Có video</span></h3><p>Cài RMMS lên điện thoại, cấp quyền vị trí, máy ảnh, thông báo, rồi đăng nhập.</p><p class="ready"><svg class="i"><use href="#ok"/></svg><span>Sẵn sàng làm việc khi: mở RMMS từ biểu tượng trên màn hình chính, đã cấp đủ quyền, và mục <b>Tôi &gt; Tín hiệu</b> báo <b>Tốt</b>.</span></p><div class="chips"><a class="chip" href="cai-dat/#cai-dat">Cài đặt app</a><a class="chip" href="cai-dat/#cap-quyen">Cấp quyền</a><a class="chip" href="cai-dat/#dang-nhap">Đăng nhập</a></div><a class="more" href="cai-dat/">Xem hướng dẫn <svg class="i"><use href="#chev"/></svg></a></div></li>
+<li class="st"><span class="n">1</span><div class="card"><h3><a href="cai-dat/">Chuẩn bị thiết bị</a> <span class="tag">Có video</span></h3><p>Cài RMMS lên điện thoại, cấp quyền vị trí, máy ảnh, thông báo, rồi đăng nhập.</p><div class="ready"><p class="rh"><svg class="i"><use href="#ok"/></svg>Sẵn sàng làm việc khi:</p><ol><li><span>Mở RMMS từ biểu tượng <b>RMMS(m)</b> trên màn hình chính, không mở từ trình duyệt.</span><span class="rl"><a href="cai-dat/#cai-dat">Cách cài</a></span></li><li><span><b>Quyền máy ảnh</b> đã cho phép.</span><span class="chk"><b>Kiểm tra:</b> Vào <b>Ghi điểm tuần</b> (check-in), bấm <b>Chụp</b>: máy ảnh mở được, không hiện «Trình duyệt chưa cho phép camera» hay «Không mở được camera».</span><span class="rl"><a href="cai-dat/?may=ios#cap-quyen">Cấp quyền trên iPhone</a><a href="cai-dat/?may=android#cap-quyen">Cấp quyền trên Android</a></span></li><li><span><b>Quyền vị trí</b> đã cho phép.</span><span class="chk"><b>Kiểm tra:</b> Vào <b>Ghi điểm tuần</b> (check-in), chụp một ảnh: ảnh có vị trí, không hiện «Chưa cấp quyền vị trí» hay «Không lấy được vị trí».</span><span class="rl"><a href="cai-dat/?may=ios#cap-quyen">Cấp quyền trên iPhone</a><a href="cai-dat/?may=android#cap-quyen">Cấp quyền trên Android</a></span></li><li><span>Mục <b>Tôi &gt; Tín hiệu</b> báo <b>Tốt</b>.</span></li></ol></div><div class="chips"><a class="chip" href="cai-dat/#cai-dat">Cài đặt app</a><a class="chip" href="cai-dat/#cap-quyen">Cấp quyền</a><a class="chip" href="cai-dat/#dang-nhap">Đăng nhập</a></div><a class="more" href="cai-dat/">Xem hướng dẫn <svg class="i"><use href="#chev"/></svg></a></div></li>
 <li class="st"><span class="n">2</span><div class="card"><h3><a href="ly-trinh/">Xác nhận tuyến, lý trình</a> <span class="tag">Có video</span></h3><p>Chọn tuyến và đoạn Km bạn phụ trách. Vào <b>Tôi &gt; Xem lý trình của tôi</b> để xem hoặc cập nhật.</p><div class="chips"><a class="chip" href="ly-trinh/#xem-ly-trinh">Xem lý trình</a><a class="chip" href="ly-trinh/#them-tuyen">Thêm tuyến</a><a class="chip" href="ly-trinh/#xoa-tuyen">Xóa tuyến</a><a class="chip" href="ly-trinh/#doi-tuyen">Đổi tuyến</a></div><a class="more" href="ly-trinh/">Xem hướng dẫn <svg class="i"><use href="#chev"/></svg></a></div></li>
 <li class="st later"><span class="n">3</span><div class="card muted"><h3>Xác nhận tổ chức <span class="soon">Đang soạn</span></h3><p>Xác nhận đơn vị bạn đang làm việc.</p></div></li>
     </ol>
