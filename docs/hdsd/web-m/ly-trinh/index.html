@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lý trình của tôi — thêm, xóa, đổi tuyến</title>
+<style>
+:root{--ink:#14202e;--mute:#5b6b7c;--brand:#1479c4;--brand-d:#0d5a96;--line:#dbe6f1;--bg:#f4f8fc;--warn:#f39a1e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:150px}
+body{font-family:"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg);margin:0;padding:20px;line-height:1.5}
+main{max-width:940px;margin:0 auto}
+h1{font-size:28px;margin:0}
+.home{display:inline-flex;align-items:center;gap:4px;font-size:14px;font-weight:600;color:var(--brand);text-decoration:none;margin:0 0 6px}.home svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px}
+.qr-btn{flex:none;display:flex;align-items:center;gap:10px;font:inherit;font-size:13px;font-weight:600;line-height:1.3;text-align:left;color:var(--brand-d);background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 12px 8px 8px;cursor:pointer}
+.qr-btn svg{width:64px;height:64px;display:block}
+dialog{border:0;padding:0;margin:0;width:100vw;height:100vh;max-width:none;max-height:none;background:#fff}
+.qr-full{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center}
+.qr-full svg{width:min(82vw,60vh);height:auto;display:block}
+.qr-full p{font-size:20px;font-weight:700;margin:0}
+.qr-full .u{font-size:14px;font-weight:400;color:var(--mute);word-break:break-all;max-width:min(90vw,560px)}
+.qr-acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.qr-full button.ghost{background:#fff;color:var(--brand-d);border:1px solid var(--line)}
+.qr-full button{font:inherit;font-weight:700;color:#fff;background:var(--brand);border:0;border-radius:999px;padding:12px 36px;cursor:pointer}
+svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+video{width:100%;border-radius:16px;background:#000;display:block}
+details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 14px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:600;color:var(--brand-d)}
+details[open] summary{margin-bottom:10px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;border-bottom:1px solid var(--line)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.seg{display:inline-flex;background:#e3ecf6;border-radius:999px;padding:4px;max-width:100%}
+.seg button{font:inherit;font-weight:600;border:0;background:transparent;color:var(--mute);padding:8px 18px;border-radius:999px;cursor:pointer;display:inline-flex;gap:8px;align-items:center;white-space:nowrap}
+.seg button[aria-selected=true]{background:#fff;color:var(--brand-d);box-shadow:0 1px 4px rgba(20,60,110,.18)}
+.seg svg{width:18px;height:18px}
+.toc{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.toc a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 14px 5px 6px}
+.toc a.on{border-color:var(--brand);color:var(--brand-d)}
+.sn{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:14px;flex:none}
+.sec{margin-top:26px}
+.sec h2{font-size:23px;margin:0 0 4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sec h2 a{color:inherit;text-decoration:none}
+.sec h2 .sn{width:32px;height:32px;font-size:16px}
+.acts{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.copy{font:inherit;font-size:14px;font-weight:600;color:var(--brand-d);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;display:inline-flex;gap:7px;align-items:center}
+.copy svg{width:16px;height:16px}
+.copy.done{color:#1f7a45;border-color:#1f9d55}
+.sub{color:var(--mute);font-weight:600;margin:14px 0 0}
+.slide .gap{grid-column:1/-1;text-align:center;padding:40px 12px}
+.slide .gap b{font-size:22px;display:block}
+.slide .gap p{font-size:17px;color:var(--mute);max-width:520px;margin:10px auto 0}
+.note.tip,.inapp{background:#fff8ec;border:1.5px solid var(--warn);border-style:solid;color:var(--ink)}
+.note.tip b,.inapp b{display:block;font-size:17px;margin-bottom:4px}
+.note.tip p,.inapp p{margin:0 0 10px}
+.inapp{border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.slide .gap .copy{margin-top:14px}
+.note{background:#fff;border:1px dashed var(--line);border-radius:14px;padding:14px 16px;color:var(--mute);margin:12px 0}
+.s{display:grid;grid-template-columns:250px 1fr;gap:24px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;break-inside:avoid}
+.s img{width:100%;display:block;border-radius:14px}
+.pic{position:relative}
+.pic img{cursor:zoom-in}
+.ov{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:rgba(20,32,46,.66);color:#fff;display:none;place-items:center;cursor:pointer;padding:0}
+.ov.l{left:6px}.ov.r{right:6px}
+.ov:disabled{opacity:.22;cursor:default}
+.ov svg{width:26px;height:26px;stroke-width:2.6}
+.n{display:inline-grid;place-items:center;min-width:32px;height:32px;padding:0 6px;border-radius:999px;background:var(--brand);color:#fff;font-weight:700}
+.t b{font-size:18px;display:block;margin-top:10px}
+.t p{margin:6px 0 0;color:var(--mute)}
+/* tab con theo phiên bản */
+.vt{margin-top:12px}
+.vt small{display:block;color:var(--mute);font-weight:600;font-size:13px;margin-bottom:6px}
+.vt div{display:flex;gap:6px;flex-wrap:wrap}
+.vt button{font:inherit;font-size:14px;font-weight:600;border:1.5px solid var(--line);background:#f7fafd;color:var(--mute);padding:6px 12px;border-radius:10px;cursor:pointer}
+.vt button[aria-selected=true]{border-color:var(--warn);background:#fff6e8;color:#8a5200}
+/* trình chiếu */
+.deck{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;display:none;margin-top:14px}
+.deck .g{font-weight:700;color:var(--brand-d);margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.stage{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;gap:10px;align-items:center}
+.slide{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:26px;align-items:center;min-height:420px}
+.slide .pic{width:fit-content;max-width:100%;margin:0 auto}
+.slide img{display:block;width:auto;max-width:100%;max-height:66vh;margin:0 auto;border-radius:14px}
+.slide .gap{position:relative}
+#zoom{background:#0b111a}
+.zf{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:8px 8px 54px}
+.zf img{max-width:100%;max-height:100%;object-fit:contain;border-radius:10px;cursor:zoom-out}
+.zf .ov{display:grid}
+#zClose{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+#zClose svg{width:22px;height:22px;stroke-width:2.6}
+#zCap{position:absolute;left:12px;right:12px;bottom:12px;color:#fff;text-align:center;font-weight:600;font-size:15px;line-height:1.35}
+.slide .t b{font-size:22px;line-height:1.35}
+.slide .t p{font-size:17px}
+.nav{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center;color:var(--brand-d)}
+.nav:disabled{opacity:.3;cursor:default}
+.nav svg{width:26px;height:26px;stroke-width:2.4}
+.foot{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:14px;color:var(--mute);font-weight:600}
+.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.dots i{width:9px;height:9px;border-radius:50%;background:#cfdbe8;cursor:pointer}
+.dots i.on{background:var(--brand);transform:scale(1.25)}
+body.slide-mode .list{display:none}
+body.slide-mode .deck{display:block}
+@media(max-width:680px){
+  body{padding:12px}
+  /* Cuộn trang: chỉ hàng tab loại máy dính ở đầu màn hình */
+  .bar,.bar .row{display:contents}
+  #tabs{position:sticky;top:0;z-index:5;display:flex;width:100%;margin:0 0 10px;box-shadow:0 0 0 8px var(--bg),0 9px 0 0 var(--line)}
+  #tabs button{flex:1;justify-content:center}
+  .toc{margin:10px 0 0}
+  html{scroll-padding-top:70px}
+  .seg button{padding:7px 13px}
+  .s{grid-template-columns:1fr}.s img{max-width:260px;margin:0 auto}
+  .stage{grid-template-columns:1fr 1fr}.slide{grid-column:1/-1;grid-template-columns:1fr;min-height:0;gap:10px}.slide img{max-height:50vh}
+  .stage{grid-template-columns:1fr}.stage>.nav{display:none}
+  .slide .ov{display:grid}.slide .gap{padding:40px 58px}
+  .top{align-items:flex-start}.qr-btn{padding:6px}.qr-btn span:last-child{display:none}.qr-btn svg{width:56px;height:56px}
+  .acts{margin-left:0}
+}
+@media print{body{background:#fff;padding:0}.home,.bar,details,.deck,.copy,.vt,.qr-btn span:last-child,dialog,.ov{display:none!important}.list{display:block!important}.qr-btn{border:0;padding:0}}
+</style>
+</head>
+<body>
+<main>
+<div id="inapp"></div>
+<a class="home" href="../"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Trang chủ hướng dẫn</a>
+<header class="top">
+  <h1>Lý trình của tôi — thêm, xóa, đổi tuyến</h1>
+  <button type="button" class="qr-btn" id="qrOpen" aria-label="Phóng to mã QR của hướng dẫn này"><span id="qrMini"></span><span>Quét để mở<br>hướng dẫn này</span></button>
+</header>
+<dialog id="qrDialog"><div class="qr-full"><div id="qrBig"></div><p id="qrTitle"></p><p class="u" id="qrUrl"></p><div class="qr-acts"><button type="button" class="ghost" id="qrCopy">Sao chép liên kết</button><button type="button" id="qrClose">Đóng</button></div></div></dialog>
+<details><summary>Xem video hướng dẫn</summary><video controls preload="none" src="ly-trinh-cua-toi.webm"></video></details>
+<div class="bar">
+  <div class="row">
+    <div class="seg" id="tabs" role="tablist" aria-label="Loại máy"></div>
+    <div class="seg" role="tablist" aria-label="Kiểu xem">
+      <button id="vList" role="tab"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Danh sách</button>
+      <button id="vSlide" role="tab"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10 9.5l4 2.5-4 2.5z"/></svg>Trình chiếu</button>
+    </div>
+  </div>
+  <nav class="toc" id="toc" aria-label="Mục"></nav>
+</div>
+<dialog id="zoom"><div class="zf"><img id="zImg" alt=""><button type="button" class="ov l" id="zPrev" aria-label="Bước trước"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="ov r" id="zNext" aria-label="Bước sau"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" id="zClose" aria-label="Đóng"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="zCap"></div></div></dialog>
+<div class="list" id="list"></div>
+<div class="deck" id="deck">
+  <div class="g" id="dGroup"></div>
+  <div class="stage">
+    <button class="nav" id="prev" aria-label="Bước trước"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="slide" id="slide"></div>
+    <button class="nav" id="next" aria-label="Bước sau"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <div class="foot"><span id="count"></span><div class="dots" id="dots"></div></div>
+</div>
+</main>
+<script>
+const DATA = {"title":"Lý trình của tôi — thêm, xóa, đổi tuyến","publicUrl":"https://rmms.vn/hdsd/ly-trinh/","appUrl":"https://rmms.vn/m","tabs":[],"sections":[{"id":"vao-man","label":"Đăng nhập và vào menu Tôi"},{"id":"xem-ly-trinh","label":"Xem lý trình của tôi"},{"id":"them-tuyen","label":"Thêm tuyến"},{"id":"xoa-tuyen","label":"Xóa tuyến"},{"id":"doi-tuyen","label":"Đổi tuyến và xác nhận"}],"steps":[{"tab":"","section":"vao-man","group":"Đăng nhập và vào menu Tôi","num":"1","title":"Đăng nhập bằng tài khoản được cấp","text":"Tài khoản và mật khẩu do quản trị đơn vị cung cấp","img":"img/03-login-filled.png"},{"tab":"","section":"vao-man","group":"Đăng nhập và vào menu Tôi","num":"2","title":"Bấm Tôi ở thanh dưới cùng","text":"Menu Tôi có các mục của tài khoản, trong đó có lý trình","img":"img/04-tab-toi.png"},{"tab":"","section":"xem-ly-trinh","group":"Xem lý trình của tôi","num":"1","title":"Bấm Xem lý trình của tôi","text":"Trong danh sách của menu Tôi","img":"img/05-menu-ly-trinh.png"},{"tab":"","section":"xem-ly-trinh","group":"Xem lý trình của tôi","num":"2","title":"Màn Lý trình của tôi","text":"Lý trình hiện tại là tuyến bạn đã xác nhận. Lịch sử xác nhận ghi lại từng lần cập nhật.","img":"img/06-ly-trinh-hien-tai.png"},{"tab":"","section":"xem-ly-trinh","group":"Xem lý trình của tôi","num":"3","title":"Form Cập nhật","text":"Mỗi tuyến có Tuyến đường, Từ km và Đến km. Km gồm Cột KM và Khoảng cách (m).","img":"img/07-form-cap-nhat.png"},{"tab":"","section":"them-tuyen","group":"Thêm tuyến","num":"1","title":"Thêm tuyến: bấm nút Thêm tuyến","text":"Form thêm một khối Tuyến 2 trống ngay bên dưới","img":"img/08-nut-them-tuyen.png"},{"tab":"","section":"them-tuyen","group":"Thêm tuyến","num":"2","title":"Gõ tên tuyến rồi chọn trong danh sách","text":"Ví dụ: Quốc lộ 1B","img":"img/09-chon-tuyen.png"},{"tab":"","section":"them-tuyen","group":"Thêm tuyến","num":"3","title":"Nhập Từ km và Đến km","text":"Cột KM bắt buộc. Khoảng cách (m) tính từ cột KM, bỏ trống là 0.","img":"img/10-tuyen-2-da-nhap.png"},{"tab":"","section":"xoa-tuyen","group":"Xóa tuyến","num":"1","title":"Xóa tuyến: bấm Xóa tuyến ở khối cần bỏ","text":"Ví dụ: bỏ Tuyến 1 đang có","img":"img/11-nut-xoa-tuyen.png"},{"tab":"","section":"xoa-tuyen","group":"Xóa tuyến","num":"2","title":"Khối đã xóa biến mất","text":"Các tuyến còn lại được đánh số lại từ Tuyến 1","img":"img/12-da-xoa-tuyen.png"},{"tab":"","section":"doi-tuyen","group":"Đổi tuyến và xác nhận","num":"1","title":"Chọn tuyến mới: Quốc lộ 1","text":"Gõ tên tuyến rồi chọn đúng dòng trong danh sách","img":"img/13-doi-chon-tuyen.png"},{"tab":"","section":"doi-tuyen","group":"Đổi tuyến và xác nhận","num":"2","title":"Nhập lý trình mới: Km 500 + 20m đến Km 520","text":"Từ km: Cột KM 500, Khoảng cách 20. Đến km: Cột KM 520.","img":"img/14-doi-da-nhap.png"},{"tab":"","section":"doi-tuyen","group":"Đổi tuyến và xác nhận","num":"3","title":"Bấm Xác nhận để lưu","text":"Chỉ khi bấm Xác nhận thì thay đổi mới được lưu","img":"img/15-nut-xac-nhan.png"},{"tab":"","section":"doi-tuyen","group":"Đổi tuyến và xác nhận","num":"4","title":"Lưu xong, màn quay về Lý trình của tôi","text":"Lý trình hiện tại là tuyến vừa xác nhận. Lịch sử xác nhận có thêm một dòng mới ở trên cùng.","img":"img/16-ly-trinh-sau-luu.png"}]};
+const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+const $ = (id) => document.getElementById(id);
+const tabs = DATA.tabs;
+// Mục: theo story.sections; bước không ghi mục thì gom theo tên nhóm.
+const slug = (s) => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+DATA.steps.forEach((s) => { if (!s.section) s.section = slug(s.group); });
+const sections = DATA.sections.slice();
+DATA.steps.forEach((s) => { if (!sections.some((x) => x.id === s.section)) sections.push({ id: s.section, label: s.group }); });
+
+const q = new URLSearchParams(location.search);
+const isAndroid = /android/i.test(navigator.userAgent);
+const st = {
+  tab: tabs.some((t) => t.id === q.get('may')) ? q.get('may') : (tabs.length ? (tabs.find((t) => (isAndroid ? /android/i : /ios|iphone/i).test(t.id)) || tabs[0]).id : ''),
+  view: q.get('xem') === 'slide' ? 'slide' : 'list',
+  i: 0,
+  ver: {}, // phiên bản đang chọn của từng bước
+};
+
+/** Gộp các khung cùng một bước (khác kiểu máy / phiên bản) thành một thẻ. */
+function cards() {
+  const out = [];
+  const idx = {};
+  DATA.steps.filter((s) => !s.tab || !tabs.length || s.tab === st.tab).forEach((s) => {
+    const key = [s.section, s.tab || '', s.group, s.num].join('|');
+    if (!(key in idx)) { idx[key] = out.length; out.push({ key, section: s.section, group: s.group, num: s.num, title: s.title, items: [] }); }
+    out[idx[key]].items.push(s);
+  });
+  // Mục không có bước cho loại máy này: giữ một thẻ ghi chú để thanh mục và trình chiếu vẫn tới được.
+  const res = [];
+  sections.forEach((sec) => {
+    const mine = out.filter((c) => c.section === sec.id);
+    if (sec.notice) res.push({ key: 'tip|' + sec.id, section: sec.id, group: sec.label, tip: sec.notice, gap: sec.notice.text, items: [] });
+    if (mine.length) res.push(...mine);
+    else res.push({ key: 'gap|' + sec.id, section: sec.id, group: sec.label, gap: (sec.empty && sec.empty[st.tab]) || 'Chưa có hướng dẫn cho loại máy này.', items: [] });
+  });
+  return res;
+}
+// Mở từ file (xem thử) thì liên kết gửi đi phải là địa chỉ trên web.
+const BASE = location.protocol === 'file:' && DATA.publicUrl ? DATA.publicUrl : location.origin + location.pathname;
+const linkTo = (id) => BASE + (tabs.length ? '?may=' + encodeURIComponent(st.tab) : '') + (id ? '#' + id : '');
+const qrMatrix = function qrMatrix(text) {
+  const bytes = Array.from(new TextEncoder().encode(String(text)));
+  // [tổng codeword, số codeword sửa lỗi mỗi khối, số khối] cho mức M, phiên bản 1..10
+  const TABLE = [null, [26, 10, 1], [44, 16, 1], [70, 26, 1], [100, 18, 2], [134, 24, 2], [172, 16, 4], [196, 18, 4], [242, 22, 4], [292, 22, 5], [346, 26, 5]];
+  const ALIGN = [null, [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34], [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50]];
+  let ver = 0;
+  for (let v = 1; v <= 10; v++) {
+    const [total, ec, blocks] = TABLE[v];
+    const dataBits = (total - ec * blocks) * 8;
+    if (4 + (v < 10 ? 8 : 16) + bytes.length * 8 <= dataBits) { ver = v; break; }
+  }
+  if (!ver) throw new Error('Liên kết quá dài cho mã QR (tối đa 213 byte)');
+  const [total, ecLen, numBlocks] = TABLE[ver];
+  const dataLen = total - ecLen * numBlocks;
+
+  // ---- dãy bit dữ liệu ----
+  const bits = [];
+  const put = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1); };
+  put(4, 4);
+  put(bytes.length, ver < 10 ? 8 : 16);
+  bytes.forEach((b) => put(b, 8));
+  put(0, Math.min(4, dataLen * 8 - bits.length));
+  put(0, (8 - (bits.length % 8)) % 8);
+  for (let pad = 0xec; bits.length < dataLen * 8; pad ^= 0xec ^ 0x11) put(pad, 8);
+  const data = [];
+  for (let i = 0; i < bits.length; i += 8) data.push(bits.slice(i, i + 8).reduce((a, b) => (a << 1) | b, 0));
+
+  // ---- Reed–Solomon ----
+  const mul = (x, y) => { let z = 0; for (let i = 7; i >= 0; i--) { z = (z << 1) ^ ((z >>> 7) * 0x11d); z ^= ((y >>> i) & 1) * x; } return z; };
+  const divisor = new Array(ecLen).fill(0);
+  divisor[ecLen - 1] = 1;
+  for (let i = 0, root = 1; i < ecLen; i++) {
+    for (let j = 0; j < ecLen; j++) { divisor[j] = mul(divisor[j], root); if (j + 1 < ecLen) divisor[j] ^= divisor[j + 1]; }
+    root = mul(root, 2);
+  }
+  const rsRemainder = (blk) => {
+    const res = new Array(ecLen).fill(0);
+    for (const b of blk) { const f = b ^ res.shift(); res.push(0); divisor.forEach((c, i) => { res[i] ^= mul(c, f); }); }
+    return res;
+  };
+  const numShort = numBlocks - (total % numBlocks);
+  const shortLen = Math.floor(total / numBlocks);
+  const blocks = [];
+  for (let i = 0, k = 0; i < numBlocks; i++) {
+    const dat = data.slice(k, k + shortLen - ecLen + (i < numShort ? 0 : 1));
+    k += dat.length;
+    const ecc = rsRemainder(dat);
+    if (i < numShort) dat.push(0);
+    blocks.push(dat.concat(ecc));
+  }
+  const all = [];
+  for (let i = 0; i < blocks[0].length; i++) blocks.forEach((blk, j) => { if (i !== shortLen - ecLen || j >= numShort) all.push(blk[i]); });
+
+  // ---- ma trận + mẫu cố định ----
+  const size = ver * 4 + 17;
+  const mod = Array.from({ length: size }, () => new Array(size).fill(false));
+  const fn = Array.from({ length: size }, () => new Array(size).fill(false));
+  const set = (x, y, dark) => { mod[y][x] = !!dark; fn[y][x] = true; };
+  for (let i = 0; i < size; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+  const finder = (cx, cy) => {
+    for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) {
+      const d = Math.max(Math.abs(dx), Math.abs(dy)), x = cx + dx, y = cy + dy;
+      if (x >= 0 && x < size && y >= 0 && y < size) set(x, y, d !== 2 && d !== 4);
+    }
+  };
+  finder(3, 3); finder(size - 4, 3); finder(3, size - 4);
+  const al = ALIGN[ver];
+  for (let i = 0; i < al.length; i++) for (let j = 0; j < al.length; j++) {
+    if ((i === 0 && j === 0) || (i === 0 && j === al.length - 1) || (i === al.length - 1 && j === 0)) continue;
+    for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) set(al[i] + dx, al[j] + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+  }
+  const drawFormat = (mask) => {
+    const d = mask; // mức M = 00
+    let rem = d;
+    for (let i = 0; i < 10; i++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
+    const f = ((d << 10) | rem) ^ 0x5412;
+    const bit = (i) => ((f >>> i) & 1) !== 0;
+    for (let i = 0; i <= 5; i++) set(8, i, bit(i));
+    set(8, 7, bit(6)); set(8, 8, bit(7)); set(7, 8, bit(8));
+    for (let i = 9; i < 15; i++) set(14 - i, 8, bit(i));
+    for (let i = 0; i < 8; i++) set(size - 1 - i, 8, bit(i));
+    for (let i = 8; i < 15; i++) set(8, size - 15 + i, bit(i));
+    set(8, size - 8, true);
+  };
+  drawFormat(0);
+  if (ver >= 7) {
+    let rem = ver;
+    for (let i = 0; i < 12; i++) rem = (rem << 1) ^ ((rem >>> 11) * 0x1f25);
+    const vb = (ver << 12) | rem;
+    for (let i = 0; i < 18; i++) { const dark = ((vb >>> i) & 1) !== 0, a = size - 11 + (i % 3), b = Math.floor(i / 3); set(a, b, dark); set(b, a, dark); }
+  }
+
+  // ---- đặt dữ liệu theo đường zíc zắc ----
+  let n = 0;
+  for (let right = size - 1; right >= 1; right -= 2) {
+    if (right === 6) right = 5;
+    for (let vert = 0; vert < size; vert++) for (let j = 0; j < 2; j++) {
+      const x = right - j, up = ((right + 1) & 2) === 0, y = up ? size - 1 - vert : vert;
+      if (!fn[y][x] && n < all.length * 8) { mod[y][x] = ((all[n >>> 3] >>> (7 - (n & 7))) & 1) !== 0; n++; }
+    }
+  }
+
+  // ---- chọn mặt nạ ít điểm phạt nhất ----
+  const MASKS = [
+    (x, y) => (x + y) % 2 === 0, (x, y) => y % 2 === 0, (x, y) => x % 3 === 0, (x, y) => (x + y) % 3 === 0,
+    (x, y) => (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0, (x, y) => ((x * y) % 2) + ((x * y) % 3) === 0,
+    (x, y) => (((x * y) % 2) + ((x * y) % 3)) % 2 === 0, (x, y) => (((x + y) % 2) + ((x * y) % 3)) % 2 === 0,
+  ];
+  const applyMask = (m) => { for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) if (!fn[y][x] && MASKS[m](x, y)) mod[y][x] = !mod[y][x]; };
+  const penalty = () => {
+    let p = 0, dark = 0;
+    const line = (get) => {
+      for (let a = 0; a < size; a++) {
+        let run = 1;
+        const row = [];
+        for (let b = 0; b < size; b++) {
+          row.push(get(a, b) ? 1 : 0);
+          if (b > 0) { if (get(a, b) === get(a, b - 1)) run++; else { if (run >= 5) p += run - 2; run = 1; } }
+        }
+        if (run >= 5) p += run - 2;
+        const s = row.join('');
+        for (let i = 0; i + 11 <= size; i++) { const w = s.substr(i, 11); if (w === '10111010000' || w === '00001011101') p += 40; }
+      }
+    };
+    line((a, b) => mod[a][b]);
+    line((a, b) => mod[b][a]);
+    for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+      if (mod[y][x]) dark++;
+      if (x + 1 < size && y + 1 < size && mod[y][x] === mod[y][x + 1] && mod[y][x] === mod[y + 1][x] && mod[y][x] === mod[y + 1][x + 1]) p += 3;
+    }
+    return p + Math.floor(Math.abs(dark * 20 - size * size * 10) / (size * size)) * 10;
+  };
+  let best = 0, bestP = Infinity;
+  for (let m = 0; m < 8; m++) {
+    applyMask(m); drawFormat(m);
+    const p = penalty();
+    if (p < bestP) { bestP = p; best = m; }
+    applyMask(m);
+  }
+  applyMask(best); drawFormat(best);
+  return mod;
+};
+function qrSvg(text) {
+  let m;
+  try { m = qrMatrix(text); } catch (e) { return ''; }
+  const n = m.length; let d = '';
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (m[y][x]) d += 'M' + (x + 3) + ' ' + (y + 3) + 'h1v1h-1z';
+  return '<svg viewBox="0 0 ' + (n + 6) + ' ' + (n + 6) + '" shape-rendering="crispEdges" role="img" aria-label="Mã QR"><path fill="#fff" stroke="none" d="M0 0h' + (n + 6) + 'v' + (n + 6) + 'h-' + (n + 6) + 'z"/><path fill="#000" stroke="none" d="' + d + '"/></svg>';
+}
+let qrLink = '';
+function openQr(id) {
+  const sec = sections.find((s) => s.id === id);
+  qrLink = linkTo(sec ? sec.id : '');
+  $('qrBig').innerHTML = qrSvg(qrLink);
+  $('qrTitle').textContent = sec ? sec.label + (tabs.length ? ' · ' + (tabs.find((t) => t.id === st.tab) || {}).label : '') : DATA.title;
+  $('qrUrl').textContent = qrLink;
+  const dlg = $('qrDialog');
+  if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+}
+
+const appCopyBtn = () => (DATA.appUrl ? '<button class="copy" data-copyurl="' + esc(DATA.appUrl) + '"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>Sao chép liên kết phần mềm</span></button>' : '');
+const noteHtml = (c) => (c.tip ? '<div class="note tip"><b>' + esc(c.tip.title) + '</b><p>' + esc(c.gap) + '</p>' + appCopyBtn() + '</div>' : '<p class="note">' + esc(c.gap) + '</p>');
+function cardHtml(c) {
+  if (c.gap) return '<div class="gap"><b>' + esc(c.tip ? c.tip.title : c.group) + '</b><p>' + esc(c.gap) + '</p>' + (c.tip ? appCopyBtn() : '') + '</div>';
+  const k = Math.min(st.ver[c.key] || 0, c.items.length - 1);
+  const it = c.items[k];
+  const named = c.items.some((x) => x.variant);
+  const vt = c.items.length > 1
+    ? '<div class="vt"><small>' + (named ? 'Chọn đúng máy của bạn' : 'Các màn lần lượt') + '</small><div role="tablist">' + c.items.map((x, j) => '<button role="tab" data-key="' + esc(c.key) + '" data-j="' + j + '" aria-selected="' + (j === k) + '">' + esc(x.variant || x.tag || ('Màn ' + (j + 1))) + '</button>').join('') + '</div></div>'
+    : '';
+  return '<div class="pic"><img data-zoom="' + esc(c.key) + '" src="' + esc(it.img) + '" alt="" title="Bấm để xem toàn màn hình"></div><div class="t"><span class="n">' + esc(c.num) + '</span><b>' + esc(c.title) + '</b>' + (it.text ? '<p>' + esc(it.text) + '</p>' : '') + vt + '</div>';
+}
+
+function render() {
+  const cs = cards();
+  st.i = Math.max(0, Math.min(st.i, cs.length - 1));
+  $('tabs').style.display = tabs.length ? '' : 'none';
+  $('tabs').innerHTML = tabs.map((t) => '<button role="tab" data-tab="' + esc(t.id) + '" aria-selected="' + (t.id === st.tab) + '">' + esc(t.label) + '</button>').join('');
+  $('vList').setAttribute('aria-selected', st.view === 'list');
+  $('vSlide').setAttribute('aria-selected', st.view === 'slide');
+  document.body.classList.toggle('slide-mode', st.view === 'slide');
+  const curSec = st.view === 'slide' && cs[st.i] ? cs[st.i].section : (location.hash.slice(1) || '');
+  $('toc').innerHTML = sections.map((s, n) => '<a href="#' + esc(s.id) + '" class="' + (s.id === curSec ? 'on' : '') + '"><span class="sn">' + (n + 1) + '</span>' + esc(s.label) + '</a>').join('');
+
+  $('list').innerHTML = sections.map((s, n) => {
+    const mine = cs.filter((c) => c.section === s.id);
+    let inner = '', g = null;
+    mine.forEach((c) => { if (c.gap) { inner += noteHtml(c); return; } if (c.group !== g) { g = c.group; if (g !== s.label) inner += '<p class="sub">' + esc(g) + '</p>'; } inner += '<article class="s">' + cardHtml(c) + '</article>'; });
+    return '<section class="sec" id="' + esc(s.id) + '"><h2><span class="sn">' + (n + 1) + '</span><a href="#' + esc(s.id) + '">' + esc(s.label) + '</a>'
+      + '<span class="acts"><button class="copy" data-qr="' + esc(s.id) + '"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2.5v2.5M20 14v6h-3.5M14 20h.5"/></svg><span>Mã QR</span></button><button class="copy" data-copy="' + esc(s.id) + '"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>Sao chép liên kết</span></button></span></h2>' + inner + '</section>';
+  }).join('');
+
+  const c = cs[st.i];
+  if (c) {
+    const sn = sections.findIndex((s) => s.id === c.section);
+    $('dGroup').innerHTML = '<span class="sn">' + (sn + 1) + '</span>' + esc(sections[sn].label) + (c.group !== sections[sn].label ? ' · ' + esc(c.group) : '');
+    $('slide').innerHTML = cardHtml(c);
+    // Nút trước / sau nằm ngay trên hình (hiện ở điện thoại; máy tính dùng hai nút hai bên).
+    const host = $('slide').querySelector('.pic') || $('slide').querySelector('.gap');
+    host.insertAdjacentHTML('beforeend', '<button type="button" class="ov l" data-go="-1" aria-label="Bước trước"' + (st.i === 0 ? ' disabled' : '') + '><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="ov r" data-go="1" aria-label="Bước sau"' + (st.i === cs.length - 1 ? ' disabled' : '') + '><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>');
+    $('count').textContent = (st.i + 1) + ' / ' + cs.length;
+    $('dots').innerHTML = cs.map((_, k) => '<i data-i="' + k + '" class="' + (k === st.i ? 'on' : '') + '"></i>').join('');
+    $('prev').disabled = st.i === 0;
+    $('next').disabled = st.i === cs.length - 1;
+  }
+  $('qrMini').innerHTML = qrSvg(linkTo(curSec));
+  const hash = st.view === 'slide' && c ? '#' + c.section : location.hash;
+  const qs = [tabs.length ? 'may=' + encodeURIComponent(st.tab) : '', st.view === 'slide' ? 'xem=slide' : ''].filter(Boolean).join('&');
+  history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + hash);
+}
+/** Chiều cao phần dính ở đầu trang: cả thanh (máy tính) hoặc chỉ hàng tab loại máy (điện thoại). */
+const stickyH = () => (getComputedStyle($('tabs')).position === 'sticky' ? $('tabs').offsetHeight + 16 : document.querySelector('.bar').offsetHeight);
+function toSection(id) {
+  if (st.view === 'slide') { const k = cards().findIndex((c) => c.section === id); if (k >= 0) st.i = k; render(); return; }
+  render();
+  // Thanh dính ở đầu trang cao thấp tuỳ màn hình: cuộn sao cho tiêu đề mục nằm ngay dưới thanh.
+  const el = document.getElementById(id);
+  if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - stickyH() - 10, behavior: 'smooth' });
+}
+let x0 = null;
+const go = (d) => { st.i += d; render(); };
+// ---- xem hình toàn màn ----
+let zi = 0;
+function zoomRender() {
+  const cs = cards(), c = cs[zi];
+  if (!c || c.gap) return;
+  const it = c.items[Math.min(st.ver[c.key] || 0, c.items.length - 1)];
+  $('zImg').src = it.img;
+  $('zCap').textContent = c.num + '. ' + c.title + (it.variant || it.tag ? ' · ' + (it.variant || it.tag) : '');
+  const has = (d) => { for (let k = zi + d; cs[k]; k += d) if (!cs[k].gap) return true; return false; };
+  $('zPrev').disabled = !has(-1); $('zNext').disabled = !has(1);
+}
+function zoomGo(d) {
+  const cs = cards();
+  let k = zi + d;
+  while (cs[k] && cs[k].gap) k += d;
+  if (!cs[k]) return;
+  zi = k;
+  if (st.view === 'slide') { st.i = k; render(); }
+  zoomRender();
+}
+function openZoom(key) {
+  const k = cards().findIndex((c) => c.key === key);
+  if (k < 0) return;
+  zi = k; zoomRender();
+  const dlg = $('zoom');
+  if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+}
+/** Clipboard API bị từ chối (mở từ file, trình duyệt trong ứng dụng) thì dùng cách cũ. */
+function copyText(text) {
+  const legacy = () => {
+    const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } finally { ta.remove(); }
+  };
+  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).catch(legacy);
+  legacy();
+  return Promise.resolve();
+}
+document.addEventListener('click', (e) => {
+  const v = e.target.closest('.vt button');
+  if (v) { st.ver[v.dataset.key] = Number(v.dataset.j); const y = window.scrollY; render(); window.scrollTo(0, y); return; }
+  const ov = e.target.closest('.ov[data-go]');
+  if (ov) { go(Number(ov.dataset.go)); return; }
+  const zm = e.target.closest('img[data-zoom]');
+  if (zm) { openZoom(zm.dataset.zoom); return; }
+  const cu = e.target.closest('[data-copyurl]');
+  if (cu) { copyText(cu.dataset.copyurl).then(() => { const sp = cu.querySelector('span'), t = sp.textContent; cu.classList.add('done'); sp.textContent = 'Đã sao chép'; setTimeout(() => { cu.classList.remove('done'); sp.textContent = t; }, 1600); }); return; }
+  const qb = e.target.closest('[data-qr]');
+  if (qb) { openQr(qb.dataset.qr); return; }
+  const cp = e.target.closest('.copy');
+  if (cp) {
+    const url = linkTo(cp.dataset.copy);
+    copyText(url).then(() => { cp.classList.add('done'); cp.querySelector('span').textContent = 'Đã sao chép'; setTimeout(() => { cp.classList.remove('done'); cp.querySelector('span').textContent = 'Sao chép liên kết'; }, 1600); });
+    return;
+  }
+  const a = e.target.closest('a[href^="#"]');
+  if (a) { e.preventDefault(); const id = a.getAttribute('href').slice(1); history.replaceState(null, '', location.pathname + location.search + '#' + id); toSection(id); }
+});
+$('tabs').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const sec = st.view === 'slide' && cards()[st.i] ? cards()[st.i].section : location.hash.slice(1); st.tab = b.dataset.tab; st.i = 0; if (sec) toSection(sec); else render(); };
+$('vList').onclick = () => { const c = cards()[st.i]; st.view = 'list'; render(); if (c && location.hash) toSection(c.section); };
+$('vSlide').onclick = () => { st.view = 'slide'; const id = location.hash.slice(1); const k = cards().findIndex((c) => c.section === id); st.i = k >= 0 ? k : 0; render(); };
+$('prev').onclick = () => go(-1);
+$('next').onclick = () => go(1);
+$('dots').onclick = (e) => { if (e.target.dataset.i) { st.i = Number(e.target.dataset.i); render(); } };
+$('zPrev').onclick = () => zoomGo(-1);
+$('zNext').onclick = () => zoomGo(1);
+$('zClose').onclick = () => $('zoom').close();
+$('zImg').onclick = () => $('zoom').close();
+$('zoom').addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+$('zoom').addEventListener('touchend', (e) => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 45) zoomGo(dx < 0 ? 1 : -1); });
+document.addEventListener('keydown', (e) => { if ($('zoom').open) { if (e.key === 'ArrowLeft') zoomGo(-1); if (e.key === 'ArrowRight') zoomGo(1); return; } if (st.view !== 'slide') return; if (e.key === 'ArrowLeft') go(-1); if (e.key === 'ArrowRight') go(1); });
+$('deck').addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+$('deck').addEventListener('touchend', (e) => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 45) go(dx < 0 ? 1 : -1); });
+{
+  const dlg = $('qrDialog');
+  $('qrOpen').onclick = () => openQr(st.view === 'slide' && cards()[st.i] ? cards()[st.i].section : location.hash.slice(1));
+  $('qrClose').onclick = () => dlg.close();
+  $('qrCopy').onclick = () => copyText(qrLink).then(() => { $('qrCopy').textContent = 'Đã sao chép'; setTimeout(() => { $('qrCopy').textContent = 'Sao chép liên kết'; }, 1600); });
+  dlg.onclick = (e) => { if (e.target === dlg) dlg.close(); };
+}
+// Đang mở trong trình duyệt của ứng dụng khác (Zalo, Facebook, Messenger…): không cài được từ đây.
+if (/Zalo|FBAN|FBAV|FB_IAB|FBIOS|Messenger|Instagram|TikTok/i.test(navigator.userAgent)) {
+  const tip = (sections.find((s) => s.notice) || {}).notice;
+  if (tip) $('inapp').innerHTML = '<div class="inapp"><b>' + esc(tip.inAppTitle || tip.title) + '</b><p>' + esc(tip.text) + '</p>' + appCopyBtn() + '</div>';
+}
+window.addEventListener('hashchange', () => toSection(location.hash.slice(1)));
+if (location.hash) toSection(location.hash.slice(1)); else render();
+</script>
+</body>
+</html>

@@ -288,7 +288,7 @@
 | `web-rmms-cam-finding` | Camera phiếu tuần kiểm và SLA | — | support | `done` / `done` | none | [ctx](features/web-rmms-cam-finding.md) | [ST](../../specs/web-rmms-cam-finding/STATUS.md) |
 | `web-rmms-cam-nghiem-thu` | Camera phiếu nghiệm thu | — | support | `done` / `done` | none | [ctx](features/web-rmms-cam-nghiem-thu.md) | [ST](../../specs/web-rmms-cam-nghiem-thu/STATUS.md) |
 | `web-rmms-cam-home` | Trang chủ và tab theo vai | — | support | `done` / `done` | none | [ctx](features/web-rmms-cam-home.md) | [ST](../../specs/web-rmms-cam-home/STATUS.md) |
-| `web-rmms-giao-viec-ql-hat` | Giao việc chỉ QL_HAT | — | support | `done` / `done` | none | [ctx](features/web-rmms-giao-viec-ql-hat.md) | [ST](../../specs/web-rmms-giao-viec-ql-hat/STATUS.md) |
+| `web-rmms-giao-viec-ql-hat` | Giao việc chỉ QL_HAT · delta 11-28 §5b–5c (Bắt đầu/Kết thúc bắt buộc ảnh · đánh giá hoàn thành) UI+BE đã code, **chờ QA + chạy migration** | — | support | `done` / `done` | none | [ctx](features/web-rmms-giao-viec-ql-hat.md) | [ST](../../specs/web-rmms-giao-viec-ql-hat/STATUS.md) |
 | `tuan-kiem-context` | Chuỗi sự cố, sổ nhật ký, báo cáo tuần kiểm | — | support | `dev` / `in_progress` | none | [ctx](features/tuan-kiem-context.md) | [ST](../../specs/tuan-kiem-context/STATUS.md) |
 | `quan-ly-context` | Ba vai — nghiệm thu và giao việc thuộc Quản lý | — | support | `context` / `draft` | none | [ctx](features/quan-ly-context.md) | [ST](../../specs/quan-ly-context/STATUS.md) |
 | `review-rmms-role` | Rà màn phone theo 3 vai, đúng nút | — | support | `dev` / `in_progress` | none | [ctx](features/review-rmms-role.md) | [ST](../../specs/review-rmms-role/STATUS.md) |

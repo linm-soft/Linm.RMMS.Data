@@ -11,6 +11,7 @@ html{scroll-behavior:smooth;scroll-padding-top:150px}
 body{font-family:"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg);margin:0;padding:20px;line-height:1.5}
 main{max-width:940px;margin:0 auto}
 h1{font-size:28px;margin:0}
+.home{display:inline-flex;align-items:center;gap:4px;font-size:14px;font-weight:600;color:var(--brand);text-decoration:none;margin:0 0 6px}.home svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px}
 .qr-btn{flex:none;display:flex;align-items:center;gap:10px;font:inherit;font-size:13px;font-weight:600;line-height:1.3;text-align:left;color:var(--brand-d);background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 12px 8px 8px;cursor:pointer}
 .qr-btn svg{width:64px;height:64px;display:block}
@@ -100,7 +101,12 @@ body.slide-mode .list{display:none}
 body.slide-mode .deck{display:block}
 @media(max-width:680px){
   body{padding:12px}
-  html{scroll-padding-top:200px}
+  /* Cuộn trang: chỉ hàng tab loại máy dính ở đầu màn hình */
+  .bar,.bar .row{display:contents}
+  #tabs{position:sticky;top:0;z-index:5;display:flex;width:100%;margin:0 0 10px;box-shadow:0 0 0 8px var(--bg),0 9px 0 0 var(--line)}
+  #tabs button{flex:1;justify-content:center}
+  .toc{margin:10px 0 0}
+  html{scroll-padding-top:70px}
   .seg button{padding:7px 13px}
   .s{grid-template-columns:1fr}.s img{max-width:260px;margin:0 auto}
   .stage{grid-template-columns:1fr 1fr}.slide{grid-column:1/-1;grid-template-columns:1fr;min-height:0;gap:10px}.slide img{max-height:50vh}
@@ -109,18 +115,19 @@ body.slide-mode .deck{display:block}
   .top{align-items:flex-start}.qr-btn{padding:6px}.qr-btn span:last-child{display:none}.qr-btn svg{width:56px;height:56px}
   .acts{margin-left:0}
 }
-@media print{body{background:#fff;padding:0}.bar,details,.deck,.copy,.vt,.qr-btn span:last-child,dialog,.ov{display:none!important}.list{display:block!important}.qr-btn{border:0;padding:0}}
+@media print{body{background:#fff;padding:0}.home,.bar,details,.deck,.copy,.vt,.qr-btn span:last-child,dialog,.ov{display:none!important}.list{display:block!important}.qr-btn{border:0;padding:0}}
 </style>
 </head>
 <body>
 <main>
 <div id="inapp"></div>
+<a class="home" href="../"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Trang chủ hướng dẫn</a>
 <header class="top">
   <h1>Cài RMMS lên điện thoại</h1>
   <button type="button" class="qr-btn" id="qrOpen" aria-label="Phóng to mã QR của hướng dẫn này"><span id="qrMini"></span><span>Quét để mở<br>hướng dẫn này</span></button>
 </header>
 <dialog id="qrDialog"><div class="qr-full"><div id="qrBig"></div><p id="qrTitle"></p><p class="u" id="qrUrl"></p><div class="qr-acts"><button type="button" class="ghost" id="qrCopy">Sao chép liên kết</button><button type="button" id="qrClose">Đóng</button></div></div></dialog>
-<details><summary>Xem video hướng dẫn</summary><video controls preload="none" src="cai-dat-va-trang-chu.webm"></video></details>
+<details><summary>Xem video hướng dẫn</summary><video controls preload="none" playsinline src="mp4/cai-dat-va-trang-chu.mp4"></video></details>
 <div class="bar">
   <div class="row">
     <div class="seg" id="tabs" role="tablist" aria-label="Loại máy"></div>
@@ -394,12 +401,14 @@ function render() {
   const hash = st.view === 'slide' && c ? '#' + c.section : location.hash;
   history.replaceState(null, '', location.pathname + '?may=' + encodeURIComponent(st.tab) + (st.view === 'slide' ? '&xem=slide' : '') + hash);
 }
+/** Chiều cao phần dính ở đầu trang: cả thanh (máy tính) hoặc chỉ hàng tab loại máy (điện thoại). */
+const stickyH = () => (getComputedStyle($('tabs')).position === 'sticky' ? $('tabs').offsetHeight + 16 : document.querySelector('.bar').offsetHeight);
 function toSection(id) {
   if (st.view === 'slide') { const k = cards().findIndex((c) => c.section === id); if (k >= 0) st.i = k; render(); return; }
   render();
   // Thanh dính ở đầu trang cao thấp tuỳ màn hình: cuộn sao cho tiêu đề mục nằm ngay dưới thanh.
   const el = document.getElementById(id);
-  if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - document.querySelector('.bar').offsetHeight - 10, behavior: 'smooth' });
+  if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - stickyH() - 10, behavior: 'smooth' });
 }
 let x0 = null;
 const go = (d) => { st.i += d; render(); };
