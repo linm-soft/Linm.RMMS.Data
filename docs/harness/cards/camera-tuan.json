@@ -1,0 +1,537 @@
+{
+  "schemaVersion": "2",
+  "skillId": "gen-feature-harness",
+  "alias": "camera-tuan",
+  "slug": "web-rmms-cam-patrol",
+  "title": "Camera tuần đường",
+  "lane": "web",
+  "formType": "ai",
+  "domain": "patrol",
+  "layers": {
+    "L1_context": {
+      "exist": true,
+      "path": "docs/context/features/web-rmms-cam-patrol.md"
+    },
+    "L2_demo": {
+      "exist": false,
+      "path": null
+    },
+    "L3_specs": {
+      "exist": true,
+      "path": "specs/web-rmms-cam-patrol",
+      "status": "done",
+      "prototype": "specs/web-rmms-cam-patrol/ui/prototype/index.html"
+    },
+    "L4_app": {
+      "exist": true,
+      "mfe": "Linm.Web.RMMS.Mobile",
+      "pages": [
+        "src/pages/WebRmmsCamPatrol/CamPatrolPage.tsx",
+        "src/pages/WebRmmsCamPatrol/WebRmmsCamPatrolLayout.tsx",
+        "src/pages/WebRmmsCamPatrol/useTrafficAiAgent.ts"
+      ],
+      "services": [
+        "src/services/camPatrol/endpoint.ts",
+        "src/services/camPatrol/types.ts",
+        "src/services/patrol/endpoint.ts",
+        "src/services/photoGeo/endpoint.ts",
+        "src/services/incident/endpoint.ts"
+      ]
+    },
+    "L5_state": {
+      "exist": true,
+      "statusMd": "specs/web-rmms-cam-patrol/STATUS.md",
+      "store": null
+    },
+    "L6_api": {
+      "exist": true,
+      "backend": "Linm.RMMS.WebService",
+      "prefix": "api/v1/"
+    }
+  },
+  "urls": {
+    "mfeStdUrl": null,
+    "reviewUrl": null,
+    "mfeStdRoute": "/camera-tuan"
+  },
+  "integrate": [
+    {
+      "uiCallSite": "src/pages/WebRmmsCamPatrol/CamPatrolPage.tsx:311",
+      "apiRoute": "api/v1/patrol/sessions",
+      "method": "GET"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsCamPatrol/CamPatrolPage.tsx:314",
+      "apiRoute": "api/v1/patrol/sessions/{id}/check-ins",
+      "method": "GET"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsCamPatrol/CamPatrolPage.tsx:753",
+      "apiRoute": "api/v1/files/init",
+      "method": "POST"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsCamPatrol/CamPatrolPage.tsx:753",
+      "apiRoute": "api/v1/files/{uploadId}/object",
+      "method": "PUT"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsCamPatrol/CamPatrolPage.tsx:753",
+      "apiRoute": "api/v1/files/commit",
+      "method": "POST"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsCamPatrol/CamPatrolPage.tsx:778",
+      "apiRoute": "api/v1/incident/image-marks",
+      "method": "POST"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsCamPatrol/CamPatrolPage.tsx:781",
+      "apiRoute": "api/v1/integration/asset-types",
+      "method": "GET"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsIncident/IncidentCreatePage.tsx:1241",
+      "apiRoute": "api/v1/incident/incidents",
+      "method": "POST"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsCamPatrol/CamPatrolPage.tsx:815",
+      "apiRoute": "api/v1/incident/image-marks/link",
+      "method": "POST"
+    }
+  ],
+  "card": {
+    "summary": "Camera tuần đường trên web mobile: trong ca tuần đang chạy, nhận diện biển báo / hư hỏng mặt đường ngay trên máy (mô hình ONNX) từ camera sau hoặc từ ảnh / video chọn tay, gom các khung hình nhận diện được thành danh sách; mỗi khung có thể Xác nhận (mở form Ghi sự cố nhúng, upload ảnh + đánh dấu) hoặc Bỏ qua. Nhân viên đã đăng nhập dùng; tạo sự cố cần quyền rmms-mobile:incident:create.",
+    "routes": [
+      {
+        "route": "/camera-tuan",
+        "page": "src/pages/WebRmmsCamPatrol/CamPatrolPage.tsx:129",
+        "children": [
+          "src/pages/WebRmmsCamPatrol/WebRmmsCamPatrolLayout.tsx:8",
+          "src/pages/WebRmmsCamPatrol/useTrafficAiAgent.ts:174",
+          "src/pages/WebRmmsIncident/IncidentCreatePage.tsx:317",
+          "src/pages/WebRmmsCamPatrol/CamPatrolPage.tsx:1759"
+        ]
+      },
+      {
+        "route": "/field/cam",
+        "page": "src/pages/WebRmmsCamPatrol/aliasRedirects.tsx:6",
+        "children": []
+      }
+    ],
+    "dataFlow": [
+      {
+        "step": 1,
+        "trigger": "open (có token)",
+        "apiRoute": "api/v1/patrol/sessions",
+        "method": "GET",
+        "evidence": "src/services/camPatrol/endpoint.ts:26"
+      },
+      {
+        "step": 2,
+        "trigger": "có ca đang tuần → lấy lý trình mới nhất cho stamp",
+        "apiRoute": "api/v1/patrol/sessions/{id}/check-ins",
+        "method": "GET",
+        "evidence": "src/services/camPatrol/endpoint.ts:38"
+      },
+      {
+        "step": 3,
+        "trigger": "Xác nhận một khung đã nhận diện → upload ảnh",
+        "apiRoute": "api/v1/files/init",
+        "method": "POST",
+        "evidence": "src/services/photoGeo/endpoint.ts:123"
+      },
+      {
+        "step": 4,
+        "trigger": "Xác nhận → upload ảnh (đẩy nội dung)",
+        "apiRoute": "api/v1/files/{uploadId}/object",
+        "method": "PUT",
+        "evidence": "src/services/photoGeo/endpoint.ts:129"
+      },
+      {
+        "step": 5,
+        "trigger": "Xác nhận → upload ảnh (chốt)",
+        "apiRoute": "api/v1/files/commit",
+        "method": "POST",
+        "evidence": "src/services/photoGeo/endpoint.ts:137"
+      },
+      {
+        "step": 6,
+        "trigger": "Xác nhận → có toạ độ hoặc khung nhận diện → ghi đánh dấu Geo/Detect",
+        "apiRoute": "api/v1/incident/image-marks",
+        "method": "POST",
+        "evidence": "src/pages/WebRmmsCamPatrol/CamPatrolPage.tsx:778"
+      },
+      {
+        "step": 7,
+        "trigger": "Xác nhận → tra loại tài sản TRAFFIC_SIGN / PAVEMENT",
+        "apiRoute": "api/v1/integration/asset-types",
+        "method": "GET",
+        "evidence": "src/pages/WebRmmsIncident/camCreatePrefill.ts:41"
+      },
+      {
+        "step": 8,
+        "trigger": "Lưu form Ghi sự cố nhúng (online, ảnh đã upload)",
+        "apiRoute": "api/v1/incident/incidents",
+        "method": "POST",
+        "evidence": "src/pages/WebRmmsIncident/IncidentCreatePage.tsx:1241"
+      },
+      {
+        "step": 9,
+        "trigger": "Tạo xong (không phải bản xếp hàng) → gắn đánh dấu ảnh vào sự cố",
+        "apiRoute": "api/v1/incident/image-marks/link",
+        "method": "POST",
+        "evidence": "src/pages/WebRmmsCamPatrol/CamPatrolPage.tsx:815"
+      }
+    ],
+    "rules": [
+      {
+        "kind": "permission",
+        "text": "Chưa có access token → chỉ hiện lời mời đăng nhập; nút 'Đăng nhập' đi /trang-chu",
+        "evidence": "src/pages/WebRmmsCamPatrol/CamPatrolPage.tsx:1044"
+      },
+      {
+        "kind": "permission",
+        "text": "Cửa 'Camera tuần đường' ở tab Tuần đường yêu cầu phiên nhân viên, chưa có thì mở đăng nhập",
+        "evidence": "src/pages/WebRmmsShell/FieldDoorsPage.tsx:194"
+      },
+      {
+        "kind": "permission",
+        "text": "Form Ghi sự cố nhúng chỉ ghi được khi giữ quyền incidentCreate (trừ khi tắt kiểm quyền UI)",
+        "evidence": "src/pages/WebRmmsIncident/camIncidentAccess.ts:10"
+      },
+      {
+        "kind": "permission",
+        "text": "BE: tạo sự cố yêu cầu rmms-mobile:incident:create",
+        "evidence": "api/src/RMMS.Service.Api/Domains/Incident/Controllers/IncidentsController.cs:83"
+      },
+      {
+        "kind": "permission",
+        "text": "BE: patrol.sessions.read và master.asset-types.read mới là TODO, chưa gắn attribute; ImageMarksController không có attribute quyền",
+        "evidence": "api/src/RMMS.Service.Api/Domains/Patrol/Controllers/PatrolSessionsController.cs:29"
+      },
+      {
+        "kind": "state",
+        "text": "Không có ca đang tuần → màn trống + nút Mở ca tuần sang /tuan-duong",
+        "evidence": "src/pages/WebRmmsCamPatrol/CamPatrolPage.tsx:1113"
+      },
+      {
+        "kind": "state",
+        "text": "Sai số GPS > 30 m → trạng thái 'poor' (vẫn giữ toạ độ); bị chặn quyền vị trí → hộp Định vị bị tắt",
+        "evidence": "src/pages/WebRmmsCamPatrol/CamPatrolPage.tsx:288"
+      },
+      {
+        "kind": "state",
+        "text": "Nút chạy khoá khi đang ở chế độ file mà chưa chọn file",
+        "evidence": "src/pages/WebRmmsCamPatrol/CamPatrolPage.tsx:1182"
+      },
+      {
+        "kind": "state",
+        "text": "Đổi mô hình (Sự cố / Biển báo) hoặc đổi nguồn (Camera / file) → dừng quét, xoá danh sách khung",
+        "evidence": "src/pages/WebRmmsCamPatrol/CamPatrolPage.tsx:666"
+      },
+      {
+        "kind": "state",
+        "text": "Cuộn xuống danh sách hoặc bấm vào danh sách khi đang quét → dừng nhận diện để tránh lag",
+        "evidence": "src/pages/WebRmmsCamPatrol/CamPatrolPage.tsx:936"
+      },
+      {
+        "kind": "state",
+        "text": "Ảnh tĩnh: khung nhận diện đầu tiên dừng nhận diện",
+        "evidence": "src/pages/WebRmmsCamPatrol/CamPatrolPage.tsx:231"
+      },
+      {
+        "kind": "state",
+        "text": "Khung đã tạo sự cố → ẩn Xác nhận/Bỏ qua, hiện 'Đã tạo sự cố'",
+        "evidence": "src/pages/WebRmmsCamPatrol/CamPatrolPage.tsx:1607"
+      },
+      {
+        "kind": "validation",
+        "text": "Độ nhận diện tối thiểu: số nguyên 0–100, mặc định 50",
+        "evidence": "src/pages/WebRmmsCamPatrol/CamPatrolPage.tsx:1212"
+      },
+      {
+        "kind": "validation",
+        "text": "File chọn phải là ảnh hoặc video theo MIME / đuôi file",
+        "evidence": "src/pages/WebRmmsCamPatrol/CamPatrolPage.tsx:597"
+      }
+    ],
+    "native": {
+      "screens": [
+        {
+          "screen": "CamPatrolPage",
+          "blocks": [
+            "Banner offline / lỗi",
+            "Segmented mô hình Sự cố · Biển báo + nút Chạy/Dừng",
+            "Ô số Độ nhận diện",
+            "Finder camera (preview + thanh thời gian video + badge số khung + nút định vị + stamp tuyến/GPS/trạng thái mô hình)",
+            "Segmented nguồn Camera · Nhận diện file",
+            "Nút chọn file / điều khiển video",
+            "Danh sách khung đã nhận diện (thumb + meta + Xác nhận / Bỏ qua)",
+            "Dock Dừng quét",
+            "Bottom sheet Ghi sự cố (form dùng chung)",
+            "Trình xem ảnh",
+            "Dialog Định vị bị tắt",
+            "Dialog rời trang"
+          ],
+          "mapRef": "docs/html-to-native-map.md"
+        }
+      ],
+      "nativeOnly": [
+        "camera",
+        "gps",
+        "os-permission",
+        "on-device-ml",
+        "offline"
+      ]
+    }
+  },
+  "sources": [
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsShell/paths.ts",
+      "sha1": "ec1b1b8dea4a863d0a1f18993fbc40c0c251be45",
+      "anchors": ["camPatrol:"],
+      "span": 1
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/index.tsx",
+      "sha1": "1a03e885fb985d8e19ca9995c1c8387588d7833d",
+      "anchors": ["path=\"camera-tuan\"", "path=\"field/cam\""],
+      "span": 2
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsCamPatrol/CamPatrolPage.tsx",
+      "sha1": "a37c2de7e8f38730cd28cb55ee1e3f389f6fd7df"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsCamPatrol/WebRmmsCamPatrolLayout.tsx",
+      "sha1": "859c8a8ac7b7332fe3414ca74752d24350a079bf"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsCamPatrol/aliasRedirects.tsx",
+      "sha1": "5d186cf5ca414772efa3787d0ec4edde53009d3e"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsCamPatrol/paths.ts",
+      "sha1": "ab20e5615761fc7cc5ef87e3b83da6ef2abfea93"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsCamPatrol/lookupStatic.ts",
+      "sha1": "131f0f00586044c72033c22e69a63753f278f5c7"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsCamPatrol/useTrafficAiAgent.ts",
+      "sha1": "e60a15f1fdc97b4eac8dfd61b9c6cf12c99267dd"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsIncident/camCreatePrefill.ts",
+      "sha1": "5e940c1725e6d48fbf49a0f6e18aa4b004133e81"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsIncident/camIncidentAccess.ts",
+      "sha1": "bdde44a754f728b74c6fa94ceb5f34e03a15f73b",
+      "anchors": ["export function camIncidentAccess"],
+      "span": 3
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsIncident/IncidentCreatePage.tsx",
+      "sha1": "4147a650f34f126040f8d46547328a938f73a897",
+      "anchors": [
+        "const canWrite = camIncidentAccess",
+        "incidentEndpoint.createIncident({ ...body, clientRequestId",
+        "embed.onCreated(clientId",
+        "embed.onCreated(created.id)"
+      ],
+      "span": 3
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/services/camPatrol/endpoint.ts",
+      "sha1": "591ddd1f1bd5510c538c844812e3ca005d360843",
+      "anchors": [
+        "const DETECT =",
+        "async fetchActiveSession",
+        "async fetchLatestKm",
+        "async detect(body",
+        "async createIncident"
+      ],
+      "span": 14
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/services/patrol/endpoint.ts",
+      "sha1": "932b677cc232d99ddd3ecfca1c633dd7c7bb2d94",
+      "anchors": ["getList: async (query: SessionListQuery", "getCheckIns: async"],
+      "span": 16
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/services/photoGeo/endpoint.ts",
+      "sha1": "aae179518bde27b50d02b8766700fdf963247942",
+      "anchors": ["const FILES =", "async uploadJpeg("],
+      "span": 43
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/services/incident/endpoint.ts",
+      "sha1": "488a93b3841f883ebf4fef59c674650c0f73b9fd",
+      "anchors": [
+        "fetchAssetTypes(search?: string): Promise",
+        "replaceImageMarks(body",
+        "linkImageMarks(photoId"
+      ],
+      "span": 4
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/services/fieldReflect/endpoint.ts",
+      "sha1": "4531a0839881a5ecf2e61f053716fadd52a3b7ed",
+      "anchors": ["const ASSET_TYPES =", "async fetchAssetTypes"],
+      "span": 10
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsShell/FieldDoorsPage.tsx",
+      "sha1": "dfd5926b7cf177086034e90ab2f3968afc4073ef",
+      "anchors": ["const requireStaff", "navigate(paths.camPatrol)"],
+      "span": 7
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsMobileA/PatrolHubPage.tsx",
+      "sha1": "8a647ae59a412920c192c5ca085d2de5d749e030",
+      "anchors": ["navigate(shellPaths.camPatrol)"],
+      "span": 1
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsMobileA/PatrolDetailPage.tsx",
+      "sha1": "0ec9f3010a9fc3861a5937e69b314f70ec86d630",
+      "anchors": ["navigate(shellPaths.camPatrol)"],
+      "span": 1
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/services/shell/chrome.ts",
+      "sha1": "439f85a828d7276cc39c695dc62d4a92937cc046",
+      "anchors": ["export function hasAccessToken"],
+      "span": 3
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/shared/device/webDevicePermission.ts",
+      "sha1": "bd16ae8976eb3f163b46355fe181d399a82ff7d8",
+      "anchors": ["export function readBrowserGeolocation", "const CAMERA_ROUTE_PREFIXES"],
+      "span": 30
+    },
+    {
+      "repo": "Linm.RMMS.WebService",
+      "branch": "dev",
+      "path": "api/src/RMMS.Service.Api/Domains/Patrol/Controllers/PatrolSessionsController.cs",
+      "sha1": "27771bd8cef09ead7f1c433c273a038249d859ce",
+      "anchors": ["api/v1/patrol/sessions", "GetList(", "[HttpGet(\"{id:guid}/check-ins\")]"],
+      "span": 4
+    },
+    {
+      "repo": "Linm.RMMS.WebService",
+      "branch": "dev",
+      "path": "api/src/RMMS.Service.Api/Domains/Incident/Controllers/IncidentsController.cs",
+      "sha1": "b011321a64f266313d3dfbe2c690f4103393a62a",
+      "anchors": ["api/v1/incident/incidents", "[RequirePermission(RmmsMobileRoleCatalog.IncidentCreate)]"],
+      "span": 2
+    },
+    {
+      "repo": "Linm.RMMS.WebService",
+      "branch": "dev",
+      "path": "api/src/RMMS.Service.Api/Domains/Incident/Controllers/ImageMarksController.cs",
+      "sha1": "fa09d9ed176127f7973bd42fa6bb7f33c0574e7f",
+      "anchors": ["api/v1/incident/image-marks", "Replace(", "[HttpPost(\"link\")]"],
+      "span": 3
+    },
+    {
+      "repo": "Linm.RMMS.WebService",
+      "branch": "dev",
+      "path": "api/src/RMMS.Service.Api/Domains/Integration/Controllers/AssetTypesController.cs",
+      "sha1": "82adce1a47a555e8db36726f795159acc127ff6a",
+      "anchors": ["api/v1/integration/asset-types", "TODO [RequirePermission(\"master.asset-types.read\")] when"],
+      "span": 2
+    },
+    {
+      "repo": "Linm.RMMS.WebService",
+      "branch": "dev",
+      "path": "api/src/RMMS.Service.Api/Domains/AiVision/Controllers/AiVisionOpsController.cs",
+      "sha1": "38eef5f1c620f1446d7b58e8fa98b5f708c73fd4",
+      "anchors": ["Route(\"api/v1/ai-vision\")", "[HttpPost(\"detect\")]", "[HttpPost(\"edge-sync\")]"],
+      "span": 4
+    },
+    {
+      "repo": "Linm.RMMS.WebService",
+      "branch": "dev",
+      "path": "api/src/RMMS.Service.Api/Domains/Integration/RmmsMobileRoleCatalog.cs",
+      "sha1": "adf0fb663780fcee73c17ab60a0bcd4c5815260a",
+      "anchors": ["public const string IncidentCreate ="],
+      "span": 1
+    }
+  ],
+  "watchDirs": [
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsCamPatrol",
+      "files": [
+        "CamPatrolPage.tsx",
+        "WebRmmsCamPatrolLayout.tsx",
+        "aliasRedirects.tsx",
+        "index.ts",
+        "letterboxFrame.ts",
+        "lookupStatic.ts",
+        "paintDetectionFrame.ts",
+        "parseYoloOutput.ts",
+        "paths.ts",
+        "signClassNames.ts",
+        "styles.module.css",
+        "useTrafficAiAgent.ts"
+      ]
+    }
+  ],
+  "sourceCommit": {
+    "Linm.Web.RMMS.Mobile": "ef711a262715d922e378e6576d75bc2100dd42bf",
+    "Linm.RMMS.WebService": "adec011d8bcc6e087307733021f156b48c29476c"
+  },
+  "fresh": true,
+  "skillVersion": "2026.12.01.4",
+  "updatedAt": "2026-12-02T15:02:44Z"
+}
