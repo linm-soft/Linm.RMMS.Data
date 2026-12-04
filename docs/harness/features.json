@@ -53,11 +53,13 @@
   },
   {
     "alias": "cuc",
-    "title": "cuc",
+    "title": "Cục Đường bộ (trang công khai · hub Cục · bảng Khu)",
     "routes": [
       "/cuc"
     ],
-    "mfe": "Linm.Web.RMMS.Mobile"
+    "mfe": "Linm.Web.RMMS.Mobile",
+    "slug": "web-rmms-layout",
+    "specsDir": "specs/web-rmms-layout"
   },
   {
     "alias": "dot-tuan",
