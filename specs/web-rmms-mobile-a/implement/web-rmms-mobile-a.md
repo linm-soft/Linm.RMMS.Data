@@ -208,3 +208,5 @@ Nội dung trên nhật ký và ô mô tả sổ dùng `white-space: pre-wrap` v
 ## Notes — chụp ảnh có flash, camera sau (2026-12-04)
 
 Ảnh đêm bị tối. iPhone/iPad: nút «Chụp» mở app camera của máy (`capture="environment"`, không `multiple`), ảnh tạo trước lúc bấm bị loại. Android: **không** mở app camera của máy (S22 Ultra: Android tắt tab vì thiếu bộ nhớ → mất ảnh + form) → camera trong trang, luôn camera sau, icon flash (`torch` / `ImageCapture fillLightMode`), máy không hỗ trợ thì ẩn icon; ảnh `takePhoto` độ phân giải cảm biến. Máy tính: webcam trong trang. Áp `RouteCaptureControl` + `PhotoGeoPage`; `trainGuide` luôn camera trong trang. Luật: context §8. Verify: `node --test src/shared/capture/*.test.ts` · `yarn typecheck` · `yarn build` trong `Linm.Web.RMMS.Mobile`.
+
+- 2026-12-04 — `PatrolHubPage` · `InspectHubPage` · `styles.module.css` (`.hubActsTop` · `.hubActs1`): Mở ca + Ghi điểm tuần lên đầu hub, cả 2 tab. Verify `yarn typecheck`. `scripts/check-hub-order.mjs` đã lỗi thời từ trước (testid cũ `patrol-kpi`…), chưa sửa.

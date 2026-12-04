@@ -244,3 +244,5 @@ Sổ tuần đường in hết dữ liệu của user: điểm thuộc ca xếp 
 ## Notes — Chi tiết ca / Chi tiết đợt theo prototype A (2026-11-25)
 
 Tab Chi tiết ca (tuần đường) và Chi tiết đợt (tuần kiểm) cùng một bố cục. Thẻ tóm tắt: mã, tuyến, lý trình, nhãn trạng thái. Tuần đường có thêm thanh độ phủ. Dưới là 3 số: Điểm tuần · Ảnh · Bắt đầu (tuần kiểm thay Bắt đầu bằng Phát hiện). Lưới 2 cột chỉ giữ trường còn lại: tuần đường Nhân viên · Loại tuần · Ngày KH, tuần kiểm Nhân viên · Bắt đầu. Bỏ dòng Độ phủ, Tuyến, Lý trình bị lặp. Dòng mã ca trên tab ẩn khi đang ở tab chi tiết. Điểm tuần dạng timeline (giờ · chấm · vị trí · chip ảnh), tiêu đề kèm số điểm và nút «Xem bản đồ». Thanh Kết ca dính đáy, nền trắng đặc, viền trên, không đè thẻ.
+
+- 2026-12-04 — Hub Tuần đường / Tuần kiểm: hàng [Mở ca] [Ghi điểm tuần] (`hub-top-actions` · `inspect-top-actions`) ngay dưới nhãn «Hoạt động…», **trên** tab Ca của tôi / Nhân sự quản lý, hiện cả 2 tab. Bỏ nút Mở ca trong thẻ trống + link «Thêm ca» (trùng; Mở ca khi đã có ca vẫn gửi `state.add`). Dưới thẻ ca còn 1 nút ngang (`.hubActs1`): Ghi nhận hư hỏng / Tạm dừng.
