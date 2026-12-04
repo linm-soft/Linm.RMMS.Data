@@ -1,0 +1,122 @@
+{
+  "schemaVersion": "2",
+  "skillId": "gen-feature-harness",
+  "alias": "cham-cong",
+  "slug": "web-rmms-attendance",
+  "hangMucCode": "05",
+  "title": "Chấm công",
+  "lane": "web",
+  "formType": "list",
+  "domain": "patrol",
+  "layers": {
+    "L1_context": { "exist": true, "path": "docs/context/features/web-rmms-attendance.md" },
+    "L2_demo": { "exist": false, "path": null },
+    "L3_specs": { "exist": true, "path": "specs/web-rmms-attendance", "status": "done", "prototype": "specs/web-rmms-attendance/ui/prototype/index.html" },
+    "L4_app": {
+      "exist": true,
+      "mfe": "Linm.Web.RMMS.Mobile",
+      "pages": [
+        "src/pages/WebRmmsAttendance/AttendanceHubPage.tsx",
+        "src/pages/WebRmmsAttendance/AttendanceReportPage.tsx",
+        "src/pages/WebRmmsAttendance/AttendanceDayPage.tsx",
+        "src/pages/WebRmmsAttendance/AttendanceLogPage.tsx"
+      ],
+      "services": [
+        "src/services/attendance/endpoint.ts",
+        "src/services/attendance/types.ts",
+        "src/services/patrol/endpoint.ts"
+      ]
+    },
+    "L5_state": { "exist": true, "statusMd": "specs/web-rmms-attendance/STATUS.md", "store": null },
+    "L6_api": { "exist": true, "backend": "Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/Patrol/Controllers/AttendanceLogsController.cs · Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/Patrol/Controllers/PatrolSessionsController.cs", "prefix": "api/v1/" }
+  },
+  "urls": { "mfeStdUrl": null, "reviewUrl": null, "mfeStdRoute": "/cham-cong" },
+  "integrate": [
+    { "uiCallSite": "src/pages/WebRmmsAttendance/AttendanceHubPage.tsx:127", "apiRoute": "api/v1/patrol/attendance-logs", "method": "GET" },
+    { "uiCallSite": "src/pages/WebRmmsAttendance/AttendanceHubPage.tsx:128", "apiRoute": "api/v1/patrol/sessions", "method": "GET" },
+    { "uiCallSite": "src/pages/WebRmmsAttendance/AttendanceHubPage.tsx:249", "apiRoute": "api/v1/patrol/attendance-logs", "method": "POST" },
+    { "uiCallSite": "src/pages/WebRmmsAttendance/AttendanceReportPage.tsx:48", "apiRoute": "api/v1/patrol/attendance-logs", "method": "GET" },
+    { "uiCallSite": "src/pages/WebRmmsAttendance/AttendanceDayPage.tsx:46", "apiRoute": "api/v1/patrol/attendance-logs", "method": "GET" },
+    { "uiCallSite": "src/pages/WebRmmsAttendance/AttendanceLogPage.tsx:43", "apiRoute": "api/v1/patrol/attendance-logs/{id}", "method": "GET" }
+  ],
+  "card": {
+    "summary": "Chấm công theo định vị cho nhân viên hiện trường đã đăng nhập: hub lấy GPS + tuyến của ca tuần đường đang mở, bấm «Chấm vào» tạo 1 attendance-log; xem lịch sử 7 ngày gần đây (gộp phía client), báo cáo theo ngày, danh sách lần chấm trong ngày và chi tiết 1 lần chấm (chỉ đọc). Mở từ ô «Chấm công» ở /cong-tac và hub Tuần đường.",
+    "routes": [
+      { "route": "/cham-cong", "page": "src/pages/WebRmmsAttendance/AttendanceHubPage.tsx:52", "children": ["src/pages/WebRmmsAttendance/WebRmmsAttendanceLayout.tsx:8", "src/pages/WebRmmsAttendance/AttendanceHubPage.tsx:333", "src/pages/WebRmmsAttendance/AttendanceHubPage.tsx:379", "src/pages/WebRmmsAttendance/AttendanceHubPage.tsx:398"] },
+      { "route": "/cham-cong/report", "page": "src/pages/WebRmmsAttendance/AttendanceReportPage.tsx:30", "children": [] },
+      { "route": "/cham-cong/day/:key", "page": "src/pages/WebRmmsAttendance/AttendanceDayPage.tsx:27", "children": [] },
+      { "route": "/cham-cong/log/:id", "page": "src/pages/WebRmmsAttendance/AttendanceLogPage.tsx:27", "children": [] },
+      { "route": "/field/attendance{,/report,/day/:key,/log/:id}", "page": "src/pages/WebRmmsAttendance/aliasRedirects.tsx:6", "children": [] }
+    ],
+    "dataFlow": [
+      { "step": 1, "trigger": "open hub (parallel)", "apiRoute": "api/v1/patrol/attendance-logs?page=1&pageSize=200", "method": "GET", "evidence": "src/pages/WebRmmsAttendance/AttendanceHubPage.tsx:127" },
+      { "step": 1, "trigger": "open hub (parallel, lỗi -> rỗng)", "apiRoute": "api/v1/patrol/sessions?status=Đang tuần&audience=self&page=1&pageSize=50", "method": "GET", "evidence": "src/pages/WebRmmsAttendance/AttendanceHubPage.tsx:128" },
+      { "step": 2, "trigger": "open hub", "apiRoute": "browser geolocation (enableHighAccuracy, timeout 12s)", "method": "GPS", "evidence": "src/pages/WebRmmsAttendance/AttendanceHubPage.tsx:160" },
+      { "step": 3, "trigger": "bấm «Chấm vào» (qua kiểm tra mạng / GPS / tuyến)", "apiRoute": "api/v1/patrol/attendance-logs", "method": "POST", "evidence": "src/pages/WebRmmsAttendance/AttendanceHubPage.tsx:249" },
+      { "step": 4, "trigger": "bấm «Báo cáo»", "apiRoute": "navigate /cham-cong/report -> GET api/v1/patrol/attendance-logs?page=1&pageSize=200", "method": "GET", "evidence": "src/pages/WebRmmsAttendance/AttendanceReportPage.tsx:48" },
+      { "step": 5, "trigger": "bấm dòng ngày (hub / báo cáo)", "apiRoute": "navigate /cham-cong/day/{yyyy-mm-dd} -> GET api/v1/patrol/attendance-logs?page=1&pageSize=200 + lọc theo ngày", "method": "GET", "evidence": "src/pages/WebRmmsAttendance/AttendanceDayPage.tsx:46" },
+      { "step": 6, "trigger": "bấm 1 lần chấm", "apiRoute": "navigate /cham-cong/log/{id} -> api/v1/patrol/attendance-logs/{id}", "method": "GET", "evidence": "src/pages/WebRmmsAttendance/AttendanceLogPage.tsx:43" }
+    ],
+    "rules": [
+      { "kind": "permission", "text": "Chưa có token -> hub chỉ hiện cổng khách «Đăng nhập để dùng Chấm công.»; nút «Đăng nhập» điều hướng /trang-chu", "evidence": "src/pages/WebRmmsAttendance/AttendanceHubPage.tsx:276" },
+      { "kind": "permission", "text": "GET list + GET {id} cần rmms-field:attendance:read | rmms-mobile:attendance:read (Any)", "evidence": "api/src/RMMS.Service.Api/Domains/Patrol/Controllers/AttendanceLogsController.cs:23" },
+      { "kind": "permission", "text": "POST (và PUT) cần rmms-field:attendance:write | rmms-mobile:patrol:check-in (Any); DELETE chỉ rmms-field:attendance:write", "evidence": "api/src/RMMS.Service.Api/Domains/Patrol/Controllers/AttendanceLogsController.cs:67" },
+      { "kind": "permission", "text": "Danh sách lọc theo phạm vi dữ liệu IPatrolDataScope (access.ToFilter), FE không gửi bộ lọc người", "evidence": "api/src/RMMS.Service.Api/Domains/Patrol/Services/AttendanceLogService.cs:54" },
+      { "kind": "permission", "text": "Chi tiết: ngoài phạm vi -> 404; khác đơn vị không có trong allowed_company_ids -> 403", "evidence": "api/src/RMMS.Service.Api/Domains/Patrol/Services/AttendanceLogService.cs:120" },
+      { "kind": "permission", "text": "patrol/sessions list cần rmms-field:patrol-sessions:read | rmms-mobile:patrol:read | rmms-mobile:supervise:read; FE nuốt lỗi -> items rỗng", "evidence": "src/pages/WebRmmsAttendance/AttendanceHubPage.tsx:130" },
+      { "kind": "state", "text": "Nút «Chấm vào» luôn bật, chỉ disabled khi đang lưu (Pattern B); lỗi gom vào banner sau lần bấm đầu", "evidence": "src/pages/WebRmmsAttendance/AttendanceHubPage.tsx:352" },
+      { "kind": "state", "text": "Hero «Đã chấm vào» khi có log trùng ngày ICT hôm nay trong 200 log đầu", "evidence": "src/services/attendance/endpoint.ts:110" },
+      { "kind": "state", "text": "Badge ngày: 0 log = Nghỉ · 1 = «1 lần» · >= 2 = Đủ công", "evidence": "src/services/attendance/endpoint.ts:54" },
+      { "kind": "required", "text": "FE chặn khi offline · chưa có GPS fix · thiếu tuyến (ca tuần đường đang mở hoặc log gần nhất)", "evidence": "src/pages/WebRmmsAttendance/AttendanceHubPage.tsx:203" },
+      { "kind": "required", "text": "BE bắt buộc userName · route · status (422)", "evidence": "api/src/RMMS.Service.Api/Domains/Patrol/Services/AttendanceLogService.cs:266" },
+      { "kind": "validation", "text": "BE: route phải là Code của RoadRoutes đang hiệu lực; status thuộc Đúng tuyến | Lệch zone | Thiếu điểm (422)", "evidence": "api/src/RMMS.Service.Api/Domains/Patrol/Services/AttendanceLogService.cs:276" },
+      { "kind": "validation", "text": "BE pageSize chỉ 50/100/200/500 (khác -> 50)", "evidence": "api/src/RMMS.Service.Api/Domains/Patrol/Services/AttendanceLogService.cs:16" },
+      { "kind": "validation", "text": "FE gửi inZone=true và status «Đúng tuyến» cố định; không có kiểm tra zone phía client", "evidence": "src/pages/WebRmmsAttendance/AttendanceHubPage.tsx:257" }
+    ],
+    "native": {
+      "screens": [
+        { "screen": "AttendanceHubPage", "blocks": ["OfflineBanner", "ValidationBanner (list lỗi + Đóng)", "HeroCard (eyebrow · trạng thái · vị trí ±m + Ca · tuyến · nút Chấm vào / Báo cáo)", "SectionLabel «7 ngày gần đây»", "List row (thứ dd/mm · giờ · badge)", "EmptyState", "Modal GPS deny (Làm mới định vị · Để sau)", "Guest gate"], "mapRef": "docs/html-to-native-map.md" },
+        { "screen": "AttendanceReportPage", "blocks": ["SectionLabel", "List row (dd/mm/yyyy · n lần · badge)", "EmptyState"], "mapRef": "docs/html-to-native-map.md" },
+        { "screen": "AttendanceDayPage", "blocks": ["List row (giờ · tuyến · km · trạng thái)", "EmptyState"], "mapRef": "docs/html-to-native-map.md" },
+        { "screen": "AttendanceLogPage", "blocks": ["Detail card label/value (Người · Tuyến · Km · Thời gian · Tọa độ · Trạng thái badge · Ghi chú)", "EmptyState"], "mapRef": "docs/html-to-native-map.md" }
+      ],
+      "nativeOnly": ["gps (high accuracy, OS location permission, deny modal)", "network online/offline listener", "secure token"]
+    }
+  },
+  "sources": [
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsAttendance/AttendanceHubPage.tsx", "sha1": "526a1c528871d6f765208dc3cfef95d28e0303b2" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsAttendance/AttendanceReportPage.tsx", "sha1": "097248d84b37f1c71d73a8244d104011ae6189ef" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsAttendance/AttendanceDayPage.tsx", "sha1": "345fb835b5ae048539ab41b6d9c4af39a3e95654" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsAttendance/AttendanceLogPage.tsx", "sha1": "5ee66da3a16bb567a5669180a3470a2a58808a99" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsAttendance/paths.ts", "sha1": "0c9f08cc03b6240083775294d533558b12525ce2" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsAttendance/aliasRedirects.tsx", "sha1": "d4a500e3c0f81f6ed82f90625486999f0b0fe11f" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsAttendance/WebRmmsAttendanceLayout.tsx", "sha1": "db094e8265f3802b8d9f281dbdd942709739f267" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/attendance/endpoint.ts", "sha1": "53320384c8c88efbf490702900295f6e4719abc2" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/attendance/types.ts", "sha1": "7a42fb7152041e079acf89b6f3818259f8192129" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/index.tsx", "sha1": "b854744a685e3fae2e56d0a1f1e9560d2a42b034", "anchors": ["<Route path=\"cham-cong\" element={<WebRmmsAttendanceLayout />}>", "<Route path=\"field/attendance\" element={<AttendanceAliasRedirect />} />", "path=\"field/attendance/report\"", "path=\"field/attendance/day/:key\"", "path=\"field/attendance/log/:id\""], "span": 5 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/router/appBack.ts", "sha1": "2d1ab952291ffb1680b32e5182bf0680db2e5f27", "anchors": ["['/cham-cong', entry()],"], "span": 4 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsShell/paths.ts", "sha1": "2a9ff78527c01b9b3f69ff063563a1bb2570e912", "anchors": ["attendance: '/cham-cong',"], "span": 1 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsShell/WebRmmsShellLayout.tsx", "sha1": "1918606f62dfdd42c5bc9aa8737f01057e4b2da3", "anchors": ["paths.attendance,"], "span": 1 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsCongTac/CommonTiles.tsx", "sha1": "aa7dd6fdedb6ff5726404e9bd06de93433d85dd0", "anchors": ["data-testid=\"row-quick-attendance\""], "span": 2 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsMobileA/PatrolHubPage.tsx", "sha1": "71ecd2e6799bc63bd10bbd4ea3112e3c745652ab", "anchors": ["data-testid=\"row-quick-attendance\""], "span": 2 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/auth/profile.ts", "sha1": "79cc7a21f4060117636195217b9bb5a4ed20fe79", "anchors": ["function fromStoredUser(): ProfileLite | null {", "export async function loadProfileLite(): Promise<ProfileLite> {"], "span": 15 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/patrol/endpoint.ts", "sha1": "cc2c1cd857542c97de5f4e72dcfd0bd4eda48c51", "anchors": ["export const patrolSessionsEndpoint = {"], "span": 18 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/patrol/types.ts", "sha1": "fa7e5d40098dc5f0878a5a000795a2927c31a3ed", "anchors": ["export const PATROL_TYPE_ROAD = 'Tuần đường';", "export const PATROL_STATUS_ACTIVE = 'Đang tuần';"], "span": 1 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/shared/device/webDevicePermission.ts", "sha1": "f857374fc1ab609d39db071b6509c2cf50630fe6", "anchors": ["const GEO_READ_OPTIONS: PositionOptions = {", "export function readBrowserGeolocation("], "span": 5 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsSupervise/SuperviseDetailPage.tsx", "sha1": "b80d15bbbc14ed5c9774594e243492938c128bb4", "anchors": ["const log = await attendanceLogsEndpoint.getById(id);"], "span": 1 },
+    { "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/Patrol/Controllers/AttendanceLogsController.cs", "sha1": "fb726d432f2bfafdacdbd44ab360125499ea9238" },
+    { "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/Patrol/Services/AttendanceLogService.cs", "sha1": "64177d957ca28517a3892a138f406cacd5a1cad1" },
+    { "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/Patrol/Controllers/PatrolSessionsController.cs", "sha1": "cce1ba45b39f09b4e783be411eef6dbc44d4c559", "anchors": ["[Route(\"api/v1/patrol/sessions\")]", "[RequirePermission(\"rmms-field:patrol-sessions:read\", \"rmms-mobile:patrol:read\", \"rmms-mobile:supervise:read\", MatchMode = PermissionMatchMode.Any)]"], "span": 2 }
+  ],
+  "watchDirs": [
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsAttendance", "files": ["AttendanceDayPage.tsx", "AttendanceHubPage.tsx", "AttendanceLogPage.tsx", "AttendanceReportPage.tsx", "WebRmmsAttendanceLayout.tsx", "aliasRedirects.tsx", "index.ts", "lookupStatic.ts", "paths.ts", "styles.module.css"] },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/attendance", "files": ["endpoint.ts", "types.ts"] }
+  ],
+  "sourceCommit": {
+    "Linm.Web.RMMS.Mobile": "3bf605cb8341fb6b71b5d8d8b0d631d0fd23e2bc",
+    "Linm.RMMS.WebService": "24cb72e5c44588252d42d1f2496558ca3ae24efa"
+  },
+  "fresh": true,
+  "skillVersion": "R1",
+  "updatedAt": "2026-12-04T17:14:50Z"
+}
