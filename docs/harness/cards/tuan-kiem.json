@@ -1,0 +1,166 @@
+{
+  "schemaVersion": "2",
+  "skillId": "gen-feature-harness",
+  "alias": "tuan-kiem",
+  "slug": "tuan-kiem-context",
+  "hangMucCode": "04",
+  "title": "Tuần kiểm (hub hiện trường)",
+  "lane": "web",
+  "formType": "hub",
+  "domain": "patrol",
+  "layers": {
+    "L1_context": {
+      "exist": true,
+      "path": "docs/context/features/tuan-kiem-context.md"
+    },
+    "L2_demo": {
+      "exist": false,
+      "path": null
+    },
+    "L3_specs": {
+      "exist": false,
+      "path": null,
+      "status": "missing (không có specs/ cho tuan-kiem)",
+      "prototype": null
+    },
+    "L4_app": {
+      "exist": true,
+      "mfe": "Linm.Web.RMMS.Mobile",
+      "pages": [
+        "src/pages/WebRmmsMobileA/InspectHubPage.tsx",
+        "src/pages/WebRmmsMobileA/OpenInspectPage.tsx",
+        "src/pages/WebRmmsMobileA/InspectGroupPage.tsx",
+        "src/pages/WebRmmsMobileA/InspectDutyPage.tsx",
+        "src/pages/WebRmmsMobileA/InspectBookPage.tsx",
+        "src/pages/WebRmmsMobileA/InspectJournalLinePage.tsx",
+        "src/pages/WebRmmsMobileA/PatrolDetailPage.tsx",
+        "src/pages/WebRmmsMobileA/CheckInSheet.tsx",
+        "src/pages/WebRmmsInspectReports/InspectFindingsPage.tsx",
+        "src/pages/WebRmmsInspectReports/InspectJournalPage.tsx"
+      ],
+      "services": [
+        "src/pages/WebRmmsMobileA/inspectGroups.ts",
+        "src/pages/WebRmmsInspectReports/inspectData.ts",
+        "src/services/patrol/endpoint.ts"
+      ]
+    },
+    "L5_state": {
+      "exist": true,
+      "statusMd": null,
+      "store": "không có store — location.state {add|start} sang /tuan-kiem/mo-dot · query ?group= deep link · state component"
+    },
+    "L6_api": {
+      "exist": true,
+      "backend": "Linm.RMMS.WebService",
+      "prefix": "api/v1/"
+    }
+  },
+  "urls": {
+    "mfeStdUrl": null,
+    "reviewUrl": null,
+    "mfeStdRoute": "/tuan-kiem"
+  },
+  "integrate": [
+    { "uiCallSite": "src/pages/WebRmmsMobileA/InspectHubPage.tsx:121", "apiRoute": "api/v1/patrol/sessions", "method": "GET" },
+    { "uiCallSite": "src/pages/WebRmmsMobileA/InspectHubPage.tsx:154", "apiRoute": "api/v1/patrol/sessions/start-options", "method": "GET" },
+    { "uiCallSite": "src/pages/WebRmmsMobileA/InspectHubPage.tsx:185", "apiRoute": "api/v1/patrol/findings", "method": "GET" },
+    { "uiCallSite": "src/pages/WebRmmsMobileA/OpenInspectPage.tsx:243", "apiRoute": "api/v1/patrol/sessions", "method": "POST" },
+    { "uiCallSite": "src/pages/WebRmmsMobileA/InspectGroupPage.tsx:124", "apiRoute": "api/v1/patrol/sessions/{id}", "method": "GET" },
+    { "uiCallSite": "src/pages/WebRmmsMobileA/InspectDutyPage.tsx:185", "apiRoute": "api/v1/patrol/findings", "method": "POST" },
+    { "uiCallSite": "src/pages/WebRmmsMobileA/InspectBookPage.tsx:145", "apiRoute": "api/v1/patrol/sessions/{id}/reviewed-journal-lines", "method": "GET" },
+    { "uiCallSite": "src/pages/WebRmmsMobileA/InspectBookPage.tsx:146", "apiRoute": "api/v1/patrol/sessions/{id}/check-ins", "method": "GET" },
+    { "uiCallSite": "src/pages/WebRmmsMobileA/InspectBookPage.tsx:189", "apiRoute": "api/v1/patrol/sessions/{id}/book-sign", "method": "POST" },
+    { "uiCallSite": "src/pages/WebRmmsMobileA/InspectJournalLinePage.tsx:79", "apiRoute": "api/v1/patrol/findings/{id}", "method": "GET" },
+    { "uiCallSite": "src/pages/WebRmmsMobileA/InspectJournalLinePage.tsx:144", "apiRoute": "api/v1/patrol/findings/{id}/journal", "method": "PUT" },
+    { "uiCallSite": "src/pages/WebRmmsInspectReports/inspectData.ts:131", "apiRoute": "api/v1/patrol/check-ins", "method": "GET" }
+  ],
+  "card": {
+    "summary": "Hub Tuần kiểm /tuan-kiem của web mobile RMMS: nhân viên tuần kiểm mở đợt (tuyến + lý trình + hình thức + ca), ghi điểm tuần, vào «Ca đang kiểm» với 6 việc (Bảo vệ kết cấu · Hư hỏng · ATGT · Nhật ký Mẫu 1 · Tần suất · Tạm dừng), ghi phát hiện và sổ nhật ký tuần kiểm; quản lý (isDeclaredManager) ký sổ cuối tuần. Vai Cục bị chuyển sang /cuc/bao-cao/tuan-kiem.",
+    "routes": [
+      { "route": "/tuan-kiem", "page": "src/pages/WebRmmsMobileA/InspectHubPage.tsx:63", "children": ["src/index.tsx:1438", "src/pages/WebRmmsCuc/CucReportRedirect.tsx:22", "src/pages/WebRmmsMobileA/StaffSessionsPanel.tsx", "src/pages/WebRmmsMobileA/HubManagerBooks.tsx:21"] },
+      { "route": "/tuan-kiem/mo-dot", "page": "src/pages/WebRmmsMobileA/OpenInspectPage.tsx:66", "children": ["src/index.tsx:1441"] },
+      { "route": "/tuan-kiem/diem-tuan · /tuan-kiem/:sessionId/diem-tuan", "page": "src/pages/WebRmmsMobileA/CheckInSheet.tsx:454", "children": ["src/index.tsx:1442", "src/index.tsx:1444"] },
+      { "route": "/tuan-kiem/:sessionId", "page": "src/pages/WebRmmsMobileA/PatrolDetailPage.tsx:241", "children": ["src/pages/WebRmmsMobileA/PatrolDetailPage.tsx:752"] },
+      { "route": "/tuan-kiem/:sessionId/ket-ca", "page": "src/pages/WebRmmsMobileD/CloseSessionPage.tsx", "children": ["src/index.tsx:1445"] },
+      { "route": "/tuan-kiem/:sessionId/nhom/:group", "page": "src/pages/WebRmmsMobileA/InspectGroupPage.tsx:102", "children": ["src/index.tsx:1446"] },
+      { "route": "/tuan-kiem/:sessionId/viec/:duty", "page": "src/pages/WebRmmsMobileA/InspectDutyPage.tsx:62", "children": ["src/index.tsx:1447"] },
+      { "route": "/tuan-kiem/:sessionId/so", "page": "src/pages/WebRmmsMobileA/InspectBookPage.tsx:119", "children": ["src/index.tsx:1448"] },
+      { "route": "/tuan-kiem/:sessionId/so/:findingId", "page": "src/pages/WebRmmsMobileA/InspectJournalLinePage.tsx:44", "children": ["src/index.tsx:1449"] },
+      { "route": "/tuan-kiem/phat-hien", "page": "src/pages/WebRmmsInspectReports/InspectFindingsPage.tsx:93", "children": ["src/index.tsx:1439"] },
+      { "route": "/tuan-kiem/nhat-ky", "page": "src/pages/WebRmmsInspectReports/InspectJournalPage.tsx:66", "children": ["src/index.tsx:1440"] }
+    ],
+    "dataFlow": [
+      { "step": 1, "trigger": "mở hub", "apiRoute": "api/v1/patrol/sessions?status=Đang tuần&patrolType=Tuần kiểm&audience=self", "method": "GET", "evidence": "src/pages/WebRmmsMobileA/InspectHubPage.tsx:121" },
+      { "step": 2, "trigger": "mở hub (song song)", "apiRoute": "api/v1/patrol/sessions/start-options?patrolType=Tuần kiểm", "method": "GET", "evidence": "src/pages/WebRmmsMobileA/InspectHubPage.tsx:154" },
+      { "step": 3, "trigger": "đúng 1 đợt đang kiểm", "apiRoute": "api/v1/patrol/findings?sessionId=&pageSize=1", "method": "GET", "evidence": "src/pages/WebRmmsMobileA/InspectHubPage.tsx:185" },
+      { "step": 4, "trigger": "Mở đợt: kiểm trùng rồi tạo", "apiRoute": "api/v1/patrol/sessions", "method": "POST", "evidence": "src/pages/WebRmmsMobileA/OpenInspectPage.tsx:210" },
+      { "step": 5, "trigger": "Nhóm việc (bao-ve/hu-hong/atgt)", "apiRoute": "api/v1/patrol/findings?sessionId=&findingKind=", "method": "GET", "evidence": "src/pages/WebRmmsMobileA/InspectGroupPage.tsx:123" },
+      { "step": 6, "trigger": "Lưu việc (biển báo tạm · tai nạn · điểm tiềm ẩn)", "apiRoute": "api/v1/patrol/findings", "method": "POST", "evidence": "src/pages/WebRmmsMobileA/InspectDutyPage.tsx:185" },
+      { "step": 7, "trigger": "Sổ nhật ký của đợt", "apiRoute": "api/v1/patrol/sessions/{id} + findings + reviewed-journal-lines + check-ins", "method": "GET", "evidence": "src/pages/WebRmmsMobileA/InspectBookPage.tsx:142" },
+      { "step": 8, "trigger": "Ký cuối tuần", "apiRoute": "api/v1/patrol/sessions/{id}/book-sign", "method": "POST", "evidence": "src/pages/WebRmmsMobileA/InspectBookPage.tsx:189" },
+      { "step": 9, "trigger": "Thêm / sửa dòng sổ", "apiRoute": "api/v1/patrol/findings (POST khi moi) → api/v1/patrol/findings/{id}/journal", "method": "PUT", "evidence": "src/pages/WebRmmsMobileA/InspectJournalLinePage.tsx:126" },
+      { "step": 10, "trigger": "Báo cáo Sổ phát hiện / Nhật ký", "apiRoute": "api/v1/patrol/sessions (self + staff) · findings · api/v1/patrol/check-ins", "method": "GET", "evidence": "src/pages/WebRmmsInspectReports/inspectData.ts:62" }
+    ],
+    "rules": [
+      { "kind": "permission", "text": "Vai Cục (v1 mode cuc / v2 role cuc, hồ sơ đã biết) → Navigate /cuc/bao-cao/tuan-kiem; quyết định một lần", "evidence": "src/pages/WebRmmsCuc/CucReportRedirect.tsx:25" },
+      { "kind": "permission", "text": "Chỉ xem (readOnly): v1 pathname /cuc/…; v2 thiếu rmms-mobile:finding:write", "evidence": "src/services/auth/v2Access.ts:43" },
+      { "kind": "state", "text": "Nút Mở ca hiện khi !readOnly hoặc có tuyến được giao", "evidence": "src/pages/WebRmmsMobileA/InspectHubPage.tsx:231" },
+      { "kind": "state", "text": "Ghi điểm tuần bật khi đúng 1 đợt đang kiểm, hoặc offline (draft /tuan-kiem/diem-tuan)", "evidence": "src/pages/WebRmmsMobileA/InspectHubPage.tsx:256" },
+      { "kind": "permission", "text": "Tab Ca của tôi / Nhân sự quản lý khi seesStaff và không ở role-tab; vai quan-ly mặc định tab Nhân sự", "evidence": "src/pages/WebRmmsMobileA/InspectHubPage.tsx:111" },
+      { "kind": "permission", "text": "Chi tiết đợt: access write/view/block theo inspectDetailAccess (UI_PERMISSION_OFF → write); 6 ô chỉ hiện đủ khi ghi được và đợt chưa kết", "evidence": "src/pages/WebRmmsMobileA/camCheckInAccess.ts:51" },
+      { "kind": "validation", "text": "Mở đợt: bắt buộc tuyến, người, lý do khi đột xuất, cột KM từ + đến, giờ ca hợp lệ; trùng đợt cùng người + tuyến → chuyển về hub", "evidence": "src/pages/WebRmmsMobileA/OpenInspectPage.tsx:174" },
+      { "kind": "required", "text": "Việc tuần kiểm: lý trình + nội dung + GPS ok mới lưu", "evidence": "src/pages/WebRmmsMobileA/InspectDutyPage.tsx:145" },
+      { "kind": "permission", "text": "Ký sổ: FE canSign = isDeclaredManager && không phải sổ của mình && chưa DaKy; BE cùng luật + chỉ sổ Tuần kiểm + nhận xét bắt buộc", "evidence": "src/pages/WebRmmsMobileA/InspectBookPage.tsx:179" },
+      { "kind": "permission", "text": "BE ghi phát hiện (POST findings, PUT findings/{id}/journal) cần rmms-mobile:finding:write; đọc findings cần patrol-sessions:read | finding:read | inspect:read", "evidence": "api/src/RMMS.Service.Api/Domains/Patrol/Controllers/PatrolFindingsController.cs:99" }
+    ],
+    "native": {
+      "screens": [
+        { "screen": "InspectHubPage", "blocks": ["SectionLabel", "ActionPair (Mở ca · Ghi điểm tuần)", "SegmentTabs (Ca của tôi · Nhân sự)", "SessionCard / Skeleton / EmptyCard + assigned routes", "Pause button", "ListRow ×N (Báo cáo · Bản đồ · Giám sát · Khác)"], "mapRef": "docs/html-to-native-map.md" },
+        { "screen": "OpenInspectPage", "blocks": ["RouteChainageField span", "Select Hình thức", "Input Lý do (đột xuất)", "ReadOnly Người", "DatePicker", "ShiftPicker", "FormDock Hủy · Mở đợt"], "mapRef": "docs/html-to-native-map.md" },
+        { "screen": "PatrolDetailPage (đợt tuần kiểm)", "blocks": ["Hero Ghi điểm tuần", "Grid 6 ô Việc tuần kiểm"], "mapRef": "docs/html-to-native-map.md" },
+        { "screen": "InspectGroupPage", "blocks": ["Meta đợt", "Button list hành động", "Finding cards (+ Lập biên bản)"], "mapRef": "docs/html-to-native-map.md" },
+        { "screen": "InspectDutyPage", "blocks": ["RouteChainageField point", "Form theo duty", "GPS status", "Photo capture ≤4", "FormDock"], "mapRef": "docs/html-to-native-map.md" },
+        { "screen": "InspectBookPage", "blocks": ["Header card sổ + chip ký", "Điểm tuần list", "Line cards + ảnh sau", "Review cards", "Sign card", "FormDock Ký · In mẫu 1 · Thêm dòng"], "mapRef": "docs/html-to-native-map.md" }
+      ],
+      "nativeOnly": ["gps", "camera", "offline-queue", "print"]
+    }
+  },
+  "sources": [
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsMobileA/InspectHubPage.tsx", "sha1": "547702117f75c572a6bc2e3ae089e4846216d23e" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsMobileA/OpenInspectPage.tsx", "sha1": "bc017c6bc57e5e41ed8f26711421dbe475f32e8e" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsMobileA/InspectGroupPage.tsx", "sha1": "b4993b21c2a238448413d4c9bdb4e2ebaf95061a" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsMobileA/InspectDutyPage.tsx", "sha1": "2504cc71842c1b09af329299962226a2672d5722" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsMobileA/InspectBookPage.tsx", "sha1": "b847c624faa15c5e73433a61b8a1d02669bb1fde" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsMobileA/InspectJournalLinePage.tsx", "sha1": "83a4b4fa6c6b43cc4fcdd40c89f00e946ef82952" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsMobileA/inspectGroups.ts", "sha1": "a1dee38b6403c69ec71e21630e089d79063a7816" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsInspectReports/inspectData.ts", "sha1": "07b9c68f2d619365e06935daf92d4eb47c9a1fbc" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsInspectReports/InspectFindingsPage.tsx", "sha1": "a987ded7b8344b807e55c76f3b88a8159cdb140c" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsInspectReports/InspectJournalPage.tsx", "sha1": "6d5afdeae2b0f2f2979579242e70445643f6e4eb" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/index.tsx", "sha1": "eaed533ce45e335a856447b45ac16798ba4126ba", "anchors": ["<Route path=\"tuan-kiem\" element={<CucReportRedirect mod=\"inspect\">"], "span": 12 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsMobileA/paths.ts", "sha1": "c00842b58e9f79967f951d191217010c382c4b1c", "anchors": ["inspect: '/tuan-kiem',"], "span": 20 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/patrol/endpoint.ts", "sha1": "02883c845f018b0218f6c6ccc3ee918892273581", "anchors": ["const BASE = '/patrol/sessions';", "getList: async (query: SessionListQuery", "getStartOptions: async", "signBook: async", "searchCheckIns: async", "getReviewedJournalLines: async", "getList: async (query: FindingListQuery)", "create: async (body: CreatePatrolFindingRequest)", "updateJournal: async"], "span": 16 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsMobileA/PatrolDetailPage.tsx", "sha1": "550d4799913b3a1814c2dd8a06a450f3b4baf244", "anchors": ["const inspectRoute = location.pathname.includes('/tuan-kiem/');", "{INSPECT_GROUPS.filter("], "span": 12 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsMobileA/CheckInSheet.tsx", "sha1": "6a120a7b44af0d6c11dbc127b7a71345b43736ff", "anchors": ["const inspectRoute = location.pathname.includes('/tuan-kiem/');", "const inspectDraft = inspectRoute && !sessionId;"], "span": 6 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsMobileA/camCheckInAccess.ts", "sha1": "a1da969218ec8121f235704ed5920ec0e7b9e8cb", "anchors": ["export function inspectDetailAccess"], "span": 6 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsMobileA/hubWorkTab.ts", "sha1": "ca24f42ab47c24ff7324ab22923650e486402a22", "anchors": ["export function defaultWorkTab"], "span": 3 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsMobileA/HubManagerBooks.tsx", "sha1": "4881e8ee586c0fa6105e78c6a2d42e7ee39a3793", "anchors": ["{ key: 'requests', to: hubBook(base, 'requests')"], "span": 5 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsCuc/CucReportRedirect.tsx", "sha1": "d0bbc774415f3c42c0ed0bdb6d7fbfe3e639fd89", "anchors": ["export function CucReportRedirect"], "span": 13 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsCuc/moduleMenu.ts", "sha1": "c4780c453e4cb4c79721fe1f4ce229c97194fa36", "anchors": ["inspect: ['/tuan-kiem', '/cuc/tuan/tuan-kiem'],", "export function cucReportView"], "span": 4 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/auth/v2Access.ts", "sha1": "dce779d26ab627b5df940c33e440d78a1e8f0657", "anchors": ["export function hubSuperviseOnly("], "span": 9 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/auth/rmmsMobilePerm.ts", "sha1": "cc73f4b1b9a4f32fc72a738fda9afe98531b63a8", "anchors": ["findingWrite: 'rmms-mobile:finding:write',", "patrolOpen: 'rmms-mobile:patrol:open',"], "span": 1 },
+    { "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/Patrol/Controllers/PatrolSessionsController.cs", "sha1": "a05708a7d1e039f14202b00e7c2f2112fdbcce0b", "anchors": ["[Route(\"api/v1/patrol/sessions\")]", "[HttpGet(\"start-options\")]", "[HttpPost(\"{id:guid}/book-sign\")]", "[HttpGet(\"{id:guid}/reviewed-journal-lines\")]", "[RequirePermission(\"rmms-field:patrol-sessions:write\", \"rmms-mobile:patrol:open\", \"rmms-mobile:patrol:check-in\", MatchMode = PermissionMatchMode.Any)]", "[RequirePermission(\"rmms-field:patrol-sessions:read\", \"rmms-mobile:patrol:read\", \"rmms-mobile:supervise:read\", MatchMode = PermissionMatchMode.Any)]"], "span": 2 },
+    { "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/Patrol/Controllers/PatrolFindingsController.cs", "sha1": "89534e20e50295785c76eea203e60565427889ff", "anchors": ["[Route(\"api/v1/patrol/findings\")]", "[RequirePermission(\"rmms-field:patrol-sessions:read\", \"rmms-mobile:finding:read\", \"rmms-mobile:inspect:read\", MatchMode = PermissionMatchMode.Any)]", "[HttpPost]", "[HttpPut(\"{id:guid}/journal\")]"], "span": 5 },
+    { "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/Patrol/Controllers/PatrolCheckInsController.cs", "sha1": "1b554a04cf044b0c4aa862960305d26391a8e2c0", "anchors": ["[Route(\"api/v1/patrol/check-ins\")]"], "span": 1 },
+    { "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/Patrol/Services/PatrolSessionService.cs", "sha1": "94ec2f1f71191c4755e1968275be31fd8840f9ef", "anchors": ["public async Task<PatrolSessionDto?> SignBookAsync("], "span": 25 }
+  ],
+  "watchDirs": [
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsInspectReports", "files": ["InspectFindingsPage.tsx", "InspectJournalPage.tsx", "inspectData.ts"] }
+  ],
+  "sourceCommit": {
+    "Linm.Web.RMMS.Mobile": "58dffb67a448b1455b5e0085affc7dd6f14a7258",
+    "Linm.RMMS.WebService": "24cb72e5c44588252d42d1f2496558ca3ae24efa"
+  },
+  "fresh": true,
+  "skillVersion": "2026.12.02.1",
+  "updatedAt": "2026-12-04T16:34:58Z"
+}
