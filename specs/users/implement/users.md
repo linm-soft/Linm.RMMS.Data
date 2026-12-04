@@ -102,6 +102,15 @@ View `UsersFormPage`: **Đổi mã**. **Tạo mã mới** gọi `NextPersonnelCo
 
 Danh sách nhân sự: `AppUserDto.OrgConfirmedAt` (không thêm migration) cho cột **Thời gian xác nhận quản lý**, format bằng `formatRouteConfirmedAt`, trống khi null. `OrgConfirmSlideout` bind `GET users/org-confirms?divergentOnly=true`, `GET users/{id}/org-confirms` và `POST users/{id}/org-confirms/apply` (lỗi 422 hiện message của API; thành công tải lại danh sách). `divergent` lấy từ API, cấm tính lại trên client. Nhãn `userDataAccess`: PhongBan, VanPhong, Khu, Org, System. Phone dùng `/toi/to-chuc` và `/toi/to-chuc/xac-nhan`. Chưa có `OrgConfirmedAt` thì shell tự mở form, cùng luật xác nhận tuyến: người không phải quản lý luôn vào, quản lý chỉ khi chức vụ bật `RequireOrgConfirm`. Hồ sơ nhân sự chỉ đổi khi admin áp dụng dòng lệch chưa ghi.
 
+## Delta — import ô không bắt buộc + thêm tuyến (2026-12-03)
+
+| id | status | notes |
+|----|--------|-------|
+| T-IMPORT-OPT-01 | done | `UserListImportService.BuildAsync`: văn phòng / chức danh trống không vào `catalog`. `PlaceOffice` trả phần tìm được, không null. `ready` không còn đòi `place`/`title`. |
+| T-IMPORT-OPT-02 | done | `ResolveChain`: tuyến chưa khớp bỏ đoạn đó, ghi chú vào `Issues`, vẫn `PendingRoutes`. Không còn chặn dòng. |
+| T-IMPORT-KHU-01 | done | Nguyên nhân thiếu khu: `UserRegistrationWorkbook.MapColumns` không có slot `khu` / `org`, cột **Khu quản lý** bị bỏ. Thêm `Person.Khu` / `Person.Organization`. `ResolveKhu` (tên · mã · alias · `UserImportPlaces.RomanTail`), `ResolveOrganization`, `PlaceOf`. Request `KhuMaps` · `OrganizationMaps` · `Fill`; preview `Khus` · `Organizations`; row `PendingKhu` · `PendingOrganization`. MFE: card map + khối **Điền cho ô trống**. |
+| T-IMPORT-ROUTE-01 | done | `RouteMaps` = `UserListImportRouteMap { Label, Code, Create, ParentCode }`. `PlanNewRoutesAsync` sinh mã `IIdCodeService.GenerateAsync("SHARED","TUYEN",3)` rồi `UserImportCodes.Following`. `Plan.Routes` (`UserListImportRoutePlanDto`). `CreatePlannedRoutesAsync` gọi `IRoadRouteService.CreateAsync` trong commit và grant. MFE `UsersImportPage`: checkbox + SearchInput tuyến chính + bảng **Tuyến mới**. |
+
 ## Version meta
 
 | Field | Value |

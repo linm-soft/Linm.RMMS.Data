@@ -80,3 +80,10 @@ Hub tile `inspect`/`reportInspect`+`reportInspectSub` (+ twin) bỏ placeholder 
 ## Next
 
 `/agent-qa*` · STATUS step 5 pending · roleOnly stop (**GAP-PKT-ROLE-01**)
+
+
+## Notes 2026-12-03 — /edit-web-mobile
+
+- `/cuc/bao-cao/nhat-ky-tuan-kiem` (public `/m/bao-cao/nhat-ky-tuan-kiem`) render `InspectJournalPage` — cùng màn `/tuan-kiem/nhat-ky`. `/:id` → `Navigate` list. Xóa `ReportInspectListPage` · `ReportInspectDetailPage` · `lookupStatic.ts` · `styles.module.css`; giữ `paths.ts` (ReportHubPage dùng).
+- Verify: `yarn typecheck` · `npx tsx --test src/router/appBack.test.ts src/pages/WebRmmsShell/tabBarRules.test.ts`.
+- 2026-12-03 — Header như Nhật ký tuần đường: tiêu đề 2 dòng (`inspect.journal.subtitle`) + 3 ô `JournalStatTiles` (`pages/shared/`, dùng chung với `RoadJournalPage`): Đợt · N ngày · Điểm tuần (tổng `checkInCount`) · Phát hiện (tổng `countFindings`, `—` khi chưa đếm đủ).

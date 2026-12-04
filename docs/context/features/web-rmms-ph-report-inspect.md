@@ -18,7 +18,7 @@ Một nút trên hub. Giữ nhãn tờ. Mở list tại `/cuc/bao-cao/nhat-ky-tu
 | Id | Route | View |
 |----|-------|------|
 | PH-HUB | `/cuc/bao-cao` | `ReportHubPage` · giữ nhãn · bỏ dòng Chưa có màn hình · wire list |
-| PH-LIST | `/cuc/bao-cao/nhat-ky-tuan-kiem` | product list · alias review `/web-rmms-ph-report-inspect` |
+| PH-LIST | `/cuc/bao-cao/nhat-ky-tuan-kiem` | **2026-12-03:** dùng chung `InspectJournalPage` (như `/tuan-kiem/nhat-ky`) · `/:id` cũ → list · đã xóa `ReportInspectList/DetailPage` · alias review `/web-rmms-ph-report-inspect` |
 | PH-TWIN | `/hoat-dong/bao-cao` · list `/hoat-dong/bao-cao/nhat-ky-tuan-kiem` | cùng nút trên /hoat-dong nếu hàng đó có |
 | AUTH | `/dang-nhap?next=` | khách chưa token · replace |
 | PUBLIC | `/cuc` · `/cuc/duong-day-nong` | giữ mở |

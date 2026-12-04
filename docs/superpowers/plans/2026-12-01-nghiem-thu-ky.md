@@ -57,7 +57,7 @@ All of Part 1's Global Constraints, plus:
 | Entity (`TenantEntity`) | Fields |
 |---|---|
 | `NghiemThuPeriod` | `Id`, `Code` (`IIdCodeService`, prefix `NTK`), `Year` int, `Month` int, `ZoneOrgCode?`, `VpOrgCode` (req), `Status`, `AverageScore` decimal?, `PaymentRatio` decimal?, `StartedAt?`, `SignedAt?`, `IsActive`, `CreatedAt`, `UpdatedAt`; unique (`CompanyCode`,`Year`,`Month`,`VpOrgCode`) filtered `IsActive` |
-| `NghiemThuPeriodMember` | `Id`, `PeriodId` FK cascade, `UserId` Guid, `UserName`, `Side`, `SubmittedAt?`, `TotalScore` decimal?, `Signature?` (encrypted via `INghiemThuSignatureProtector`), `SignPayloadJson?`, `SignPayloadHash?`, `SignedAt?`; unique (`PeriodId`,`UserId`) |
+| `NghiemThuPeriodMember` | `Id`, `PeriodId` FK cascade, `UserId` Guid, `UserName`, `Side`, `SubmittedAt?`, `TotalScore` decimal?, `Signature?` (encrypted via `IDigitalSignatureProtector`), `SignPayloadJson?`, `SignPayloadHash?`, `SignedAt?`; unique (`PeriodId`,`UserId`) |
 | `NghiemThuPeriodJob` | `Id`, `PeriodId` FK cascade, `TemplateType`, `Weight` int, `SortOrder` |
 | `NghiemThuPeriodScore` | `Id`, `MemberId` FK cascade, `JobId` FK, `ErrorLevel` int, `Points` decimal; unique (`MemberId`,`JobId`) |
 

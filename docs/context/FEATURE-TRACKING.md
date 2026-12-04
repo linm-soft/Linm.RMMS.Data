@@ -3,7 +3,9 @@
 > **SSOT theo dõi.** Backlog mô tả: [`features/README.md`](features/README.md). Pipeline scan: [`implement-status.json`](implement-status.json) (có thể lệch — **ưu tiên** `specs/{slug}/STATUS.md`).  
 > **HĐ:** `37001-08/2026-LIC/LINM-JNET` · PL01 P1 CAPEX 900tr (A 450 + B 300 + C 150). Spec: [`Linm.RMMS.Contract/analy/PROMPT-SPEC-P1-P2-PHU-LUC-RELEASE.md`](../../../Linm.RMMS.Contract/analy/PROMPT-SPEC-P1-P2-PHU-LUC-RELEASE.md).  
 > **Demo hub:** `Linm.RMMS.Demo` · `npm run start:std` → http://localhost:5180 · catalog [`demoCatalog.ts`](../../../Linm.RMMS.Demo/src/demoCatalog.ts).  
-> **Cập nhật:** 2026-11-15 · `/hey-linm` `feature_context` `incident-create`: hạng mục kiểm tra hoặc Hư hỏng khác, một trong hai · dấu `*` còn luôn hiện (`GAP-MOB-INC-CREATE-CHK-02`) — [incident-create](features/incident-create.md)  
+> **Cập nhật:** 2026-12-03 · `/hey-linm` `feature_context` `web-rmms-mobile-a` §7: shell phone — URL bỏ `/cuc`, ô Views chỉ admin, bảng back, ẩn tab màn có nút, giữ vị trí cuộn, thanh nút form dính đáy — [ctx](features/web-rmms-mobile-a.md)  
+> **Prior:** 2026-12-03 · `/hey-linm` `feature_context` `web-rmms-hub-hoat-dong`: hub «Hoạt động» `/cong-tac` bản final (phương án B, tab vai TĐ/TK/QL, tên sổ theo mẫu Cục 08/2026, hub cũ vẫn chạy) — [ctx](features/web-rmms-hub-hoat-dong.md) · harness `cong-tac`  
+> **Prior:** 2026-11-15 · `/hey-linm` `feature_context` `incident-create`: hạng mục kiểm tra hoặc Hư hỏng khác, một trong hai · dấu `*` còn luôn hiện (`GAP-MOB-INC-CREATE-CHK-02`) — [incident-create](features/incident-create.md)  
 > **Prior:** 2026-11-03 · tuần đường và tuần kiểm ở `Linm.RMMS.WebService`. Tài sản sang `Linm.RMMS.AssetService`, drop bảng host, import lại từ file. Camera copy rồi mới drop — [rmms-split-service](features/rmms-split-service.md)  
 > **Prior:** 2026-10-09 · `/hey-linm` `feature_context` map glyph: browser gọi BFF `gis/fonts` (web-bff + mobile-bff) → MapService · cache RAM 24h · `Map:GlyphFontUpstream` · prod font **404** đến khi deploy (`GAP-MAP-GLYPH-01`) — [map-service](features/map-service.md) · [gis-osm-clip](features/gis-osm-clip.md) · [mobile-bff-map](features/mobile-bff-map.md)  
 > **Prior:** 2026-10-09 · `/hey-linm` `feature_context` `lin-image-view-capture`: chi tiết vẽ khung từ GET marks, nhãn không gắn `%` lần hai · map viewer căn điểm ảnh rồi resize lớp nền — [ctx](features/lin-image-view-capture.md)  
@@ -243,7 +245,7 @@
 | `patrol-detail` | patrol-detail | — | support | `data_analy` / `idle_review` | none | [ctx](features/patrol-detail.md) | [ST](../../specs/patrol-detail/STATUS.md) |
 | `open-session` | open-session | — | support | `data_analy` / `idle_review` | none | [ctx](features/open-session.md) | [ST](../../specs/open-session/STATUS.md) |
 | `end-session` | end-session | — | support | `data_analy` / `idle_review` | none | [ctx](features/end-session.md) | [ST](../../specs/end-session/STATUS.md) |
-| `web-rmms-mobile-a` | Tuần đường / Tuần kiểm đợt A — hub, mở ca, check-in, lịch sử | — | support | `done` / `done` | none | [ctx](features/web-rmms-mobile-a.md) | [ST](../../specs/web-rmms-mobile-a/STATUS.md) |
+| `web-rmms-mobile-a` | Tuần đường / Tuần kiểm đợt A — hub, mở ca, check-in, lịch sử · shell phone 12/2026 (URL, back, tab, cuộn, dock) | — | support | `done` / `done` | none | [ctx](features/web-rmms-mobile-a.md) | [ST](../../specs/web-rmms-mobile-a/STATUS.md) |
 | `web-rmms-mobile-b` | Tuần đường đợt B — sổ và dòng nhật ký | — | support | `done` / `done` | none | [ctx](features/web-rmms-mobile-b.md) | [ST](../../specs/web-rmms-mobile-b/STATUS.md) |
 | `web-rmms-mobile-c` | Tuần kiểm đợt C — danh mục, phiếu, đối chiếu, kiểm tra lại | — | support | `done` / `done` | none | [ctx](features/web-rmms-mobile-c.md) | [ST](../../specs/web-rmms-mobile-c/STATUS.md) |
 | `web-rmms-mobile-d` | Đợt D — kết ca, giao việc, sổ kiến nghị | — | support | `done` / `done` | none | [ctx](features/web-rmms-mobile-d.md) | [ST](../../specs/web-rmms-mobile-d/STATUS.md) |
@@ -291,6 +293,7 @@
 | `web-rmms-giao-viec-ql-hat` | Giao việc chỉ QL_HAT · delta 11-28 §5b–5c (Bắt đầu/Kết thúc bắt buộc ảnh · đánh giá hoàn thành) UI+BE đã code, **chờ QA + chạy migration** | — | support | `done` / `done` | none | [ctx](features/web-rmms-giao-viec-ql-hat.md) | [ST](../../specs/web-rmms-giao-viec-ql-hat/STATUS.md) |
 | `tuan-kiem-context` | Chuỗi sự cố, sổ nhật ký, báo cáo tuần kiểm | — | support | `dev` / `in_progress` | none | [ctx](features/tuan-kiem-context.md) | [ST](../../specs/tuan-kiem-context/STATUS.md) |
 | `quan-ly-context` | Ba vai — nghiệm thu và giao việc thuộc Quản lý | — | support | `context` / `draft` | none | [ctx](features/quan-ly-context.md) | [ST](../../specs/quan-ly-context/STATUS.md) |
+| `web-rmms-hub-hoat-dong` | Hub «Hoạt động» `/cong-tac` — tab vai TĐ/TK/QL, mỗi tính năng một chỗ, tên sổ theo mẫu Cục 08/2026 · bản final commit `4918fe0` · **chờ QA tay** | — | support | `dev` / `in_progress` | none | [ctx](features/web-rmms-hub-hoat-dong.md) | — |
 | `review-rmms-role` | Rà màn phone theo 3 vai, đúng nút | — | support | `dev` / `in_progress` | none | [ctx](features/review-rmms-role.md) | [ST](../../specs/review-rmms-role/STATUS.md) |
 | `web-rmms-layout` | Tờ home-support và layout-10-11 — tìm view đang có rồi khớp tờ | — | support | `qa` / `await_confirm` | none | [ctx](features/web-rmms-layout.md) | [ST](../../specs/web-rmms-layout/STATUS.md) |
 | `web-rmms-layout-login` | Màn layout chưa đăng nhập thì replace về /dang-nhap | — | support | `data_analy` / `pending` | none | [ctx](features/web-rmms-layout-login.md) | [ST](../../specs/web-rmms-layout-login/STATUS.md) |
@@ -1004,6 +1007,16 @@ Pending domain folders (README only): `workflow`.
 | STATUS | [specs/mobile-cleanup-mock/STATUS.md](../../specs/mobile-cleanup-mock/STATUS.md) |
 | Next | Worker pick child tasks `roleOnly=dev` · `/edit-mobile-feature` · seed BFF |
 | Updated | 2026-09-01 |
+
+#### `web-rmms-hub-hoat-dong`
+
+| | |
+|--|--|
+| Release / implement | support · MFE implement xong (Task 1–7 + review fix), node test 680/680, build ok · commit `4918fe0` nhánh `feat/osm-route-mapref` |
+| Demo | none · prototype B https://claude.ai/artifact/FPXAAfvkpboBSYC7ncryLm |
+| Pipeline | `dev` / `in_progress` |
+| Next | QA tay các tổ hợp vai × v1/v2 · gap quyền gói TK (`GAP-HUB-HD-01`) · **cấm** đánh done trước QA |
+| Updated | 2026-12-03 |
 
 #### `quan-ly-context`
 

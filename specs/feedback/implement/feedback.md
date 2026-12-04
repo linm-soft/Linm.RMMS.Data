@@ -129,3 +129,12 @@ dotnet build → skipped (no API/schema write · T-BE-* verify/no-op)
 - Verify: `dotnet ef migrations list` · `dotnet build` API · `yarn typecheck` Mobile. Trên app: user gửi 3 input thấy Chờ xác nhận; user khác không thấy bản đó; phiên Linm chuyển 4 trạng thái và Copy clipboard.
 
 <!-- Version meta: skillVersion=2026.08.15.5 · schemaVersion=qldb-workflow-skill-v1 · workflowVersion=2026.08.15.5 · rulesVersion=2026.08.15.8 · versionGate=rechecked -->
+
+## 2026-12-02 — Dev thread dạng chat (ux-design B)
+
+- MFE: `DevThreadPanel` dùng `LinmChatThread` / `LinmChatComposer` (prop tùy chọn mới) + `DevPinnedBar`; logic `devPinned.ts`, `shared/chat/chatPaging.ts`. Chat sự cố + Chat công việc: bỏ «Tải lại», vuốt ở đáy (`onPullNewer`).
+- BE: `GET feedbacks/{id}/messages?before=&take=` (không tham số = như cũ); web BFF chuyển query string.
+- Plan: `docs/plan/feedback/2026-12-02-dev-thread-chat-plan.md`.
+- 2026-12-02 (sau): thread / composer / toolbar / paging chuyển sang common `@linm-soft-org/linm-web-common-components@1.76.0` (`LinmChatThread`, `LinmChatComposer`, `LinmChatToolbar`, `useChatThreadPaging`, `linmChatStyles`); RMMS chỉ giữ `useRmmsChat`, `formatChatTime`, khung trang `chatShell.module.css`. Chat sự cố / công việc có thêm tải tin cũ (`useConversationChat.loadOlder` — cần MessageService có `before`). Plan: `docs/plan/feedback/2026-12-02-chat-common-plan.md`.
+- 2026-12-03: `FeedbackDetailPage` thẻ tóm tắt `.summary` (dùng chung màu trạng thái với `.card`), bỏ dòng tên/mã ticket + badge trùng ở tab Chi tiết; tab theo `?tab=dev` (`useSearchParams`, replace). `tabBarRules.hidesTabBar`: `/toi/gop-y/:id?tab=dev` ẩn tab dưới (+ test). Verify: `yarn typecheck` · `npx tsx --test src/pages/WebRmmsShell/tabBarRules.test.ts src/pages/WebRmmsFeedback/*.test.ts`.
+- 2026-12-03: `DevPinnedBar` nút ✕ đóng thanh gợi ý (theo id tin, `localStorage` `rmms.feedback.devPinClosed` ≤200 id; tin chờ mới → hiện lại; chip gợi ý trong ô nhập giữ nguyên). Logic `devPinned.closePin/readClosedPins` + test.

@@ -32,6 +32,16 @@
     "hangMucCode": "05"
   },
   {
+    "alias": "cong-tac",
+    "title": "Hoạt động (hub theo vai)",
+    "routes": [
+      "/cong-tac"
+    ],
+    "mfe": "Linm.Web.RMMS.Mobile",
+    "slug": "web-rmms-hub-hoat-dong",
+    "hangMucCode": "04"
+  },
+  {
     "alias": "cong-viec",
     "title": "work",
     "routes": [

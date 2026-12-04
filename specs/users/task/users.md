@@ -184,6 +184,7 @@ View `/integration/users/:id`: **Đoạn tuyến / lý trình** — mỗi đoạ
 ## Nhập danh sách
 
 Trang import: xác nhận tổ chức, khu, văn phòng trước khi tạo. Không ghi mã `VP` vào `OrgCode`.
+Trang import (2026-12-03): tổ chức, khu, văn phòng, chức danh, tuyến, lý trình không bắt buộc, như form tạo. Tuyến chưa khớp không chặn dòng. Card tuyến có **Thêm tuyến này vào catalog**: mã tự sinh, tuyến chính chọn hoặc bỏ trống. Chi tiết `ui/design.md` § Nhập danh sách.
 
 ## Duyệt yêu cầu đăng ký
 

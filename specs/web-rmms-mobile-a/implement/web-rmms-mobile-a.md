@@ -204,3 +204,7 @@ Nội dung trên nhật ký và ô mô tả sổ dùng `white-space: pre-wrap` v
 ## Notes — Kết ca dock theo /review-actions-button (2026-11-25)
 
 `.caFoot` dời khỏi `.content` thành con cuối của `.detailPage` (`flex-shrink: 0`, nền `--rmms-m-card`, viền trên, safe-area). Nút `.caEnd` full width, cao `--rmms-m-control-h`, radius `--rmms-m-radius-control`, chữ `--rmms-m-field` 600. Giữ viền đỏ (hành động phá huỷ) chờ chốt style. GAP-ACT-DOCK-01 · GAP-ACT-HOST-01 đóng. Verify: `yarn typecheck` trong `Linm.Web.RMMS.Mobile`.
+
+## Notes — chụp ảnh có flash, camera sau (2026-12-04)
+
+Ảnh đêm bị tối. iPhone/iPad: nút «Chụp» mở app camera của máy (`capture="environment"`, không `multiple`), ảnh tạo trước lúc bấm bị loại. Android: **không** mở app camera của máy (S22 Ultra: Android tắt tab vì thiếu bộ nhớ → mất ảnh + form) → camera trong trang, luôn camera sau, icon flash (`torch` / `ImageCapture fillLightMode`), máy không hỗ trợ thì ẩn icon; ảnh `takePhoto` độ phân giải cảm biến. Máy tính: webcam trong trang. Áp `RouteCaptureControl` + `PhotoGeoPage`; `trainGuide` luôn camera trong trang. Luật: context §8. Verify: `node --test src/shared/capture/*.test.ts` · `yarn typecheck` · `yarn build` trong `Linm.Web.RMMS.Mobile`.

@@ -191,3 +191,13 @@ Chi tiết: mở xác nhận thì ẩn nút Xác nhận phía trên. Tên ticket
 
 ---
 <!-- Version meta: skillId=agent-design-mobile skillVersion=2026.08.25.01 schemaVersion=1 workflowVersion=2026.08.25.01 rulesVersion=2026.08.25.2 versionGate=rechecked -->
+
+## Cập nhật 2026-12-02 — Trao đổi với Dev (chat)
+
+Tab «Trao đổi với Dev» chuyển sang bố cục chat, phương án B (thanh ghim tin chờ duyệt trên ô nhập, gợi ý «Cần sửa: …», thẻ link thiết kế, vuốt ở đáy tải tin mới, kéo lên đầu tải tin cũ). Chốt: `docs/plan/feedback/ux-design.md` · prototype https://claude.ai/artifact/N6cWuAyeBuXM97MCsftfBD (khung B).
+
+## Cập nhật 2026-12-03 — Thẻ tóm tắt + ẩn tab đáy ở Trao đổi với Dev
+
+Trên cùng màn chi tiết góp ý (cả 2 tab): thẻ tóm tắt — tên tính năng (tên ticket, không có thì màn hình/tính năng) · mã ticket · mã góp ý · trạng thái · hạn. Tab đọc từ URL `?tab=dev`; ở tab Dev shell ẩn thanh tab đáy.
+
+Thanh gợi ý Dev (duyệt / hỏi / lỗi) có nút ✕ để đóng; đóng theo từng tin, tin chờ mới hiện lại.

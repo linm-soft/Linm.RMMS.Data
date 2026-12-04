@@ -28,6 +28,10 @@ Quản lý = hạt trưởng, hạt phó, và mọi chức danh `titleGroup` `LE
 | `/nghiem-thu` lập phiếu | Không | Chỉ đọc phiếu đã xác nhận | Lập và lưu |
 | Hoàn thành `/cong-viec` | Đơn vị được giao báo xong | Không bấm hộ | Theo dõi, không bấm hộ |
 
+## 2b. Lối vào của Quản lý — hub `/cong-tac` (2026-12-03)
+
+Tab 2 thanh đáy (và `roleEntryPath('quan-ly')`) → hub «Hoạt động» `/cong-tac`, tab **Quản lý** gồm: Nhân sự ca hôm nay · Sổ cần tôi ký (Ký nhật ký tuần đường Mẫu 2 · Ký nhật ký tuần kiểm Mẫu 1 · Sổ trực Mẫu 3 · Sổ theo dõi kết quả BDTX Mẫu 8) · Sổ đã ký · Công tác nghiệm thu · Giám sát. Vai Quản lý luôn có cả tab Tuần đường và Tuần kiểm. Chi tiết: [web-rmms-hub-hoat-dong](web-rmms-hub-hoat-dong.md).
+
 ## 3. Màn giữ nguyên route
 
 | Màn | Route | Vai ghi |

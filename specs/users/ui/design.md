@@ -252,6 +252,14 @@ Cấm gộp lại một cột «Đoạn tuyến / lý trình». Cùng control, k
 
 `/integration/users/import`. Ô văn phòng trong file chỉ khớp node `VP`. Hồ sơ ghi: tổ chức = tổ tiên `ORG` / `HQ` / `ADV`, khu = tổ tiên `REG` (không mã nhóm `REG`), văn phòng = tên node `VP`. Bảng xem trước và bảng **Tổ chức, khu, văn phòng sẽ ghi** hiện đủ ba giá trị (tên · mã). Checkbox xác nhận: **Đã xem tổ chức, khu, văn phòng và xác nhận tạo**. Ô map văn phòng chỉ danh mục `VP`.
 
+**Ô không bắt buộc (cùng form tạo nhân sự, 2026-12-03):** tổ chức, khu, văn phòng, chức danh, tuyến, lý trình để trống thì dòng vẫn **Sẵn sàng**. Ô trống hiện `—`. Văn phòng khớp `VP` nhưng thiếu tổ tiên khu hoặc tổ chức: ghi phần tìm được, không chặn. Chỉ chặn khi ô **có chữ** mà chưa khớp catalog (văn phòng, chức danh, phòng/công ty).
+
+**Cột Khu / Tổ chức trong file:** đọc header bắt đầu `Khu` (vd. **Khu quản lý**) và `Tổ chức` / `Đơn vị`. Khu khớp node `REG` theo tên · mã · alias, rồi theo số La Mã cuối (**Khu Quản lý đường bộ III** → node `REG` duy nhất kết thúc `III`). Thứ tự: cây trên văn phòng → cây trên khu → ô file. Ô có chữ mà chưa khớp → card **Khu: {tên}** / **Tổ chức: {tên}** (SearchInput chọn node đã có).
+
+**Điền cho ô trống:** sau Kiểm tra trùng, khối liệt kê ô còn trống trên dòng Sẵn sàng / Chưa khớp kèm số dòng: **Tổ chức · Khu · Văn phòng · Chức danh · Phòng/công ty**, mỗi ô một SearchInput đúng danh mục (`organizations` · `khus` · `orgs` VP · `jobTitles` · `departments`). Giá trị chỉ ghi vào dòng có ô trống (`fill` trong body). Không chọn thì giữ trống.
+
+**Tuyến chưa khớp:** không chặn dòng. Đoạn đó chưa ghi, trạng thái kèm ghi chú. Card **Tuyến: {tên}** có SearchInput **Chọn tuyến đã có** và checkbox **Thêm tuyến này vào catalog** (cùng kiểu phòng/công ty). Tick thì ô chọn tuyến khóa, hiện **Mã tuyến** do API sinh (`IIdCodeService`, `TUYEN-yyyyMMdd-###`) và SearchInput **Tuyến chính (không bắt buộc)** = `ParentCode`. Loại tuyến lấy theo tuyến chính, không có thì `KHAC`. Card vẫn hiện sau Kiểm tra trùng để bỏ tick. Khối xem trước có bảng **Tuyến mới** (Mã tuyến · Tên · Tuyến chính · Loại · Việc làm). Tuyến được tạo trước nhân sự, ở cả Tạo nhân sự và Cấp tài khoản.
+
 ## Duyệt yêu cầu đăng ký
 
 Modal danh sách yêu cầu giữ nút **Duyệt** / **Từ chối**. **Duyệt** mở form nhân sự full-page (`/integration/users/new?accountRequest=`) đã điền dữ liệu yêu cầu. Sửa được tổ chức, khu, văn phòng và các ô quản lý. Khối xác nhận có CCCD, ô mật khẩu sẵn `RMMS@2026`, nút **Xác nhận**. **Từ chối** mở slideout ô **Lý do từ chối** (bắt buộc, tối đa 500) rồi mới gọi reject.
