@@ -119,11 +119,22 @@ dotnet build → skipped (no API/schema write · T-BE-* verify/no-op)
 
 - UI: `Linm.Web.RMMS.Mobile` `/toi/gop-y`, `/toi/gop-y/moi`, `/toi/gop-y/:id`. Tab Tôi khi đã đăng nhập.
 - API: `POST/GET api/v1/integration/feedbacks` qua mobile-bff catch-all. `POST {id}/status` một bước `pending → confirmed → doing → done`, hoặc `rejected` từ pending/confirmed/doing. Chỉ `employee_id` `linm-soft` hoặc `linm-admin`.
-- Xác nhận (`confirmed`) tạo `TicketId`. Hoàn thành (`done`) bắt buộc `replyBody`, ảnh phản hồi tùy chọn (`replyMediaIds`).
+- Xác nhận (`confirmed`) tạo `TicketId` trên server: `TK-yyyyMMdd-####`, seq 4 số theo ngày UTC, không nhận số gõ từ client. `TicketName` nhận tên gõ trên form (tối đa 128); để trống thì lấy `ScreenName`, không có thì `Body`. Ô tên ticket sửa được; ô số ticket chỉ đọc. Khi form xác nhận đang mở, ẩn nút Xác nhận phía trên. GET chi tiết (phiên Linm, chưa có ticket) trả `nextTicketId`. Hoàn thành (`done`) bắt buộc `replyBody`, ảnh phản hồi tùy chọn (`replyMediaIds`).
+- Nút Copy / Loại bỏ / Xác nhận / phản hồi: `height` + `flex-basis` = `--rmms-shell-control-h` (44px). Ô nhập xác nhận: `--rmms-shell-field-h` (52px).
 - List: user chỉ thấy `UserId` của mình. Phiên Linm thấy mọi bản trong tenant. `?status=` lọc trên server.
+- List card (2026-11-14): mỗi thẻ hiện `senderName` với nhãn lookup `sender` (Người gửi), ngay dưới badge. Field đã có trên GET list — không thêm cột.
 - Create có `screenName`: bắt buộc nội dung, ảnh tùy chọn. Server ghi `pending`. Create không có `screenName` giữ desktop `draft`/`sent`.
 - Ảnh: commit phiên upload thành attachment trước khi lưu và trước khi GET `/files/{id}/object` (GET session id trả 422).
 - Migration: `20261110191138_Schema_AppFeedbackScreenMedia` (`ScreenName`, `MediaIds`). `Schema_AppFeedbackTicketTimeline`. `Schema_AppFeedbackReply`.
 - Verify: `dotnet ef migrations list` · `dotnet build` API · `yarn typecheck` Mobile. Trên app: user gửi 3 input thấy Chờ xác nhận; user khác không thấy bản đó; phiên Linm chuyển 4 trạng thái và Copy clipboard.
 
 <!-- Version meta: skillVersion=2026.08.15.5 · schemaVersion=qldb-workflow-skill-v1 · workflowVersion=2026.08.15.5 · rulesVersion=2026.08.15.8 · versionGate=rechecked -->
+
+## 2026-12-02 — Dev thread dạng chat (ux-design B)
+
+- MFE: `DevThreadPanel` dùng `LinmChatThread` / `LinmChatComposer` (prop tùy chọn mới) + `DevPinnedBar`; logic `devPinned.ts`, `shared/chat/chatPaging.ts`. Chat sự cố + Chat công việc: bỏ «Tải lại», vuốt ở đáy (`onPullNewer`).
+- BE: `GET feedbacks/{id}/messages?before=&take=` (không tham số = như cũ); web BFF chuyển query string.
+- Plan: `docs/plan/feedback/2026-12-02-dev-thread-chat-plan.md`.
+- 2026-12-02 (sau): thread / composer / toolbar / paging chuyển sang common `@linm-soft-org/linm-web-common-components@1.76.0` (`LinmChatThread`, `LinmChatComposer`, `LinmChatToolbar`, `useChatThreadPaging`, `linmChatStyles`); RMMS chỉ giữ `useRmmsChat`, `formatChatTime`, khung trang `chatShell.module.css`. Chat sự cố / công việc có thêm tải tin cũ (`useConversationChat.loadOlder` — cần MessageService có `before`). Plan: `docs/plan/feedback/2026-12-02-chat-common-plan.md`.
+- 2026-12-03: `FeedbackDetailPage` thẻ tóm tắt `.summary` (dùng chung màu trạng thái với `.card`), bỏ dòng tên/mã ticket + badge trùng ở tab Chi tiết; tab theo `?tab=dev` (`useSearchParams`, replace). `tabBarRules.hidesTabBar`: `/toi/gop-y/:id?tab=dev` ẩn tab dưới (+ test). Verify: `yarn typecheck` · `npx tsx --test src/pages/WebRmmsShell/tabBarRules.test.ts src/pages/WebRmmsFeedback/*.test.ts`.
+- 2026-12-03: `DevPinnedBar` nút ✕ đóng thanh gợi ý (theo id tin, `localStorage` `rmms.feedback.devPinClosed` ≤200 id; tin chờ mới → hiện lại; chip gợi ý trong ô nhập giữ nguyên). Logic `devPinned.closePin/readClosedPins` + test.

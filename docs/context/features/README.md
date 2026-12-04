@@ -77,6 +77,7 @@
 | 4r | `rmms-task-integrate` | Gắn Task vào tuần đường/sự cố | Platform×Field | P2 later | — | **blocked** | [RMMS-TUAN-DUONG.md](../../plan/platform-task/RMMS-TUAN-DUONG.md) |
 | 5 | `attendance` | Chấm công và định vị | Field | P1 | Check-in · BC checkin | Context | [attendance.md](attendance.md) |
 | 6 | `incident` | Quản lý sự cố | Field | P1 | Vấn đề · Sự cố · Giám sát SC | Demo | [incident.md](incident.md) |
+| 6a | `incident-create` | [Mobile] Ghi sự cố / Tạo vấn đề | Field | P1 | Phone form · hạng mục hoặc Hư hỏng khác | Context | [incident-create.md](incident-create.md) · GAP-MOB-INC-CREATE-CHK-02 |
 | 7 | `maintenance` | Lập lịch SC / bảo trì | Field | P2 (khung P1) | **Công việc** Mobile/Web | Context | [maintenance.md](maintenance.md) |
 | 8 | `predict` | AI dự báo bảo trì | AiVision+ML | P1 online / P2 | Dashboard / Báo cáo | Demo | [predict.md](predict.md) |
 | 9 | `ops` | Chỉ đạo điều hành | Field | P2 (nhẹ P1) | Giám sát · notify | Demo | [ops.md](ops.md) |

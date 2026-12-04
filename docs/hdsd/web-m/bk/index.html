@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hướng dẫn sử dụng RMMS</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; color: #1c1c1e; background: #f2f2f7; line-height: 1.45; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 24px 16px 48px; }
+    .brand { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 0 0 16px; padding: 4px 2px 12px; border-bottom: 2px solid #086a9a; }
+    .brand h1 { margin: 0; font-size: 1.25rem; line-height: 1.3; color: #0b3a52; }
+    .brand img { height: 52px; width: auto; flex: 0 0 auto; }
+    table.sheet { width: 100%; border-collapse: collapse; border: 0; background: transparent; margin: 0; }
+    table.sheet > thead > tr > td, table.sheet > tbody > tr > td { border: 0 !important; padding: 0 !important; background: transparent; width: auto !important; vertical-align: top; }
+    header.top, table, .step { background: #fff; border: 1px solid #e5e5ea; border-radius: 16px; }
+    header.top { padding: 20px 22px; display: flex; gap: 16px; align-items: flex-start; justify-content: space-between; }
+    header.top .intro { min-width: 0; }
+    .qr-btn { flex: 0 0 auto; border: 1px solid #e5e5ea; background: #fff; border-radius: 12px; padding: 8px; cursor: pointer; text-align: center; }
+    .qr-btn img { width: 88px; height: 88px; display: block; }
+    .qr-btn span { display: block; margin-top: 4px; font-size: 0.75rem; color: #086a9a; }
+    #qr-dialog { border: 0; padding: 0; width: 100vw; height: 100vh; max-width: 100vw; max-height: 100vh; margin: 0; background: #fff; }
+    #qr-dialog::backdrop { background: #fff; }
+    #qr-dialog .qr-full { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 24px; }
+    #qr-dialog img { width: min(78vw, 78vh); height: auto; }
+    #qr-dialog p { margin: 0; font-size: 1.05rem; }
+    #qr-dialog button { border: 0; background: #086a9a; color: #fff; border-radius: 999px; padding: 10px 18px; font-size: 1rem; cursor: pointer; }
+    h1 { font-size: 1.45rem; margin: 0 0 8px; }
+    h2 { font-size: 1.2rem; margin: 28px 0 8px; }
+    h3 { font-size: 1.02rem; margin: 0 0 8px; }
+    p { margin: 0 0 8px; }
+    a { color: #086a9a; }
+    nav.toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    nav.toc a { background: #f2f2f7; border-radius: 999px; padding: 6px 12px; text-decoration: none; font-size: 0.92rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { border: 1px solid #d8d8dc; padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: #f4f4f6; }
+    td:first-child { width: 28%; }
+    .step {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+      padding: 16px;
+      margin: 12px 0;
+    }
+    .step ol { margin: 8px 0 0; padding-left: 1.2rem; }
+    .step li { margin: 4px 0; }
+    figure { margin: 0; }
+    figure img { width: 100%; height: auto; border: 1px solid #e5e5ea; border-radius: 12px; display: block; }
+    figcaption { font-size: 0.82rem; color: #636366; margin-top: 6px; }
+    .tag, .n { display: inline-block; background: #e8f4fb; color: #086a9a; border-radius: 999px; padding: 2px 8px; font-size: 0.78rem; font-weight: 600; }
+    @page {
+      size: A4 portrait;
+      margin: 22mm 12mm 16mm;
+      @top-left {
+        content: "Hướng dẫn sử dụng phần mềm RMMS";
+        font-family: "Segoe UI", system-ui, sans-serif;
+        font-size: 11pt;
+        font-weight: 700;
+        color: #0b3a52;
+        vertical-align: middle;
+      }
+      @top-right {
+        content: url("data:image/png;base64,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");
+        width: 16mm;
+        height: 16mm;
+        vertical-align: middle;
+      }
+      @bottom-center {
+        content: counter(page) "/" counter(pages);
+        font-family: "Segoe UI", system-ui, sans-serif;
+        font-size: 10pt;
+        color: #3a3a3c;
+      }
+    }
+    @media print {
+      body { background: #fff; }
+      table.sheet thead { display: none; }
+      .wrap { max-width: none; margin: 0; padding: 0; }
+      header.top, table { border: 0; border-radius: 0; break-inside: avoid; }
+      nav.toc, #qr-dialog { display: none; }
+      .qr-btn { cursor: default; border: 0; padding: 0; }
+      .qr-btn span { display: none; }
+      h2, h3 { break-after: avoid; }
+      p, li, td, th { hyphens: none; word-break: normal; overflow-wrap: break-word; }
+      .step {
+        display: grid;
+        grid-template-columns: 58mm minmax(0, 1fr);
+        gap: 6mm;
+        border: 0;
+        border-radius: 0;
+        padding: 0 0 6mm;
+        margin: 0 0 4mm;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      figure img { width: 58mm; max-height: 145mm; object-fit: contain; object-position: top center; }
+      a { color: inherit; text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <table class="sheet">
+      <thead><tr><td>
+    <header class="brand">
+      <h1>Hướng dẫn sử dụng phần mềm RMMS</h1>
+      <img src="img/logo.svg" alt="RMMS" />
+    </header>
+      </td></tr></thead>
+      <tbody><tr><td>
+    <header class="top">
+      <div class="intro">
+      <p>Tài liệu hướng dẫn cán bộ, nhân viên cài đặt phần mềm và làm việc theo ba view: Tuần đường, Tuần kiểm, Quản lý.</p>
+      <nav class="toc">
+        <a href="#cai-dat">Cài đặt</a>
+        <a href="/hdsd/nguoi-dung/">Danh sách người dùng</a>
+        <a href="#chuc-vu">Chức vụ</a>
+        <a href="/hdsd/tuan-duong/">Tuần đường</a>
+        <a href="/hdsd/tuan-kiem/">Tuần kiểm</a>
+        <a href="/hdsd/quan-ly/">Quản lý</a>
+        <a href="/hdsd/day-du/">Đầy đủ theo view</a>
+        <a href="/hdsd/xuat-pdf/">Xuất PDF theo vai</a>
+        <a href="#chi-tiet">Chi tiết và trạng thái</a>
+      </nav>
+      </div>
+      <button type="button" class="qr-btn" id="qr-open" aria-label="Phóng to mã QR truy cập phần mềm">
+        <img src="/hdsd/img/qr-rmms.svg" alt="Mã QR mở https://rmms.vn/m" />
+        <span>Phóng to mã QR</span>
+      </button>
+    </header>
+    <dialog id="qr-dialog">
+      <div class="qr-full">
+        <img src="/hdsd/img/qr-rmms.svg" alt="Mã QR mở https://rmms.vn/m" />
+        <p>https://rmms.vn/m</p>
+        <button type="button" id="qr-close">Đóng</button>
+      </div>
+    </dialog>
+
+    <h2 id="cai-dat">Cài đặt</h2>
+    <p>Mở trình duyệt, truy cập <strong>https://rmms.vn/m</strong>, sau đó đưa biểu tượng ra màn hình chính. Đăng nhập bằng tài khoản được cấp.</p>
+
+    <article class="step">
+      <figure>
+        <img src="/hdsd/img/ios-1.jpg" alt="Safari, nút Chia sẻ" />
+        <figcaption>Hình 1. Nút Chia sẻ trên iPhone.</figcaption>
+      </figure>
+      <div>
+        <h3>iPhone</h3>
+        <ol>
+          <li>Mở <strong>Safari</strong>, vào https://rmms.vn/m.</li>
+          <li>Nhấn nút <strong>Chia sẻ</strong> (hình vuông, mũi tên lên).</li>
+          <li>Chọn <strong>Thêm vào Màn hình chính</strong>.</li>
+          <li>Giữ tên AI-RMMS, nhấn <strong>Thêm</strong>.</li>
+        </ol>
+      </div>
+    </article>
+    <article class="step">
+      <figure>
+        <img src="/hdsd/img/ios-2.jpg" alt="Thêm vào Màn hình chính" />
+        <figcaption>Hình 2. Thêm vào Màn hình chính.</figcaption>
+      </figure>
+      <div>
+        <p>Trong danh sách chia sẻ, chọn <strong>Thêm vào Màn hình chính</strong>. Các lần sau, mở phần mềm từ biểu tượng AI-RMMS trên màn hình chính.</p>
+      </div>
+    </article>
+    <article class="step">
+      <figure>
+        <img src="/hdsd/img/android-1.jpg" alt="Menu Chrome" />
+        <figcaption>Hình 3. Menu ba chấm trên Android.</figcaption>
+      </figure>
+      <div>
+        <h3>Android</h3>
+        <ol>
+          <li>Mở <strong>Chrome</strong>, vào https://rmms.vn/m.</li>
+          <li>Nhấn nút <strong>ba chấm</strong> góc trên bên phải.</li>
+        </ol>
+      </div>
+    </article>
+    <article class="step">
+      <figure>
+        <img src="/hdsd/img/android-2.jpg" alt="Install and create shortcut" />
+        <figcaption>Hình 4. Install and create shortcut.</figcaption>
+      </figure>
+      <div>
+        <p>Chọn <strong>Install and create shortcut</strong> (Cài đặt và tạo lối tắt).</p>
+      </div>
+    </article>
+    <article class="step">
+      <figure>
+        <img src="/hdsd/img/android-3.jpg" alt="Chọn Install" />
+        <figcaption>Hình 5. Chọn Install.</figcaption>
+      </figure>
+      <div>
+        <p>Chọn <strong>Install</strong>. Biểu tượng AI-RMMS xuất hiện trên màn hình chính. Mở biểu tượng này để đăng nhập.</p>
+      </div>
+    </article>
+
+    <h2 id="chuc-vu">Chức vụ</h2>
+    <p>Sau đăng nhập, phần mềm mở đúng một view. Tab dưới và ô trang chủ theo view đó.</p>
+    <table>
+      <thead><tr><th>View</th><th>Nhiệm vụ</th><th>Thao tác trên phần mềm</th></tr></thead>
+      <tbody>
+        <tr><td>Tuần đường</td><td>Tuần tra tuyến được giao, ghi điểm tuần, ghi sự cố và kết thúc ca.</td><td>Tab Tuần đường: Mở ca, Ghi điểm tuần, Ghi nhận hư hỏng, Lịch sử phiên, Kết thúc ca.</td></tr>
+        <tr><td>Tuần kiểm</td><td>Mở đợt trên đoạn được giao, ghi điểm tuần, rồi cập nhật công việc.</td><td>Tab Tuần kiểm: Ghi điểm tuần khi đã có đợt; Mở ca khi chưa chọn đợt. Trên Công việc: Trao đổi, Cập nhật trạng thái, Hoàn thành.</td></tr>
+        <tr><td>Quản lý</td><td>Giao việc từ sự cố, giám sát điểm tuần và lập phiếu nghiệm thu hiện trường.</td><td>Tab Nghiệm thu. Trang chủ: Công tác nghiệm thu, Giao việc, Giám sát, Bản đồ camera, Thông tin tài sản.</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="tuan-duong">1. Tuần đường</h2>
+    <p><a href="/hdsd/tuan-duong/">Hướng dẫn chi tiết tuần đường</a></p>
+    <article class="step">
+      <figure>
+        <img src="/hdsd/img/02-tuan-duong.png" alt="Màn Tuần đường" />
+        <figcaption>Hình 6. Ca đang chạy.</figcaption>
+      </figure>
+      <div>
+        <span class="tag">Bước 1</span>
+        <h3>Vào ca tuần đường</h3>
+        <ol>
+          <li>Chọn mục <strong>Tuần đường</strong>.</li>
+          <li>Theo dõi tuyến, mã ca, nhân viên tuần đường, số điểm tuần và độ phủ.</li>
+          <li>Khi đến điểm tuần, nhấn <strong>Ghi điểm tuần</strong>. Chọn tuyến, nhập <strong>Cột KM</strong> và <strong>Khoảng cách (m)</strong>, rồi nhấn <strong>Lưu</strong>.</li>
+          <li>Nhấn <strong>Tiếp tục bản đồ</strong> để xem hành trình.</li>
+          <li>Trong mục <strong>Hôm nay</strong>, chọn ca cần xem. <strong>Đang tuần</strong> là ca chưa kết thúc. <strong>Xong</strong> là ca đã kết thúc.</li>
+          <li>Khi hoàn thành tuần tra, mở chi tiết ca và nhấn <strong>Kết thúc ca</strong>.</li>
+        </ol>
+      </div>
+    </article>
+    <article class="step">
+      <figure>
+        <img src="/hdsd/img/03-tuan-duong-mo-ca.png" alt="Mở ca" />
+        <figcaption>Hình 7. Mở ca.</figcaption>
+      </figure>
+      <div>
+        <span class="tag">Bước 2</span>
+        <h3>Mở ca mới</h3>
+        <p>Nút <strong>Mở ca</strong> chỉ hiện khi nhân viên chưa có ca đang tuần.</p>
+        <p>Phần này là tùy chọn. Hệ thống hỗ trợ tự mở ca khi có <strong>Ghi điểm tuần</strong> (check-in) và tự đóng ca khi hết ngày. Ca làm việc theo phân ca của người dùng.</p>
+        <ol>
+          <li>Chọn <strong>Tuyến đường</strong>.</li>
+          <li>Ở <strong>Từ km</strong> và <strong>Đến km</strong>, nhập <strong>Cột KM</strong> và <strong>Khoảng cách (m)</strong>. Thiếu cột KM thì phiếu báo <strong>Nhập cột KM từ và đến trước khi mở ca.</strong></li>
+          <li>Chọn <strong>Chiều</strong>: Chiều đi, Chiều về hoặc Hai chiều. <strong>Người</strong> hiện sẵn theo tài khoản.</li>
+          <li>Kiểm tra <strong>Ngày</strong>. Ô <strong>Loại / trạng thái</strong> ghi sẵn Tuần đường · Đang tuần.</li>
+          <li>Nhấn <strong>Mở ca</strong> để bắt đầu. Nhấn <strong>Hủy</strong> nếu chưa mở ca.</li>
+        </ol>
+      </div>
+    </article>
+    <article class="step">
+      <figure>
+        <img src="/hdsd/img/04-tuan-duong-lich-su.png" alt="Lịch sử ca" />
+        <figcaption>Hình 8. Lịch sử ca.</figcaption>
+      </figure>
+      <div>
+        <span class="tag">Bước 3</span>
+        <h3>Ghi nhận và lịch sử</h3>
+        <ol>
+          <li>Nhấn <strong>Ghi nhận hư hỏng</strong> khi phát hiện hư hỏng, mất mát hoặc xuống cấp trên tuyến.</li>
+          <li>Nhấn <strong>Lịch sử phiên</strong> để tra cứu các ca đã thực hiện. Nhấn <strong>Lọc</strong> khi cần thu hẹp danh sách.</li>
+          <li>Chọn một dòng để xem chi tiết ca.</li>
+        </ol>
+      </div>
+    </article>
+
+    <h2 id="tuan-kiem">2. Tuần kiểm</h2>
+    <p><a href="/hdsd/tuan-kiem/">Hướng dẫn chi tiết tuần kiểm</a></p>
+    <article class="step">
+      <figure>
+        <img src="/hdsd/img/tk-hub-20261111.png" alt="Hub tuần kiểm" />
+        <figcaption>Hình 9. Hub tuần kiểm.</figcaption>
+      </figure>
+      <div>
+        <span class="tag">Bước 1</span>
+        <h3>Đợt đang kiểm</h3>
+        <ol>
+          <li>Mở tab <strong>Tuần kiểm</strong>.</li>
+          <li>Đã có đợt đang kiểm: nút chính là <strong>Ghi điểm tuần</strong>.</li>
+          <li>Chưa chọn đợt: nút chính là <strong>Mở ca</strong> và mở màn <strong>Mở đợt</strong>. Nhiều đợt mà chưa chọn: <strong>Chọn một đợt bên dưới.</strong></li>
+          <li>Phần <strong>Việc tuần kiểm</strong> và <strong>Đợt đang kiểm</strong>. Chưa có đợt: <strong>Chưa có ca</strong>.</li>
+        </ol>
+      </div>
+    </article>
+    <article class="step">
+      <figure>
+        <img src="/hdsd/img/tk-mo-dot-20261111.png" alt="Mở đợt" />
+        <figcaption>Hình 10. Mở đợt.</figcaption>
+      </figure>
+      <div>
+        <span class="tag">Bước 2</span>
+        <h3>Mở đợt</h3>
+        <ol>
+          <li>Chọn <strong>Tuyến đường</strong>. Ở từ km và đến km, nhập <strong>Cột KM</strong> và <strong>Khoảng cách (m)</strong>. Nhấn <strong>Lấy vị trí</strong> khi cần.</li>
+          <li>Chọn <strong>Hình thức</strong>: Định kỳ hoặc Đột xuất. Đột xuất thì nhập <strong>Lý do đột xuất</strong>.</li>
+          <li><strong>Người</strong> hiện sẵn. Kiểm tra <strong>Ngày</strong>. Ô <strong>Loại / trạng thái</strong> ghi sẵn Tuần kiểm · Đang tuần.</li>
+          <li>Nhấn <strong>Mở đợt</strong>. Nhấn <strong>Hủy</strong> nếu chưa mở. Thiếu cột KM thì phiếu báo <strong>Nhập cột KM từ và đến trước khi mở đợt.</strong></li>
+        </ol>
+      </div>
+    </article>
+    <article class="step">
+      <figure>
+        <img src="/hdsd/img/tk-cong-viec-20261111.png" alt="Danh sách công việc" />
+        <figcaption>Hình 11. Danh sách công việc.</figcaption>
+      </figure>
+      <div>
+        <span class="tag">Bước 3</span>
+        <h3>Công việc</h3>
+        <ol>
+          <li>Mở tab <strong>Công việc</strong>.</li>
+          <li>Mỗi thẻ ghi tuyến, lý trình, người được giao và <strong>Tình trạng xử lý</strong>.</li>
+          <li>Nhấn <strong>Trao đổi</strong> hoặc <strong>Cập nhật trạng thái</strong>.</li>
+        </ol>
+      </div>
+    </article>
+    <article class="step">
+      <figure>
+        <img src="/hdsd/img/tk-cap-nhat-20261111.png" alt="Cập nhật trạng thái" />
+        <figcaption>Hình 12. Cập nhật trạng thái.</figcaption>
+      </figure>
+      <div>
+        <span class="tag">Bước 4</span>
+        <h3>Cập nhật trạng thái</h3>
+        <ol>
+          <li>Kéo <strong>Tiến độ (%)</strong>. Nhập <strong>Ghi chú</strong>. Nhấn <strong>Ghim vị trí hiện tại</strong>.</li>
+          <li>Nhấn <strong>Cập nhật tiến độ</strong> hoặc <strong>Hoàn thành</strong>.</li>
+          <li>Chưa ghim vị trí: <strong>Cần vị trí định vị trước khi Cập nhật / Hoàn thành. Bấm Ghim vị trí hiện tại.</strong></li>
+        </ol>
+      </div>
+    </article>
+
+    <h2 id="quan-ly">3. Quản lý</h2>
+    <p><a href="/hdsd/quan-ly/">Hướng dẫn chi tiết Quản lý</a>. Chuỗi: Tuần đường ghi sự cố, giao việc từ sự cố, người được giao hoàn thành, Quản lý ký sổ và lập nghiệm thu.</p>
+    <article class="step">
+      <figure>
+        <img src="/hdsd/img/07-nghiem-thu.png" alt="Danh sách nghiệm thu" />
+        <figcaption>Hình 13. Danh sách nghiệm thu.</figcaption>
+      </figure>
+      <div>
+        <span class="tag">Bước 1</span>
+        <h3>Tìm phiếu</h3>
+        <ol>
+          <li>Ở view quản lý, chọn ô <strong>Công tác nghiệm thu</strong> hoặc tab <strong>Nghiệm thu</strong>.</li>
+          <li>Nhập mã phiếu, tuyến hoặc hiện trường, sau đó nhấn <strong>Tìm kiếm</strong>.</li>
+          <li>Chọn một phiếu để xem trạng thái, mẫu nghiệm thu và tuyến.</li>
+        </ol>
+      </div>
+    </article>
+    <article class="step">
+      <figure>
+        <img src="/hdsd/img/08-nghiem-thu-moi.png" alt="Tạo nghiệm thu" />
+        <figcaption>Hình 14. Tạo phiếu nghiệm thu.</figcaption>
+      </figure>
+      <div>
+        <span class="tag">Bước 2</span>
+        <h3>Lập phiếu</h3>
+        <ol>
+          <li>Nhấn <strong>Tạo nghiệm thu</strong>.</li>
+          <li>Chọn mẫu nghiệm thu, tuyến, người nghiệm thu và thời điểm nghiệm thu.</li>
+          <li>Nhập hiện trường hoặc nhấn <strong>Ghim vị trí hiện tại</strong>.</li>
+          <li>Với từng hạng mục, chọn <strong>Đạt</strong>, <strong>Không đạt</strong> hoặc <strong>Không áp dụng</strong>.</li>
+          <li>Chọn kết quả phiếu và nhấn <strong>Lưu</strong>. Nhấn <strong>Lưu nháp</strong> khi phiếu chưa hoàn tất.</li>
+        </ol>
+      </div>
+    </article>
+
+    <h2 id="chi-tiet">4. Chi tiết, chụp ảnh, trạng thái</h2>
+    <article class="step">
+      <figure>
+        <img src="/hdsd/img/03-ghi-diem-tuan.png" alt="Ghi điểm tuần" />
+        <figcaption>Hình 15. Ghi điểm tuần.</figcaption>
+      </figure>
+      <div>
+        <h3>Ghi điểm tuần và chụp</h3>
+        <ol>
+          <li>Trong ca đang tuần, nhấn <strong>Ghi điểm tuần</strong>.</li>
+          <li>Kiểm tra <strong>Điểm kế hoạch</strong> và <strong>Định vị ghim tự động</strong>.</li>
+          <li>Ở <strong>Tuyến hiện tại</strong>, chọn <strong>Tuyến</strong> trong ô <strong>Tìm tuyến…</strong>.</li>
+          <li>Nhập <strong>Cột KM</strong> (bắt buộc): số nguyên trên cột km gần nhất, ví dụ <strong>12</strong>.</li>
+          <li>Nhập <strong>Khoảng cách (m)</strong> từ 0 đến 999. Cột 12 và 350 m hiện thành <strong>Km 12 + 350m</strong>.</li>
+          <li>Cùng cột với điểm liền trước và đã dịch chuyển: phần mềm có thể tự điền hai ô. Cột 0 hoặc chưa dịch chuyển thì nhập tay. Thiếu <strong>Cột KM</strong> thì phiếu báo <strong>Nhập cột KM trước khi lưu</strong>.</li>
+          <li>Nhập <strong>Nội dung</strong>. Nhấn <strong>Chụp</strong> khi cần ảnh. Trong <strong>Tuyến gần vị trí</strong>, chọn đúng tuyến.</li>
+          <li>Nhấn <strong>Lưu</strong> hoặc <strong>Ghi nhận điểm tuần</strong>. Nhấn <strong>Hủy</strong> nếu không lưu.</li>
+        </ol>
+      </div>
+    </article>
+    <article class="step">
+      <figure>
+        <img src="/hdsd/img/04-van-de.png" alt="Danh sách vấn đề và trạng thái" />
+        <figcaption>Hình 16. Vấn đề, trạng thái trên từng dòng.</figcaption>
+      </figure>
+      <div>
+        <h3>Theo dõi trạng thái vấn đề</h3>
+        <ol>
+          <li>Chọn mục <strong>Vấn đề</strong>.</li>
+          <li>Mỗi dòng thể hiện loại hư hỏng, mã vấn đề, thời gian và trạng thái.</li>
+          <li>Trạng thái gồm <strong>Đợi phân công giám sát</strong> và <strong>Đã đóng</strong>.</li>
+          <li>Chọn một dòng để mở chi tiết. Nhấn <strong>Trao đổi</strong> để trao đổi nội dung xử lý.</li>
+          <li>View Tuần đường nhấn <strong>Đóng sự cố</strong> khi sự cố đã xử lý xong. View Quản lý nhấn <strong>Giao việc xử lý</strong> trên dòng <strong>Đợi phân công giám sát</strong>.</li>
+        </ol>
+      </div>
+    </article>
+    <article class="step">
+      <figure>
+        <img src="/hdsd/img/07-cong-viec.png" alt="Danh sách công việc và tình trạng" />
+        <figcaption>Hình 17. Công việc, tình trạng xử lý.</figcaption>
+      </figure>
+      <div>
+        <h3>Theo dõi và cập nhật tình trạng công việc</h3>
+        <ol>
+          <li>Chọn mục <strong>Công việc</strong>.</li>
+          <li>Mỗi dòng ghi <strong>Tình trạng xử lý</strong>: Chờ xử lý, Đang xử lý hoặc Đã hoàn thành.</li>
+          <li>Chọn một dòng để mở chi tiết. Nhấn <strong>Trao đổi</strong> để trao đổi về công việc.</li>
+          <li>Nhấn <strong>Cập nhật trạng thái</strong> để ghi tiến độ. Nhấn <strong>Hoàn thành</strong> khi công việc đã hoàn thành.</li>
+        </ol>
+      </div>
+    </article>
+      </td></tr></tbody>
+    </table>
+  </div>
+  <script>
+    (function () {
+      var dialog = document.getElementById("qr-dialog");
+      var open = document.getElementById("qr-open");
+      var close = document.getElementById("qr-close");
+      if (!dialog || !open || !close) return;
+      open.addEventListener("click", function () { dialog.showModal(); });
+      close.addEventListener("click", function () { dialog.close(); });
+    })();
+  </script>
+</body>
+</html>

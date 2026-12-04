@@ -1,0 +1,30 @@
+{
+  "url": "http://localhost:9301/web-rmms-ph-asset-culvert",
+  "productRoute": "/cuc/tai-san?focus=assetCulvert",
+  "twinRoute": "/hoat-dong/tai-san",
+  "capturedAt": "2026-11-14T06:48:02.988Z",
+  "method": "_capture_ph_asset_culvert.mjs",
+  "steps": [
+    {
+      "id": "S0",
+      "result": "PASS",
+      "screenshot": "S0.png"
+    },
+    {
+      "id": "S1",
+      "result": "PASS",
+      "screenshot": "S1.png"
+    },
+    {
+      "id": "QA-20",
+      "result": "PASS",
+      "screenshot": "QA-20.png"
+    }
+  ],
+  "ok": true,
+  "hashes": {
+    "S0": "eb051b7a70a02899",
+    "S1": "f2cec16de7552386",
+    "QA-20": "d0932fcb7dab7a44"
+  }
+}

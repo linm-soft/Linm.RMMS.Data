@@ -1,0 +1,93 @@
+# source: archive_raw/gioi-thieu-ung-dung/tai-lieu-ky-thuat/Danh-gia-may-chu-RMMS-mo-rong_08092026.docx
+# part: docs/gioi-thieu-ung-dung/tai-lieu-ky-thuat
+# role: source
+# version: 1
+# versionDate: 2026-09-16
+# sha256: 6ca30e5b910f88a0ef965a4797be097ede656f84e01865bc2f5b73b7d25e7efd
+Đánh giá máy chủ RMMS — nâng cấp và mở rộng
+Máy hiện có: STT 66 · Dell PowerEdge R760 · 12 nhân · 32 GB · SSD 960 GB · Linux.
+Vai trò: API + cơ sở dữ liệu + MQTT + SignalR. Quy mô: 1.000 user. Ngày 08/09/2026.
+
+1. Hiện trạng và hướng mở rộng
+
+Hạng mục
+
+Hiện trạng (STT 66)
+
+Khi dữ liệu / tải tăng
+
+Đề xuất
+Người dùng
+Đáp ứng 1.000 user
+Tăng tải chủ yếu do dữ liệu / GIS / ảnh
+Giữ máy A; nâng RAM khi CSDL lớn
+RAM
+32 GB
+RAM chủ yếu cache CSDL dùng chung
+64 GB khi CSDL/GIS lớn; 128 GB trước khi tách CSDL
+CPU
+12 nhân / 24 luồng
+Đủ API + CSDL + MQTT + SignalR cho 1.000 user
+Giữ máy; thêm máy khi tách dịch vụ
+Ổ CSDL
+1 × SSD 960 GB, chưa RAID
+Đủ CSDL nghiệp vụ
+RAID 1; CSDL lớn: thêm ổ trong 8 khay
+Ảnh / video
+Chưa tách
+Ảnh, clip tăng nhanh
+Tách máy hoặc NAS
+Sao lưu
+Một máy
+Hỏng máy = gián đoạn
+Máy backup
+Mạng
+1 GbE + 10/25 GbE
+Đủ API, MQTT, SignalR
+Lưu trữ video dùng 10G
+
+2. RAM với 1.000 user
+Phần lớn 32 GB là cache PostgreSQL và process API — dùng chung, không chia đều cho từng người.
+
+Thành phần
+
+RAM ước
+
+Ghi chú
+Hệ điều hành
+~2 GB
+Dùng chung
+PostgreSQL (cache CSDL)
+12 – 16 GB
+Dùng chung
+API .NET
+1 – 3 GB
+Dùng chung
+Redis + MQTT
+~1,5 – 2,5 GB
+Dùng chung
+1.000 user (SignalR + truy vấn)
+thêm khoảng vài GB
+Không nhân 32 GB theo đầu người
+Tổng
+Trong 32 GB
+Đủ 1.000 user. Nâng RAM khi dữ liệu / GIS lớn
+
+3. Tách lưu trữ và máy backup
+
+Máy
+
+Vai trò
+
+Giai đoạn
+Máy A — API + dữ liệu (STT 66)
+API, PostgreSQL, MQTT, SignalR · 1.000 user
+Ngay — RAID; nâng RAM khi dữ liệu lớn
+Máy B — lưu trữ ảnh / video
+Ảnh, hồ sơ, clip
+Khi ảnh vượt SSD hệ thống
+Máy C — backup
+Sao lưu CSDL
+Sau vận hành ổn
+
+Thứ tự: RAID trên máy A → tách ảnh/video (máy B hoặc NAS) → máy backup (máy C) → nâng RAM khi CSDL/GIS lớn.

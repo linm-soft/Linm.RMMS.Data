@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>web-rmms-ph-safety-report — hub placeholder prototype</title>
+  <style>
+    :root {
+      --primary: #0C84C0;
+      --header-start: #086A9A;
+      --header-end: #0C84C0;
+      --surface: #F2F2F7;
+      --card: #FFFFFF;
+      --on-primary: #FFFFFF;
+      --on-surface: #1C1C1E;
+      --border: #C7C7CC;
+      --muted: #8E8E93;
+      --label: 13px;
+      --field: 16px;
+      --nav-title: 17px;
+      --control-h: 44px;
+      --phone-w: 430px;
+      --radius: 14px;
+      --focus: #FFE8A3;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: #1a1a1e;
+      color: var(--on-surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px 8px 32px;
+    }
+    .board-nav {
+      display: flex; flex-wrap: wrap; gap: 6px;
+      max-width: var(--phone-w); width: 100%; margin-bottom: 10px;
+    }
+    .board-nav button {
+      border: 1px solid var(--border); background: #2a2a2e; color: #eee;
+      border-radius: 8px; padding: 6px 10px; font-size: 12px; cursor: pointer;
+      min-height: 36px;
+    }
+    .board-nav button.active { background: var(--primary); border-color: var(--primary); }
+    .meta {
+      max-width: var(--phone-w); width: 100%; color: #aaa; font-size: 12px; margin-bottom: 8px;
+      line-height: 1.4;
+    }
+    .phone {
+      width: min(100%, var(--phone-w));
+      min-height: 780px;
+      background: var(--surface);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 12px 40px rgba(0,0,0,.45);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .topbar {
+      background: linear-gradient(135deg, var(--header-start), var(--header-end));
+      color: var(--on-primary);
+      min-height: 56px;
+      display: flex; align-items: center; gap: 8px;
+      padding: 10px 14px;
+    }
+    .topbar .back, .topbar .icon-btn {
+      width: 44px; height: 44px; border: 0; background: transparent;
+      color: inherit; font-size: 22px; cursor: pointer; border-radius: 12px;
+    }
+    .topbar .title { flex: 1; font-size: var(--nav-title); font-weight: 600; text-align: center; }
+    .topbar .spacer { width: 44px; }
+    .content { flex: 1; overflow: auto; padding: 12px 14px 24px; }
+    .screen { display: none; flex-direction: column; flex: 1; min-height: 0; }
+    .screen.active { display: flex; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .tile {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 14px 12px;
+      min-height: 110px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: 0 1px 3px rgba(0,0,0,.06);
+      width: 100%;
+      font: inherit;
+      color: inherit;
+      text-align: left;
+      cursor: default;
+    }
+    .tile.focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(12,132,192,.25), 0 1px 3px rgba(0,0,0,.06);
+      background: linear-gradient(180deg, #FFF9E8 0%, var(--card) 48%);
+    }
+    .tile.out { opacity: 0.45; }
+    .tile .ico {
+      width: 44px; height: 44px; border-radius: 12px; background: #E8F5FB; color: var(--primary);
+      display: grid; place-items: center; font-weight: 700; font-size: 12px;
+    }
+    .tile .ttl { font-size: var(--field); font-weight: 600; }
+    .tile .sub { font-size: var(--label); color: var(--muted); }
+    .tile .pending { font-size: var(--label); color: #A05A00; margin-top: auto; }
+    .badge {
+      display: inline-block; font-size: 11px; padding: 2px 6px; border-radius: 6px;
+      background: var(--focus); color: #6B4E00; font-weight: 600; width: fit-content;
+    }
+    .note {
+      margin-top: 12px; padding: 12px; border-radius: 12px;
+      background: #FFF4E0; border: 1px dashed #E0B060; font-size: 13px; color: #6B4E00;
+      line-height: 1.45;
+    }
+    .note.ok {
+      background: #E8F6FC; border-color: #8EC8E0; color: #0A5A7A;
+    }
+    .toast {
+      position: absolute; left: 12px; right: 12px; bottom: 18px;
+      background: #1C1C1E; color: #fff; border-radius: 12px; padding: 12px 14px;
+      font-size: 13px; display: none; z-index: 5;
+    }
+    .toast.show { display: block; }
+    .zone-tag {
+      font-size: 11px; color: #888; margin-bottom: 8px; letter-spacing: 0.02em;
+    }
+    .login-card {
+      background: var(--card); border-radius: var(--radius); padding: 20px 16px;
+      border: 1px solid var(--border); margin-top: 24px;
+    }
+    .login-card h2 { margin: 0 0 8px; font-size: 18px; }
+    .login-card p { margin: 0 0 16px; font-size: 13px; color: var(--muted); }
+    .btn-primary {
+      min-height: var(--control-h); width: 100%; border: 0; border-radius: 12px;
+      background: var(--primary); color: #fff; font-size: 16px; font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <nav class="board-nav" aria-label="zones">
+    <button type="button" class="active" data-go="hub">PH-HUB</button>
+    <button type="button" data-go="twin">PH-HUB-TWIN</button>
+    <button type="button" data-go="list">PH-LIST</button>
+    <button type="button" data-go="std">PH-STD</button>
+    <button type="button" data-go="auth">PH-AUTH</button>
+    <button type="button" data-go="public">PH-PUBLIC</button>
+  </nav>
+  <div class="meta">
+    feature <strong>web-rmms-ph-safety-report</strong> · changeScope=edit_page · 1 nút row <code>report</code>/<code>safetyReport</code><br />
+    <strong>giữ</strong> data-placeholder=1 + safetyReportSub · <strong>cấm</strong> Nav /cuc/atgt/bao-cao · Live list none P1<br />
+    sibling result Out · RPT-05 hub keep · reviewUrl = this file<br />
+    mfeStdUrl = http://localhost:9301/web-rmms-ph-safety-report
+  </div>
+
+  <div class="phone" data-zone="PH-00">
+    <!-- PH-HUB -->
+    <section class="screen active" id="scr-hub" data-zone="PH-HUB">
+      <div class="topbar">
+        <button type="button" class="back" aria-label="back">‹</button>
+        <div class="title">An toàn giao thông</div>
+        <span class="spacer"></span>
+      </div>
+      <div class="content">
+        <div class="zone-tag">PH-HUB · /cuc/atgt · SafetyHubPage</div>
+        <div class="grid">
+          <article class="tile focus" data-field="report" data-placeholder="1" id="tile-report">
+            <span class="badge">SCOPE · 1 nút</span>
+            <span class="ico">RP</span>
+            <span class="ttl">Báo cáo An toàn giao thông</span>
+            <span class="sub">LOOKUP safetyReportSub</span>
+            <span class="pending">Chưa có màn hình.</span>
+          </article>
+          <article class="tile out" data-field="result" aria-disabled="true">
+            <span class="ico">RS</span>
+            <span class="ttl">Kết quả xử lý</span>
+            <span class="sub">Out · peer result</span>
+            <span class="pending">Peer · không đụng</span>
+          </article>
+        </div>
+        <div class="note">
+          Design P1: <strong>giữ</strong> LOOKUP <code>safetyReport</code> + <code>safetyReportSub</code> + <code>placeholder</code> ·
+          <strong>cấm</strong> InAppLink / mở <code>/cuc/atgt/bao-cao</code> ·
+          GAP safety-report ATGT API · <strong>cấm</strong> bind <code>report/traffic-accidents</code>.
+        </div>
+      </div>
+      <div class="toast" id="toast">Không điều hướng — placeholder P1 (cấm Nav list).</div>
+    </section>
+
+    <!-- PH-HUB-TWIN -->
+    <section class="screen" id="scr-twin" data-zone="PH-HUB-TWIN">
+      <div class="topbar">
+        <button type="button" class="back" aria-label="back">‹</button>
+        <div class="title">An toàn giao thông</div>
+        <span class="spacer"></span>
+      </div>
+      <div class="content">
+        <div class="zone-tag">PH-HUB-TWIN · /hoat-dong/atgt · cùng SafetyHubPage</div>
+        <div class="grid">
+          <article class="tile focus" data-field="report" data-placeholder="1">
+            <span class="badge">SCOPE · twin</span>
+            <span class="ico">RP</span>
+            <span class="ttl">Báo cáo An toàn giao thông</span>
+            <span class="sub">LOOKUP safetyReportSub</span>
+            <span class="pending">Chưa có màn hình.</span>
+          </article>
+          <article class="tile out" data-field="result" aria-disabled="true">
+            <span class="ico">RS</span>
+            <span class="ttl">Kết quả xử lý</span>
+            <span class="sub">Out · peer</span>
+          </article>
+        </div>
+        <div class="note ok">Twin hub = cùng component · cùng 1 nút nếu hàng có · giữ placeholder · không đụng sibling.</div>
+      </div>
+    </section>
+
+    <!-- PH-LIST deferred -->
+    <section class="screen" id="scr-list" data-zone="PH-LIST">
+      <div class="topbar">
+        <button type="button" class="back" data-go="hub" aria-label="back">‹</button>
+        <div class="title">Báo cáo An toàn giao thông</div>
+        <span class="spacer"></span>
+      </div>
+      <div class="content">
+        <div class="zone-tag">PH-LIST · /cuc/atgt/bao-cao · DEFERRED</div>
+        <div class="note">
+          <strong>Deferred P1</strong> — GAP-PH-SAFETY-REPORT-API · sourceFormReady=no ·
+          <strong>cấm</strong> fake list · <strong>cấm</strong> bind GET report/traffic-accidents as ATGT tờ ·
+          <strong>cấm</strong> invent SafetyReport* · chờ API báo cáo ATGT đủ tờ.
+        </div>
+        <div class="note ok">Twin list /hoat-dong/atgt/bao-cao cũng deferred · RPT-01..04 N/A P1.</div>
+      </div>
+    </section>
+
+    <!-- PH-STD -->
+    <section class="screen" id="scr-std" data-zone="PH-STD">
+      <div class="topbar">
+        <button type="button" class="back" data-go="hub" aria-label="back">‹</button>
+        <div class="title">web-rmms-ph-safety-report</div>
+        <span class="spacer"></span>
+      </div>
+      <div class="content">
+        <div class="zone-tag">PH-STD · alias /web-rmms-ph-safety-report</div>
+        <div class="note ok">
+          <strong>ROUTE-ALIAS RESOLVED:</strong> std alias = <strong>hub-focus stub</strong> (review) ·
+          product hub = <code>/cuc/atgt</code> · list deferred ·
+          Dev: stub OK · <strong>cấm</strong> mount list P1 · <strong>cấm</strong> Nav trên report.
+        </div>
+        <div class="grid" style="margin-top:12px">
+          <article class="tile focus" data-field="report" data-placeholder="1">
+            <span class="badge">alias · hub-focus</span>
+            <span class="ico">RP</span>
+            <span class="ttl">Báo cáo An toàn giao thông</span>
+            <span class="sub">LOOKUP safetyReportSub</span>
+            <span class="pending">Chưa có màn hình.</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PH-AUTH -->
+    <section class="screen" id="scr-auth" data-zone="PH-AUTH">
+      <div class="topbar">
+        <span class="spacer"></span>
+        <div class="title">Đăng nhập</div>
+        <span class="spacer"></span>
+      </div>
+      <div class="content">
+        <div class="zone-tag">PH-AUTH · /dang-nhap?next=&lt;path&gt;</div>
+        <div class="login-card">
+          <h2>Đăng nhập</h2>
+          <p>Khi surface cần token → replace login với <code>next=</code> path (hub /cuc/atgt hoặc alias).</p>
+          <button type="button" class="btn-primary" data-go="hub">Tiếp tục (prototype)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PH-PUBLIC -->
+    <section class="screen" id="scr-public" data-zone="PH-PUBLIC">
+      <div class="topbar">
+        <span class="spacer"></span>
+        <div class="title">Cục</div>
+        <span class="spacer"></span>
+      </div>
+      <div class="content">
+        <div class="zone-tag">PH-PUBLIC · /cuc · /cuc/duong-day-nong</div>
+        <div class="note ok">
+          <strong>Giữ mở</strong> <code>/cuc</code> và <code>/cuc/duong-day-nong</code> ·
+          Design/Dev <strong>không</strong> đổi public gate trong task này.
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      var screens = {
+        hub: "scr-hub",
+        twin: "scr-twin",
+        list: "scr-list",
+        std: "scr-std",
+        auth: "scr-auth",
+        public: "scr-public"
+      };
+      function go(key) {
+        Object.keys(screens).forEach(function (k) {
+          var el = document.getElementById(screens[k]);
+          if (el) el.classList.toggle("active", k === key);
+        });
+        document.querySelectorAll(".board-nav button").forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-go") === key);
+        });
+      }
+      document.querySelectorAll("[data-go]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          go(btn.getAttribute("data-go"));
+        });
+      });
+      var toast = document.getElementById("toast");
+      var tile = document.getElementById("tile-report");
+      if (tile && toast) {
+        tile.addEventListener("click", function () {
+          toast.classList.add("show");
+          setTimeout(function () { toast.classList.remove("show"); }, 1800);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

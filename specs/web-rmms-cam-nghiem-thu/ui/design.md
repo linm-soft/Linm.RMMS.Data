@@ -216,3 +216,6 @@ App base: `{BffBase}/mobile-bff/api/v1`. **Cấm** invent `cam-nghiem-thu/*` · 
 ## Version meta
 
 `skillVersion=2026.09.05.03` · `schemaVersion=1` · `contentHash=sha256:c4e8a1b9d2f57306e8a0c1d4b7f9e2a5c8d0f3b6a9e1c4d7f0b2e5a8c1d4f7b0` · `rulesVersion=2026.09.27.1` · `updatedAt=2026-10-01T02:22:22.000Z`
+
+
+- 2026-12-01 (Phần 1 nghiệm thu): ListA + form F1–F5 + Công việc + ký số triển khai trên `/nghiem-thu`; chi tiết lệch ở `docs/plan/nghiem-thu/ux-design.md` § Triển khai phần 1.

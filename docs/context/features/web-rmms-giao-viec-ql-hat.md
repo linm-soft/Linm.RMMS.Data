@@ -72,6 +72,40 @@ Form **Giao việc xử lý** trên **chi tiết sự cố** và **báo cáo ca*
 | Vạch sơn hư cục bộ | 28 ngày |
 | Tồn tại lúc nghiệm thu | ≤ 5 ngày từ văn bản yêu cầu |
 
+## 5b. Cập nhật trạng thái — Bắt đầu / Kết thúc (HARD · bổ sung 2026-11-28)
+
+Chỉ **đơn vị được giao** thao tác (Quản lý chỉ theo dõi `/cong-viec` · QL-GV-05). Màn `/cong-viec/progress` (peer `/work/progress`).
+
+| Id | Rule |
+|----|------|
+| GV-ST-01 | **Bắt đầu** (`new` → `in_progress`): bắt buộc **≥ 1 ảnh chụp tại chỗ**. Chưa có `attachmentId` → nút Bắt đầu **disabled** |
+| GV-ST-02 | **Kết thúc** (→ chờ đánh giá / `done`): bắt buộc **≥ 1 ảnh chụp tại chỗ** (ảnh sau xử lý) |
+| GV-ST-03 | Ảnh = overlay `photo-geo-capture` (`files/init` → `PUT` → `files/commit`) · **cấm** chọn từ thư viện · kèm GPS (accuracy > 30 m cảnh báo, không chặn) |
+| GV-ST-04 | Ảnh Bắt đầu và Kết thúc lưu **riêng** (`phase=start` / `phase=end`) để đối chiếu trước–sau · **cấm** dùng chung một ảnh cho hai mốc |
+| GV-ST-05 | Ghi mốc thời gian: `StartedAt` · `FinishedAt` (UTC) · server đặt, **cấm** client gửi giờ |
+| GV-ST-06 | Cập nhật tiến độ % giữa hai mốc: ảnh **optional**, cùng control chụp với Ghi điểm tuần |
+| GV-ST-07 | Thiếu ảnh khi bấm: toast «Cần chụp ảnh tại hiện trường» + mở overlay chụp · **cấm** cho qua rồi bổ sung sau |
+
+**GAP-GV-ST-BE-01 (đã đóng 2026-11-28):** `POST …/{id}/start` · `…/finish` · `…/review` · `progress` nhận `photoIds` · `GET {id}` trả `photos[]` · `startedAt` · `finishedAt` · `reviewResult` · `canReview`. Bảng `rmms_work_order_photos`.
+**Còn mở:** `…/complete` cũ vẫn cho MFE desktop Field, bỏ qua đánh giá.
+
+## 5c. Đánh giá hoàn thành (HARD · bổ sung 2026-11-28)
+
+Nguồn: Báo cáo Tuần kiểm — chu trình *Kiểm tra → phát hiện → yêu cầu xử lý → theo dõi → kiểm tra lại → xác nhận hoàn thành* · báo cáo đánh giá RMMS 05/11/2026 § 4 · báo cáo Khu II 19/11 § 4 (mốc «thời điểm tiếp cận» / «xử lý xong»).
+
+| Id | Rule | Ai |
+|----|------|----|
+| GV-EV-01 | Sau **Kết thúc**, việc vào trạng thái **Chờ xác nhận** · chưa `done` | Hệ thống |
+| GV-EV-02 | Xác nhận **Đạt / Chưa đạt** đối chiếu ảnh Bắt đầu ↔ Kết thúc + hiện trường | Tuần kiểm (QL-GV-04) · Quản lý **không** xác nhận hộ |
+| GV-EV-03 | So với hạn `DueAt` (Phụ lục IV TT41): Đạt trước/đúng hạn → «Đạt, trong hạn» · Đạt sau hạn → «Đạt, quá hạn» · Chưa đạt còn hạn → giữ hạn cũ · Chưa đạt quá hạn → «Chưa đạt, quá hạn» | Hệ thống tính |
+| GV-EV-04 | Chưa đạt → quay về `in_progress` · bắt buộc lại ảnh Kết thúc mới (GV-ST-02) | Đơn vị được giao |
+| GV-EV-05 | Kết quả đánh giá **chỉ ghi nhận**: **cấm** chấm 100 điểm · **cấm** tạm tính chi phí (Out, làm sau) | — |
+| GV-EV-07 | Đạt và Chưa đạt đều cho **đính ảnh kiểm tra (optional)**, cùng control chụp với Ghi điểm tuần · không có ảnh vẫn bấm được | Tuần kiểm |
+| GV-EV-08 | **Chưa đạt được nhiều lần**: Kết thúc → Chưa đạt → sửa → Kết thúc lại → đánh giá lại, không giới hạn số vòng · màn sửa hiện lần Chưa đạt **gần nhất** (người đánh giá, lý do, ảnh kiểm tra) · số lần Chưa đạt đếm từ bảng `rmms_work_order_statuses`, không có cột đếm riêng | Tuần kiểm · Đơn vị được giao |
+| GV-EV-06 | Tuần kiểm góp ý được cả khi sự cố đã đóng (lỗi Khu II) | Tuần kiểm |
+
+Trạng thái: `new` → `in_progress` (Bắt đầu + ảnh) → `awaiting_review` (Kết thúc + ảnh) → `done` (Đạt) / `in_progress` (Chưa đạt). Dòng thời gian `/cong-viec/log` hiện ảnh hai mốc.
+
 ## 6. Nguồn SSOT
 
 | Source | Path |

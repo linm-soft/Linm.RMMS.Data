@@ -31,7 +31,7 @@ e2e-playwright-runtime/
 *.webp
 *.mp4
 *.zip
-*.pdf
+# *.pdf
 
 !*/docs/**
 # Exception: img-log
@@ -64,6 +64,9 @@ docs/Mẫu import/
 
 # Customer dump archive -- skip index
 _archive/
+
+# Originals already extracted to raw — sibling of docs. Read only when needed.
+/archive_raw/
 
 # Exception: data-import SSOT (gov-vn) -- allow @/Read
 !data-import/

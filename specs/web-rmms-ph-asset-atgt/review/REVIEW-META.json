@@ -1,0 +1,16 @@
+{
+  "feature": "web-rmms-ph-asset-atgt",
+  "status": "done",
+  "review_confirm": "approve",
+  "verdict": "PASS",
+  "autoApprove": true,
+  "contentHash": "sha256:5a21fa708e75d3235cf5b9791abb511d6a56a174fe4948e802489519cc9f1d56",
+  "skillVersion": "2026.09.05.03",
+  "taskId": "task_c81c8973",
+  "writtenAt": "2026-11-14T07:20:00.000Z",
+  "changeScope": "edit_page",
+  "findings": "specs/web-rmms-ph-asset-atgt/review/findings.md",
+  "compact": "specs/web-rmms-ph-asset-atgt/handoff/review-compact.md",
+  "openDebt": ["GAP-PH-ASSET-TYPE-CODE", "GAP-PH-LIST-API"],
+  "closedGaps": ["GAP-PH-DOMAIN-MAP", "GAP-PH-ROUTE-ALIAS"]
+}

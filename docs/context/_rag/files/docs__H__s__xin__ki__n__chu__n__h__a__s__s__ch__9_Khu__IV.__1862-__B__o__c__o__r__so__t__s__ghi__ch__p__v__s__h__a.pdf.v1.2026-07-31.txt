@@ -1,0 +1,615 @@
+# source: archive_raw/Hồ sơ xin ý kiến chuẩn hóa sổ sách/9_Khu IV. 1862- Báo cáo rà soát sổ ghi chép và số hóa.pdf
+# part: archive_raw/Hồ sơ xin ý kiến chuẩn hóa sổ sách/9_Khu IV. 1862- Báo cáo rà soát sổ ghi chép và số hóa.pdf
+# role: source
+# version: 1
+# versionDate: 2026-07-31
+# sha256: eed6a05edcedabefdada4cdbdbf1698e19d1b686b7bc617fe36dec7fd31b449c
+CỤC ĐƯỜNG BỘ VIỆT NAM 
+KHU QUẢN LÝ ĐƯỜNG BỘ IV  
+CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM 
+Độc lập - Tự do - Hạnh phúc 
+Số:          /KQLĐBIV-QLBT 
+V/v báo cáo rà soát, đánh giá sự thống nhất 
+và các bất cập trong công tác ghi chép sổ 
+sách nội nghiệp đối với công tác quản lý, bảo 
+dưỡng thường xuyên  
+  TP. Hồ Chí Minh, ngày      tháng 7 năm 2026 
+Kính gửi:  
+- Cục Đường bộ Việt Nam; 
+- Khu Quản lý đường bộ I. 
+Thực hiện chỉ đạo của Cục Đường bộ Việt Nam tại Văn bản số 3858/CĐBVN-
+QLBT ngày 25/6/2026 về việc rà soát, đánh  giá sự thống nhất và các bất cập trong 
+công tác ghi chép sổ sách nội nghiệp đối với công tác quản lý, bảo dưỡng thường 
+xuyên đồng thời nghiên cứu số hoá để khắc phục bất cập, đồng bộ dữ liệu, thuận lợi 
+trong quá trình thực hiện; 
+Tiếp nhận văn bản số 1401/ KQLĐBI-QLBT ngày 15/7/2026 của Khu Quản lý 
+đường bộ I về việc phối hợp rà soát, đánh giá và đề xuất giải pháp số hóa công tác ghi 
+chép sổ sách nội nghiệp trong công tác quản lý, bảo dưỡng thường xuyên; sau khi rà 
+soát và xem xét báo cáo của các Văn phòng Q uản lý đường bộ, Khu QLĐB IV xin 
+báo cáo như sau: 
+(chi tiết phục lục gửi kèm) 
+Khu Quản lý đường bộ IV kính báo cáo Cục Đường bộ Việt Nam./. 
+ 
+Nơi nhận: 
+- Như trên; 
+- Giám đốc (thay báo cáo); 
+- PGĐ Trần Thanh Nam; 
+- Phòng QL, TCGT, KH-TC (phối hợp); 
+- Lưu VP, QLBT. 
+KT. GIÁM ĐỐC 
+PHÓ GIÁM ĐỐC 
+ 
+ 
+ 
+Hoàng Văn Phượng 
+  
+ 
+PHỤ LỤC 
+ĐỀ CƯƠNG RÀ SOÁT, ĐÁNH GIÁ VÀ ĐỀ XUẤT GIẢI PHÁP SỐ HÓA 
+CÔNG TÁC GHI CHÉP SỔ SÁCH NỘI NGHIỆP TRONG CÔNG TÁC 
+QUẢN LÝ, BẢO DƯỠNG THƯỜNG XUYÊN 
+ 
+I. THÔNG TIN CHUNG 
+- Đơn vị: Khu Quản lý đường bộ IV 
+- Tuyến đường quản lý: 10 tuyến, đoạn tuyến Quốc lộ 
+- Chiều dài quản lý: 1509,446Km 
+- Số lượng hợp đồng BDTX: 13 
+- Người lập báo cáo: Trần Văn Trường 
+- Chức vụ: Chuyên viên Phòng Quản lý, bảo trì 
+- Điện thoại: 0328294119 
+- Email: tranvantruongcd1193@gmail.com 
+II. RÀ SOÁT HỆ THỐNG SỔ SÁCH, BIỂU MẪU ĐANG SỬ DỤNG 
+TT Tên sổ/ 
+biểu 
+mẫu 
+Căn cứ 
+quy 
+định 
+Đơn vị 
+lập 
+Đơn vị 
+quản lý 
+Tần 
+suất 
+cập 
+nhật 
+Hình 
+thức 
+(Giấy, 
+excel/ 
+phần 
+mềm) 
+Đánh 
+giá còn 
+phù 
+hợp 
+Ghi 
+chú 
+1 
+Nhật ký 
+tuần 
+đường 
+TCVN 
+14182: 
+2024 
+Nhà 
+thầu 
+BDTX 
+Nhà 
+thầu 
+BDTX 
+Cập 
+nhật 
+trong ca 
+tuần 
+đường 
+Giấy Không 
+còn phù 
+hợp 
+ 
+2 
+Nhật ký 
+tuần 
+kiểm 
+Thông 
+tư 
+41/2024 
+Văn 
+phòng 
+QLĐB 
+Văn 
+phòng 
+QLĐB 
+Tối 
+thiểu 1 
+tuần/1 
+lần 
+Giấy Không 
+còn phù 
+hợp 
+ 
+3 
+Nhật ký 
+ghi chép 
+trung 
+tâm 
+điều 
+hành 
+giao 
+thông 
+Thông 
+tư 
+41/2024 
+Nhà 
+thầu 
+BDTX 
+Nhà 
+thầu 
+BDTX 
+Cập 
+nhật 
+trong ca 
+(24/24) 
+Giấy Không 
+còn phù 
+hợp 
+Cao tốc 
+TT Tên sổ/ 
+biểu 
+mẫu 
+Căn cứ 
+quy 
+định 
+Đơn vị 
+lập 
+Đơn vị 
+quản lý 
+Tần 
+suất 
+cập 
+nhật 
+Hình 
+thức 
+(Giấy, 
+excel/ 
+phần 
+mềm) 
+Đánh 
+giá còn 
+phù 
+hợp 
+Ghi 
+chú 
+4 
+Biên 
+bản xử 
+lý sự cố 
+giao 
+thông 
+Thông 
+tư 
+41/2024 
+Nhà 
+thầu 
+BDTX 
+Nhà 
+thầu 
+BDTX 
+Cập 
+nhật 
+trong ca 
+(24/24) 
+Giấy phù 
+hợp 
+Cao tốc 
+5 
+Sổ giao 
+ca trực 
+chốt 
+ Nhà 
+thầu 
+BDTX 
+Nhà 
+thầu 
+BDTX 
+Cập 
+nhật 
+trong ca 
+(24/24) 
+Giấy Không 
+còn phù 
+hợp 
+ 
+6 
+Nhật ký 
+sửa 
+chữa 
+thường 
+xuyên 
+TCVN 
+14182: 
+2024 
+Nhà 
+thầu 
+BDTX 
+Nhà 
+thầu 
+BDTX 
+Cập 
+nhật 
+hằng 
+ngày 
+Giấy Không 
+còn phù 
+hợp 
+ 
+7 
+Nhật ký 
+điều 
+hành tại 
+trung 
+tâm 
+TMC 
+Thông 
+tư 
+41/2024 
+Nhà 
+thầu 
+BDTX 
+Nhà 
+thầu 
+BDTX 
+Cập 
+nhật 
+hằng 
+ngày 
+Giấy Không 
+còn phù 
+hợp 
+Cao tốc 
+8 
+Hồ sơ 
+đăng ký 
+đường 
+TCVN 
+14182: 
+2024 
+Nhà 
+thầu 
+BDTX 
+Nhà 
+thầu 
+BDTX 
+Cập 
+nhật 
+hằng 
+ngày 
+Giấy Không 
+còn phù 
+hợp 
+ 
+9 
+Hồ sơ 
+đăng ký 
+cầu 
+TCVN 
+14182: 
+2024 
+Nhà 
+thầu 
+BDTX 
+Nhà 
+thầu 
+BDTX 
+Cập 
+nhật 
+hằng 
+ngày 
+Giấy Không 
+còn phù 
+hợp 
+ 
+10 
+Phiếu 
+kiểm 
+tra cầu 
+TCVN 
+14182: 
+2024 
+Nhà 
+thầu 
+BDTX 
+Nhà 
+thầu 
+BDTX 
+1 tuần/ 
+1 lần 
+Giấy Không 
+còn phù 
+hợp 
+ 
+11 Sổ tổng hợp vi TCVN 14182: Nhà thầu Nhà thầu 1 tháng/ 1 lần Giấy Không còn phù  
+TT Tên sổ/ 
+biểu 
+mẫu 
+Căn cứ 
+quy 
+định 
+Đơn vị 
+lập 
+Đơn vị 
+quản lý 
+Tần 
+suất 
+cập 
+nhật 
+Hình 
+thức 
+(Giấy, 
+excel/ 
+phần 
+mềm) 
+Đánh 
+giá còn 
+phù 
+hợp 
+Ghi 
+chú 
+phạm 
+hành 
+lang 
+2024 BDTX BDTX hợp 
+12 
+Bình đồ 
+vi 
+phạm 
+hành 
+lang 
+TCVN 
+14182: 
+2024 
+Nhà 
+thầu 
+BDTX 
+Nhà 
+thầu 
+BDTX 
+1 tháng/ 
+1 lần 
+Giấy Không 
+còn phù 
+hợp 
+ 
+13 
+Biên 
+bản vi 
+phạm 
+hành 
+lang 
+TCVN 
+14182: 
+2024 
+Nhà 
+thầu 
+BDTX 
+Nhà 
+thầu 
+BDTX 
+Cập 
+nhật 
+trong ca 
+(24/24) 
+Giấy phù 
+hợp 
+ 
+14 
+Sổ trực 
+bão lũ 
+TCVN 
+14182: 
+2024 
+Nhà 
+thầu 
+BDTX 
+Nhà 
+thầu 
+BDTX 
+Cập 
+nhật khi 
+có mưa, 
+bão 
+(24/24) 
+Giấy Không 
+còn phù 
+hợp 
+ 
+15 
+Sổ tổng 
+hợp tai 
+nạn 
+giao 
+thông 
+TCVN 
+14182: 
+2024 
+Nhà 
+thầu 
+BDTX 
+Nhà 
+thầu 
+BDTX 
+1 tháng/ 
+1 lần 
+Giấy Không 
+còn phù 
+hợp 
+ 
+16 
+Bình đồ 
+sửa 
+chữa 
+thường 
+xuyên 
+TCVN 
+14182: 
+2024 
+Nhà 
+thầu 
+BDTX 
+Nhà 
+thầu 
+BDTX 
+Khi có 
+thực 
+hiện 
+sửa 
+chữa 
+(theo 
+quý) 
+Giấy Không 
+còn phù 
+hợp 
+ 
+17 
+Hồ sơ 
+đếm xe 
+TCVN 
+14182: 
+2024 
+Nhà 
+thầu 
+BDTX 
+Nhà 
+thầu 
+BDTX 
+1 quý/ 
+1 lần 
+Giấy Không 
+còn phù 
+hợp 
+ 
+III. ĐÁNH GIÁ THỰC TRẠNG 
+1. Những nội dung thực hiện tốt: 
+Công tác quản lý hồ sơ nội nghiệp phục vụ quản lý, bảo dưỡng thường xuyên trên 
+các tuyến quốc lộ thuộc phạm vi quản lý của Khu Quản lý đường bộ IV được triển khai 
+tương đối đầy đủ theo quy định của Bộ Xây dựng, Cục Đường bộ Việt Nam, các tiêu 
+chuẩn, quy chuẩn kỹ thuật và hợp đồng bảo dưỡng thường xuyên. 
+Các Văn phòng Quản lý đường bộ và các Nhà thầu bảo dưỡng thường xuyên đã duy 
+trì việc lập, cập nhật hồ sơ hiện trường, nhật ký tuần đường, nhật ký bảo dưỡng thường 
+xuyên, hồ sơ cầu, hồ sơ hầm, hồ sơ ATGT, hồ sơ hành lang an toàn đường bộ và các hồ 
+sơ quản lý chuyên ngành khác; bảo đảm phục vụ công tác kiểm tra, giám sát, nghiệm thu, 
+thanh toán và kiểm tra của các cấp quản lý. 
+Trong thời gian qua, Khu Quản lý đường bộ IV đã thường xuyên tổ chức kiểm tra, 
+hướng dẫn, tập huấn nghiệp vụ nhằm từng bước chuẩn hóa công tác lập và quản lý hồ sơ, 
+góp phần nâng cao chất lượng quản lý bảo trì kết cấu hạ tầng giao thông đường bộ. 
+2. Những bất cập, tồn tại: 
+Nội dung Có Mức độ ảnh hưởng 
+Trùng lặp giữa nhiều loại sổ X  
+Một thông tin phải ghi nhiều lần X  
+Biểu mẫu chưa thống nhất X  
+Khó tra cứu hồ sơ X  
+Khó tổng hợp báo cáo X  
+Chưa liên thông dữ liệu X  
+Chưa có cơ sở dữ liệu điện tử X  
+Chưa tích hợp GPS/ camera, ITS X  
+Chưa tích hợp nhật ký tuần đường X  
+V. ĐỀ XUẤT CHUẨN HÓA 
+TT Tên sổ Kiến nghị Lý do 
+1 Nhật ký tuần đường Chuyển thành Nhật ký điện tử  
+2 Nhật ký tuần kiểm Tích hợp vào Nhật ký tuần đường 
+Cho phép tuần 
+kiểm đánh giá 
+trực tiếp trên sổ 
+tuần đường 
+3 Nhật ký trực đảm bảo giao thông Tích hợp  
+4 Nhật ký BDTX Điện tử  
+5 Sổ cầu CSDL điện tử  
+TT Tên sổ Kiến nghị Lý do 
+6 Sổ hầm CSDL điện tử  
+7 Sổ ATGT CSDL điện tử  
+8 Hồ sơ HLATĐB CSDL điện tử  
+9 Hồ sơ vi phạm HLATĐB Liên thông GIS  
+10 
+Hồ sơ ghi chép công 
+tác quản lý, bảo trì hệ 
+thống ITS, trung tâm 
+TMC 
+Đề nghị chuẩn hóa để áp dụng 
+chung 
+Đây là công việc 
+mới, chưa được 
+hướng dẫn và quy 
+định rõ ràng 
+11 Hồ sơ nghiệm thu Điện tử  
+12 Hồ sơ thanh toán Điện tử  
+VI. ĐỀ XUẤT SỐ HÓA 
+Nội dung Mức 1 Mức 2 Mức 3 
+Tuần đường X   
+Nhật ký BDTX X   
+Quản lý cầu X   
+Quản lý hầm  X  
+Quản lý ATGT X   
+Quản lý hành lang  X  
+ITS/ TMC   X 
+Hồ sơ nghiệm thu X   
+Hồ sơ thanh toán X   
+Báo cáo định kỳ  X  
+VII. ĐỀ XUẤT CHỨC NĂNG PHẦN MỀM 
+Chức năng Rất cần Cần Không cần 
+Quản lý tài sản 
+đường bộ 
+X   
+Quản lý hợp đồng 
+BDTX 
+X   
+Nhật ký điện tử X   
+Nhật ký tuần đường 
+trên điện thoại 
+X   
+Định vị GPS X   
+Chụp ảnh hiện 
+trường 
+X   
+Video hiện trường X   
+Quản lý cầu X   
+Quản lý hầm X   
+Quản lý ATGT X   
+Quản lý ITS X   
+Quản lý vi phạm 
+HLATĐB 
+X   
+Tự động lập báo cáo X   
+Chữ ký số X   
+Liên thông cơ sở dữ 
+liệu 
+X   
+VIII. YÊU CẦU KẾT NỐI DỮ LIỆU 
+Đề nghị phần mềm có khả năng kết nối với: 
+- PMIS  
+- Hệ thống Quản lý tài sản đường bộ  
+- CSDL cầu  
+- CSDL hầm  
+- Camera ITS  
+- GPS  
+- VNeID (phục vụ xác thực chữ ký)  
+- Hệ thống báo cáo Cục ĐBVN  
+- GIS nền  
+IX. KIẾN NGHỊ 
+Để đảm bảo nâng cao công tác quản lý, bảo dưỡng thường xuyên, tránh sự trùng lắp 
+hồ sơ ghi chép, công tác lưu trữ được lâu dài, công tác báo cáo được nhanh chóng, chính 
+xác, Khu QLĐB IV kính báo cáo và đề nghị Cục ĐBVN: 
+- Nghiên cứu xây dựng thống n hất một hệ thống phần mềm quản lý hồ sơ nội 
+nghiệp dùng chung trong toàn ngành, bảo đảm đồng bộ dữ liệu từ Nhà thầu bảo dưỡng 
+thường xuyên, Văn phòng Quản lý đường bộ, Khu Quản lý đường bộ đến Cục Đường bộ 
+Việt Nam.  
+- Chuẩn hóa toàn bộ hệ thống biểu mẫu, loại bỏ các biểu mẫu có nội dung trùng lặp; 
+thống nhất quy trình cập nhật, khai thác và lưu trữ dữ liệu trên môi trường số.  
+- Từng bước thay thế hồ sơ giấy bằng hồ sơ điện tử có giá trị pháp lý, tích hợp chữ 
+ký số trong các quy trình kiểm tra, nghiệm thu, thanh toán.  
+- Phần mềm cần có khả năng làm việc trên máy tính, điện thoại thông minh và máy 
+tính bảng; hỗ trợ làm việc ngoại tuyến tại hiện trường, tự động đồng bộ khi có kết nối 
+Internet.  
+- Tích hợp dữ liệu GPS, hình ảnh, video, bản đồ GIS, camera ITS, TMC nhằm nâng 
+cao hiệu quả quản lý hiện trường và giám sát chất lượng bảo dưỡng thường xuyên.  
+- Xây dựng cơ sở dữ liệu tập trung, bảo đảm khả năng chia sẻ, khai thác và liên 
+thông với các hệ thống quản lý chuyên ngành của Cục Đường bộ Việt Nam.

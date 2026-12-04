@@ -1,0 +1,86 @@
+# source: archive_raw/Hồ sơ xin ý kiến chuẩn hóa sổ sách/8_Khu III. 1462- Báo cáo rà soát số sách.pdf
+# part: archive_raw/Hồ sơ xin ý kiến chuẩn hóa sổ sách/8_Khu III. 1462- Báo cáo rà soát số sách.pdf
+# role: source
+# version: 1
+# versionDate: 2026-07-31
+# sha256: a4b009cff1524ed46f0a39f5c04694a45146d9531c9763b5da92be424964015a
+CỤC ĐƯỜNG BỘ VIỆT NAM 
+   KHU QUẢN LÝ ĐƯỜNG BỘ III 
+    Số:          /KQLĐBIII-QLBT 
+V/v báo cáo rà soát, đánh giá thực trạng 
+ghi chép sổ sách nội nghiệp trong công tác 
+quản lý, bảo dưỡng thường xuyên và đề 
+xuất giải pháp số hóa dữ liệu 
+CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM 
+Độc lập - Tự do - Hạnh phúc                 
+Đà Nẵng, ngày      tháng     năm 2026 
+ 
+                        Kính gửi: Cục Đường bộ Việt Nam 
+Thực hiện chỉ đạo của Cục Đường bộ Việt Nam tại văn bản số 3858/CĐBVN-
+QLBT ngày 25/6/2026 về rà soát, đánh giá sự thống nhất và các bất cập trong công 
+tác ghi chép sổ sách nội nghiệp đối với công tác quản lý, bảo dưỡng thường xuyên 
+đồng thời nghiên cứu số hoá để khắc phục bất cập, đồng bộ dữ liệu, thuận lợi trong 
+quá trình thực hiện; trên cơ sở đối chiếu với Thông tư số 41/2024/TT-BGTVT ngày 
+15/11/2024 của Bộ trưởng Bộ Giao thông vận tải (nay là Bộ Xây dựng ) quy định về 
+quản lý, vận hành, khai thác và bảo trì kết cấu hạ tầng đường, được sửa đổi, bổ sung 
+bởi Thông tư số 72/2025/TT-BXD ngày 31/12/2025 của Bộ trưởng Bộ Xây dựng và 
+TCVN 14182:2024 "Bảo dưỡng thường xuyên đường bộ - Yêu cầu kỹ thuật"; Khu 
+Quản lý đường bộ III báo cáo như sau: 
+1. Kết quả rà soát, đánh giá tổng thể các tồn tại, bất cập: 
+Qua kiểm tra hồ sơ, sổ sách nội nghiệp tại các Hạt Quản lý đường bộ và các 
+nhà thầu thực hiện công tác quản lý, bảo dưỡng thường xuyên thuộc phạm vi quản 
+lý, Khu Quản lý đường bộ III nhận thấy một số tồn tại, bất cập chủ yếu như sau: 
+1.1. Biểu mẫu và nội dung ghi chép của một số Hạt Quản lý đường bộ và nhà 
+thầu bảo dưỡng thường xuyên chưa thống nhất do chưa có bộ mẫu biểu áp dụng 
+chung; một số biểu mẫu chưa được cập nhật theo quy định của TCVN 14182:2024. 
+Công tác ghi chép nhật ký tuần đường tại một số Hạt Quản lý đường bộ còn sơ sài, 
+chưa phản ánh đầy đủ nội dung theo quy định. 
+1.2. Một số thông tin về hiện trạng công trình, diễn biến hư hỏng và kết quả xử 
+lý được ghi chép tại nhiều loại sổ khác nhau, dẫn đến trùng lặp thông tin, khó kiểm 
+soát tính thống nhất của số liệu và có thể phát sinh sai lệch trong quá trình cập nhật. 
+1.3. Hồ sơ quản lý, bảo vệ hành lang an toàn đường bộ tại một số Hạt Quản lý 
+đường bộ chưa đầy đủ theo quy định; một số tài liệu như bình đồ duỗi thẳng, hồ sơ xử 
+lý vi phạm và hồ sơ quản lý hành lang chưa được cập nhật đầy đủ, thường xuyên. 
+1.4. Việc lập, quản lý và lưu trữ hồ sơ hiện vẫn chủ yếu thực hiện bằng hồ sơ 
+giấy; công tác tổng hợp số liệu, lập báo cáo và tra cứu thông tin còn mất nhiều thời 
+gian, tiềm ẩn nguy cơ sai sót, thất lạc hồ sơ và chưa đáp ứng yêu cầu quản lý dữ liệu 
+tập trung. 
+2. Đề xuất giải pháp: 
+2 
+ 
+Để khắc phục các tồn tại nêu trên, từng bước hiện đại hóa công tác quản lý hồ 
+sơ nội nghiệp, xây dựng cơ sở dữ liệu thống nhất và nâng cao hiệu quả quản lý công 
+tác quản lý, bảo dưỡng thường xuyên, Khu Quản lý đường bộ III đề xuất Cục Đường 
+bộ Việt Nam xem xét: 
+2.1. Ban hành bộ mẫu biểu hồ sơ, sổ sách nội nghiệp thống nhất áp dụng trong 
+công tác quản lý, bảo dưỡng thường xuyên đối với các Khu Quản lý đường bộ, bảo 
+đảm phù hợp với quy định của TCVN 14182:2024 và các văn bản quy phạm pháp 
+luật hiện hành. Nghiên cứu số hóa các thông tin bằng phần mềm QL&BDTX chuyên 
+dụng. Xây dựng hoặc lựa chọn thống nhất phần mềm quản lý công tác quản lý, bảo 
+dưỡng thường xuyên đường bộ dùng chung, có khả năng kết nối, chia sẻ dữ liệu với 
+Hệ thống quản lý tài sản kết cấu hạ tầng đường bộ. 
+2.2. Xây dựng chức năng để nhân viên tuần đường cập nhật trực tiếp dữ liệu 
+hiện trường trên thiết bị di động, bao gồm thời gian, vị trí lý trình, hình ảnh, video, 
+nội dung hư hỏng và biện pháp xử lý; từng bước thay thế việc ghi chép thủ công 
+bằng sổ giấy. 
+2.3. Phần mềm cần hỗ trợ làm việc ngoại tuyến (offline), tự động đồng bộ dữ 
+liệu khi có kết nối Internet nhằm đáp ứng điều kiện khai thác tại các khu vực miền 
+núi, vùng sâu, vùng xa. 
+2.4. Xây dựng cơ sở dữ liệu tập trung, đồng bộ từ Cục Đường bộ Việt Nam 
+đến các Khu Quản lý đường bộ và các đơn vị thực hiện công tác quản lý, bảo dưỡng 
+thường xuyên; hỗ trợ tự động tổng hợp số liệu, lập báo cáo định kỳ, tra cứu, chia sẻ 
+và khai thác dữ liệu phục vụ công tác quản lý, điều hành. 
+Khu Quản lý đường bộ III báo cáo Cục Đường bộ Việt Nam xem xét, chỉ 
+đạo./. 
+Nơi nhận: 
+- Như trên; 
+- Giám đốc (để báo cáo); 
+- Khu QLĐB I (để phối hợp); 
+- Phòng KHTC, TCGT; 
+- Các Văn phòng QLĐB; 
+- Lưu: VT, QLBT(Nguyên-3b).  
+KT. GIÁM ĐỐC 
+PHÓ GIÁM ĐỐC 
+ 
+ 
+Lê Phan Duy

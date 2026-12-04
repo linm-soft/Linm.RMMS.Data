@@ -1,0 +1,901 @@
+# source: ky-hop-bo/ky-11-19/Báo cáo tóm tắt Sổ tay PCTT đường bộ ngày 11.11.2026.pdf
+# version: 1
+# scannedAt: 2026-11-21T08:16:09.000Z
+# sha256: 82bcf75b1b0eb5248f57835190e20d5dee4acb1e0e8e44212f1979cbc3e1b97e
+# mtimeMs: 1795248406215
+
+
+===== PAGE 1 / 19 =====
+1 
+BÁO CÁO TÓM TẮT 
+SỔ TAY VẬN HÀNH, KHAI THÁC ĐƯỜNG BỘ 
+TRONG CÔNG TÁC PHÒNG, CHỐNG THIÊN TAI 
+(Ban hành kèm theo Quyết định số 845/QĐ-CĐBVN ngày 20/7/2026 của Cục trưởng 
+Cục Đường bộ Việt Nam) 
+ 
+Hình 1. Bộ Sổ tay gồm 03 tập và Bản hướng dẫn tác nghiệp (NXB Xây dựng) 
+Báo cáo tóm tắt cơ sở pháp lý và hệ thống văn bản của Cục Đường bộ Việt Nam 
+liên quan đến việc xây dựng, ban hành Sổ tay; hướng dẫn sử dụng; quy tắc kích hoạt 
+ngưỡng sự cố; biện pháp phòng tránh, xử lý; các sản phẩm chủ yếu và hình ảnh đặc trưng, 
+phục vụ phổ biến và soạn thông cáo báo chí. 
+Hà Nội, tháng 11 năm 2026 
+TÓM TẮT CHUNG 
+Ngày 20/7/2026, Cục Đường bộ Việt Nam ban hành Quyết định số 845/QĐ-
+CĐBVN ban hành “Sổ tay vận hành, khai thác đường bộ trong công tác phòng, chống 
+thiên tai”. Sổ tay là tài liệu hướng dẫn kỹ thuật, nghiệp vụ, không phải văn bản quy 
+phạm pháp luật, áp dụng cho hệ thống đường bộ thuộc phạm vi quản lý của Cục; các cơ 
+quan, đơn vị quản lý đường bộ khác tham khảo, vận dụng. 
+Sổ tay được xây dựng trong gần 11 tháng, từ Thông báo số 174/TB-CĐBVN ngày 
+04/9/2025 sau bão số 3 (Yagi), qua 02 vòng lấy ý kiến với 83 ý kiến của 18 cơ quan, đơn 
+vị (không có ý kiến bị bác) và 1.890 nhận xét rà soát của lãnh đạo Cục. Sản phẩm gồm 
+bộ sách 03 tập, 30 chương (khoảng 1.600 trang) và Bản hướng dẫn tác nghiệp 176 
+trang dùng tra cứu nhanh tại hiện trường. 
+Nội dung cốt lõi là hệ thống 04 cấp cảnh báo vận hành gắn với ngưỡng định 
+lượng cho mưa, ngập, lưu tốc, gió, tầm nhìn, chỉ số nước trong đất, đá rơi và suy giảm 
+ITS; nguyên tắc xuyên suốt “đóng sớm – mở thận trọng”, lấy an toàn con người làm ưu 
+tiên cao nhất. 
+1. CƠ SỞ PHÁP LÝ BAN HÀNH 
+1.1. Thẩm quyền ban hành 
+Theo khoản 1 Điều 1, khoản 6, khoản 10, khoản 13 Điều 2 và khoản 1, khoản 2 
+Điều 4 Quyết định số 18/QĐ-BXD ngày 01/3/2025 của Bộ trưởng Bộ Xây dựng, Cục 
+Đường bộ Việt Nam có nhiệm vụ quản lý, vận hành, khai thác, bảo trì, bảo vệ kết cấu hạ 
+tầng đường bộ; tổ chức giao thông, bảo đảm an toàn giao thông; phòng, chống, ứng phó, 
+khắc phục hậu quả thiên tai; Cục trưởng chịu trách nhiệm về toàn bộ hoạt động của Cục. 
+Trên cơ sở đó, Cục trưởng ban hành Sổ tay kèm theo Quyết định để hướng dẫn kỹ thuật, 
+nghiệp vụ trong phạm vi chức năng, nhiệm vụ của Cục. 
+
+
+===== PAGE 2 / 19 =====
+2 
+1.2. Căn cứ pháp lý 
+Bảng 1. Hệ thống căn cứ pháp lý của Sổ tay 
+Tầng văn bản 
+Văn bản 
+Luật 
+Luật Phòng, chống thiên tai số 33/2013/QH13 và Luật số 
+60/2020/QH14 sửa đổi, bổ sung Luật Phòng, chống thiên tai và Luật 
+Đê điều; Luật Phòng thủ dân sự số 18/2023/QH15; Luật Đường bộ số 
+35/2024/QH15; Luật Trật tự, an toàn giao thông đường bộ số 
+36/2024/QH15 
+Nghị định 
+Nghị định số 66/2021/NĐ-CP (sửa đổi, bổ sung tại Nghị định số 
+200/2025/NĐ-CP và số 53/2026/NĐ-CP); Nghị định số 165/2024/NĐ-
+CP (sửa đổi, bổ sung tại Nghị định số 241/2026/NĐ-CP) 
+Quyết định 
+Quyết định số 18/QĐ-BXD ngày 01/3/2025 quy định chức năng, nhiệm 
+vụ, quyền hạn và cơ cấu tổ chức của Cục Đường bộ Việt Nam 
+Thông tư 
+Thông tư số 40/2024/TT-BGTVT về phòng, chống, khắc phục hậu quả 
+thiên tai trong lĩnh vực đường bộ; Thông tư số 41/2024/TT-BGTVT về 
+quản lý, vận hành, khai thác và bảo trì kết cấu hạ tầng đường bộ; cùng 
+được sửa đổi, bổ sung tại Thông tư số 72/2025/TT-BXD 
+Chuyên ngành đê 
+điều (bổ sung theo 
+góp ý) 
+Luật Đê điều; Quyết định số 19/2021/QĐ-TTg; Thông tư số 
+54/2013/TT-BNNPTNT (sửa đổi tại Thông tư số 10/2026/TT-
+BNNMT); Thông tư số 13/2021/TT-BNNPTNT 
+ 
+Sổ tay phân biệt rõ các tầng căn cứ: Luật là nền bắt buộc; Nghị định, Thông tư là 
+cách thực hiện; Quy chuẩn, Tiêu chuẩn là nền kỹ thuật; Sổ tay là công cụ hỗ trợ tác nghiệp. 
+1.3. Hệ thống văn bản của Cục Đường bộ Việt Nam 
+Quá trình xây dựng và ban hành Sổ tay được thể hiện qua 07 văn bản của Cục 
+Đường bộ Việt Nam và Phòng Quản lý, tổ chức giao thông, cùng 02 văn bản phối hợp 
+của cơ quan bên ngoài (Bảng 2). 
+Bảng 2. Văn bản của Cục Đường bộ Việt Nam và văn bản phối hợp (xếp theo thời gian) 
+TT 
+Số, ký hiệu – ngày 
+Cơ quan ban 
+hành 
+Nội dung chính 
+1 
+Thông báo 174/TB-
+CĐBVN – 
+04/9/2025 
+Văn phòng 
+Cục ĐBVN 
+Kết luận của PCT Nguyễn Thanh Hoài tại buổi 
+họp về PCTT địa bàn Khu QLĐB I; giao Phòng 
+QL, TCGT nghiên cứu ban hành thành sổ tay 
+hướng dẫn 
+2 
+Văn bản 
+6958/CĐBVN-
+TCGT – 09/12/2025 
+Cục ĐBVN 
+Lấy ý kiến góp ý Dự thảo Sổ tay (hạn 
+20/01/2026) gửi các phòng, Khu QLĐB I–IV, 
+Sở Xây dựng, trường, viện, Ban QLDA, VEC, 
+VIDIFI, doanh nghiệp BOT, ETC 
+3 
+Văn bản 10279/TC-
+ĐHCNGTVT – 
+29/12/2025 
+Trường ĐH 
+Công nghệ 
+GTVT 
+Cử PGS.TS. Nguyễn Thị Thu Ngà tham gia Ban 
+Biên tập (văn bản phối hợp) 
+4 
+Quyết định 
+1972/QĐ-CĐBVN – 
+31/12/2025 
+Cục ĐBVN 
+Thành lập Ban Biên tập 12 thành viên: 06 đồng 
+chủ trì biên soạn, 06 biên tập viên; quy định 
+nhiệm vụ, tổ chức hoạt động 
+
+
+===== PAGE 3 / 19 =====
+3 
+5 
+Văn bản 
+3634/CĐBVN-
+TCGT – 18/6/2026 
+Cục ĐBVN 
+Xin ý kiến Cục Quản lý đê điều và PCTT (hạn 
+25/6/2026) về rủi ro, ngưỡng, chia sẻ dữ liệu, 
+phối hợp liên ngành 
+6 
+Văn bản 1195/ĐĐ-
+ƯPKP – 01/7/2026 
+Cục QL đê 
+điều và PCTT 
+(Bộ NN&MT) 
+Góp ý 07 nội dung: bổ sung căn cứ đê điều; cơ 
+chế phối hợp; rà soát điểm xung yếu; hạn chế xe 
+ban đêm vùng núi; tải trọng xe trên đê; huy 
+động lực lượng khắc phục (văn bản phối hợp) 
+7 
+Văn bản 378/TCGT 
+– 07/7/2026 
+Phòng QL, 
+TCGT 
+Báo cáo, xin ý kiến chỉ đạo các Phó Cục trưởng 
+về Dự thảo (hạn 15/7/2026) 
+8 
+Báo cáo 401/BC-
+TCGT – 16/7/2026 
+(kèm Phụ lục tiếp 
+thu, giải trình) 
+Phòng QL, 
+TCGT 
+Báo cáo quá trình xây dựng, kết quả tiếp thu 83 
+ý kiến, nội dung chủ yếu và đề nghị Cục trưởng 
+ban hành 
+9 
+Quyết định 845/QĐ-
+CĐBVN – 
+20/7/2026 
+Cục ĐBVN 
+Ban hành Sổ tay; quy định nguyên tắc sử dụng 
+và tổ chức thực hiện; hiệu lực từ ngày ký 
+ 
+a) Thông báo số 174/TB-CĐBVN ngày 04/9/2025 – văn bản khởi xướng. Sau 
+bão số 3 (Yagi), Phó Cục trưởng Nguyễn Thanh Hoài chủ trì họp ngày 27/8/2025 về công 
+tác phòng, chống, khắc phục hậu quả thiên tai địa bàn Khu QLĐB I. Kết luận yêu cầu 
+Khu QLĐB I khắc phục tồn tại về biển báo phản quang, rào chắn, barie tại vị trí sạt lở; 
+lập kế hoạch dự trữ vật tư (đá hộc, rọ thép, cọc tiêu, biển báo); xây dựng quy chế phối 
+hợp với nhà thầu bảo dưỡng thường xuyên. Phòng QL, TCGT được giao hướng dẫn bố 
+trí hệ thống an toàn giao thông khi phân luồng, trang bị bộ đàm, quần áo phản quang cho 
+người điều hành giao thông, “đồng thời nghiên cứu ban hành thành sổ tay” để hướng 
+dẫn các Khu QLĐB và Sở Xây dựng. 
+b) Văn bản số 6958/CĐBVN-TCGT ngày 09/12/2025 – lấy ý kiến rộng rãi. Cục 
+nêu bối cảnh thời tiết cực đoan (bão mạnh, mưa kéo dài, ngập sâu, sạt lở, đá rơi, triều 
+cường, lũ quét, sương mù, nắng nóng) và đề nghị góp ý tập trung 06 nội dung: (i) phù hợp 
+pháp luật; (ii) phân định trách nhiệm Trung ương – địa phương – đơn vị khai thác; (iii) 
+phân loại hiện tượng thời tiết; (iv) ngưỡng đóng/mở đường, phân luồng, hạn chế tốc độ; 
+(v) tổ chức chỉ huy theo cấp độ tác động; (vi) vai trò TMC và cơ chế phối hợp Cục ĐBVN 
+– Bộ Công an – Bộ Quốc phòng – UBND tỉnh. 
+c) Quyết định số 1972/QĐ-CĐBVN ngày 31/12/2025 – thành lập Ban Biên tập. 
+Ban gồm 11 thành viên; 06 đồng chủ trì biên soạn: Bùi Quang Thái (Cục trưởng); Nguyễn 
+Thanh Hoài (Phó Cục trưởng), Nguyễn Hữu Vinh (Văn phòng Bộ Xây dựng), Nguyễn 
+Tiến Hồng (Phó Trưởng phòng QL, TCGT – đầu mối điều phối), Nguyễn Vũ Tuấn (Phòng 
+QL, TCGT), Nguyễn Thị Thu Ngà (Trường ĐH Công nghệ GTVT); 06 biên tập viên của 
+Văn phòng Cục và Phòng QL, TCGT. Ban có nhiệm vụ bảo đảm Sổ tay phù hợp pháp 
+luật, có cơ sở khoa học, thống nhất về thuật ngữ, ngưỡng vận hành, quy trình và thuận 
+tiện tra cứu tại hiện trường; hoạt động kiêm nhiệm và tự giải thể khi hoàn thành. 
+d) Văn bản số 3634/CĐBVN-TCGT ngày 18/6/2026 – xin ý kiến chuyên ngành. 
+Cục đề nghị Cục Quản lý đê điều và Phòng, chống thiên tai góp ý về phương pháp nhận 
+diện, đánh giá rủi ro; hệ thống chỉ báo, ngưỡng cảnh báo phục vụ đóng/mở đường; cơ chế 
+chia sẻ dữ liệu khí tượng thủy văn; phối hợp với cơ quan PCTT các cấp; giải pháp nâng 
+cao khả năng chống chịu trước biến đổi khí hậu. 
+
+
+===== PAGE 4 / 19 =====
+4 
+đ) Văn bản số 378/TCGT ngày 07/7/2026 – xin ý kiến lãnh đạo Cục. Thực hiện 
+chỉ đạo của Cục trưởng Bùi Quang Thái, Phòng QL, TCGT gửi Dự thảo (qua mã QR, 
+đường link) xin ý kiến các Phó Cục trưởng. Các Phó Cục trưởng chỉ đạo làm rõ trình tự 
+xử lý từng tình huống, đơn vị chủ trì, người chịu trách nhiệm chính; kết quả rà soát được 
+tổng hợp thành 1.890 nhận xét. 
+e) Báo cáo số 401/BC-TCGT ngày 16/7/2026 – đề nghị ban hành. Báo cáo tổng 
+kết căn cứ, quá trình, kết quả lấy ý kiến, nội dung chủ yếu và khả năng áp dụng; khẳng 
+định Dự thảo đủ điều kiện ban hành, đề nghị sau ban hành tổ chức phổ biến, tập huấn, 
+diễn tập và thí điểm trên một số tuyến đại diện cho các nhóm nguy cơ ngập, sạt lở, gió 
+mạnh, sương mù, triều cường và đường cao tốc. 
+g) Quyết định số 845/QĐ-CĐBVN ngày 20/7/2026 – ban hành Sổ tay. Điều 1 
+quy định 04 nguyên tắc sử dụng (xem mục 2.1). Điều 2 giao Phòng QL, TCGT chủ trì 
+phát hành, hướng dẫn, tập huấn, đánh giá và đề xuất cập nhật; các phòng tham mưu, Khu 
+QLĐB, đơn vị trực thuộc cụ thể hóa Sổ tay trong kế hoạch, phương án; doanh nghiệp dự 
+án, đơn vị vận hành, nhà thầu bảo trì vận dụng theo nhiệm vụ, hợp đồng; kinh phí bố trí 
+trong dự toán được giao. Điều 3: hiệu lực từ ngày ký. 
+1.4. Kết quả lấy ý kiến và tiếp thu 
+Bảng 3. Kết quả lấy ý kiến góp ý Dự thảo Sổ tay 
+Nhóm cơ quan, đơn vị 
+Số đơn vị 
+Số ý kiến 
+Sở Xây dựng (Hà Nội, TP.HCM, Cần Thơ, Đồng Nai, Điện Biên, 
+Phú Thọ, Cao Bằng, Nghệ An, Quảng Ngãi, Hà Tĩnh, Lâm Đồng) 
+11 
+37 
+Cơ sở đào tạo, nghiên cứu (Trường ĐH Công nghệ GTVT) 
+1 
+15 
+Khu Quản lý đường bộ (II, III) 
+2 
+12 
+Phòng tham mưu Cục ĐBVN (Kế hoạch – Tài chính; Quản lý bảo trì) 
+2 
+8 
+Cơ quan chuyên ngành đê điều, PCTT (Cục QL đê điều và PCTT) 
+1 
+7 
+Doanh nghiệp quản lý, khai thác (VIDIFI) 
+1 
+4 
+Tổng cộng 
+18 
+83 
+ 
+Kết quả xử lý: 33 ý kiến tiếp thu, 34 ý kiến tiếp thu có chỉnh lý, 16 ý kiến tiếp thu, 
+ghi nhận; không có ý kiến không tiếp thu. Các ý kiến được tổng hợp thành 12 nhóm, trong 
+đó trọng tâm là: tính chất pháp lý của Sổ tay; cập nhật căn cứ pháp lý; mô hình chính 
+quyền địa phương 02 cấp và địa danh mới; đơn giản hóa phân loại nguy cơ; chuẩn hóa 
+ngưỡng và tiêu chí đóng/mở đường; cơ chế chỉ huy, phối hợp liên ngành; phân tầng 
+ITS/TMC theo điều kiện tuyến; đường kết hợp đê và cầu qua sông có đê. 
+2. HƯỚNG DẪN SỬ DỤNG SỔ TAY 
+2.1. Tính chất và nguyên tắc sử dụng 
+Theo Điều 1 Quyết định số 845/QĐ-CĐBVN, việc sử dụng Sổ tay tuân thủ 04 
+nguyên tắc: 
+a) Sổ tay là tài liệu hướng dẫn kỹ thuật, nghiệp vụ dùng cho hệ thống đường bộ do 
+Cục quản lý; cơ quan, đơn vị khác nghiên cứu, vận dụng phù hợp thẩm quyền. 
+b) Sổ tay không phải văn bản quy phạm pháp luật; quy trình, chỉ báo, ngưỡng chỉ 
+hỗ trợ đánh giá, ra quyết định, không thay thế pháp luật, quy chuẩn, tiêu chuẩn, quy trình 
+vận hành công trình hay quyết định của người có thẩm quyền. 
+c) Trường hợp nội dung Sổ tay khác với các quy định, quy trình, quyết định nêu 
+trên thì thực hiện theo các quy định, quy trình, quyết định đó. 
+
+
+===== PAGE 5 / 19 =====
+5 
+d) Ưu tiên an toàn con người; căn cứ dự báo, dữ liệu quan trắc đã kiểm tra và hiện 
+trạng công trình; kịp thời hạn chế hoặc đóng đường khi không bảo đảm an toàn và mở lại 
+thận trọng khi đủ điều kiện. 
+2.2. Phạm vi và đối tượng áp dụng 
+- Tuyến đường: cao tốc, quốc lộ, đường đèo – miền núi, ven biển – vùng ngập, 
+đường kết hợp đê; đường tỉnh, đô thị, xã tham khảo, vận dụng theo quy trình tối thiểu. 
+- Công trình: nền – mặt đường, cầu, hầm, cống, taluy, thoát nước, báo hiệu, 
+ITS/TMC và công trình phụ trợ. 
+- Hoạt động: chuẩn bị, giám sát, cảnh báo, ứng phó, phân luồng, đóng/mở đường, 
+phục hồi và hậu kiểm. 
+- Đối tượng: phòng tham mưu, đơn vị trực thuộc Cục; Khu QLĐB, Văn phòng 
+QLĐB; Sở Xây dựng; doanh nghiệp dự án, đơn vị vận hành, nhà thầu bảo trì; TMC, trực 
+ban, tuần đường; lực lượng phối hợp PCTT, phòng thủ dân sự, cứu hộ, CSGT. 
+2.3. Cách tra cứu theo vai trò 
+Bản hướng dẫn tác nghiệp được thiết kế theo mô-đun; người dùng không cần đọc tuần 
+tự 30 chương mà chọn trực tiếp chương, bảng, sơ đồ hoặc checklist phù hợp nhiệm vụ. 
+Bảng 4. Tra cứu Sổ tay theo vai trò người sử dụng 
+Người sử dụng 
+Nội dung cần dùng 
+Chương 
+Lãnh đạo 
+Nguyên tắc, trạng thái vận hành, cơ chế phối hợp, 
+chỉ số quản trị (KPI) 
+1, 5, 14, 23 
+Trực ban, TMC 
+Quy trình cảnh báo, báo cáo, kích hoạt xử lý 
+7–10, 13–16, 24 
+Đơn vị quản lý 
+tuyến 
+Ma trận trách nhiệm, ngưỡng, SOP, bảng kiểm 
+6, 9–12 
+Lực lượng hiện 
+trường 
+Cảnh báo, rào chắn, phân luồng, cứu hộ, báo cáo 
+3, 10, 17–18 
+Cán bộ kỹ thuật 
+Phục hồi, khôi phục, tái thiết, hậu kiểm 
+18–22, 26–27 
+ 
+Khi tra cứu, người dùng trả lời lần lượt 05 câu hỏi: Nguy cơ gì đang xảy ra? Mức 
+độ ảnh hưởng đến đâu? Ai chịu trách nhiệm? Cần thực hiện hành động nào? Điều 
+kiện nào cho phép chuyển sang trạng thái tiếp theo? Toàn bộ chuỗi tác nghiệp được 
+tóm lược trong sơ đồ quyết định tổng thể DT-01 (Hình 2). 
+
+
+===== PAGE 6 / 19 =====
+6 
+ 
+Hình 2. Sơ đồ quyết định tổng thể tác nghiệp DT-01 – từ nhận diện nguy cơ đến đánh giá, cải tiến 
+2.4. Bảy bước xử lý ban đầu 
+1. 
+Tiếp nhận – ghi thời gian, vị trí, loại nguy cơ, nguồn tin. 
+2. 
+Xác minh – qua camera, cảm biến, tuần đường hoặc lực lượng hiện trường. 
+3. 
+Đánh giá – nguy cơ với người, phương tiện, công trình và phạm vi lan rộng. 
+4. 
+Cảnh báo – biển báo, rào chắn, truyền tin, bảo vệ hiện trường. 
+
+
+===== PAGE 7 / 19 =====
+7 
+5. 
+Kiểm soát giao thông – hạn chế, phân luồng hoặc đóng đường khi cần. 
+6. 
+Báo cáo và phối hợp – báo cấp có thẩm quyền, huy động lực lượng, vật tư. 
+7. 
+Cập nhật và hậu kiểm – theo dõi diễn biến, điều kiện mở lại, nhật ký, hồ 
+sơ. 
+Nếu nguy cơ trực tiếp đe dọa tính mạng, phải ngăn người và phương tiện đi vào 
+khu vực nguy hiểm trước, hoàn thiện thủ tục và báo cáo ngay sau hành động khẩn cấp. 
+2.5. Chỉ huy và phối hợp 
+Quy tắc phối hợp: một đầu mối tổng hợp thông tin – một nguồn thông tin chính 
+thức – một nhật ký sự kiện có dấu thời gian – một quyết định vận hành rõ trách nhiệm. 
+Cơ chế chỉ huy chia 03 mức: chỉ huy đơn tuyến (sự cố phạm vi hẹp, đơn vị quản lý tuyến 
+tự xử lý); chỉ huy phối hợp (có cơ quan quản lý đường bộ, CSGT, chính quyền địa 
+phương, lực lượng PCTT); chỉ huy thống nhất liên ngành (tình huống nghiêm trọng 
+hoặc khi cấp có thẩm quyền thành lập sở chỉ huy). 
+ 
+Hình 3. Phối hợp ITS/TMC – chỉ huy – hiện trường: một sự kiện, một chỉ huy, một bức tranh 
+tình huống 
+Tuyến có ITS, TMC, camera, cảm biến áp dụng quy trình giám sát, điều hành nâng 
+cao; tuyến chưa có hệ thống công nghệ hoàn chỉnh áp dụng phương án tối thiểu dựa trên 
+trực ban, tuần đường, điện thoại, bộ đàm, camera hiện có, bản đồ số và lực lượng tại chỗ. 
+
+
+===== PAGE 8 / 19 =====
+8 
+2.6. Nguyên tắc cốt lõi và lỗi cần tránh 
+Bảng 5. Nguyên tắc xuyên suốt và lỗi cần tránh 
+ 
+Sáu nguyên tắc xuyên suốt 
+Sáu lỗi cần tránh 
+An toàn con người là ưu tiên cao nhất 
+Chờ đủ thủ tục khi nguy cơ trực tiếp đã rõ 
+Đóng sớm khi nguy cơ rõ ràng, mở lại thận 
+trọng khi đủ điều kiện 
+Mở lại đường chỉ vì nước rút hoặc đã dọn đất 
+đá 
+Quyết định dựa trên dữ liệu nhưng phải xác 
+minh hiện trường 
+Chỉ dựa vào một nguồn dữ liệu chưa kiểm 
+chứng 
+Chỉ huy thống nhất, phối hợp liên ngành, 
+thông tin đồng nhất 
+Để nhiều đơn vị phát thông tin không thống 
+nhất 
+Duy trì giao thông thiết yếu trong giới hạn an 
+toàn 
+Không lưu nhật ký, hình ảnh, dữ liệu hiện 
+trường 
+Mỗi sự kiện được ghi nhận, hậu kiểm, chuyển 
+thành bài học cải tiến 
+Áp dụng máy móc một biện pháp cho mọi 
+tuyến, công trình 
+ 
+3. QUY TẮC KÍCH HOẠT NGƯỠNG CÁC SỰ CỐ 
+Ngưỡng trong Sổ tay là tín hiệu sàng lọc để kích hoạt kiểm tra và xem xét biện 
+pháp, không phải mệnh lệnh cơ học. Công thức ra quyết định: Ngưỡng + Xu thế + Tính 
+trọng yếu + Hiện trường + Khả năng ứng phó = Mức hành động. 
+3.1. Ba loại ngưỡng 
+a) Ngưỡng cảnh báo – tăng theo dõi, kiểm tra, truyền tin và chuẩn bị lực lượng. 
+b) Ngưỡng vận hành tham khảo (khuyến nghị) – xem xét giảm tốc, hạn chế loại 
+phương tiện, đóng làn/nhánh/đoạn, phân luồng. 
+c) Ngưỡng khẩn cấp (kích hoạt biện pháp bắt buộc) – khu vực không còn đủ 
+điều kiện khai thác an toàn, phải đóng/phong tỏa và kiểm tra kỹ thuật; chỉ mang tính bắt 
+buộc khi đã được quy định tại văn bản quy phạm pháp luật, quy chuẩn, quy trình vận hành 
+công trình hoặc người có thẩm quyền quyết định. 
+Dữ liệu cho ngưỡng được thu thập và xử lý qua kiến trúc cảnh báo sớm 05 lớp: 
+quan trắc → phân tích, dự báo → đánh giá tác động → cảnh báo vận hành → truyền tin 
+và kích hoạt (Hình 4). 
+
+
+===== PAGE 9 / 19 =====
+9 
+ 
+Hình 4. Kiến trúc cảnh báo sớm 05 lớp – từ dữ liệu hiện trường đến cảnh báo và kích hoạt 
+3.2. Bốn cấp cảnh báo vận hành và trị số tham khảo 
+Bảng 6. Bảng ngưỡng tác nghiệp nhanh theo cấp cảnh báo 
+Tác nhân 
+Cấp 2 – Cảnh báo 
+Cấp 3 – Nguy 
+hiểm 
+Cấp 4 – Khẩn cấp 
+Mưa 1 giờ 
+30–50 mm/h 
+50–80 mm/h 
+≥ 80 mm/h (đặc biệt ≥ 
+100) 
+Độ sâu ngập H 
+0,15–0,30 m 
+0,30–0,50 m 
+≥ 0,50 m 
+Lưu tốc dòng chảy v 
+< 0,50 m/s 
+0,50–0,70 m/s 
+≥ 0,70 m/s 
+Gió giật 
+20–25 m/s 
+25–30 m/s 
+≥ 30 m/s 
+Tầm nhìn 
+100–200 m 
+50–100 m 
+< 50 m 
+Chỉ số nước trong đất 
+SWI* 
+0,70–0,85 
+0,85–0,95 
+≥ 0,95 hoặc dấu hiệu 
+mất ổn định 
+Đá rơi 
+< 0,05 m³ 
+0,05–0,50 m³ 
+≥ 0,50 m³ / đá rơi hàng 
+loạt 
+Thiết bị ITS lỗi 
+≥ 10% 
+≥ 30% 
+≥ 50% (vận hành thủ 
+công) 
+ 
+Ý nghĩa các cấp: Cấp 1 – Theo dõi (bắt đầu bất lợi: ghi nhận, kiểm tra điểm xung 
+yếu); Cấp 2 – Cảnh báo (đã ảnh hưởng: cảnh báo, giảm tốc, tăng tuần tra, chuẩn bị lực 
+lượng); Cấp 3 – Nguy hiểm (hạn chế phương tiện, đóng cục bộ, chốt trực); Cấp 4 – Khẩn 
+cấp (đóng/phong tỏa, phân luồng, cứu hộ, kiểm tra kỹ thuật). 
+Một số trị số bổ sung: vết nứt taluy 10–30 mm là nguy cơ cao, > 30 mm rất cao; 
+mưa ≥ 150 mm/6h hoặc SWI ≥ 85% phải chốt chặn từ xa nguy cơ lũ quét, dòng bùn đá; 
+
+
+===== PAGE 10 / 19 =====
+10 
+xói lở đường đầu cầu khi v ≥ 0,70 m/s hoặc lún/nứt > 20 mm; nhiệt độ không khí ≥ 45°C, 
+mặt đường ≥ 65°C hoặc lửa, khói vào hành lang đường là mức rất cao. 
+ 
+Hình 5. Chuỗi dữ liệu SWI, mưa, mái dốc và bản sao số hỗ trợ cảnh báo nguy cơ sạt lở 
+Ngoài cấp cảnh báo, Sổ tay dùng 05 mức tác động đến giao thông: Mức 1 Nhẹ 
+(cơ bản bình thường) → Mức 2 Trung bình (năng lực giảm nhẹ) → Mức 3 Mạnh (giảm 
+đáng kể) → Mức 4 Nghiêm trọng (gián đoạn một phần/toàn bộ đoạn tuyến) → Mức 5 
+Thảm họa (mất khả năng vận hành, chia cắt, cô lập). 
+3.3. Quy tắc nâng, hạ cấp và hiệu chỉnh ngưỡng 
+- Nâng mức ngay khi có một dấu hiệu đủ gây mất an toàn nghiêm trọng, không 
+chờ đủ toàn bộ dấu hiệu của mức cao hơn. Hiện trường có quyền nâng cấp kể cả khi số 
+liệu chưa vượt ngưỡng (nước xiết, nứt trượt, đá rơi, khói dày, hư hỏng kết cấu). 
+- Xếp theo tác nhân chi phối cao nhất khi nhiều nhóm nguy cơ xuất hiện đồng 
+thời, đồng thời kiểm soát nguy cơ cộng hưởng. 
+- Sát ranh giới thì xem xét cấp cao hơn đối với cao tốc, cầu lớn, hầm, đường đèo, 
+đường độc đạo, tuyến cứu hộ và tài sản trọng yếu; vị trí có tiền sử sự cố được đánh giá 
+nâng một cấp. 
+
+
+===== PAGE 11 / 19 =====
+11 
+- Ngập bất kỳ độ sâu nào kèm dòng chảy xiết, khuất mép đường, hố sâu hoặc mất 
+nắp cống có thể phải đóng ngay.\ 
+- Chỉ hạ mức khi nguy cơ đã suy giảm, hiện trường được kiểm tra, vật cản đã xử 
+lý và phương án tổ chức giao thông đã sẵn sàng; mọi lần chuyển mức phải ghi nhật ký. 
+- Hiệu chỉnh ngưỡng theo vùng khí hậu – địa hình, loại tuyến/công trình, loại 
+phương tiện, tình trạng công trình, khả năng phân luồng và xu thế diễn biến. 
+Cấp cảnh báo được chuyển thành 03 chế độ vận hành an toàn: Chế độ 1 – Nguy 
+cơ (Cấp 1–2: theo dõi tăng cường, cảnh báo sớm); Chế độ 2 – Kiểm soát chủ động (Cấp 
+2–3: giảm tốc, hạn chế phương tiện, đóng cục bộ, phân luồng); Chế độ 3 – Khẩn cấp (Cấp 
+4 hoặc thảm họa: đóng, phong tỏa, cứu hộ, chỉ huy sự cố). 
+3.4. Tiêu chí hạn chế, đóng và mở lại đường 
+Nguyên tắc xuyên suốt là “đóng sớm – mở thận trọng”, theo thang biện pháp: 
+theo dõi → hạn chế → đóng cục bộ → đóng toàn bộ → mở có kiểm soát → mở bình 
+thường. Đóng đúng phạm vi (làn, chiều, nhánh, đoạn), không đóng toàn tuyến khi không 
+cần thiết. 
+Bảng 7. Tiêu chí nhanh khi phải hạn chế hoặc đóng đường 
+Nguy cơ 
+Dấu hiệu/ngưỡng chính 
+Biện pháp tham khảo 
+Mưa cực đoan 
+≥ 80 mm/h; ≥ 100 mm/h tại địa hình 
+dốc, lưu vực nhỏ 
+Đóng cục bộ nếu có ngập, bùn đất, 
+đá rơi, tầm nhìn thấp 
+Ngập/dòng 
+chảy 
+≥ 0,50 m hoặc lưu tốc ≥ 0,70 m/s; 
+khuất mép đường 
+Đóng ngay đoạn ngập, phân luồng 
+từ xa 
+Gió mạnh 
+Gió giật ≥ 30 m/s trên cầu lớn, đoạn 
+trống trải 
+Đóng cầu/đoạn tuyến; dừng xe ở vị 
+trí an toàn 
+Sạt lở 
+SWI* ≥ 0,95; vết nứt > 30 mm; sạt 
+chiếm toàn bộ đường 
+Đóng đoạn, phong tỏa, kiểm tra kỹ 
+thuật 
+Đá rơi 
+Đá ≥ 0,50 m³, đá rơi hàng loạt, đá treo 
+lớn 
+Đóng đoạn, xử lý mái dốc phía trên 
+Tầm nhìn 
+< 50 m trên cao tốc, cầu, hầm, đèo 
+Tạm dừng hoặc thông xe có kiểm 
+soát 
+Cháy/khói 
+Lửa/khói ảnh hưởng trực tiếp, tầm 
+nhìn rất thấp 
+Đóng khu vực, phối hợp PCCC & 
+CNCH 
+Hầm đường bộ Cháy, khói, ngập, mất điện/thông 
+gió/chiếu sáng 
+Đóng hầm, cứu nạn, kiểm tra hệ 
+thống 
+ 
+Mọi quyết định đóng phải đi kèm: vị trí rào chắn, điểm chốt, điểm quay đầu, tuyến 
+thay thế, nhóm phương tiện bị ảnh hưởng, kênh thông tin, đầu mối điều phối và thời điểm 
+cập nhật tiếp theo. Quy trình được thể hiện tại Hình 6. 
+
+
+===== PAGE 12 / 19 =====
+12 
+ 
+Hình 6. Quy trình hạn chế, đóng và mở lại đường – không chuyển trực tiếp từ “đóng” sang 
+“mở bình thường” 
+Không được mở lại chỉ vì mưa đã giảm, nước bắt đầu rút, đã dọn xong vật cản, 
+gió đã yếu hay mô hình cảnh báo hạ cấp. Trước khi mở phải kiểm tra 06 nhóm: hiện tượng 
+nguy hiểm; phần đường; công trình (cầu, cống, hầm, taluy, tường chắn); thiết bị an toàn 
+(biển báo, hộ lan, chiếu sáng, VMS, camera, điện); nguy cơ thứ cấp; tổ chức giao thông. 
+Sau sự cố, hiện trường được phân loại nhanh: 
+Bảng 8. Phân loại nhanh M1 – M2 – M3 sau sự cố 
+Mức 
+Dấu hiệu 
+Quyết định tham khảo 
+M1 – Nguy cơ cao 
+Còn sạt lở, đá rơi, nước xiết, hư hỏng kết 
+cấu, điện rò, khói hoặc tầm nhìn rất thấp 
+Tiếp tục đóng/phong tỏa; 
+kiểm tra chuyên sâu 
+M2 – Nguy cơ 
+trung bình 
+Nguy cơ chính đã kiểm soát nhưng còn hư 
+hỏng, mặt đường hẹp, taluy chưa ổn định 
+hoàn toàn 
+Thông xe tạm; hạn chế tốc 
+độ, tải trọng, loại xe; duy 
+trì chốt trực 
+M3 – Đủ điều kiện 
+khai thác 
+Hiện trường đã xử lý; công trình, báo hiệu, 
+tầm nhìn và tổ chức giao thông bảo đảm 
+Mở lại hoặc mở có theo 
+dõi sau mở 
+ 
+
+
+===== PAGE 13 / 19 =====
+13 
+ 
+Hình 7. Cây quyết định lựa chọn hình thức xử lý sau thiên tai – từ hư hỏng đến sửa chữa, khôi 
+phục hoặc tái thiết 
+4. BIỆN PHÁP PHÒNG TRÁNH VÀ XỬ LÝ 
+4.1. Nhận diện theo 04 nhóm nguy cơ 
+Sổ tay chuyển 12 hiện tượng thiên tai thành 04 nhóm nguy cơ thống nhất trong vận 
+hành: A – Mưa, nước và thủy văn; B – Gió, bão và giông sét; C – Địa chất, mái dốc và 
+xói lở; D – Tầm nhìn, nhiệt và cháy rừng. Một sự kiện có thể thuộc nhiều nhóm (bão gây 
+gió mạnh, mưa lớn, ngập, cây đổ; mưa kéo dài trên đèo gây sạt lở, đá rơi, dòng bùn đất); 
+khi đó xử lý theo nguy cơ chi phối cao nhất. 
+
+
+===== PAGE 14 / 19 =====
+14 
+ 
+Hình 8. Bản đồ 04 nhóm – 12 hiện tượng thiên tai trong vận hành đường bộ 
+4.2. Phòng ngừa trước mùa mưa bão 
+– Rà soát, cập nhật danh mục điểm xung yếu; gắn từng vị trí với phương án 
+trực ban, cảnh báo, rào chắn, phân luồng, lực lượng, vật tư, phương tiện và biện pháp 
+khắc phục. 
+– Phân vùng nguy cơ theo 04 cấp và 08 nhóm tài sản trọng yếu (Chương 6); 
+phân vùng là động, phải cập nhật sau mỗi sự kiện và mùa thiên tai. 
+– Áp dụng quy trình vận hành tiêu chuẩn (SOP) theo 06 vùng vận hành A–F 
+(Hình 9) kết hợp SOP theo loại tuyến, loại công trình (Hình 10): SOP thực tế = SOP 
+vùng + SOP loại tuyến/công trình + SOP loại thiên tai. 
+– Dự trữ vật tư, phương tiện theo danh mục tối thiểu và khuyến nghị: rào chắn, 
+barie, cọc tiêu, biển báo tạm, đèn cảnh báo, áo phản quang, bộ đàm, xe hộ tống, xe 
+cứu hộ, máy bơm, máy phát điện, đá hộc, rọ thép, vật tư sửa chữa tạm. 
+– Đường kết hợp đê, cầu qua sông có đê: tuân thủ tải trọng xe cơ giới cho 
+phép và lệnh cấm xe khi đê có sự cố, lũ, lụt, bão theo khoản 6 Điều 7 Luật Đê điều; 
+hạn chế phương tiện qua đoạn có nguy cơ sạt lở, ngập sâu vào ban đêm tại miền núi. 
+– Tập huấn, diễn tập 06 mô-đun đào tạo cốt lõi cho 08 nhóm đối tượng; truyền 
+thông rủi ro tới người tham gia giao thông và doanh nghiệp vận tải. 
+
+
+===== PAGE 15 / 19 =====
+15 
+ 
+Hình 9. Sáu vùng vận hành đường bộ – nguy cơ chủ đạo và trọng tâm tác nghiệp theo vùng 
+ 
+Hình 10. SOP theo loại tuyến và công trình: cao tốc, quốc lộ, đèo – miền núi, cầu lớn, hầm, 
+ven biển – vùng ngập 
+
+
+===== PAGE 16 / 19 =====
+16 
+4.3. Xử lý ban đầu theo nhóm nguy cơ 
+Trình tự tối thiểu cho mọi tình huống: cảnh báo → cô lập nguy hiểm → kiểm soát 
+giao thông → xác minh kỹ thuật → xử lý tạm → kiểm tra mở lại → theo dõi sau mở. 
+Bảng 9. Giải pháp xử lý sơ bộ theo nhóm nguy cơ 
+Nhóm nguy cơ 
+Hành động ngay 
+Kiểm soát tạm thời 
+Điều kiện chuyển 
+bước 
+A – Mưa, nước, 
+ngập, triều 
+cường, lũ quét 
+Cảnh báo từ xa; đo độ 
+sâu, lưu tốc, xu thế 
+nước dâng; ngăn người 
+và xe vào nơi nước xiết 
+Rào chắn, chốt trực; hạn 
+chế xe gầm thấp; đóng 
+làn/đoạn; phân luồng; 
+khơi thông cống, bơm 
+nước 
+Nước rút, dòng chảy 
+ổn định; kiểm tra nền, 
+mặt đường, cống, 
+đường đầu cầu, xói lở 
+B – Gió, bão, 
+giông 
+Cảnh báo; theo dõi gió 
+giật; hạn chế xe trọng 
+tâm cao, container 
+rỗng, xe hai bánh; tạm 
+dừng trên cầu lớn 
+Giảm tốc, điều tiết theo 
+nhóm xe; đóng làn/đoạn; 
+xử lý cây đổ; vận hành 
+thủ công khi ITS suy 
+giảm 
+Gió giảm ổn định; 
+kiểm tra cầu, lan can, 
+biển báo, VMS, trạm 
+thu phí, tủ điện 
+C – Địa chất, 
+mái dốc, xói lở 
+Phong tỏa nơi có vết 
+nứt, nước rỉ, đá rơi, lún 
+sụt; mở rộng vùng cảnh 
+báo; không đưa người, 
+máy vào khi mái chưa 
+ổn định 
+Phân luồng từ xa; đóng 
+làn/đoạn; vùng đệm; dẫn 
+thoát nước tạm; dọn đất 
+đá sau đánh giá 
+Khảo sát địa chất; 
+kiểm tra đá treo, tường 
+chắn, rọ đá; có phương 
+án quan trắc sau mở 
+D – Tầm nhìn, 
+nhiệt, cháy 
+Cảnh báo, giảm tốc, 
+tăng khoảng cách; xe 
+cảnh báo dẫn đường; 
+tạm dừng khi không 
+kiểm soát được 
+Lưu thông từng đợt có 
+dẫn đường; phân luồng 
+tránh khói; phối hợp 
+PCCC & CNCH 
+Kiểm tra mặt đường, 
+chiếu sáng, cáp, 
+camera, thông gió 
+hầm, lối thoát nạn 
+Bảng 10. Bảng tra cứu nhanh giải pháp xử lý sự cố thiên tai đường bộ 
+Tình huống 
+Hành động ngay 
+Kiểm soát tạm 
+thời 
+Xử lý kỹ thuật tiếp 
+theo 
+Chương 
+Ngập mặt 
+đường 
+Cảnh báo, đo độ 
+sâu và lưu tốc, chặn 
+xe không phù hợp 
+Rào chắn, phân 
+luồng, bơm nước 
+Kiểm tra nền, mặt 
+đường, cống, xói lở, 
+thoát nước 
+7–12, 17–
+20 
+Sạt lở, đất 
+đá vùi lấp 
+Phong tỏa vùng 
+nguy hiểm, cảnh 
+báo từ xa 
+Phân luồng, chốt 
+trực, dọn vật cản 
+khi mái dốc ổn 
+định 
+Khảo sát mái dốc, 
+thoát nước, gia cố, 
+quan trắc 
+6–12, 17–
+20 
+Đá rơi, đá 
+treo 
+Dừng giao thông tại 
+vùng có thể bị ảnh 
+hưởng 
+Mở rộng vùng 
+đệm, kiểm soát 
+tiếp cận 
+Xử lý đá treo, lưới 
+chắn, rào chắn đá, ổn 
+định mái 
+3, 6–12, 
+19–20 
+Gió mạnh 
+trên cầu 
+Cảnh báo, đo gió, 
+hạn chế xe trọng 
+tâm cao 
+Giảm tốc, cấm 
+từng nhóm xe, 
+đóng cầu khi cần 
+Kiểm tra lan can, biển 
+báo, thiết bị, kết cấu 
+sau bão 
+7–13, 17–
+19 
+Giảm tầm 
+nhìn 
+Giảm tốc, cảnh báo, 
+tăng khoảng cách 
+xe 
+Dẫn đoàn, đóng 
+làn hoặc tạm dừng 
+Kiểm tra chiếu sáng, 
+VMS, báo hiệu, tổ 
+chức giao thông 
+3, 7–13, 17 
+
+
+===== PAGE 17 / 19 =====
+17 
+Hư hỏng 
+cầu, cống 
+Cô lập khu vực, 
+hạn chế tải trọng 
+Phân luồng, chống 
+đỡ tạm nếu được 
+đánh giá an toàn 
+Kiểm định, sửa chữa 
+hoặc thay thế kết cấu 
+10, 12, 17–
+20 
+Mất 
+ITS/TMC, 
+điện, liên 
+lạc 
+Chuyển sang vận 
+hành dự phòng thủ 
+công 
+Tăng tuần tra, chốt 
+trực, biển báo, liên 
+lạc 
+Khôi phục điện, truyền 
+dẫn, thiết bị, dữ liệu 
+13–16 
+Cháy, khói 
+ven 
+đường/hầm 
+Cảnh báo, đóng 
+vùng ảnh hưởng, 
+báo PCCC & 
+CNCH 
+Phân luồng, kiểm 
+soát khói, bảo vệ 
+lối thoát 
+Kiểm tra hầm, điện, 
+thông gió, kết cấu, 
+thiết bị 
+7, 12–17 
+Các giải pháp kỹ thuật được lựa chọn theo mức độ hư hỏng, loại tuyến, loại công 
+trình, điều kiện hiện trường và thẩm quyền xử lý, đi từ biện pháp tác nghiệp → giải pháp 
+kỹ thuật tạm thời → giải pháp kỹ thuật lâu dài (Hình 11). 
+ 
+Hình 11. Sáu nhóm giải pháp kỹ thuật xử lý sự cố – từ giải pháp tạm thời đến khôi phục và tái thiết 
+4.4. Bảo đảm an toàn lực lượng hiện trường 
+Hiện trường được tổ chức thành các vùng: cảnh báo từ xa, giảm tốc – chuyển làn, 
+vùng đệm an toàn, vùng sự cố – xử lý và vùng kết thúc – khôi phục dòng xe (Hình 12). 
+Lực lượng phải có phương tiện bảo vệ cá nhân, vị trí đỗ xe công vụ an toàn, chiếu sáng, 
+cảnh giới, đường thoát hiểm, liên lạc thông suốt và dừng tác nghiệp khi môi trường không 
+còn bảo đảm an toàn. Không dọn đất đá, bơm nước hay sửa chữa khi dòng xe và vùng 
+nguy hiểm chưa được kiểm soát. 
+
+
+===== PAGE 18 / 19 =====
+18 
+ 
+Hình 12. Tổ chức vùng hiện trường an toàn – bảo vệ người tham gia giao thông và lực lượng xử lý 
+5. SẢN PHẨM CHỦ YẾU 
+Sản phẩm của Sổ tay gồm bộ sách 03 tập, 30 chương (sách không bán) và cuốn 
+Bản hướng dẫn tác nghiệp, do Nhà xuất bản Xây dựng xuất bản. Ban biên soạn: Bùi Quang 
+Thái, Nguyễn Thanh Hoài, Nguyễn Hữu Vinh, Nguyễn Tiến Hồng, Nguyễn Vũ Tuấn, 
+Nguyễn Thị Thu Ngà (đồng chủ biên); Cao Hoàng Cẩn, Nguyễn Sỹ Hưng, Nguyễn Văn 
+Thạch, Phạm Ngọc Sơn, Phạm Thị Tuyết Thanh, Bùi Tuấn Anh. 
+Bảng 11. Các sản phẩm của bộ Sổ tay 
+Sản phẩm 
+Quy mô 
+Nội dung chính 
+Tập I – Cơ sở quản lý rủi 
+ro và chuẩn bị vận hành 
+Chương 1–10; 
+khoảng 500 
+trang 
+Cơ sở pháp lý; phân loại đa nguy cơ; khung tham 
+chiếu quốc tế; tổ chức bộ máy; phân vùng nguy 
+cơ; cảnh báo sớm; SWI, chỉ số mưa, bản sao số; 
+ngưỡng cảnh báo; tiêu chí đóng/mở đường 
+Tập II – Tổ chức ứng phó 
+và vận hành giao thông 
+đường bộ trong thiên tai 
+Chương 11–
+20; khoảng 
+530 trang 
+SOP theo 06 vùng và theo loại tuyến, công trình; 
+vận hành ITS; phối hợp ITS/TMC và chỉ huy sự 
+cố; dữ liệu và bản sao số; TMC quốc gia; an toàn 
+giao thông; phục hồi giao thông, khôi phục kết 
+cấu, tái thiết 
+Tập III – Phục hồi, nâng 
+cao khả năng chống chịu 
+và quản trị vận hành 
+đường bộ 
+Chương 21–
+30; khoảng 
+570 trang 
+Quản lý kinh phí; bảo hiểm thiên tai; KPI; báo 
+cáo và biểu mẫu chỉ huy sự cố; đào tạo; kiểm tra 
+tuân thủ; cải tiến liên tục; bộ hình trực quan; 
+dashboard; từ điển thuật ngữ 
+
+
+===== PAGE 19 / 19 =====
+19 
+Bản hướng dẫn tác 
+nghiệp (ISBN 978-604-
+82-8970-6) 
+176 trang, khổ 
+17×24 cm 
+Tóm lược 30 chương dưới dạng sơ đồ, bảng, ma 
+trận trách nhiệm, checklist; bảng tra cứu nhanh 
+giải pháp xử lý sự cố; bộ sơ đồ quyết định tác 
+nghiệp (DT) 
+Bộ công cụ tác nghiệp đi kèm: 
+- Bảng tra cứu nhanh giải pháp xử lý 08 tình huống sự cố thiên tai đường bộ (Bảng 10). 
+- Bộ 10 hình trực quan cốt lõi của Sổ tay (phần lớn được trích trong báo cáo này) và 
+bộ sơ đồ quyết định tác nghiệp DT. 
+- Bảng ngưỡng tác nghiệp nhanh, ma trận trách nhiệm, SOP vùng miền và loại tuyến, 
+thẻ hành động nhanh, bảng kiểm. 
+- 12 biểu mẫu chỉ huy sự cố (BM-ICS) theo vòng đời sự kiện; bộ KPI và dashboard 
+04 lớp (Hình 13). 
+- Từ điển thuật ngữ vận hành dùng chung, có cơ chế quản lý phiên bản và cập nhật. 
+- Kế hoạch năm 2027 sẽ xây dựng hoàn thành phần mềm chuyên dụng để sử dụng 
+đồng bộ trên toàn quốc. 
+ 
+Hình 13. Dashboard đa thiên tai – bảng điều khiển mẫu phục vụ trung tâm điều hành 

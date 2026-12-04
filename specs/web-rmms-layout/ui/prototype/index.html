@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>web-rmms-layout — LAY hub/nav prototype</title>
+  <style>
+    :root {
+      --primary: #0C84C0;
+      --header-start: #086A9A;
+      --header-end: #0C84C0;
+      --surface: #F2F2F7;
+      --card: #FFFFFF;
+      --on-primary: #FFFFFF;
+      --on-surface: #1C1C1E;
+      --border: #C7C7CC;
+      --muted: #8E8E93;
+      --sub: #5A7A8A;
+      --label: 13px;
+      --field: 16px;
+      --nav-title: 17px;
+      --control-h: 44px;
+      --phone-w: 430px;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: #1a1a1e;
+      color: var(--on-surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px 8px 32px;
+    }
+    .board-nav {
+      display: flex; flex-wrap: wrap; gap: 6px;
+      max-width: var(--phone-w); width: 100%; margin-bottom: 10px;
+    }
+    .board-nav button {
+      border: 1px solid var(--border); background: #2a2a2e; color: #eee;
+      border-radius: 8px; padding: 6px 10px; font-size: 12px; cursor: pointer;
+      min-height: 36px;
+    }
+    .board-nav button.active { background: var(--primary); border-color: var(--primary); }
+    .meta {
+      max-width: var(--phone-w); width: 100%; color: #aaa; font-size: 12px; margin-bottom: 8px;
+    }
+    .phone {
+      width: min(100%, var(--phone-w));
+      min-height: 780px;
+      background: var(--surface);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 12px 40px rgba(0,0,0,.45);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .topbar {
+      background: linear-gradient(135deg, var(--header-start), var(--header-end));
+      color: var(--on-primary);
+      min-height: 56px;
+      display: flex; align-items: center; gap: 8px;
+      padding: 10px 14px;
+    }
+    .topbar .back, .topbar .icon-btn {
+      width: 44px; height: 44px; border: 0; background: transparent;
+      color: inherit; font-size: 20px; cursor: pointer; border-radius: 12px;
+    }
+    .topbar .title { flex: 1; font-size: var(--nav-title); font-weight: 600; }
+    .content { flex: 1; overflow: auto; padding: 12px; }
+    .screen { display: none; }
+    .screen.active { display: block; }
+    .header-photo {
+      height: 120px; border-radius: var(--radius);
+      background: linear-gradient(160deg, #0a6a9a 0%, #4aa8d8 55%, #cfeaf6 100%);
+      margin-bottom: 12px;
+      display: flex; align-items: flex-end; padding: 10px 12px;
+      color: #fff; font-size: var(--label);
+    }
+    .door-grid {
+      display: grid; gap: 10px;
+    }
+    .door {
+      min-height: 72px; border: 0; border-radius: var(--radius);
+      background: var(--card); box-shadow: 0 1px 3px rgba(0,0,0,.08);
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 14px; cursor: pointer; text-align: left; width: 100%;
+      font-size: var(--field); color: var(--on-surface);
+    }
+    .door .ico {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: #E8F5FB; color: var(--primary);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .door .sub { display: block; font-size: var(--label); color: var(--muted); margin-top: 2px; }
+    .row {
+      min-height: var(--control-h); border: 0; border-radius: var(--radius);
+      background: var(--card); width: 100%;
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 12px; margin-bottom: 8px; cursor: pointer;
+      text-align: left; font-size: var(--field); color: var(--on-surface);
+      box-shadow: 0 1px 2px rgba(0,0,0,.06);
+    }
+    .row .ico {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: #E8F5FB; color: var(--primary);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .row .body { flex: 1; }
+    .row .sub { display: block; font-size: var(--label); color: var(--sub); margin-top: 2px; }
+    .row .chev { color: var(--muted); }
+    .row.placeholder { opacity: .85; cursor: default; }
+    .row.placeholder::after { content: none; }
+    .ph-tag {
+      font-size: 11px; color: var(--muted); border: 1px dashed var(--border);
+      border-radius: 6px; padding: 2px 6px; margin-left: 6px;
+    }
+    .tiles {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    }
+    .tile {
+      min-height: 88px; border: 0; border-radius: var(--radius);
+      background: var(--card); box-shadow: 0 1px 2px rgba(0,0,0,.06);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 6px; padding: 12px; font-size: var(--label); color: var(--on-surface);
+      cursor: default;
+    }
+    .tile .ico {
+      width: 40px; height: 40px; border-radius: 10px; background: #E8F5FB; color: var(--primary);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .search-ph {
+      min-height: var(--control-h); border-radius: var(--radius);
+      border: 1px dashed var(--border); background: #fff;
+      display: flex; align-items: center; padding: 0 14px;
+      color: var(--muted); font-size: var(--field); margin-bottom: 12px;
+    }
+    .card-hot {
+      background: var(--card); border-radius: var(--radius); padding: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,.08);
+    }
+    .card-hot a, .card-hot button.link {
+      color: var(--primary); font-size: var(--field); text-decoration: none;
+      background: none; border: 0; padding: 0; cursor: pointer;
+      min-height: 44px; display: inline-flex; align-items: center;
+    }
+    .card-hot .addr { font-size: var(--label); color: var(--muted); margin: 8px 0 12px; }
+    .accordion {
+      background: var(--card); border-radius: var(--radius); margin-bottom: 8px;
+      overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,.06);
+    }
+    .accordion summary {
+      min-height: var(--control-h); padding: 10px 12px; cursor: pointer;
+      font-size: var(--field); list-style: none; display: flex; align-items: center;
+    }
+    .accordion summary::-webkit-details-marker { display: none; }
+    .accordion .inner { padding: 0 12px 12px; }
+    .note {
+      font-size: 11px; color: #888; margin-top: 12px; line-height: 1.4;
+    }
+    .login-cta {
+      width: 100%; min-height: var(--control-h); border: 0; border-radius: 12px;
+      background: var(--primary); color: #fff; font-size: var(--field); cursor: pointer;
+      margin-top: 8px;
+    }
+    svg.sym { width: 22px; height: 22px; fill: currentColor; }
+  </style>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 10v6M12 7h.01" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+    <symbol id="i-work" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-hot" viewBox="0 0 24 24"><path d="M12 3c2 3 5 4 5 8a5 5 0 1 1-10 0c0-2 1-3.5 2-5 1 2 2 2.5 3 3z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4l6 2 6-2v16l-6 2-6-2-6 2V6l6-2z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 4v16M15 6v16" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-asset" viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11H4z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-plan" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-pat" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v4l3 2" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+    <symbol id="i-nt" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-storm" viewBox="0 0 24 24"><path d="M7 15a5 5 0 1 1 2-9 6 6 0 0 1 9 5h1a3 3 0 0 1 0 6H8" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-atgt" viewBox="0 0 24 24"><path d="M12 3l9 5v8l-9 5-9-5V8l9-5z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-rpt" viewBox="0 0 24 24"><path d="M5 19V9M10 19V5M15 19v-7M20 19V8" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4 4" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  </svg>
+
+  <nav class="board-nav" aria-label="zones">
+    <button type="button" data-go="LAY-M1" class="active">LAY-M1</button>
+    <button type="button" data-go="LAY-M2">LAY-M2</button>
+    <button type="button" data-go="LAY-HUB">LAY-HUB</button>
+    <button type="button" data-go="LAY-ASSET">LAY-ASSET</button>
+    <button type="button" data-go="LAY-M4">LAY-M4</button>
+    <button type="button" data-go="LAY-PLAN">LAY-PLAN</button>
+    <button type="button" data-go="LAY-PAT">LAY-PAT</button>
+    <button type="button" data-go="LAY-NT">LAY-NT</button>
+    <button type="button" data-go="LAY-STORM">LAY-STORM</button>
+    <button type="button" data-go="LAY-ATGT">LAY-ATGT</button>
+    <button type="button" data-go="LAY-RPT">LAY-RPT</button>
+  </nav>
+  <div class="meta">reviewUrl · phone ≤430 · hub=six · DES-GRID N/A · peer /ban-do · /phan-anh</div>
+
+  <div class="phone" data-des-id="LAY-00">
+    <div class="topbar">
+      <button type="button" class="back" id="btnBack" aria-label="back">‹</button>
+      <div class="title" id="scrTitle">Cổng RMMS</div>
+      <button type="button" class="icon-btn" aria-label="profile" title="profile.chip">◎</button>
+    </div>
+    <div class="content">
+
+      <!-- LAY-M1 -->
+      <section class="screen active" id="LAY-M1" data-des-id="LAY-M1" data-title="Cổng RMMS">
+        <div class="header-photo" data-id="headerPhoto">media/header · không dùng JPEG tờ</div>
+        <div class="door-grid">
+          <button type="button" class="door" data-go="LAY-M2" data-id="doorInfo">
+            <span class="ico"><svg class="sym"><use href="#i-info"/></svg></span>
+            <span><span data-label-key="info">Thông tin</span><span class="sub">LOOKUP · → /cuc/thong-tin</span></span>
+          </button>
+          <button type="button" class="door" data-go="LAY-HUB" data-id="doorWork">
+            <span class="ico"><svg class="sym"><use href="#i-work"/></svg></span>
+            <span><span data-label-key="work">Hoạt động</span><span class="sub">auth.gate → /cuc/dbvn</span></span>
+          </button>
+          <button type="button" class="door" data-go="LAY-M4" data-id="doorHot">
+            <span class="ico"><svg class="sym"><use href="#i-hot"/></svg></span>
+            <span><span data-label-key="hot">Đường dây nóng</span><span class="sub">→ /cuc/duong-day-nong</span></span>
+          </button>
+        </div>
+        <button type="button" class="login-cta" data-id="auth.gate">Đăng nhập · next=/cuc/dbvn</button>
+      </section>
+
+      <!-- LAY-M2 -->
+      <section class="screen" id="LAY-M2" data-des-id="LAY-M2" data-title="Thông tin">
+        <button type="button" class="row placeholder" data-id="infoNet">
+          <span class="ico"><svg class="sym"><use href="#i-info"/></svg></span>
+          <span class="body"><span data-label-key="net">Mạng lưới</span><span class="sub">Placeholder · chưa có màn</span></span>
+          <span class="ph-tag">ph</span>
+        </button>
+        <button type="button" class="row" data-go="LAY-ASSET" data-id="infoWorks">
+          <span class="ico"><svg class="sym"><use href="#i-asset"/></svg></span>
+          <span class="body"><span data-label-key="works">Công trình / tài sản</span><span class="sub">menu tờ → /cuc/tai-san</span></span>
+          <span class="chev"><svg class="sym"><use href="#i-chev"/></svg></span>
+        </button>
+        <button type="button" class="row" data-id="infoMap" data-peer="/ban-do">
+          <span class="ico"><svg class="sym"><use href="#i-map"/></svg></span>
+          <span class="body"><span data-label-key="map">Bản đồ</span><span class="sub">menu tờ → peer /ban-do</span></span>
+          <span class="chev"><svg class="sym"><use href="#i-chev"/></svg></span>
+        </button>
+      </section>
+
+      <!-- LAY-HUB -->
+      <section class="screen" id="LAY-HUB" data-des-id="LAY-HUB" data-title="Hoạt động · 6 hàng">
+        <div class="header-photo">hub header media</div>
+        <button type="button" class="row" data-go="LAY-PLAN" data-id="hubPlan">
+          <span class="ico"><svg class="sym"><use href="#i-plan"/></svg></span>
+          <span class="body"><span>Kế hoạch</span><span class="sub">sub home-support</span></span>
+          <span class="chev"><svg class="sym"><use href="#i-chev"/></svg></span>
+        </button>
+        <button type="button" class="row" data-go="LAY-PAT" data-id="hubPatrol">
+          <span class="ico"><svg class="sym"><use href="#i-pat"/></svg></span>
+          <span class="body"><span>Tuần tra</span><span class="sub">sub</span></span>
+          <span class="chev"><svg class="sym"><use href="#i-chev"/></svg></span>
+        </button>
+        <button type="button" class="row" data-go="LAY-NT" data-id="hubAccept">
+          <span class="ico"><svg class="sym"><use href="#i-nt"/></svg></span>
+          <span class="body"><span>Nghiệm thu</span><span class="sub">sub</span></span>
+          <span class="chev"><svg class="sym"><use href="#i-chev"/></svg></span>
+        </button>
+        <button type="button" class="row" data-go="LAY-STORM" data-id="hubStorm">
+          <span class="ico"><svg class="sym"><use href="#i-storm"/></svg></span>
+          <span class="body"><span>Thiên tai</span><span class="sub">sub</span></span>
+          <span class="chev"><svg class="sym"><use href="#i-chev"/></svg></span>
+        </button>
+        <button type="button" class="row" data-go="LAY-ATGT" data-id="hubAtgt">
+          <span class="ico"><svg class="sym"><use href="#i-atgt"/></svg></span>
+          <span class="body"><span>ATGT</span><span class="sub">sub</span></span>
+          <span class="chev"><svg class="sym"><use href="#i-chev"/></svg></span>
+        </button>
+        <button type="button" class="row" data-go="LAY-RPT" data-id="hubReport">
+          <span class="ico"><svg class="sym"><use href="#i-rpt"/></svg></span>
+          <span class="body"><span>Báo cáo</span><span class="sub">sub</span></span>
+          <span class="chev"><svg class="sym"><use href="#i-chev"/></svg></span>
+        </button>
+        <!-- GAP-LAY-HUB-7: không vẽ hàng tài sản trên hub -->
+        <p class="note">Hub = 6 · cấm hàng tài sản · tài sản chỉ /…/tai-san</p>
+      </section>
+
+      <!-- LAY-ASSET -->
+      <section class="screen" id="LAY-ASSET" data-des-id="LAY-ASSET" data-title="Tài sản">
+        <div class="search-ph" data-id="assetSearch"><svg class="sym" style="margin-right:8px"><use href="#i-search"/></svg>Tra cứu · placeholder · cấm deep</div>
+        <div class="tiles" data-id="assetTiles">
+          <div class="tile"><span class="ico"><svg class="sym"><use href="#i-asset"/></svg></span>Ô 1</div>
+          <div class="tile"><span class="ico"><svg class="sym"><use href="#i-asset"/></svg></span>Ô 2</div>
+          <div class="tile"><span class="ico"><svg class="sym"><use href="#i-asset"/></svg></span>Ô 3</div>
+          <div class="tile"><span class="ico"><svg class="sym"><use href="#i-asset"/></svg></span>Ô 4</div>
+          <div class="tile"><span class="ico"><svg class="sym"><use href="#i-asset"/></svg></span>Ô 5</div>
+          <div class="tile"><span class="ico"><svg class="sym"><use href="#i-asset"/></svg></span>Ô 6</div>
+        </div>
+        <p class="note">Placeholder · cấm /tai-san/danh-sach</p>
+      </section>
+
+      <!-- LAY-M4 -->
+      <section class="screen" id="LAY-M4" data-des-id="LAY-M4" data-title="Đường dây nóng">
+        <div class="card-hot">
+          <a href="tel:1900545570" data-id="hotPhone">1900 545 570</a>
+          <div class="addr" data-id="hotAddress" data-label-key="hotAddress">Địa chỉ · LOOKUP key</div>
+          <button type="button" class="link" data-id="hotMail" data-peer="/phan-anh">Gửi phản ánh · → /phan-anh</button>
+        </div>
+      </section>
+
+      <!-- LAY-PLAN -->
+      <section class="screen" id="LAY-PLAN" data-des-id="LAY-PLAN" data-title="Kế hoạch">
+        <div class="accordion" data-id="planZones"><details open><summary>Thông tin chung</summary><div class="inner"><button type="button" class="row placeholder">Chi tiết<span class="ph-tag">ph</span></button></div></details></div>
+        <div class="accordion"><details><summary>Khu vực 1</summary><div class="inner">
+          <button type="button" class="row placeholder">Việc A<span class="ph-tag">ph</span></button>
+          <button type="button" class="row placeholder">Việc B<span class="ph-tag">ph</span></button>
+          <button type="button" class="row placeholder">Việc C<span class="ph-tag">ph</span></button>
+        </div></details></div>
+        <div class="accordion"><details><summary>Khu vực 2</summary><div class="inner"><button type="button" class="row placeholder">Inner placeholder</button></div></details></div>
+        <div class="accordion"><details><summary>Khu vực 3</summary><div class="inner"><button type="button" class="row placeholder">Inner placeholder</button></div></details></div>
+        <div class="accordion"><details><summary>Khu vực 4</summary><div class="inner"><button type="button" class="row placeholder">Inner placeholder</button></div></details></div>
+      </section>
+
+      <!-- LAY-PAT -->
+      <section class="screen" id="LAY-PAT" data-des-id="LAY-PAT" data-title="Tuần tra">
+        <button type="button" class="row placeholder" data-id="patrolCards">
+          <span class="ico"><svg class="sym"><use href="#i-pat"/></svg></span>
+          <span class="body">Tuần đường<span class="sub">cấm /tuan-duong</span></span>
+          <span class="ph-tag">ph</span>
+        </button>
+        <button type="button" class="row placeholder">
+          <span class="ico"><svg class="sym"><use href="#i-pat"/></svg></span>
+          <span class="body">Tuần kiểm<span class="sub">cấm /tuan-kiem</span></span>
+          <span class="ph-tag">ph</span>
+        </button>
+      </section>
+
+      <!-- LAY-NT -->
+      <section class="screen" id="LAY-NT" data-des-id="LAY-NT" data-title="Nghiệm thu">
+        <button type="button" class="row placeholder" data-id="acceptRows">
+          <span class="ico"><svg class="sym"><use href="#i-nt"/></svg></span>
+          <span class="body">Nghiệm thu<span class="sub">cấm deep</span></span>
+          <span class="ph-tag">ph</span>
+        </button>
+        <button type="button" class="row placeholder">
+          <span class="ico"><svg class="sym"><use href="#i-nt"/></svg></span>
+          <span class="body">Thanh toán<span class="sub">placeholder</span></span>
+          <span class="ph-tag">ph</span>
+        </button>
+      </section>
+
+      <!-- LAY-STORM -->
+      <section class="screen" id="LAY-STORM" data-des-id="LAY-STORM" data-title="Thiên tai">
+        <button type="button" class="row placeholder" data-id="stormRows"><span class="ico"><svg class="sym"><use href="#i-storm"/></svg></span><span class="body">Hàng 1 + sub</span><span class="ph-tag">ph</span></button>
+        <button type="button" class="row placeholder"><span class="ico"><svg class="sym"><use href="#i-storm"/></svg></span><span class="body">Hàng 2 + sub</span><span class="ph-tag">ph</span></button>
+        <button type="button" class="row placeholder"><span class="ico"><svg class="sym"><use href="#i-storm"/></svg></span><span class="body">Hàng 3 + sub</span><span class="ph-tag">ph</span></button>
+        <button type="button" class="row placeholder"><span class="ico"><svg class="sym"><use href="#i-storm"/></svg></span><span class="body">Hàng 4 + sub</span><span class="ph-tag">ph</span></button>
+      </section>
+
+      <!-- LAY-ATGT -->
+      <section class="screen" id="LAY-ATGT" data-des-id="LAY-ATGT" data-title="ATGT">
+        <button type="button" class="row placeholder" data-id="safetyRows"><span class="ico"><svg class="sym"><use href="#i-atgt"/></svg></span><span class="body">Hàng 1 + sub</span><span class="ph-tag">ph</span></button>
+        <button type="button" class="row placeholder"><span class="ico"><svg class="sym"><use href="#i-atgt"/></svg></span><span class="body">Hàng 2 + sub</span><span class="ph-tag">ph</span></button>
+      </section>
+
+      <!-- LAY-RPT -->
+      <section class="screen" id="LAY-RPT" data-des-id="LAY-RPT" data-title="Báo cáo">
+        <div class="tiles" data-id="reportTiles">
+          <div class="tile"><span class="ico"><svg class="sym"><use href="#i-rpt"/></svg></span>Ô 1</div>
+          <div class="tile"><span class="ico"><svg class="sym"><use href="#i-rpt"/></svg></span>Ô 2</div>
+          <div class="tile"><span class="ico"><svg class="sym"><use href="#i-rpt"/></svg></span>Ô 3</div>
+          <div class="tile"><span class="ico"><svg class="sym"><use href="#i-rpt"/></svg></span>Ô 4</div>
+          <div class="tile"><span class="ico"><svg class="sym"><use href="#i-rpt"/></svg></span>Ô 5</div>
+          <div class="tile"><span class="ico"><svg class="sym"><use href="#i-rpt"/></svg></span>Ô 6</div>
+        </div>
+        <p class="note">6 ô · không sub · cấm /nhat-ky từ ô trong</p>
+      </section>
+
+    </div>
+  </div>
+
+  <script>
+    const titleEl = document.getElementById('scrTitle');
+    const screens = [...document.querySelectorAll('.screen')];
+    const navBtns = [...document.querySelectorAll('.board-nav button')];
+    const stack = ['LAY-M1'];
+
+    function show(id, push) {
+      screens.forEach(s => s.classList.toggle('active', s.id === id));
+      navBtns.forEach(b => b.classList.toggle('active', b.dataset.go === id));
+      const scr = document.getElementById(id);
+      if (scr) titleEl.textContent = scr.dataset.title || id;
+      if (push && stack[stack.length - 1] !== id) stack.push(id);
+    }
+
+    document.querySelectorAll('[data-go]').forEach(el => {
+      el.addEventListener('click', () => show(el.dataset.go, true));
+    });
+    document.getElementById('btnBack').addEventListener('click', () => {
+      if (stack.length > 1) { stack.pop(); show(stack[stack.length - 1], false); }
+      else show('LAY-M1', false);
+    });
+  </script>
+</body>
+</html>

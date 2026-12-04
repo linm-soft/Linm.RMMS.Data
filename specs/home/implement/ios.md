@@ -54,3 +54,9 @@ Step 4b / T-BE **N/A** — reuse Auth profile only.
 `/edit-mobile-feature` 2026-09-18: **GAP-MOB-EDIT-FAQ-SEARCH** — `#f-faq-search` capsule `card` · `fieldText` · trailing `LinmSearchGlyph` · **cấm** SF `magnifyingglass` · dest **iPhone 17 Pro Max** **PASS**.
 
 `/edit-mobile-feature` 2026-09-20: **GAP-MOB-EDIT-HOME-WHO-CACHE** — back Home `.who` từ `lastDisplayName` · **cấm** GET `auth/profile` lại · tap tín hiệu force refresh · dest **iPhone 17 Pro Max** **PASS**.
+
+`/edit-web-mobile` 2026-11-14: `#sc-faq` / `#sc-privacy` **Về Trang Chủ** nằm trên sticky hero · `yarn typecheck` MFE.
+
+`/edit-web-mobile` 2026-11-14: guest home — thẻ **Hỗ trợ người dân** (header) + content FAQ `#btn-home-faq`. Native không đổi. `yarn typecheck` MFE.
+
+`/implement-web-mobile-card` 2026-11-14: `#sc-privacy` thẻ header trong + content `#f7fafc`. Nền thẻ `rgba(255,255,255,0.85)`. Native không đổi.

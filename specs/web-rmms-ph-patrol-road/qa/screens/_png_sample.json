@@ -1,0 +1,32 @@
+{
+  "S0": {
+    "w": 430,
+    "h": 734,
+    "dark": 2067,
+    "bright": 795,
+    "n": 2862,
+    "darkRatio": 0.722,
+    "red": 9,
+    "blank": false
+  },
+  "S1": {
+    "w": 430,
+    "h": 229,
+    "dark": 1979,
+    "bright": 1153,
+    "n": 3132,
+    "darkRatio": 0.632,
+    "red": 45,
+    "blank": false
+  },
+  "QA-20": {
+    "w": 430,
+    "h": 734,
+    "dark": 2126,
+    "bright": 736,
+    "n": 2862,
+    "darkRatio": 0.743,
+    "red": 1,
+    "blank": false
+  }
+}

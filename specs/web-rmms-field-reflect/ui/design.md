@@ -69,6 +69,7 @@
 | GPS | khóa CTA trước khi đủ fix | deny/poor: **không** khóa nút · bấm mới báo · Acc>30 **không** POST detect (handler) · nút vẫn bật |
 | Photo | PhotoRow → FR-02 | giữ · `capture="environment"` nếu file input local |
 | Align cuối | — | `/align-mobile-to-mfe` · SSOT `FieldReflectPage` · 430px · **cấm** tab/route/icon mới · **cấm** mở android/ios proto |
+| 2026-11-14 | `/phan-anh` form riêng | **Same view** `IncidentCreatePage` (`shellTitle=false`) · header layout giữ Phản ánh hiện trường |
 
 ## 1. Pattern & ownership
 

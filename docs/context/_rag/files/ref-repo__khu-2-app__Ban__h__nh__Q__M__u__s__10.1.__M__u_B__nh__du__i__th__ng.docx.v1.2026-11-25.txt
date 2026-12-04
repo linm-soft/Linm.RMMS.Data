@@ -1,0 +1,42 @@
+# source: ref-repo/khu-2-app/Ban hành QĐ/Mẫu sổ/10.1. Mẫu_Bình đồ duỗi thẳng.docx
+# part: ref-repo/khu-2-app/Ban hành QĐ/Mẫu sổ/10.1. Mẫu_Bình đồ duỗi thẳng.docx
+# role: source
+# version: 1
+# versionDate: 2026-11-25
+# sha256: a53526cdfa0c784c7a6103af16c27751666996d83a67f9145f9433842d8ec38d
+
+MẪU 10: BÌNH ĐỒ DUỖI THẲNG TUYẾN
+
+1. Mẫu bìa
+
+
+BÌNH ĐỒ DUỖI THẲNG TUYẾN
+ĐOẠN TỪ KM …. ĐẾN KM ….. QL/CT …..
+Thông tin tuyến
+
+CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+Độc lập - Tự do - Hạnh phúc 
+---------------
+
+BÌNH ĐỒ DUỖI THẲNG TUYẾN
+Nhà thầu quản lý bảo dưỡng công trình đường bộ ............................................
+Từ Km …....................... đến Km .......................... QL/CT.............
+Bắt đầu ngày: ......................./.................../................................
+Kết thúc ngày: ..................../..................../..............................
+ 
+..........., năm 20 .......
+ 
+ |  |  |  |  |  |  | 
+Bnền /Bmặt /KCMĐ /Chiều dày lớp mặt | Bnền /Bmặt /KCMĐ /Chiều dày lớp mặt | 
+Dốc dọc | Dốc dọc | 
+Đoạn thẳng, đoạn cong | Đoạn thẳng, đoạn cong | 
+Công trình (cầu/ hầm/ cống) | Công trình (cầu/ hầm/ cống) | 
+Hệ thống ATGT | Trái | 
+Hệ thống ATGT | Phải | 
+Vị trí nút giao | Vị trí nút giao | 
+Rãnh thoát nước | Trái | 
+Rãnh thoát nước | Phải | 
+Tường chắn | Trái  | 
+Tường chắn | Phải | 
+SCĐK/ Dự án | SCĐK/ Dự án | 
+Tình trạng mặt đường | Tình trạng mặt đường | 

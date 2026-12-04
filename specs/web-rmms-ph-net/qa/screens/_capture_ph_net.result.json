@@ -1,0 +1,109 @@
+{
+  "feature": "web-rmms-ph-net",
+  "cases": [
+    {
+      "id": "S0",
+      "result": "PASS",
+      "screenshot": "S0.png",
+      "href": "http://localhost:9301/m/cuc/mang-luoi",
+      "dump": {
+        "feature": "web-rmms-ph-net",
+        "testid": "cuc-mang-luoi",
+        "zones": [
+          "UA-00",
+          "PH-01",
+          "PH-02",
+          "PH-03",
+          "PH-05",
+          "DES-MOB-TABBAR"
+        ],
+        "fields": [
+          "list.search",
+          "list.row",
+          "list.pager",
+          "shell.tab.tabHome",
+          "shell.tab.tabField",
+          "shell.tab.tabIncident",
+          "shell.tab.tabWork",
+          "shell.tab.tabMe"
+        ],
+        "text": "Mạng lưới đường bộ Mạng lưới đường bộ Tìm - - KHAC QL.1 Quốc lộ 1 QUOC_LO QL.7C Quốc lộ 7C QUOC_LO QL.25 Quốc lộ 25 QUOC_LO QL.1B Quốc lộ 1B QUOC_LO QL.1D Quốc lộ 1D QUOC_LO QL.1K Quốc lộ 1K QUOC_LO QL.2 Quốc lộ 2 QUOC_LO QL.2B Quốc lộ 2B QUOC_LO QL.2C Quốc lộ 2C QUOC_LO QL.2D Quốc lộ 2D QUOC_LO QL.3 Quốc lộ 3 QUOC_LO QL.4 Quốc lộ 4 QUOC_LO QL.4A Quốc lộ 4A QUOC_LO QL.3B Quốc lộ 3B QUOC_LO QL.3C Quốc lộ 3C QUOC_LO QL.4B Quốc lộ 4B QUOC_LO QL.4C Quốc lộ 4C QUOC_LO QL.4D Quốc lộ 4D QUOC_LO QL.4G Quốc lộ 4G QUOC_LO QL.4H Quốc lộ 4H QUOC_LO QL.5 Quốc lộ 5 QUOC_LO QL.6 Quốc lộ 6 QUOC_LO QL.6B Quốc lộ 6B QUOC_LO QL.6C Quốc lộ 6C QUOC_LO QL.7 Quốc lộ 7 QUOC_LO QL.7B Quốc lộ 7B QUOC_LO QL.9D Quốc lộ 9D QUOC_LO QL.8 Quốc lộ 8 QUOC_LO QL.8C Quốc lộ 8C QUOC_LO QL.8B Quốc lộ 8B QUOC_LO QL.9B Quốc lộ 9B QUOC_LO QL.9 Quốc lộ 9 QUOC_LO QL.10 Quốc lộ 10 QUOC_LO QL.12 Quốc lộ 12 QUOC_LO QL.12A Quốc lộ 12A QUOC_LO QL.12B Quốc lộ 12B QUOC_LO QL.12C Quốc lộ 12C QUOC_LO QL.13 Quốc lộ 13 QUOC_LO QL.14 Quốc lộ 14 QUOC_LO QL.14B Quốc lộ 14B QUOC_LO QL.14C Quốc lộ 14C QUOC_LO QL.15 Quốc lộ 15 QUOC_LO QL.14D Quốc lộ 14D QUOC_LO QL.14E Quốc lộ 14E QUOC_LO QL.14G Quốc lộ 14G QUOC_LO QL.14H Quốc lộ 14H QUOC_LO QL.17 Quốc lộ 17 QUOC_LO QL.15A Quốc lộ 15A QUOC_LO QL.15B Quốc lộ 15B QUOC_LO ‹ 1 / 12 › Trang Chủ Tuần đường Vấn đề Công việc Tôi",
+        "href": "http://localhost:9301/m/cuc/mang-luoi",
+        "path": "/m/cuc/mang-luoi",
+        "rowCount": 50,
+        "hasHubNet": false,
+        "hasDetail": false,
+        "hasList": true
+      }
+    },
+    {
+      "id": "S1",
+      "result": "PASS",
+      "screenshot": "S1.png",
+      "href": "http://localhost:9301/m/cuc/mang-luoi/aa1fd913-2f90-4a88-b0fe-26592f3b6d78",
+      "dump": {
+        "feature": "web-rmms-ph-net",
+        "testid": "cuc-mang-luoi-detail",
+        "zones": [
+          "UA-00",
+          "PH-10",
+          "DES-MOB-TABBAR"
+        ],
+        "fields": [
+          "shell.tab.tabHome",
+          "shell.tab.tabField",
+          "shell.tab.tabIncident",
+          "shell.tab.tabWork",
+          "shell.tab.tabMe"
+        ],
+        "text": "Chi tiết tuyến Chi tiết tuyến Mã - Tên - Loại tuyến KHAC Cấp đường — Tuyến cha CT.DANANG-QUANGNGAI — Cao tốc Đà Nẵng - Quảng Ngãi Ghi chú segment; asset-n=29458 Trang Chủ Tuần đường Vấn đề Công việc Tôi",
+        "href": "http://localhost:9301/m/cuc/mang-luoi/aa1fd913-2f90-4a88-b0fe-26592f3b6d78",
+        "path": "/m/cuc/mang-luoi/aa1fd913-2f90-4a88-b0fe-26592f3b6d78",
+        "rowCount": 0,
+        "hasHubNet": false,
+        "hasDetail": true,
+        "hasList": false
+      }
+    },
+    {
+      "id": "QA-20",
+      "result": "PASS",
+      "screenshot": "QA-20.png",
+      "href": "http://localhost:9301/cuc/thong-tin",
+      "dump": {
+        "feature": null,
+        "testid": "cuc-info",
+        "zones": [
+          "UA-00",
+          "LAY-M2",
+          "PH-HUB",
+          "DES-MOB-TABBAR"
+        ],
+        "fields": [
+          "hub.net",
+          "map",
+          "shell.tab.tabHome",
+          "shell.tab.tabField",
+          "shell.tab.tabIncident",
+          "shell.tab.tabWork",
+          "shell.tab.tabMe"
+        ],
+        "text": "Thông tin về hệ thống đường bộ Hệ thống đường bộ thuộc Cục Đường bộ Việt Nam quản lý Tra cứu mạng lưới, danh mục tuyến đường, phạm vi quản lý › Công trình đường bộ (cầu, hầm, cống...) Tra cứu thông tin, hiện trạng công trình › Bản đồ số & tra cứu thông tin Bản đồ số, định vị, tra cứu tuyến đường, công trình, điểm hư hỏng › Trang Chủ Tuần đường Vấn đề Công việc Tôi",
+        "href": "http://localhost:9301/cuc/thong-tin",
+        "path": "/cuc/thong-tin",
+        "rowCount": 0,
+        "hasHubNet": true,
+        "hasDetail": false,
+        "hasList": false
+      }
+    }
+  ],
+  "hashes": {
+    "S0": "dc810c9b4d920bc2",
+    "S1": "9ffd9c17088bf8aa",
+    "QA-20": "1d343cd444fe451d"
+  },
+  "pass": true,
+  "dup": null,
+  "at": "2026-11-13T21:51:19.941Z"
+}

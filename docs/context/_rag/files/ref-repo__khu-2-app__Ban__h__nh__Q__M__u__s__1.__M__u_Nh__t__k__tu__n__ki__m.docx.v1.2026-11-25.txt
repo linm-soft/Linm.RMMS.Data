@@ -1,0 +1,52 @@
+# source: ref-repo/khu-2-app/Ban hành QĐ/Mẫu sổ/1. Mẫu_Nhật ký tuần kiểm.docx
+# part: ref-repo/khu-2-app/Ban hành QĐ/Mẫu sổ/1. Mẫu_Nhật ký tuần kiểm.docx
+# role: source
+# version: 1
+# versionDate: 2026-11-25
+# sha256: 3540469ef2345197f1fa6d4eb58b72379410cd58209026716d2098d138452921
+
+MẪU 1: NHẬT KÝ TUẦN KIỂM
+
+NHẬT KÝ TUẦN KIỂM: Theo Phụ lục VIII Thông tư số 41/2024/TT-BGTVT ngày 15 tháng 11 năm 2024 của Bộ Giao thông vận tải (nay là Bộ Xây dựng)
+1. Mẫu bìa nhật ký
+
+
+
+
+
+
+
+CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+Độc lập - Tự do - Hạnh phúc 
+---------------
+ 
+NHẬT KÝ TUẦN KIỂM 
+Quyển số: ...............
+Cơ quan, Đơn vị (Người quản lý, sử dụng công trình đường bộ) ........................................................................... .......... .......... .......... .......... ....
+Người thực hiện tuần kiểm: .....................................................
+Từ Km …....................... đến Km .......................... QL.............
+Bắt đầu ngày: ......................./.................../................................
+Hết quyển ngày: ..................../..................../..............................
+ 
+..........., năm 20 .......
+ 
+NHẬT KÝ TUẦN KIỂM | NHẬT KÝ TUẦN KIỂM | NHẬT KÝ TUẦN KIỂM | NHẬT KÝ TUẦN KIỂM | NHẬT KÝ TUẦN KIỂM | NHẬT KÝ TUẦN KIỂM | NHẬT KÝ TUẦN KIỂM | NHẬT KÝ TUẦN KIỂM | NHẬT KÝ TUẦN KIỂM | NHẬT KÝ TUẦN KIỂM | NHẬT KÝ TUẦN KIỂM | NHẬT KÝ TUẦN KIỂM | NHẬT KÝ TUẦN KIỂM | NHẬT KÝ TUẦN KIỂM | NHẬT KÝ TUẦN KIỂM
+ |  |  |  |  |  |  |  |  |  |  |  |  | MẪU 1
+Ngày tháng | Hạng mục công việc, ý kiến đề xuất của đơn vị quản lý, bảo dưỡng thường xuyên | Lý trình | Lý trình | Lý trình | Mô tả chi tiết thực trạng công tác quản lý, bảo dưỡng | Ước tính khối lượng | Ý kiến người thực hiện tuần kiểm | Ý kiến người thực hiện tuần kiểm | Người nhận báo cáo ghi nhận xét, việc cần lưu ý. Ký tên | Kết quả thực hiện của đơn vị quản lý, bảo dưỡng thường xuyên | Kết quả thực hiện của đơn vị quản lý, bảo dưỡng thường xuyên | Kết quả thực hiện của đơn vị quản lý, bảo dưỡng thường xuyên | Kết quả thực hiện của đơn vị quản lý, bảo dưỡng thường xuyên | Kết quả thực hiện của đơn vị quản lý, bảo dưỡng thường xuyên
+Ngày tháng | Hạng mục công việc, ý kiến đề xuất của đơn vị quản lý, bảo dưỡng thường xuyên | Từ Km | Đến Km | Vị trí | Mô tả chi tiết thực trạng công tác quản lý, bảo dưỡng | Ước tính khối lượng | Yêu cầu sửa chữa hoặc xử lý vi phạm; hoặc báo cáo cơ quan có thẩm quyền | Thời gian hoàn thành | Người nhận báo cáo ghi nhận xét, việc cần lưu ý. Ký tên | Khối lượng | Chất lượng | Thời gian hoàn thành thực tế | Ảnh/Vi deo sau khi sửa chữa
+  |   |   |   |   |   |   |   |   |   |   |   |   |  
+  |   |   |   |   |   |   |   |   |   |   |   |   |  
+  |   |   |   |   |   |   |   |   |   |   |   |   |  
+  |   |   |   |   |   |   |   |   |   |   |   |   |  
+  |   |   |   |   |   |   |   |   |   |   |   |   |  
+  |   |   |   |   |   |   |   |   |   |   |   |   |  
+  |   |   |   |   |   |   |   |   |   |   |   |   |  
+  |   |   |   |   |   |   |   |   |   |   |   |   |  
+  |   |   |   |   |   |   |   |   |   |   |   |   |  
+  |   |   |   |   |   |   |   |   |   |   |   |   |  
+  |   |   |   |   |   |   |   |   |   |   |   |   |  
+  |   |   |   |   |   |   |   |   |   |   |   |   |  
+  |   |   |   |   |   |   |   |   |   |   |   |   |  
+  |   |   |   |   |   |   |   |   |   |   |   |   |  
+  |   |   |   |   |   |   |   |   |   |   |   |   |  
+  |   |   |   |   |   |   |   |   |   |   |   |   |  

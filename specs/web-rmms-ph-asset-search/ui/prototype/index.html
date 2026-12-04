@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>web-rmms-ph-asset-search — Tra cứu tài sản</title>
+  <style>
+    :root {
+      --primary: #0C84C0;
+      --header-start: #086A9A;
+      --header-end: #0C84C0;
+      --surface: #F2F2F7;
+      --card: #FFFFFF;
+      --on-primary: #FFFFFF;
+      --on-surface: #1C1C1E;
+      --border: #C7C7CC;
+      --muted: #8E8E93;
+      --focus: #FFE8A3;
+      --radius-card: 16px;
+      --radius-control: 12px;
+      --label: 13px;
+      --field: 16px;
+      --nav-title: 17px;
+      --control-h: 44px;
+      --phone-w: 430px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: #1a1a1e;
+      color: var(--on-surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px 8px 32px;
+    }
+    .board-nav {
+      display: flex; flex-wrap: wrap; gap: 6px;
+      max-width: var(--phone-w); width: 100%; margin-bottom: 10px;
+    }
+    .board-nav button {
+      border: 1px solid var(--border); background: #2a2a2e; color: #eee;
+      border-radius: 8px; padding: 6px 10px; font-size: 12px; cursor: pointer;
+      min-height: 36px;
+    }
+    .board-nav button.active { background: var(--primary); border-color: var(--primary); }
+    .meta {
+      max-width: var(--phone-w); width: 100%; color: #aaa; font-size: 12px; margin-bottom: 8px;
+      line-height: 1.4;
+    }
+    .phone {
+      width: min(100%, var(--phone-w));
+      min-height: 780px;
+      background: var(--surface);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 12px 40px rgba(0,0,0,.45);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .topbar {
+      background: linear-gradient(135deg, var(--header-start), var(--header-end));
+      color: var(--on-primary);
+      min-height: 56px;
+      display: flex; align-items: center; gap: 8px;
+      padding: 10px 14px;
+    }
+    .topbar .icon-btn {
+      width: 44px; height: 44px; border: 0; background: transparent;
+      color: inherit; font-size: 22px; cursor: pointer; border-radius: 12px;
+    }
+    .topbar .title { flex: 1; font-size: var(--nav-title); font-weight: 600; text-align: center; }
+    .topbar .spacer { width: 44px; }
+    .content { flex: 1; overflow: auto; padding: 12px 14px 24px; }
+    .screen { display: none; flex-direction: column; flex: 1; min-height: 0; }
+    .screen.active { display: flex; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .tile {
+      background: var(--card);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      padding: 14px 12px;
+      min-height: 110px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: 0 1px 3px rgba(0,0,0,.06);
+      text-align: left;
+      cursor: default;
+      width: 100%;
+      font: inherit;
+      color: inherit;
+    }
+    .tile.focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(12,132,192,.25), 0 1px 3px rgba(0,0,0,.06);
+      background: linear-gradient(180deg, #FFF9E8 0%, var(--card) 48%);
+      cursor: pointer;
+    }
+    .tile.dim { opacity: .45; }
+    .tile .name { font-size: var(--field); font-weight: 650; }
+    .tile .sub { font-size: var(--label); color: var(--muted); }
+    .tile .wired { font-size: 11px; color: var(--primary); font-weight: 600; }
+    .search-wrap { margin-bottom: 12px; }
+    .search {
+      width: 100%;
+      height: var(--control-h);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-control);
+      padding: 0 14px;
+      font-size: var(--field);
+      background: var(--card);
+      color: var(--on-surface);
+    }
+    .search::placeholder { color: var(--muted); }
+    .list { display: flex; flex-direction: column; gap: 8px; }
+    .row {
+      width: 100%;
+      text-align: left;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 14px 16px;
+      cursor: pointer;
+      min-height: 72px;
+      display: flex; flex-direction: column; gap: 4px;
+      font: inherit; color: inherit;
+    }
+    .row .code { font-size: var(--field); font-weight: 650; }
+    .row .type { font-size: var(--label); color: var(--primary); }
+    .row .route { font-size: var(--label); color: var(--muted); }
+    .empty {
+      display: none;
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--muted);
+    }
+    .empty.show { display: block; }
+    .empty .msg { font-size: var(--field); margin-bottom: 16px; color: var(--on-surface); }
+    .btn-retry {
+      height: var(--control-h);
+      min-width: 140px;
+      border: 0;
+      border-radius: var(--radius-control);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-size: var(--field);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .fields {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 8px 0;
+    }
+    .field {
+      display: flex; flex-direction: column; gap: 2px;
+      padding: 12px 16px;
+      border-bottom: 1px solid #E5E5EA;
+    }
+    .field:last-child { border-bottom: 0; }
+    .field.hidden { display: none; }
+    .field .lbl { font-size: var(--label); color: var(--muted); }
+    .field .val { font-size: var(--field); font-weight: 500; }
+    .pager {
+      display: flex; justify-content: center; gap: 8px; margin-top: 14px;
+    }
+    .pager button {
+      height: 36px; padding: 0 14px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--card);
+      font-size: 13px; cursor: pointer;
+    }
+    .toast {
+      position: absolute; left: 12px; right: 12px; bottom: 16px;
+      background: #2c2c2e; color: #fff; border-radius: 12px;
+      padding: 12px 14px; font-size: 13px; display: none;
+      box-shadow: 0 8px 24px rgba(0,0,0,.35); z-index: 5;
+    }
+    .toast.show { display: block; }
+    .auth-card, .note-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 20px 16px;
+      margin-top: 24px;
+    }
+    .auth-card h2, .note-card h2 { margin: 0 0 8px; font-size: 17px; }
+    .auth-card p, .note-card p { margin: 0 0 12px; font-size: 14px; color: var(--muted); line-height: 1.45; }
+    .note { color: #888; font-size: 11px; margin-top: 10px; max-width: var(--phone-w); width: 100%; line-height: 1.4; }
+  </style>
+</head>
+<body>
+  <div class="board-nav" role="tablist" aria-label="Prototype boards">
+    <button type="button" class="active" data-board="hub">Hub wire</button>
+    <button type="button" data-board="twin">Twin hub</button>
+    <button type="button" data-board="list">List loaded</button>
+    <button type="button" data-board="empty">Empty</button>
+    <button type="button" data-board="error">Error toast</button>
+    <button type="button" data-board="search">Search</button>
+    <button type="button" data-board="detail">Detail RO</button>
+    <button type="button" data-board="auth">Auth gate</button>
+    <button type="button" data-board="public">Public keep</button>
+  </div>
+  <p class="meta">PH-00 · PH-HUB · PH-TWIN · PH-01…05 · PH-10 · PH-AUTH · PH-PUBLIC · reviewUrl prototype · mfeStdUrl http://localhost:9301/web-rmms-ph-asset-search · product /cuc/tai-san/tra-cuu · Live road-assets · no write · no Kind B</p>
+
+  <div class="phone" id="PH-00" data-zone="PH-00">
+    <!-- HUB -->
+    <div class="screen" id="screen-hub" data-zone="PH-HUB">
+      <header class="topbar">
+        <button type="button" class="icon-btn" aria-label="Back">‹</button>
+        <div class="title">Tài sản</div>
+        <span class="spacer"></span>
+      </header>
+      <div class="content">
+        <div class="grid" id="hubGrid">
+          <button type="button" class="tile dim" disabled title="Out sibling"><span class="name">Tuyến đường</span><span class="sub">Chưa có màn hình.</span></button>
+          <button type="button" class="tile dim" disabled title="Out sibling"><span class="name">Cầu</span><span class="sub">Chưa có màn hình.</span></button>
+          <button type="button" class="tile dim" disabled title="Out sibling"><span class="name">Hầm</span><span class="sub">Chưa có màn hình.</span></button>
+          <button type="button" class="tile dim" disabled title="Out sibling"><span class="name">Cống</span><span class="sub">Chưa có màn hình.</span></button>
+          <button type="button" class="tile dim" disabled title="Out sibling"><span class="name">ATGT</span><span class="sub">Chưa có màn hình.</span></button>
+          <button type="button" class="tile dim" disabled title="Out sibling"><span class="name">Tài sản khác</span><span class="sub">Chưa có màn hình.</span></button>
+          <button type="button" class="tile focus" id="hubAssetSearch" data-field="search" data-placeholder="0" title="LOOKUP assetSearch">
+            <span class="name">Tra cứu, thống kê tài sản</span>
+            <span class="wired">→ /cuc/tai-san/tra-cuu · bỏ placeholder</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TWIN HUB -->
+    <div class="screen" id="screen-twin" data-zone="PH-TWIN">
+      <header class="topbar">
+        <button type="button" class="icon-btn" aria-label="Back">‹</button>
+        <div class="title">Hoạt động · Tài sản</div>
+        <span class="spacer"></span>
+      </header>
+      <div class="content">
+        <div class="grid">
+          <button type="button" class="tile dim" disabled><span class="name">…</span><span class="sub">siblings Out</span></button>
+          <button type="button" class="tile focus" id="twinAssetSearch" title="LOOKUP assetSearch twin">
+            <span class="name">Tra cứu, thống kê tài sản</span>
+            <span class="wired">→ /hoat-dong/tai-san/tra-cuu nếu hàng có</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- LIST -->
+    <div class="screen" id="screen-list">
+      <header class="topbar" id="PH-01" data-zone="PH-01">
+        <button type="button" class="icon-btn" id="navBack" title="back → /cuc/tai-san" aria-label="Back">‹</button>
+        <div class="title" id="pageTitle">Tra cứu, thống kê tài sản</div>
+        <span class="spacer"></span>
+      </header>
+      <div class="content">
+        <div class="search-wrap" id="PH-02" data-zone="PH-02">
+          <input type="search" class="search" id="search" placeholder="Tìm mã / loại / tuyến…" title="search" aria-label="search" />
+        </div>
+        <div class="list" id="PH-03" data-zone="PH-03" role="list"></div>
+        <div class="empty" id="PH-04" data-zone="PH-04">
+          <div class="msg" id="emptyMsg">Không có tài sản</div>
+          <button type="button" class="btn-retry" id="errorRetry" title="retry">Thử lại</button>
+        </div>
+        <div class="pager" id="pager">
+          <button type="button" id="pagePrev">Trước</button>
+          <button type="button" id="pageNext">Sau</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- DETAIL -->
+    <div class="screen" id="screen-detail" data-zone="PH-10">
+      <header class="topbar">
+        <button type="button" class="icon-btn" id="detailBack" title="back → list" aria-label="Back">‹</button>
+        <div class="title" id="detailTitle">Chi tiết</div>
+        <span class="spacer"></span>
+      </header>
+      <div class="content">
+        <div class="fields" id="detailFields">
+          <div class="field" data-field="code"><span class="lbl">Mã</span><span class="val" id="f-code">—</span></div>
+          <div class="field" data-field="type"><span class="lbl">Loại</span><span class="val" id="f-type">—</span></div>
+          <div class="field" data-field="route"><span class="lbl">Tuyến</span><span class="val" id="f-route">—</span></div>
+          <div class="field" data-field="kmFrom"><span class="lbl">Km từ</span><span class="val" id="f-kmFrom">—</span></div>
+          <div class="field" data-field="kmTo" id="wrap-kmTo"><span class="lbl">Km đến</span><span class="val" id="f-kmTo">—</span></div>
+          <div class="field" data-field="lat" id="wrap-lat"><span class="lbl">Vĩ độ</span><span class="val" id="f-lat">—</span></div>
+          <div class="field" data-field="lng" id="wrap-lng"><span class="lbl">Kinh độ</span><span class="val" id="f-lng">—</span></div>
+        </div>
+        <p class="sub" style="margin-top:12px;font-size:12px;color:var(--muted)">Map peer cite /gis?focus= only · không implement map · Lat/Lng RO · cấm geolocation</p>
+      </div>
+    </div>
+
+    <!-- AUTH -->
+    <div class="screen" id="screen-auth" data-zone="PH-AUTH">
+      <header class="topbar">
+        <span class="spacer"></span>
+        <div class="title">Đăng nhập</div>
+        <span class="spacer"></span>
+      </header>
+      <div class="content">
+        <div class="auth-card">
+          <h2>Auth gate</h2>
+          <p>Chưa token → replace <code>/dang-nhap?next=/cuc/tai-san/tra-cuu</code></p>
+          <button type="button" class="btn-retry" id="authOk">Giả lập đã login → list</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PUBLIC -->
+    <div class="screen" id="screen-public" data-zone="PH-PUBLIC">
+      <header class="topbar">
+        <span class="spacer"></span>
+        <div class="title">Công cộng</div>
+        <span class="spacer"></span>
+      </header>
+      <div class="content">
+        <div class="note-card">
+          <h2>PH-PUBLIC keep</h2>
+          <p><code>/cuc</code> · <code>/cuc/duong-day-nong</code> giữ mở — không đổi gate.</p>
+          <p>Hub <code>/cuc/tai-san</code> public cite · list/detail cần session.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+  </div>
+
+  <p class="note">Labels prototype = review copy · Dev wire useFormOptions('web-rmms-activity') / LOOKUP assetSearch · Live GET mobile-bff/api/v1/asset/road-assets?search&amp;page&amp;pageSize · detail /:id RO · alias /web-rmms-ph-asset-search → product /cuc/tai-san/tra-cuu · cấm invent AssetSearch* · cấm ERP.* · cấm Kind B · cấm write · cấm alert · NOTE-STAT chart/stat out P1</p>
+
+  <script>
+    (function () {
+      var ASSETS = [
+        { id: "a1", code: "BB-012", type: "Biển báo", route: "QL1A", kmFrom: "12.3", kmTo: "12.3", lat: "10.772", lng: "106.698" },
+        { id: "a2", code: "LC-004", type: "Lan can", route: "QL51", kmFrom: "4.1", kmTo: "4.8", lat: "10.801", lng: "106.710" },
+        { id: "a3", code: "CD-021", type: "Cột đèn", route: "ĐT743", kmFrom: "0.5", kmTo: null, lat: null, lng: null },
+        { id: "a4", code: "CG-008", type: "Cống", route: "QL1A", kmFrom: "88.0", kmTo: "88.0", lat: "10.650", lng: "106.550" }
+      ];
+
+      var screens = {
+        hub: "screen-hub",
+        twin: "screen-twin",
+        list: "screen-list",
+        empty: "screen-list",
+        error: "screen-list",
+        search: "screen-list",
+        detail: "screen-detail",
+        auth: "screen-auth",
+        "public": "screen-public"
+      };
+
+      var listEl = document.getElementById("PH-03");
+      var empty = document.getElementById("PH-04");
+      var emptyMsg = document.getElementById("emptyMsg");
+      var search = document.getElementById("search");
+      var toast = document.getElementById("toast");
+      var toastTimer;
+      var board = "hub";
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 2200);
+      }
+
+      function showScreen(id) {
+        Object.keys(screens).forEach(function () {});
+        ["screen-hub", "screen-twin", "screen-list", "screen-detail", "screen-auth", "screen-public"].forEach(function (sid) {
+          document.getElementById(sid).classList.toggle("active", sid === id);
+        });
+      }
+
+      function setField(id, val, wrapId) {
+        var el = document.getElementById(id);
+        var wrap = wrapId ? document.getElementById(wrapId) : null;
+        if (val == null || val === "") {
+          if (wrap) wrap.classList.add("hidden");
+          el.textContent = "—";
+        } else {
+          if (wrap) wrap.classList.remove("hidden");
+          el.textContent = val;
+        }
+      }
+
+      function renderList(items, mode) {
+        listEl.innerHTML = "";
+        empty.classList.remove("show");
+        document.getElementById("pager").style.display = "flex";
+        if (mode === "error") {
+          empty.classList.add("show");
+          emptyMsg.textContent = "Không tải được danh sách";
+          document.getElementById("errorRetry").style.display = "inline-block";
+          document.getElementById("pager").style.display = "none";
+          showToast("Lỗi tải · thử lại (cấm alert)");
+          return;
+        }
+        if (!items.length) {
+          empty.classList.add("show");
+          emptyMsg.textContent = "Không có tài sản";
+          document.getElementById("errorRetry").style.display = "none";
+          document.getElementById("pager").style.display = "none";
+          return;
+        }
+        document.getElementById("errorRetry").style.display = "none";
+        items.forEach(function (a) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "row";
+          btn.setAttribute("data-zone", "PH-05");
+          btn.innerHTML = '<span class="code">' + a.code + '</span><span class="type">' + a.type + '</span><span class="route">' + a.route + '</span>';
+          btn.addEventListener("click", function () { openDetail(a); });
+          listEl.appendChild(btn);
+        });
+      }
+
+      function openDetail(a) {
+        board = "detail";
+        syncBoardButtons();
+        showScreen("screen-detail");
+        document.getElementById("detailTitle").textContent = a.code;
+        setField("f-code", a.code);
+        setField("f-type", a.type);
+        setField("f-route", a.route);
+        setField("f-kmFrom", a.kmFrom);
+        setField("f-kmTo", a.kmTo, "wrap-kmTo");
+        setField("f-lat", a.lat, "wrap-lat");
+        setField("f-lng", a.lng, "wrap-lng");
+      }
+
+      function applyBoard(name) {
+        board = name;
+        syncBoardButtons();
+        showScreen(screens[name] || "screen-list");
+        if (name === "hub" || name === "twin" || name === "auth" || name === "public") return;
+        if (name === "detail") {
+          openDetail(ASSETS[0]);
+          return;
+        }
+        search.value = name === "search" ? "QL1A" : "";
+        var q = search.value.trim().toLowerCase();
+        var items = ASSETS.filter(function (a) {
+          if (!q) return true;
+          return (a.code + " " + a.type + " " + a.route).toLowerCase().indexOf(q) >= 0;
+        });
+        if (name === "empty") items = [];
+        renderList(items, name === "error" ? "error" : "ok");
+      }
+
+      function syncBoardButtons() {
+        document.querySelectorAll(".board-nav button").forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-board") === board);
+        });
+      }
+
+      document.querySelectorAll(".board-nav button").forEach(function (b) {
+        b.addEventListener("click", function () { applyBoard(b.getAttribute("data-board")); });
+      });
+
+      document.getElementById("hubAssetSearch").addEventListener("click", function () { applyBoard("list"); });
+      document.getElementById("twinAssetSearch").addEventListener("click", function () { applyBoard("list"); });
+      document.getElementById("navBack").addEventListener("click", function () { applyBoard("hub"); });
+      document.getElementById("detailBack").addEventListener("click", function () { applyBoard("list"); });
+      document.getElementById("errorRetry").addEventListener("click", function () { applyBoard("list"); });
+      document.getElementById("authOk").addEventListener("click", function () { applyBoard("list"); });
+      document.getElementById("pagePrev").addEventListener("click", function () { showToast("page-- (Live query)"); });
+      document.getElementById("pageNext").addEventListener("click", function () { showToast("page++ (Live query)"); });
+      search.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") applyBoard(search.value.trim() ? "search" : "list");
+      });
+
+      applyBoard("hub");
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+{
+  "feature": "web-rmms-ph-accept",
+  "ok": true,
+  "method": "_capture_ph_accept.mjs",
+  "viewport": "430x900",
+  "cases": [
+    "S0",
+    "S1",
+    "QA-20"
+  ],
+  "sha16": {
+    "S0": "7e77891e055849f0",
+    "S1": "a5a3f26d6b96a443",
+    "QA-20": "932ae3d28626eda4"
+  },
+  "distinctShaCount": 3,
+  "results": [
+    {
+      "id": "S0",
+      "result": "PASS",
+      "screenshot": "S0.png",
+      "href": "http://localhost:9301/m/hoat-dong/nghiem-thu/danh-sach",
+      "dump": {
+        "feature": "web-rmms-ph-accept",
+        "zones": [
+          "UA-00",
+          "PH-01",
+          "PH-02",
+          "PH-03",
+          "PH-05"
+        ],
+        "fields": [
+          "list.search",
+          "list.row",
+          "list.pager"
+        ],
+        "text": "Nghiệm thu Tìm NT-20260929-0004 QL.1 draft pass KM: Km 285 + 0m – Km 290 + 0m NT-20260929-0003 QL.1 in_progress fail KM: Km 150 + 0m – Km 190 + 0m NT-20260929-0002 QL.1 in_progress KM: Km 100 + 0m – Km 150 + 0m NT-20260929-0001 QL.2 in_progress pass KM: Km 166500 + 0m NT-20260928-0002 QL.1 in_progress NT-20260928-0001 QL.1D in_progress ‹ Trang 1/1 ›",
+        "href": "http://localhost:9301/m/hoat-dong/nghiem-thu/danh-sach",
+        "path": "/m/hoat-dong/nghiem-thu/danh-sach",
+        "hasList": true,
+        "hasDetail": false,
+        "hasHubAccept": false,
+        "hubIsLink": false,
+        "hubPlaceholder": false,
+        "hubPayPlaceholder": false,
+        "hasSearchInput": true,
+        "rowCount": 6,
+        "hasNtHub": false,
+        "hasTitle": true,
+        "hasPlaceholderLegacy": false,
+        "hasLoadError": false,
+        "hasEmpty": false,
+        "hasDetailMiss": false
+      }
+    },
+    {
+      "id": "S1",
+      "result": "PASS",
+      "screenshot": "S1.png",
+      "href": "http://localhost:9301/hoat-dong/nghiem-thu",
+      "dump": {
+        "feature": null,
+        "zones": [
+          "UA-00",
+          "LAY-NT",
+          "DES-MOB-TABBAR"
+        ],
+        "fields": [
+          "accept",
+          "pay",
+          "shell.tab.tabHome",
+          "shell.tab.tabField",
+          "shell.tab.tabIncident",
+          "shell.tab.tabWork",
+          "shell.tab.tabMe"
+        ],
+        "text": "Nghiệm thu, thanh toán Nghiệm thu Quản lý hồ sơ, biên bản, kết quả nghiệm thu công tác bảo trì › Thanh toán Quản lý hồ sơ, khối lượng, giá trị và tình hình thanh toán hợp đồng bảo trì Chưa có màn hình. › Trang Chủ Tuần đường Vấn đề Công việc Tôi",
+        "href": "http://localhost:9301/hoat-dong/nghiem-thu",
+        "path": "/hoat-dong/nghiem-thu",
+        "hasList": false,
+        "hasDetail": false,
+        "hasHubAccept": true,
+        "hubIsLink": true,
+        "hubPlaceholder": false,
+        "hubPayPlaceholder": true,
+        "hasSearchInput": false,
+        "rowCount": 0,
+        "hasNtHub": true,
+        "hasTitle": true,
+        "hasPlaceholderLegacy": true,
+        "hasLoadError": false,
+        "hasEmpty": false,
+        "hasDetailMiss": false
+      }
+    },
+    {
+      "id": "QA-20",
+      "result": "PASS",
+      "screenshot": "QA-20.png",
+      "href": "http://localhost:9301/m/hoat-dong/nghiem-thu/danh-sach/84b06899-9693-4bcb-a0c0-2e96c3875363",
+      "dump": {
+        "feature": "web-rmms-ph-accept",
+        "zones": [
+          "UA-00",
+          "PH-10"
+        ],
+        "fields": [],
+        "text": "Chi tiết nghiệm thu Mã NT-20260929-0004 Mẫu Vệ sinh / vá ổ gà mặt đường Tuyến QL.1 KM Km 285 + 0m – Km 290 + 0m Trạng thái draft Kết quả pass Ngày nghiệm thu 29/09/2026 10:10 Người nghiệm thu loc723537 Thông tin hiện trường [21.019764, 105.816971]",
+        "href": "http://localhost:9301/m/hoat-dong/nghiem-thu/danh-sach/84b06899-9693-4bcb-a0c0-2e96c3875363",
+        "path": "/m/hoat-dong/nghiem-thu/danh-sach/84b06899-9693-4bcb-a0c0-2e96c3875363",
+        "hasList": false,
+        "hasDetail": true,
+        "hasHubAccept": false,
+        "hubIsLink": false,
+        "hubPlaceholder": false,
+        "hubPayPlaceholder": false,
+        "hasSearchInput": false,
+        "rowCount": 0,
+        "hasNtHub": false,
+        "hasTitle": true,
+        "hasPlaceholderLegacy": false,
+        "hasLoadError": false,
+        "hasEmpty": false,
+        "hasDetailMiss": false
+      }
+    }
+  ],
+  "writtenAt": "2026-11-14T10:11:54.675Z"
+}

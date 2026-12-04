@@ -69,6 +69,36 @@ Hub Field + mở ca tuần đường + check-in + lịch sử ca + hub / mở đ
 | TD-* | Nhân viên tuần đường (BDTX) |
 | TK-* | Cán bộ QLĐB (VP / Khu) — không lẫn ca tuần đường |
 
+## 7. Shell phone — URL, vai, back, tab, cuộn, nút form (2026-12-03)
+
+Áp cho mọi màn của app `Linm.Web.RMMS.Mobile` (v1, `VITE_ENABLE_VIEW_V2=false`). SSOT là code + test, không chép luật sang màn.
+
+| Chủ đề | Luật | SSOT (repo app) |
+|--------|------|-----------------|
+| URL không tiền tố `/cuc` | Chỉ đổi thanh địa chỉ, route trong app giữ `/cuc/*`. Trùng: kho `/m/tai-san/kho`, phiếu `/m/nghiem-thu/phieu/…`, khu `/m/khu/{khuKey}`, trang chủ Cục giữ `/m/cuc`. `/m/cuc/*` cũ vẫn mở + tự thay địa chỉ. Đường khách thêm `/m/duong-day-nong` (GHA `VITE_RMMS_MOBILE_GUEST_PATHS`) | `src/router/cucPublicPaths.ts` |
+| Ô Views | Chỉ admin (gói `ADMIN` / `ADMIN-RMMS`), 3 vai thử TĐ / TK / QL, không có Cục. `MANAGER-RMMS` và chức danh nhiều view không còn ô chọn | `src/services/auth/viewRoleRules.ts` (`ADMIN_TEST_VIEWS`) |
+| Back | Header, phím back máy, Hủy / lưu form đều qua bảng `RULES`. Màn nhiều hub về trang đã mở nó. Không bao giờ back vào form. Màn không tự ghi đích back | `src/router/appBack.ts` · `appHistory.ts` |
+| Ẩn tab dưới | Form + màn có thanh nút hành động (`ACTION_SCREENS`). List / hub chỉ có nút từng dòng giữ tab | `src/pages/WebRmmsShell/tabBarRules.ts` |
+| Giữ vị trí cuộn | Back mở lại đúng chỗ (cả vùng cuộn con), chờ list tải tối đa 2,5 s; trang mới mở từ đầu | `src/router/scrollMemory.ts` · `useScrollMemory.ts` |
+| Thanh nút form | Sau vùng cuộn, `flex-shrink: 0`, nền card, viền trên, safe-area. Phụ trái, chính phải. Phá huỷ viền đỏ `#c2271d` nền trắng. Sheet: thanh là con cuối | `/review-actions-button` · `docs/url-tieng-viet.md` |
+
+Thêm route mới → dòng `RULES` (+ `FORM_PATTERNS` nếu form) + `ACTION_SCREENS` nếu có thanh nút + test.
+
+## 8. Chụp ảnh hiện trường — flash, camera sau (2026-12-04)
+
+Lý do: ảnh chụp đêm ngoài hiện trường bị tối. Bắt buộc chụp bằng camera — **cấm** chọn ảnh thư viện.
+**Cấm** mở app camera của máy (`<input capture>`) trên Android: One UI / Android tắt tab Chrome vì thiếu bộ nhớ («Unable to complete previous operation due to low memory», S22 Ultra) → trang tải lại, mất ảnh + form.
+
+| Thiết bị | Nút «Chụp» | SSOT (repo app) |
+|----------|-----------|-----------------|
+| iPhone / iPad | App camera của máy: `<input type="file" accept="image/*" capture="environment">` — **không** `multiple`. Ảnh `lastModified` trước lúc bấm (trừ 5 s) bị loại + toast `cap.cameraOnly` / `pgc.toast.cameraOnly` | `src/shared/capture/nativeCapture.ts` (`nativeCameraPreferred`, `freshShots`) |
+| Android | Camera trong trang, **luôn camera sau** (`facingMode: exact environment`, OverconstrainedError → `ideal`). **Icon flash** góc phải trên: `torch` của track; không torch nhưng `ImageCapture` có `fillLightMode: flash` → nháy khi chụp; không hỗ trợ → ẩn icon. Ảnh `ImageCapture.takePhoto()` (độ phân giải cảm biến), lỗi → cắt khung video | `liveFlash.ts` · `useLiveFlash.ts` · `FlashButton.tsx` · `openEnvironmentCamera({ rearOnly })` |
+| Máy tính | Webcam trong trang (`ideal environment`), không hộp thoại chọn file | như Android |
+
+Nhận diện: `nativeCameraPreferred` = UA iPhone/iPad/iPod hoặc Macintosh + cảm ứng (iPadOS). `isMobileDevice` (ép camera sau) = Android/iOS/`userAgentData.mobile`/UA `X11; Linux` + `pointer: coarse` (Chrome Android «Trang web cho máy tính»); Windows luôn không.
+Phạm vi: `RouteCaptureControl` (prop `nativeCapture`, mặc định `true` — check-in, sự cố, tuần kiểm, nhật ký, phát hiện, tiến độ, nghiệm thu) + `PhotoGeoPage`. `trainGuide` (chụp huấn luyện AI) luôn camera trong trang. Ngoài phạm vi: CamPatrol quét AI, `AssetAiDetectPage`; `AssetCollectPage` vốn dùng `capture`.
+Ảnh đi đúng luồng cũ (`onPick` → GPS, ghim, upload). **Thu nhỏ trước khi tải** (`src/shared/image/shrinkPhoto.ts`, `FIELD_PHOTO`: cạnh dài 2560 px, JPEG 0,85, JPEG/PNG ≤ 2 MB giữ nguyên) — takePhoto 12 MP chụp đêm > 5 MB bị FileService 422. Khung ảnh hiện dung lượng file gửi lên (`cap.size`). FileService từ chối (400/413/415/422) → hiện đúng `toastMessage`, ẩn Thử lại (`uploadError.ts`). Hướng máy đọc song song lúc bấm (iOS chặn mở camera nếu chờ async trước `click()`). Tỉ lệ ảnh đo trên chính ảnh (`readImageAspect`, takePhoto 4:3 ≠ khung xem 16:9). Design: `Linm.Web.RMMS.Mobile/docs/plan/camera-native-flash/`.
+
 ## Version meta
 
 | Field | Value |

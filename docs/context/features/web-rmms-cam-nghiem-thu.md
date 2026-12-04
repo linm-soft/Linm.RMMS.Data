@@ -18,7 +18,14 @@
 
 ## Goal
 
-Edit NghiemThu list/form: chỉ vai **nghiệm thu** lập phiếu + ảnh hiện trường. Tuần đường / tuần kiểm / `QL_HAT` không lập. RO đối chiếu ca tuần đường + finding đã xác nhận đạt. **Cấm** Giao việc · **cấm** Xác nhận đạt / hoàn thành sự cố trên slug này · **cấm** Mục IV tiền · **cấm** route mới.
+Edit NghiemThu list/form: chỉ vai **nghiệm thu** lập phiếu + ảnh hiện trường. Tuần đường / tuần kiểm / `QL_HAT` không lập. RO đối chiếu ca tuần đường + finding đã xác nhận đạt. **Cấm** Giao việc · **cấm** Xác nhận đạt / hoàn thành sự cố trên slug này · **cấm** Mục IV tiền · **cấm** route mới (Phần 2 sẽ gỡ khi thêm `/nghiem-thu/ky/:id`).
+
+## Phần 1 — Phiếu hiện trường (2026-12-01)
+
+- `NghiemThu.Kind` = `bdtx` \| `cong_viec`; `cong_viec` gắn `WorkOrderId` (phiếu giao việc `done`, chưa dùng). `Kind` + `WorkOrderId` bất biến sau tạo.
+- **Ký số** thay ký tay: `GET {id}/sign/preview` + `POST {id}/sign` (chữ ký đã đăng ký + PIN + payloadHash); component chung `src/shared/sign/DigitalSignBlock.tsx` (giám sát dùng lại). PUT ký tay cũ giữ cho bản app cũ.
+- Tồn tại (`rmms_nghiem_thu_defects`): hạn = giờ ký + 5 ngày; ảnh sau `POST .../defects/{id}/after-media` (`acceptance:write`); xác nhận khắc phục `POST .../defects/{id}/confirm-fix` — permission mới `rmms-mobile:acceptance:confirm-fix` (**chưa** cấp cho gói Auth nào — mở).
+- Map loại việc → mẫu: bảng cấu hình (đang trống, chọn mẫu thủ công) · init-data `workTypeMap`.
 
 ## Role matrix (HARD)
 

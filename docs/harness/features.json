@@ -1,0 +1,199 @@
+[
+  {
+    "alias": "ban-do-tuan",
+    "title": "patrolMap",
+    "routes": [
+      "/ban-do-tuan"
+    ],
+    "mfe": "Linm.Web.RMMS.Mobile",
+    "slug": "web-rmms-patrol-map",
+    "specsDir": "specs/web-rmms-patrol-map",
+    "hangMucCode": "04"
+  },
+  {
+    "alias": "camera-tuan",
+    "title": "camPatrol",
+    "routes": [
+      "/camera-tuan"
+    ],
+    "mfe": "Linm.Web.RMMS.Mobile",
+    "slug": "web-rmms-cam-patrol",
+    "specsDir": "specs/web-rmms-cam-patrol"
+  },
+  {
+    "alias": "cham-cong",
+    "title": "attendance",
+    "routes": [
+      "/cham-cong"
+    ],
+    "mfe": "Linm.Web.RMMS.Mobile",
+    "slug": "web-rmms-attendance",
+    "specsDir": "specs/web-rmms-attendance",
+    "hangMucCode": "05"
+  },
+  {
+    "alias": "cong-tac",
+    "title": "Hoạt động (hub theo vai)",
+    "routes": [
+      "/cong-tac"
+    ],
+    "mfe": "Linm.Web.RMMS.Mobile",
+    "slug": "web-rmms-hub-hoat-dong",
+    "hangMucCode": "04"
+  },
+  {
+    "alias": "cong-viec",
+    "title": "work",
+    "routes": [
+      "/cong-viec"
+    ],
+    "mfe": "Linm.Web.RMMS.Mobile",
+    "slug": "web-rmms-work",
+    "specsDir": "specs/web-rmms-work"
+  },
+  {
+    "alias": "cuc",
+    "title": "cuc",
+    "routes": [
+      "/cuc"
+    ],
+    "mfe": "Linm.Web.RMMS.Mobile"
+  },
+  {
+    "alias": "dot-tuan",
+    "title": "waveD",
+    "routes": [
+      "/dot-tuan"
+    ],
+    "mfe": "Linm.Web.RMMS.Mobile"
+  },
+  {
+    "alias": "giam-sat",
+    "title": "supervise",
+    "routes": [
+      "/giam-sat"
+    ],
+    "mfe": "Linm.Web.RMMS.Mobile",
+    "slug": "web-rmms-supervise",
+    "specsDir": "specs/web-rmms-supervise",
+    "hangMucCode": "04"
+  },
+  {
+    "alias": "gop-y",
+    "title": "feedbackSystem",
+    "routes": [
+      "/toi/gop-y"
+    ],
+    "mfe": "Linm.Web.RMMS.Mobile",
+    "slug": "feedback",
+    "specsDir": "specs/feedback"
+  },
+  {
+    "alias": "luu-tru",
+    "title": "offline",
+    "routes": [
+      "/luu-tru"
+    ],
+    "mfe": "Linm.Web.RMMS.Mobile",
+    "slug": "web-rmms-offline",
+    "specsDir": "specs/web-rmms-offline"
+  },
+  {
+    "alias": "nghiem-thu",
+    "title": "nghiemThu",
+    "routes": [
+      "/nghiem-thu"
+    ],
+    "mfe": "Linm.Web.RMMS.Mobile",
+    "slug": "web-rmms-nghiem-thu",
+    "specsDir": "specs/web-rmms-nghiem-thu"
+  },
+  {
+    "alias": "phan-anh",
+    "title": "reflect",
+    "routes": [
+      "/phan-anh"
+    ],
+    "mfe": "Linm.Web.RMMS.Mobile",
+    "slug": "web-rmms-field-reflect",
+    "specsDir": "specs/web-rmms-field-reflect"
+  },
+  {
+    "alias": "thong-bao",
+    "title": "ops",
+    "routes": [
+      "/thong-bao"
+    ],
+    "mfe": "Linm.Web.RMMS.Mobile",
+    "slug": "web-rmms-ops",
+    "specsDir": "specs/web-rmms-ops",
+    "hangMucCode": "09"
+  },
+  {
+    "alias": "toi",
+    "title": "me",
+    "routes": [
+      "/toi"
+    ],
+    "mfe": "Linm.Web.RMMS.Mobile"
+  },
+  {
+    "alias": "trang-chu",
+    "title": "home",
+    "routes": [
+      "/trang-chu"
+    ],
+    "mfe": "Linm.Web.RMMS.Mobile",
+    "slug": "web-rmms-home",
+    "specsDir": "specs/web-rmms-home"
+  },
+  {
+    "alias": "tuan-duong",
+    "title": "field",
+    "routes": [
+      "/tuan-duong",
+      "/tuan-duong/ghi-nhan",
+      "/tuan-duong/lich-su"
+    ],
+    "mfe": "Linm.Web.RMMS.Mobile",
+    "slug": "web-rmms-field",
+    "specsDir": "specs/web-rmms-field",
+    "hangMucCode": "04"
+  },
+  {
+    "alias": "tuan-kiem",
+    "title": "peerInspect",
+    "routes": [
+      "/tuan-kiem"
+    ],
+    "mfe": "Linm.Web.RMMS.Mobile",
+    "hangMucCode": "04"
+  },
+  {
+    "alias": "van-de",
+    "title": "incident",
+    "routes": [
+      "/van-de"
+    ],
+    "mfe": "Linm.Web.RMMS.Mobile",
+    "slug": "web-rmms-incident",
+    "specsDir": "specs/web-rmms-incident",
+    "hangMucCode": "06"
+  },
+  {
+    "alias": "web-rmms-cam-view",
+    "title": "camView",
+    "routes": [
+      "/web-rmms-cam-view"
+    ],
+    "mfe": "Linm.Web.RMMS.Mobile"
+  },
+  {
+    "alias": "web-rmms-feedback",
+    "title": "feedback",
+    "routes": [
+      "/web-rmms-feedback"
+    ],
+    "mfe": "Linm.Web.RMMS.Mobile"
+  }
+]

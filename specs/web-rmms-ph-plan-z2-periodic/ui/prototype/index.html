@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>web-rmms-ph-plan-z2-periodic — PH hub placeholder</title>
+  <style>
+    :root {
+      --primary: #0C84C0;
+      --header-start: #086A9A;
+      --header-end: #0C84C0;
+      --surface: #F2F2F7;
+      --card: #FFFFFF;
+      --on-primary: #FFFFFF;
+      --on-surface: #1C1C1E;
+      --border: #C7C7CC;
+      --muted: #8E8E93;
+      --label: 13px;
+      --field: 16px;
+      --nav-title: 17px;
+      --control-h: 44px;
+      --phone-w: 430px;
+      --radius: 14px;
+      --warn: #FCB43C;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: #1a1a1e;
+      color: var(--on-surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px 8px 32px;
+    }
+    .board-nav {
+      display: flex; flex-wrap: wrap; gap: 6px;
+      max-width: var(--phone-w); width: 100%; margin-bottom: 10px;
+    }
+    .board-nav button {
+      border: 1px solid var(--border); background: #2a2a2e; color: #eee;
+      border-radius: 8px; padding: 6px 10px; font-size: 12px; cursor: pointer;
+      min-height: 36px;
+    }
+    .board-nav button.active { background: var(--primary); border-color: var(--primary); }
+    .meta {
+      max-width: var(--phone-w); width: 100%; color: #aaa; font-size: 12px; margin-bottom: 8px;
+      line-height: 1.4;
+    }
+    .phone {
+      width: min(100%, var(--phone-w));
+      min-height: 780px;
+      background: var(--surface);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 12px 40px rgba(0,0,0,.45);
+      display: flex;
+      flex-direction: column;
+    }
+    .topbar {
+      background: linear-gradient(135deg, var(--header-start), var(--header-end));
+      color: var(--on-primary);
+      min-height: 56px;
+      display: flex; align-items: center; gap: 8px;
+      padding: 10px 14px;
+    }
+    .topbar .back {
+      width: 44px; height: 44px; border: 0; background: transparent;
+      color: inherit; font-size: 22px; cursor: pointer; border-radius: 12px;
+    }
+    .topbar .title { flex: 1; font-size: var(--nav-title); font-weight: 600; text-align: center; }
+    .topbar .spacer { width: 44px; }
+    .content { flex: 1; overflow: auto; padding: 12px 14px 24px; }
+    .screen { display: none; flex-direction: column; flex: 1; min-height: 0; }
+    .screen.active { display: flex; }
+    .list { display: flex; flex-direction: column; gap: 10px; }
+    .hub-row, .zone, .kid {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+    .hub-row, .zone-btn {
+      min-height: var(--control-h);
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 12px;
+      width: 100%;
+      border: 0;
+      background: transparent;
+      text-align: left;
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+    .hub-row { cursor: default; opacity: 0.85; }
+    .ico {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: rgba(12,132,192,.12); color: var(--primary);
+      display: grid; place-items: center; font-size: 14px; font-weight: 700;
+      flex-shrink: 0;
+    }
+    .ttl { font-size: var(--field); font-weight: 600; }
+    .grow { flex: 1; min-width: 0; }
+    .chev { color: var(--muted); font-size: 18px; }
+    .kids { padding: 0 10px 10px; display: flex; flex-direction: column; gap: 8px; }
+    .kid {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 12px;
+      border-style: dashed;
+      background: #fafafa;
+    }
+    .kid.focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(12,132,192,.15);
+    }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--muted); margin-top: 8px; flex-shrink: 0;
+    }
+    .pending {
+      margin: 4px 0 0;
+      font-size: var(--label);
+      color: var(--muted);
+    }
+    .badge {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 11px;
+      color: #6a4a00;
+      background: rgba(252,180,60,.25);
+      border: 1px solid var(--warn);
+      border-radius: 6px;
+      padding: 2px 6px;
+    }
+    .note {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 12px;
+      background: #2a2a2e;
+      color: #ddd;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .note code { color: #9fd3ef; }
+    .login-box, .public-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .login-box label {
+      display: block; font-size: var(--label); color: var(--muted); margin-bottom: 4px;
+    }
+    .login-box input {
+      width: 100%; min-height: var(--control-h); font-size: var(--field);
+      border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; margin-bottom: 10px;
+    }
+    .btn-primary {
+      width: 100%; min-height: var(--control-h); border: 0; border-radius: 12px;
+      background: var(--primary); color: var(--on-primary); font-size: var(--field); font-weight: 600;
+      cursor: pointer;
+    }
+    .muted { color: var(--muted); font-size: var(--label); }
+  </style>
+</head>
+<body>
+  <nav class="board-nav" aria-label="zones">
+    <button type="button" class="active" data-go="hub">PH-HUB</button>
+    <button type="button" data-go="twin">PH-HUB-TWIN</button>
+    <button type="button" data-go="std">PH-STD</button>
+    <button type="button" data-go="auth">PH-AUTH</button>
+    <button type="button" data-go="public">PH-PUBLIC</button>
+  </nav>
+  <p class="meta">
+    feature <strong>web-rmms-ph-plan-z2-periodic</strong> · packKind=list · changeScope=edit_page<br />
+    DoD: giữ <code>planZone2</code>×<code>planPeriodic</code> placeholder · <strong>cấm</strong> Nav list P1 · PH-LIST deferred<br />
+    reviewUrl = file này · peerStdUrl = http://localhost:9301/web-rmms-ph-plan-z2-periodic
+  </p>
+
+  <div class="phone" data-zone="PH-00" style="max-width:430px">
+    <!-- PH-HUB -->
+    <section class="screen active" id="scr-hub" data-zone="PH-HUB">
+      <header class="topbar">
+        <button type="button" class="back" aria-label="back">‹</button>
+        <div class="title">Kế hoạch bảo trì</div>
+        <span class="spacer"></span>
+      </header>
+      <div class="content">
+        <div class="list">
+          <div class="hub-row" data-field="planInfo">
+            <span class="ico">i</span>
+            <span class="grow"><span class="ttl">Thông tin chung</span></span>
+            <span class="chev">›</span>
+          </div>
+          <section class="zone" style="opacity:.4">
+            <button type="button" class="zone-btn" disabled aria-expanded="false">
+              <span class="ico">1</span>
+              <span class="grow"><span class="ttl">Khu Quản lý đường bộ 1</span></span>
+              <span class="chev">›</span>
+            </button>
+          </section>
+          <section class="zone" data-field="planZone2" data-zone="PH-HUB">
+            <button type="button" class="zone-btn" aria-expanded="true">
+              <span class="ico">2</span>
+              <span class="grow"><span class="ttl">Khu Quản lý đường bộ 2</span></span>
+              <span class="chev">▾</span>
+            </button>
+            <div class="kids">
+              <div class="kid" data-field="planRoutine" data-placeholder="1" style="opacity:.45">
+                <i class="dot"></i>
+                <span>
+                  <span class="ttl">Bảo dưỡng thường xuyên</span>
+                  <p class="pending">Out — sibling</p>
+                </span>
+              </div>
+              <div class="kid focus" data-field="planPeriodic" data-placeholder="1" data-zone="hub.planPeriodic">
+                <i class="dot" aria-hidden="true"></i>
+                <span>
+                  <span class="ttl">Sửa chữa định kỳ</span>
+                  <p class="pending">Chưa có màn hình.</p>
+                  <span class="badge">data-placeholder="1" · no Nav</span>
+                </span>
+              </div>
+              <div class="kid" data-field="planEmergency" data-placeholder="1" style="opacity:.45">
+                <i class="dot"></i>
+                <span>
+                  <span class="ttl">Sửa chữa đột xuất</span>
+                  <p class="pending">Out — sibling</p>
+                </span>
+              </div>
+            </div>
+          </section>
+          <section class="zone" style="opacity:.4">
+            <button type="button" class="zone-btn" disabled aria-expanded="false">
+              <span class="ico">3</span>
+              <span class="grow"><span class="ttl">Khu Quản lý đường bộ 3</span></span>
+              <span class="chev">›</span>
+            </button>
+          </section>
+        </div>
+        <div class="note">
+          Live list <code>/cuc/ke-hoach/khu-2/dinh-ky</code> = <strong>deferred</strong> (GAP workType / zone / list API).<br />
+          Labels = LOOKUP <code>web-rmms-activity</code> · cấm hardcode VN mới trên JSX.
+        </div>
+      </div>
+    </section>
+
+    <!-- PH-HUB-TWIN -->
+    <section class="screen" id="scr-twin" data-zone="PH-HUB-TWIN">
+      <header class="topbar">
+        <button type="button" class="back" aria-label="back">‹</button>
+        <div class="title">Kế hoạch bảo trì</div>
+        <span class="spacer"></span>
+      </header>
+      <div class="content">
+        <p class="muted">Route twin <code>/hoat-dong/ke-hoach</code> · cùng PlanHubPage · cùng 1 nút focus.</p>
+        <div class="list" style="margin-top:10px">
+          <section class="zone" data-field="planZone2">
+            <button type="button" class="zone-btn" aria-expanded="true">
+              <span class="ico">2</span>
+              <span class="grow"><span class="ttl">Khu Quản lý đường bộ 2</span></span>
+              <span class="chev">▾</span>
+            </button>
+            <div class="kids">
+              <div class="kid focus" data-field="planPeriodic" data-placeholder="1">
+                <i class="dot"></i>
+                <span>
+                  <span class="ttl">Sửa chữa định kỳ</span>
+                  <p class="pending">Chưa có màn hình.</p>
+                </span>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- PH-STD alias -->
+    <section class="screen" id="scr-std" data-zone="PH-STD">
+      <header class="topbar">
+        <button type="button" class="back" aria-label="back">‹</button>
+        <div class="title">Alias review</div>
+        <span class="spacer"></span>
+      </header>
+      <div class="content">
+        <div class="login-box">
+          <p class="ttl">/web-rmms-ph-plan-z2-periodic</p>
+          <p class="pending" style="margin-top:8px">
+            Alias Design/std · hub-focus stub · <strong>không</strong> mount PH-LIST P1.<br />
+            peerStdUrl: http://localhost:9301/web-rmms-ph-plan-z2-periodic
+          </p>
+          <p class="badge">GAP-PH-ROUTE-ALIAS · Dev không mở list</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PH-AUTH -->
+    <section class="screen" id="scr-auth" data-zone="PH-AUTH">
+      <header class="topbar">
+        <span class="spacer"></span>
+        <div class="title">Đăng nhập</div>
+        <span class="spacer"></span>
+      </header>
+      <div class="content">
+        <div class="login-box">
+          <label>Tài khoản</label>
+          <input type="text" placeholder="user" autocomplete="username" />
+          <label>Mật khẩu</label>
+          <input type="password" placeholder="••••" autocomplete="current-password" />
+          <button type="button" class="btn-primary">Đăng nhập</button>
+          <p class="pending" style="margin-top:10px">next= /cuc/ke-hoach (hub surface khi cần token)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PH-PUBLIC -->
+    <section class="screen" id="scr-public" data-zone="PH-PUBLIC">
+      <header class="topbar">
+        <span class="spacer"></span>
+        <div class="title">Cổng thông tin</div>
+        <span class="spacer"></span>
+      </header>
+      <div class="content">
+        <div class="public-box">
+          <p class="ttl">/cuc · /cuc/duong-day-nong</p>
+          <p class="pending" style="margin-top:8px">Giữ mở — không đổi gate công cộng.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      var map = {
+        hub: "scr-hub",
+        twin: "scr-twin",
+        std: "scr-std",
+        auth: "scr-auth",
+        public: "scr-public"
+      };
+      var nav = document.querySelectorAll(".board-nav button");
+      var screens = document.querySelectorAll(".screen");
+      nav.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var id = map[btn.getAttribute("data-go")];
+          nav.forEach(function (b) { b.classList.toggle("active", b === btn); });
+          screens.forEach(function (s) { s.classList.toggle("active", s.id === id); });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

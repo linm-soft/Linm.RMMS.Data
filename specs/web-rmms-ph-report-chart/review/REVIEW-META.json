@@ -1,0 +1,25 @@
+{
+  "feature": "web-rmms-ph-report-chart",
+  "status": "confirmed",
+  "role": "review",
+  "taskId": "task_94b42172",
+  "packKind": "list",
+  "changeScope": "edit_page",
+  "contentHash": "sha256:221dd898c6c26f6f8c0eff8551dfad7dd52a2a6cb2be594b059f0e11810de8a6",
+  "hashGate": "skip_unchanged",
+  "review_confirm": "approve",
+  "autoApprove": true,
+  "verdicts": {
+    "QUERY": "PASS",
+    "SEC": "PASS",
+    "UI-FN": "PASS",
+    "BE-FN": "PASS"
+  },
+  "gaps": [
+    "GAP-PH-REPORT-CHART-API",
+    "GAP-PH-SOURCE-FORM",
+    "GAP-QA-DEEPLINK-CUC"
+  ],
+  "fix_gaps": false,
+  "updatedAt": "2026-11-14T15:20:00.000Z"
+}

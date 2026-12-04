@@ -1,0 +1,37 @@
+{
+  "url": "http://localhost:9301/web-rmms-ph-report-stat",
+  "productRoute": "/cuc/bao-cao/thong-ke",
+  "twinRoute": "/hoat-dong/bao-cao/thong-ke",
+  "capturedAt": "2026-11-14T14:48:49.821Z",
+  "method": "_capture_ph_report_stat.mjs",
+  "viewport": "430x900",
+  "steps": [
+    {
+      "id": "S0",
+      "result": "PASS",
+      "screenshot": "S0.png"
+    },
+    {
+      "id": "S1",
+      "result": "PASS",
+      "screenshot": "S1.png"
+    },
+    {
+      "id": "QA-20",
+      "result": "PASS_SOFT",
+      "screenshot": "QA-20.png",
+      "soft": "GAP-QA-AUTH-NEXT"
+    }
+  ],
+  "ok": true,
+  "hashes": {
+    "S0": "f487f676166ef4ef",
+    "S1": "c79b64c701f56f24",
+    "QA-20": "f1a11dd65bbde8c6"
+  },
+  "sizes": {
+    "S0": 45819,
+    "S1": 18603,
+    "QA-20": 50557
+  }
+}

@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>web-rmms-ph-report-inspect — Nhật ký Tuần kiểm</title>
+  <style>
+    :root {
+      --primary: #0C84C0;
+      --header-start: #086A9A;
+      --header-end: #0C84C0;
+      --surface: #F2F2F7;
+      --card: #FFFFFF;
+      --on-primary: #FFFFFF;
+      --on-surface: #1C1C1E;
+      --border: #C7C7CC;
+      --muted: #8E8E93;
+      --radius-card: 16px;
+      --radius-control: 12px;
+      --label: 13px;
+      --field: 16px;
+      --nav-title: 17px;
+      --control-h: 44px;
+      --phone-w: 430px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: #1a1a1e;
+      color: var(--on-surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px 8px 32px;
+    }
+    .board-nav {
+      display: flex; flex-wrap: wrap; gap: 6px;
+      max-width: var(--phone-w); width: 100%; margin-bottom: 10px;
+    }
+    .board-nav button {
+      border: 1px solid var(--border); background: #2a2a2e; color: #eee;
+      border-radius: 8px; padding: 6px 10px; font-size: 12px; cursor: pointer;
+      min-height: 36px;
+    }
+    .board-nav button.active { background: var(--primary); border-color: var(--primary); }
+    .meta {
+      max-width: var(--phone-w); width: 100%; color: #aaa; font-size: 12px; margin-bottom: 8px;
+      line-height: 1.4;
+    }
+    .phone {
+      width: min(100%, var(--phone-w));
+      min-height: 780px;
+      background: var(--surface);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 12px 40px rgba(0,0,0,.45);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .topbar {
+      background: linear-gradient(135deg, var(--header-start), var(--header-end));
+      color: var(--on-primary);
+      min-height: 56px;
+      display: flex; align-items: center; gap: 8px;
+      padding: 10px 14px;
+    }
+    .topbar .icon-btn {
+      width: 44px; height: 44px; border: 0; background: transparent;
+      color: inherit; font-size: 22px; cursor: pointer; border-radius: 12px;
+    }
+    .topbar .title { flex: 1; font-size: var(--nav-title); font-weight: 600; text-align: center; }
+    .topbar .spacer { width: 44px; }
+    .content { flex: 1; overflow: auto; padding: 12px 14px 24px; }
+    .screen { display: none; flex-direction: column; flex: 1; min-height: 0; }
+    .screen.active { display: flex; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .tile {
+      background: var(--card);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      padding: 14px 12px;
+      min-height: 110px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: 0 1px 3px rgba(0,0,0,.06);
+      text-align: left;
+      cursor: default;
+      width: 100%;
+      font: inherit;
+      color: inherit;
+    }
+    .tile.focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(12,132,192,.25), 0 1px 3px rgba(0,0,0,.06);
+      background: linear-gradient(180deg, #FFF9E8 0%, var(--card) 48%);
+      cursor: pointer;
+    }
+    .tile.dim { opacity: .45; }
+    .tile .name { font-size: var(--field); font-weight: 650; }
+    .tile .sub { font-size: var(--label); color: var(--muted); }
+    .tile .wired { font-size: 11px; color: var(--primary); font-weight: 600; }
+    .filters { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+    .search, .date {
+      width: 100%;
+      height: var(--control-h);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-control);
+      padding: 0 14px;
+      font-size: var(--field);
+      background: var(--card);
+      color: var(--on-surface);
+    }
+    .dates { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .search::placeholder, .date::placeholder { color: var(--muted); }
+    .chip {
+      display: inline-block; font-size: 11px; padding: 4px 8px; border-radius: 8px;
+      background: #E8F5FB; color: var(--primary); font-weight: 600; margin-bottom: 10px;
+    }
+    .list { display: flex; flex-direction: column; gap: 8px; }
+    .row {
+      width: 100%;
+      text-align: left;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 14px 16px;
+      cursor: pointer;
+      min-height: 72px;
+      display: flex; flex-direction: column; gap: 4px;
+      font: inherit; color: inherit;
+    }
+    .row .code { font-size: var(--field); font-weight: 650; }
+    .row .meta-line { font-size: var(--label); color: var(--primary); }
+    .row .sub-line { font-size: var(--label); color: var(--muted); }
+    .empty {
+      display: none;
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--muted);
+    }
+    .empty.show { display: block; }
+    .empty .msg { font-size: var(--field); margin-bottom: 16px; color: var(--on-surface); }
+    .btn-retry {
+      height: var(--control-h);
+      min-width: 140px;
+      border: 0;
+      border-radius: var(--radius-control);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-size: var(--field);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .fields {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 8px 0;
+    }
+    .field {
+      display: flex; flex-direction: column; gap: 2px;
+      padding: 12px 16px;
+      border-bottom: 1px solid #E5E5EA;
+    }
+    .field:last-child { border-bottom: 0; }
+    .field .lbl { font-size: var(--label); color: var(--muted); }
+    .field .val { font-size: var(--field); font-weight: 500; }
+    .pager {
+      display: flex; justify-content: center; gap: 8px; margin-top: 14px;
+    }
+    .pager button {
+      height: 36px; padding: 0 14px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--card);
+      font-size: 13px; cursor: pointer;
+    }
+    .toast {
+      position: absolute; left: 12px; right: 12px; bottom: 16px;
+      background: #2c2c2e; color: #fff; border-radius: 12px;
+      padding: 12px 14px; font-size: 13px; display: none;
+      box-shadow: 0 8px 24px rgba(0,0,0,.35); z-index: 5;
+    }
+    .toast.show { display: block; }
+    .auth-card, .note-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 20px 16px;
+      margin-top: 24px;
+    }
+    .auth-card h2, .note-card h2 { margin: 0 0 8px; font-size: 17px; }
+    .auth-card p, .note-card p { margin: 0 0 12px; font-size: 14px; color: var(--muted); line-height: 1.45; }
+    .note { color: #888; font-size: 11px; margin-top: 10px; max-width: var(--phone-w); width: 100%; line-height: 1.4; }
+  </style>
+</head>
+<body>
+  <div class="board-nav" role="tablist" aria-label="Prototype boards">
+    <button type="button" class="active" data-board="hub">Hub wire</button>
+    <button type="button" data-board="twin">Twin hub</button>
+    <button type="button" data-board="list">List loaded</button>
+    <button type="button" data-board="empty">Empty</button>
+    <button type="button" data-board="error">Error toast</button>
+    <button type="button" data-board="search">Search</button>
+    <button type="button" data-board="detail">Detail RO</button>
+    <button type="button" data-board="auth">Auth gate</button>
+    <button type="button" data-board="public">Public keep</button>
+  </div>
+  <p class="meta">PH-00 · PH-HUB · PH-HUB-TWIN · PH-01…05 · PH-10 · PH-AUTH · PH-PUBLIC · reviewUrl prototype · mfeStdUrl http://localhost:9301/web-rmms-ph-report-inspect · product /cuc/bao-cao/nhat-ky-tuan-kiem · Live report/patrol-log-inspect · no write · no Kind B</p>
+
+  <div class="phone" id="PH-00" data-zone="PH-00">
+    <!-- HUB -->
+    <div class="screen" id="screen-hub" data-zone="PH-HUB">
+      <header class="topbar">
+        <button type="button" class="icon-btn" aria-label="Back">‹</button>
+        <div class="title">Báo cáo</div>
+        <span class="spacer"></span>
+      </header>
+      <div class="content">
+        <div class="grid" id="hubGrid">
+          <button type="button" class="tile focus" id="hubInspect" data-field="inspect" data-placeholder="0" title="LOOKUP reportInspect + reportInspectSub">
+            <span class="name">Nhật ký Tuần kiểm</span>
+            <span class="sub">Sổ kiểm · theo tuyến</span>
+            <span class="wired">→ /cuc/bao-cao/nhat-ky-tuan-kiem · bỏ placeholder</span>
+          </button>
+          <button type="button" class="tile dim" disabled title="Out sibling reportJournal">
+            <span class="name">Tuần đường</span>
+            <span class="sub">Chưa có màn hình.</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TWIN HUB -->
+    <div class="screen" id="screen-twin" data-zone="PH-HUB-TWIN">
+      <header class="topbar">
+        <button type="button" class="icon-btn" aria-label="Back">‹</button>
+        <div class="title">Hoạt động · Báo cáo</div>
+        <span class="spacer"></span>
+      </header>
+      <div class="content">
+        <div class="grid">
+          <button type="button" class="tile focus" id="twinInspect" title="LOOKUP reportInspect twin">
+            <span class="name">Nhật ký Tuần kiểm</span>
+            <span class="sub">Sổ kiểm · theo tuyến</span>
+            <span class="wired">→ /hoat-dong/bao-cao/nhat-ky-tuan-kiem nếu hàng có</span>
+          </button>
+          <button type="button" class="tile dim" disabled><span class="name">…</span><span class="sub">siblings Out</span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- LIST -->
+    <div class="screen" id="screen-list">
+      <header class="topbar" id="PH-01" data-zone="PH-01">
+        <button type="button" class="icon-btn" id="navBack" title="back → /cuc/bao-cao" aria-label="Back">‹</button>
+        <div class="title" id="pageTitle">Nhật ký Tuần kiểm</div>
+        <span class="spacer"></span>
+      </header>
+      <div class="content">
+        <span class="chip" title="Live GET">GET …/report/patrol-log-inspect</span>
+        <div class="filters" id="PH-02" data-zone="PH-02">
+          <input type="search" class="search" id="search" placeholder="Tìm tuyến / nhân viên / hạng mục…" title="search/q" aria-label="search" />
+          <div class="dates">
+            <input type="date" class="date" id="from" title="from" aria-label="from" />
+            <input type="date" class="date" id="to" title="to" aria-label="to" />
+          </div>
+        </div>
+        <div class="list" id="PH-03" data-zone="PH-03" role="list"></div>
+        <div class="empty" id="PH-04" data-zone="PH-04">
+          <div class="msg" id="emptyMsg">Không có nhật ký tuần kiểm</div>
+          <button type="button" class="btn-retry" id="errorRetry" title="retry">Thử lại</button>
+        </div>
+        <div class="pager" id="pager">
+          <button type="button" id="pagePrev">Trước</button>
+          <button type="button" id="pageNext">Sau</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- DETAIL -->
+    <div class="screen" id="screen-detail" data-zone="PH-10">
+      <header class="topbar">
+        <button type="button" class="icon-btn" id="detailBack" title="back → list" aria-label="Back">‹</button>
+        <div class="title" id="detailTitle">Chi tiết</div>
+        <span class="spacer"></span>
+      </header>
+      <div class="content">
+        <div class="fields" id="detailFields">
+          <div class="field" data-field="day"><span class="lbl">Ngày</span><span class="val" id="f-day">—</span></div>
+          <div class="field" data-field="route"><span class="lbl">Tuyến</span><span class="val" id="f-route">—</span></div>
+          <div class="field" data-field="inspectorStaff"><span class="lbl">Nhân viên kiểm</span><span class="val" id="f-staff">—</span></div>
+          <div class="field" data-field="km"><span class="lbl">Km / lý trình</span><span class="val" id="f-km">—</span></div>
+          <div class="field" data-field="workItem"><span class="lbl">Hạng mục đề xuất</span><span class="val" id="f-workItem">—</span></div>
+          <div class="field" data-field="condition"><span class="lbl">Tình trạng / nội dung</span><span class="val" id="f-condition">—</span></div>
+          <div class="field" data-field="status"><span class="lbl">Trạng thái</span><span class="val" id="f-status">—</span></div>
+        </div>
+        <p class="sub" style="margin-top:12px;font-size:12px;color:var(--muted)">ReportPatrolLogInspectRowDto RO · Live patrol-log-inspect · cấm write · cấm GPS/map</p>
+      </div>
+    </div>
+
+    <!-- AUTH -->
+    <div class="screen" id="screen-auth" data-zone="PH-AUTH">
+      <header class="topbar">
+        <span class="spacer"></span>
+        <div class="title">Đăng nhập</div>
+        <span class="spacer"></span>
+      </header>
+      <div class="content">
+        <div class="auth-card">
+          <h2>Auth gate</h2>
+          <p>Chưa token → replace <code>/dang-nhap?next=/cuc/bao-cao/nhat-ky-tuan-kiem</code></p>
+          <button type="button" class="btn-retry" id="authOk">Giả lập đã login → list</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PUBLIC -->
+    <div class="screen" id="screen-public" data-zone="PH-PUBLIC">
+      <header class="topbar">
+        <span class="spacer"></span>
+        <div class="title">Công cộng</div>
+        <span class="spacer"></span>
+      </header>
+      <div class="content">
+        <div class="note-card">
+          <h2>PH-PUBLIC keep</h2>
+          <p><code>/cuc</code> · <code>/cuc/duong-day-nong</code> giữ mở — không đổi gate.</p>
+          <p>Hub <code>/cuc/bao-cao</code> · list/detail cần session.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+  </div>
+
+  <p class="note">Labels prototype = review copy · Dev wire useFormOptions('web-rmms-activity') / LOOKUP reportInspect+reportInspectSub · Live GET mobile-bff/api/v1/report/patrol-log-inspect?from&amp;to&amp;routeId&amp;search&amp;q&amp;page&amp;pageSize · detail RO · alias /web-rmms-ph-report-inspect → product /cuc/bao-cao/nhat-ky-tuan-kiem · cấm invent PhReportInspect* · cấm ERP.* · cấm Kind B · cấm write · cấm alert · peers period/sudden/stat/chart/journal Out</p>
+
+  <script>
+    (function () {
+      var ROWS = [
+        { id: "i1", day: "2026-11-14", route: "QL1A", staff: "Nguyễn A", km: "Km 12+300–12+450", workItem: "Vá ổ gà", condition: "Mặt đường lõm · cần xử lý", status: "Đã duyệt" },
+        { id: "i2", day: "2026-11-13", route: "QL51", staff: "Trần B", km: "Km 5+100–5+200", workItem: "Dọn cống", condition: "Cống tắc nhẹ", status: "Hoàn thành" },
+        { id: "i3", day: "2026-11-12", route: "ĐT743", staff: "Lê C", km: "Km 2+050", workItem: "Kiểm lan can", condition: "Lan can OK", status: "Chờ duyệt" },
+        { id: "i4", day: "2026-11-11", route: "QL1A", staff: "Phạm D", km: "Km 18+000–18+120", workItem: "Xử lý sạt", condition: "Sạt lở nhỏ · đã khoanh", status: "Đã duyệt" }
+      ];
+
+      var screens = {
+        hub: "screen-hub",
+        twin: "screen-twin",
+        list: "screen-list",
+        empty: "screen-list",
+        error: "screen-list",
+        search: "screen-list",
+        detail: "screen-detail",
+        auth: "screen-auth",
+        "public": "screen-public"
+      };
+
+      var listEl = document.getElementById("PH-03");
+      var empty = document.getElementById("PH-04");
+      var emptyMsg = document.getElementById("emptyMsg");
+      var search = document.getElementById("search");
+      var toast = document.getElementById("toast");
+      var toastTimer;
+      var board = "hub";
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 2200);
+      }
+
+      function showScreen(id) {
+        ["screen-hub", "screen-twin", "screen-list", "screen-detail", "screen-auth", "screen-public"].forEach(function (sid) {
+          document.getElementById(sid).classList.toggle("active", sid === id);
+        });
+      }
+
+      function renderList(items, mode) {
+        listEl.innerHTML = "";
+        empty.classList.remove("show");
+        document.getElementById("pager").style.display = "flex";
+        if (mode === "error") {
+          empty.classList.add("show");
+          emptyMsg.textContent = "Không tải được danh sách";
+          document.getElementById("errorRetry").style.display = "inline-block";
+          document.getElementById("pager").style.display = "none";
+          showToast("Lỗi tải · thử lại (cấm alert)");
+          return;
+        }
+        if (!items.length) {
+          empty.classList.add("show");
+          emptyMsg.textContent = "Không có nhật ký tuần kiểm";
+          document.getElementById("errorRetry").style.display = "none";
+          document.getElementById("pager").style.display = "none";
+          return;
+        }
+        document.getElementById("errorRetry").style.display = "none";
+        items.forEach(function (r) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "row";
+          btn.setAttribute("data-zone", "PH-05");
+          btn.innerHTML =
+            '<span class="code">' + r.day + ' · ' + r.route + '</span>' +
+            '<span class="meta-line">' + r.staff + ' · ' + r.km + ' · ' + r.status + '</span>' +
+            '<span class="sub-line">' + r.workItem + ' · ' + r.condition + '</span>';
+          btn.addEventListener("click", function () { openDetail(r); });
+          listEl.appendChild(btn);
+        });
+      }
+
+      function openDetail(r) {
+        board = "detail";
+        syncBoardButtons();
+        showScreen("screen-detail");
+        document.getElementById("detailTitle").textContent = r.route;
+        document.getElementById("f-day").textContent = r.day;
+        document.getElementById("f-route").textContent = r.route;
+        document.getElementById("f-staff").textContent = r.staff;
+        document.getElementById("f-km").textContent = r.km;
+        document.getElementById("f-workItem").textContent = r.workItem;
+        document.getElementById("f-condition").textContent = r.condition;
+        document.getElementById("f-status").textContent = r.status;
+      }
+
+      function applyBoard(name) {
+        board = name;
+        syncBoardButtons();
+        showScreen(screens[name] || "screen-list");
+        if (name === "hub" || name === "twin" || name === "auth" || name === "public") return;
+        if (name === "detail") {
+          openDetail(ROWS[0]);
+          return;
+        }
+        search.value = name === "search" ? "QL1A" : "";
+        var q = search.value.trim().toLowerCase();
+        var items = ROWS.filter(function (r) {
+          if (!q) return true;
+          return (r.day + " " + r.route + " " + r.staff + " " + r.workItem + " " + r.condition + " " + r.status).toLowerCase().indexOf(q) >= 0;
+        });
+        if (name === "empty") items = [];
+        renderList(items, name === "error" ? "error" : "ok");
+      }
+
+      function syncBoardButtons() {
+        document.querySelectorAll(".board-nav button").forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-board") === board);
+        });
+      }
+
+      document.querySelectorAll(".board-nav button").forEach(function (b) {
+        b.addEventListener("click", function () { applyBoard(b.getAttribute("data-board")); });
+      });
+
+      document.getElementById("hubInspect").addEventListener("click", function () { applyBoard("list"); });
+      document.getElementById("twinInspect").addEventListener("click", function () { applyBoard("list"); });
+      document.getElementById("navBack").addEventListener("click", function () { applyBoard("hub"); });
+      document.getElementById("detailBack").addEventListener("click", function () { applyBoard("list"); });
+      document.getElementById("errorRetry").addEventListener("click", function () { applyBoard("list"); });
+      document.getElementById("authOk").addEventListener("click", function () { applyBoard("list"); });
+      document.getElementById("pagePrev").addEventListener("click", function () { showToast("page-- (Live query)"); });
+      document.getElementById("pageNext").addEventListener("click", function () { showToast("page++ (Live query)"); });
+      search.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") applyBoard(search.value.trim() ? "search" : "list");
+      });
+
+      applyBoard("hub");
+    })();
+  </script>
+</body>
+</html>

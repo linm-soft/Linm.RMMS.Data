@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-20T11:27:17.045Z",
+  "updatedAt": "2026-11-27T17:07:52.396Z",
   "features": {
     "ai-asset-detect": {
       "web": {
-        "phase": "qa",
+        "phase": "design",
         "status": "await_confirm",
-        "updatedAt": "2026-09-06T17:40:43.839Z",
+        "updatedAt": "2026-11-27T17:05:00.552Z",
         "statusRel": "specs/ai-asset-detect/STATUS.md"
       }
     },
@@ -736,7 +736,7 @@
       "web": {
         "phase": "dev",
         "status": "in_progress",
-        "updatedAt": "2026-09-30T15:59:14.733Z",
+        "updatedAt": "2026-11-14T15:43:51.234Z",
         "statusRel": "specs/nghiem-thu/STATUS.md"
       },
       "mobile": {
@@ -772,9 +772,9 @@
     },
     "org-route-scope": {
       "web": {
-        "phase": "done",
-        "status": "done",
-        "updatedAt": "2026-08-30T12:32:04.988Z",
+        "phase": "po",
+        "status": "pending",
+        "updatedAt": "2026-11-27T17:07:52.396Z",
         "statusRel": "specs/org-route-scope/STATUS.md"
       }
     },
@@ -918,7 +918,7 @@
       "web": {
         "phase": "done",
         "status": "done",
-        "updatedAt": "2026-11-14T00:22:31.961Z",
+        "updatedAt": "2026-11-27T17:05:01.392Z",
         "statusRel": "specs/rmms-task-integrate/STATUS.md"
       }
     },
@@ -1764,7 +1764,7 @@
       "web": {
         "phase": "dev",
         "status": "in_progress",
-        "updatedAt": "2026-11-13T17:13:51.257Z",
+        "updatedAt": "2026-11-13T20:02:14.712Z",
         "statusRel": "specs/review-rmms-role/STATUS.md"
       }
     },
@@ -1772,7 +1772,7 @@
       "mobile": {
         "phase": "dev",
         "status": "in_progress",
-        "updatedAt": "2026-11-13T17:13:51.282Z",
+        "updatedAt": "2026-11-13T20:02:14.758Z",
         "statusRel": "specs/train-capture-guide/STATUS.md"
       }
     },
@@ -1780,7 +1780,7 @@
       "web": {
         "phase": "dev",
         "status": "in_progress",
-        "updatedAt": "2026-11-13T17:13:51.283Z",
+        "updatedAt": "2026-11-13T20:02:14.760Z",
         "statusRel": "specs/tuan-kiem-context/STATUS.md"
       }
     },
@@ -2454,6 +2454,326 @@
         "status": "pending",
         "updatedAt": "2026-11-20T11:27:17.045Z",
         "statusRel": "specs/van-de-detail/STATUS.md"
+      }
+    },
+    "web-rmms-layout": {
+      "web": {
+        "phase": "qa",
+        "status": "await_confirm",
+        "updatedAt": "2026-11-13T21:05:27.233Z",
+        "statusRel": "specs/web-rmms-layout/STATUS.md"
+      }
+    },
+    "web-rmms-ph-net": {
+      "web": {
+        "phase": "done",
+        "status": "done",
+        "updatedAt": "2026-11-13T21:58:35.287Z",
+        "statusRel": "specs/web-rmms-ph-net/STATUS.md"
+      }
+    },
+    "web-rmms-ph-map": {
+      "web": {
+        "phase": "done",
+        "status": "done",
+        "updatedAt": "2026-11-13T22:42:53.324Z",
+        "statusRel": "specs/web-rmms-ph-map/STATUS.md"
+      }
+    },
+    "web-rmms-ph-mail": {
+      "web": {
+        "phase": "sa",
+        "status": "pending",
+        "updatedAt": "2026-11-14T00:04:38.589Z",
+        "statusRel": "specs/web-rmms-ph-mail/STATUS.md"
+      }
+    },
+    "web-rmms-ph-plan-info": {
+      "web": {
+        "phase": "qa",
+        "status": "await_confirm",
+        "updatedAt": "2026-11-14T00:44:13.476Z",
+        "statusRel": "specs/web-rmms-ph-plan-info/STATUS.md"
+      }
+    },
+    "web-rmms-ph-plan-z1-routine": {
+      "web": {
+        "phase": "review",
+        "status": "pending",
+        "updatedAt": "2026-11-27T17:03:05.768Z",
+        "statusRel": "specs/web-rmms-ph-plan-z1-routine/STATUS.md"
+      }
+    },
+    "web-rmms-ph-plan-z1-periodic": {
+      "web": {
+        "phase": "qa",
+        "status": "await_confirm",
+        "updatedAt": "2026-11-14T01:27:35.052Z",
+        "statusRel": "specs/web-rmms-ph-plan-z1-periodic/STATUS.md"
+      }
+    },
+    "web-rmms-ph-plan-z1-sudden": {
+      "web": {
+        "phase": "qa",
+        "status": "await_confirm",
+        "updatedAt": "2026-11-14T01:47:45.364Z",
+        "statusRel": "specs/web-rmms-ph-plan-z1-sudden/STATUS.md"
+      }
+    },
+    "web-rmms-ph-plan-z2-routine": {
+      "web": {
+        "phase": "qa",
+        "status": "await_confirm",
+        "updatedAt": "2026-11-14T02:09:11.950Z",
+        "statusRel": "specs/web-rmms-ph-plan-z2-routine/STATUS.md"
+      }
+    },
+    "web-rmms-ph-plan-z2-periodic": {
+      "web": {
+        "phase": "qa",
+        "status": "await_confirm",
+        "updatedAt": "2026-11-14T02:30:11.461Z",
+        "statusRel": "specs/web-rmms-ph-plan-z2-periodic/STATUS.md"
+      }
+    },
+    "web-rmms-ph-plan-z2-sudden": {
+      "web": {
+        "phase": "qa",
+        "status": "await_confirm",
+        "updatedAt": "2026-11-14T02:51:00.082Z",
+        "statusRel": "specs/web-rmms-ph-plan-z2-sudden/STATUS.md"
+      }
+    },
+    "web-rmms-ph-plan-z3-routine": {
+      "web": {
+        "phase": "qa",
+        "status": "await_confirm",
+        "updatedAt": "2026-11-14T03:13:10.719Z",
+        "statusRel": "specs/web-rmms-ph-plan-z3-routine/STATUS.md"
+      }
+    },
+    "web-rmms-ph-plan-z3-periodic": {
+      "web": {
+        "phase": "qa",
+        "status": "await_confirm",
+        "updatedAt": "2026-11-14T03:35:20.987Z",
+        "statusRel": "specs/web-rmms-ph-plan-z3-periodic/STATUS.md"
+      }
+    },
+    "web-rmms-ph-plan-z3-sudden": {
+      "web": {
+        "phase": "qa",
+        "status": "await_confirm",
+        "updatedAt": "2026-11-14T03:55:26.292Z",
+        "statusRel": "specs/web-rmms-ph-plan-z3-sudden/STATUS.md"
+      }
+    },
+    "web-rmms-ph-plan-z4-routine": {
+      "web": {
+        "phase": "qa",
+        "status": "await_confirm",
+        "updatedAt": "2026-11-14T04:16:39.474Z",
+        "statusRel": "specs/web-rmms-ph-plan-z4-routine/STATUS.md"
+      }
+    },
+    "web-rmms-ph-plan-z4-periodic": {
+      "web": {
+        "phase": "qa",
+        "status": "await_confirm",
+        "updatedAt": "2026-11-14T04:37:38.750Z",
+        "statusRel": "specs/web-rmms-ph-plan-z4-periodic/STATUS.md"
+      }
+    },
+    "web-rmms-ph-plan-z4-sudden": {
+      "web": {
+        "phase": "qa",
+        "status": "await_confirm",
+        "updatedAt": "2026-11-14T04:59:34.538Z",
+        "statusRel": "specs/web-rmms-ph-plan-z4-sudden/STATUS.md"
+      }
+    },
+    "web-rmms-ph-asset-road": {
+      "web": {
+        "phase": "done",
+        "status": "done",
+        "updatedAt": "2026-11-14T05:32:51.573Z",
+        "statusRel": "specs/web-rmms-ph-asset-road/STATUS.md"
+      }
+    },
+    "web-rmms-ph-asset-bridge": {
+      "web": {
+        "phase": "done",
+        "status": "done",
+        "updatedAt": "2026-11-14T05:58:04.377Z",
+        "statusRel": "specs/web-rmms-ph-asset-bridge/STATUS.md"
+      }
+    },
+    "web-rmms-ph-asset-tunnel": {
+      "web": {
+        "phase": "done",
+        "status": "done",
+        "updatedAt": "2026-11-14T06:23:59.364Z",
+        "statusRel": "specs/web-rmms-ph-asset-tunnel/STATUS.md"
+      }
+    },
+    "web-rmms-ph-asset-culvert": {
+      "web": {
+        "phase": "done",
+        "status": "done",
+        "updatedAt": "2026-11-14T06:54:02.960Z",
+        "statusRel": "specs/web-rmms-ph-asset-culvert/STATUS.md"
+      }
+    },
+    "web-rmms-ph-asset-atgt": {
+      "web": {
+        "phase": "done",
+        "status": "done",
+        "updatedAt": "2026-11-14T07:18:19.220Z",
+        "statusRel": "specs/web-rmms-ph-asset-atgt/STATUS.md"
+      }
+    },
+    "web-rmms-ph-asset-other": {
+      "web": {
+        "phase": "done",
+        "status": "done",
+        "updatedAt": "2026-11-14T07:41:46.408Z",
+        "statusRel": "specs/web-rmms-ph-asset-other/STATUS.md"
+      }
+    },
+    "web-rmms-ph-asset-search": {
+      "web": {
+        "phase": "done",
+        "status": "done",
+        "updatedAt": "2026-11-14T08:30:28.062Z",
+        "statusRel": "specs/web-rmms-ph-asset-search/STATUS.md"
+      }
+    },
+    "web-rmms-ph-patrol-road": {
+      "web": {
+        "phase": "done",
+        "status": "done",
+        "updatedAt": "2026-11-14T09:07:54.740Z",
+        "statusRel": "specs/web-rmms-ph-patrol-road/STATUS.md"
+      }
+    },
+    "web-rmms-ph-patrol-inspect": {
+      "web": {
+        "phase": "done",
+        "status": "done",
+        "updatedAt": "2026-11-14T09:46:55.928Z",
+        "statusRel": "specs/web-rmms-ph-patrol-inspect/STATUS.md"
+      }
+    },
+    "web-rmms-ph-accept": {
+      "web": {
+        "phase": "done",
+        "status": "done",
+        "updatedAt": "2026-11-14T10:16:59.670Z",
+        "statusRel": "specs/web-rmms-ph-accept/STATUS.md"
+      }
+    },
+    "web-rmms-ph-pay": {
+      "web": {
+        "phase": "done",
+        "status": "done",
+        "updatedAt": "2026-11-14T10:48:29.673Z",
+        "statusRel": "specs/web-rmms-ph-pay/STATUS.md"
+      }
+    },
+    "web-rmms-ph-storm-doc": {
+      "web": {
+        "phase": "done",
+        "status": "done",
+        "updatedAt": "2026-11-14T11:14:57.313Z",
+        "statusRel": "specs/web-rmms-ph-storm-doc/STATUS.md"
+      }
+    },
+    "web-rmms-ph-storm-forecast": {
+      "web": {
+        "phase": "done",
+        "status": "done",
+        "updatedAt": "2026-11-14T11:40:32.772Z",
+        "statusRel": "specs/web-rmms-ph-storm-forecast/STATUS.md"
+      }
+    },
+    "web-rmms-ph-storm-work": {
+      "web": {
+        "phase": "done",
+        "status": "done",
+        "updatedAt": "2026-11-14T12:06:01.711Z",
+        "statusRel": "specs/web-rmms-ph-storm-work/STATUS.md"
+      }
+    },
+    "web-rmms-ph-storm-result": {
+      "web": {
+        "phase": "done",
+        "status": "done",
+        "updatedAt": "2026-11-14T12:30:24.436Z",
+        "statusRel": "specs/web-rmms-ph-storm-result/STATUS.md"
+      }
+    },
+    "web-rmms-ph-safety-report": {
+      "web": {
+        "phase": "done",
+        "status": "done",
+        "updatedAt": "2026-11-14T12:51:39.015Z",
+        "statusRel": "specs/web-rmms-ph-safety-report/STATUS.md"
+      }
+    },
+    "web-rmms-ph-safety-result": {
+      "web": {
+        "phase": "done",
+        "status": "done",
+        "updatedAt": "2026-11-14T13:18:19.610Z",
+        "statusRel": "specs/web-rmms-ph-safety-result/STATUS.md"
+      }
+    },
+    "web-rmms-ph-report-period": {
+      "web": {
+        "phase": "done",
+        "status": "done",
+        "updatedAt": "2026-11-14T13:50:53.864Z",
+        "statusRel": "specs/web-rmms-ph-report-period/STATUS.md"
+      }
+    },
+    "web-rmms-ph-report-sudden": {
+      "web": {
+        "phase": "done",
+        "status": "done",
+        "updatedAt": "2026-11-14T14:18:06.144Z",
+        "statusRel": "specs/web-rmms-ph-report-sudden/STATUS.md"
+      }
+    },
+    "web-rmms-ph-report-stat": {
+      "web": {
+        "phase": "done",
+        "status": "done",
+        "updatedAt": "2026-11-14T14:52:44.772Z",
+        "statusRel": "specs/web-rmms-ph-report-stat/STATUS.md"
+      }
+    },
+    "web-rmms-ph-report-chart": {
+      "web": {
+        "phase": "done",
+        "status": "done",
+        "updatedAt": "2026-11-14T15:19:14.319Z",
+        "statusRel": "specs/web-rmms-ph-report-chart/STATUS.md"
+      }
+    },
+    "web-rmms-ph-report-road": {
+      "web": {
+        "phase": "team_lead",
+        "status": "pending",
+        "updatedAt": "2026-11-14T18:13:27.632Z",
+        "statusRel": "specs/web-rmms-ph-report-road/STATUS.md"
+      }
+    },
+    "web-rmms-ph-report-inspect": {
+      "web": {
+        "phase": "qa",
+        "status": "await_confirm",
+        "updatedAt": "2026-11-14T18:13:47.625Z",
+        "statusRel": "specs/web-rmms-ph-report-inspect/STATUS.md"
       }
     }
   }

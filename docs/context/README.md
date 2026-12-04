@@ -68,7 +68,7 @@
 | [**camera-model.md**](camera-model.md) | Catalog model Hikvision (TCM403-GIR + DeepinView…) | Architect, Dev |
 | [**27-CAMERA-SITE-INSTALL-BRIEF.md**](27-CAMERA-SITE-INSTALL-BRIEF.md) | **Gửi khách** — expect **xem live tại TTĐH** · tủ điện · quang/VPN · IP tĩnh + RTSP · gateway + tường hình | Khách, PM, ITS |
 | [**28-CAMERA-SECURITY.md**](28-CAMERA-SECURITY.md) | **Camera security** — AEAD 2 chiều · tách `Linm.RMMS.Camera` · resign URL exp / grant dashboard unlimit | Architect, BE, Security |
-| [**29-ONPREM-SERVER-STT66.md**](29-ONPREM-SERVER-STT66.md) | **On-prem STT 66** — API + PG + MQTT/SignalR · Linux OSS · dài hạn · BOM 28/08/2026 · **bản gửi khách** [`danh-gia-phong-may-chu-rmms-gui-khach.md`](../gioi-thieu-ung-dung/tai-lieu-ky-thuat/danh-gia-phong-may-chu-rmms-gui-khach.md) | Infra, PM, Architect, **khách** |
+| [**29-ONPREM-SERVER-STT66.md**](29-ONPREM-SERVER-STT66.md) | **On-prem STT 66** — API + PG + MQTT/SignalR · Linux OSS · dài hạn · BOM 28/08/2026 · **bản gửi khách** [`danh-gia-phong-may-chu-rmms-gui-khach.md`](../tai-lieu/07-thiet-bi/danh-gia-phong-may-chu-rmms-gui-khach.md) | Infra, PM, Architect, **khách** |
 | [**plan/camera-live/PLAN.md**](../plan/camera-live/PLAN.md) | **P2-G0/G1/G2b live** — MediaMTX HLS · lease TTL · WebRTC ẩn · fallback JPEG · **G3** [`PLAN-push-ingest.md`](../plan/camera-live/PLAN-push-ingest.md) RTSP publish 5G | Architect, Dev, ITS |
 | [**32-CAMERA-RTSP-PUBLISH-INGEST.md**](32-CAMERA-RTSP-PUBLISH-INGEST.md) | **URL publish** gửi khách (máy nhúng 5G → MTX :8554 · H.264) | ITS, Dev, khách |
 | [**19-IP-REGISTRATION-MATRIX.md**](19-IP-REGISTRATION-MATRIX.md) | **Ma trận SHTT VN** — thành phần có thể đăng ký (QTG · NH · GPHI · BMKD) · gói G0–G6 | PM, legal, C-level |

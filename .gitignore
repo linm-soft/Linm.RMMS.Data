@@ -45,3 +45,7 @@ data/tai-san/**/labels/
 data/su-co/**/images/
 data/su-co/**/labels/
 *.mp4
+
+# RAG index (tai tao duoc)
+docs/context/_rag/index.sqlite
+.superpowers/

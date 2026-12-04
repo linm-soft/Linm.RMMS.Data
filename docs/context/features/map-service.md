@@ -7,7 +7,7 @@
 > **Implement plan (BE→BFF→UI):** [`../../plan/map-service/README.md`](../../plan/map-service/README.md)  
 > **Platform STATUS:** `D:/API-CORE/Linm.Platform.MapService/docs/STATUS.md`  
 > **Peers:** [`gis.md`](gis.md) · [`gis-osm-clip.md`](gis-osm-clip.md) · [`import-gov-ssot.md`](import-gov-ssot.md) · [`legal-tech-corridor.md`](legal-tech-corridor.md)  
-> **Customer file:** [`../../tai-lieu/all-info-app-map.md`](../../tai-lieu/all-info-app-map.md)  
+> **Customer file:** [`../../tinh-nang/02-gis/all-info-app-map.md`](../../tinh-nang/02-gis/all-info-app-map.md)  
 > **gis.vn pack (DocsRoot):** [`../../gis-vn-map/`](../../gis-vn-map/) — SSOT clip = `vietnam-provinces-34.geojson`
 
 ## 1. Tổng quan

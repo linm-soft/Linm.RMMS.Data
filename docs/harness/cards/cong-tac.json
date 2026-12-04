@@ -1,0 +1,272 @@
+{
+  "schemaVersion": "2",
+  "skillId": "gen-feature-harness",
+  "alias": "cong-tac",
+  "slug": "web-rmms-hub-hoat-dong",
+  "hangMucCode": "04",
+  "title": "Hoạt động (hub theo vai)",
+  "lane": "web",
+  "formType": "hub",
+  "domain": "patrol",
+  "layers": {
+    "L1_context": {
+      "exist": true,
+      "path": "docs/context/features/web-rmms-hub-hoat-dong.md"
+    },
+    "L2_demo": {
+      "exist": false,
+      "path": null
+    },
+    "L3_specs": {
+      "exist": true,
+      "path": "Linm.Web.RMMS.Mobile/docs/plan/hub-hoat-dong",
+      "status": "implemented (ux-design.md §9, 2026-12-03)",
+      "prototype": "claude.ai/artifact/FPXAAfvkpboBSYC7ncryLm"
+    },
+    "L4_app": {
+      "exist": true,
+      "mfe": "Linm.Web.RMMS.Mobile",
+      "pages": [
+        "src/pages/WebRmmsCongTac/CongTacPage.tsx",
+        "src/pages/WebRmmsCongTac/RoleTabBar.tsx",
+        "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx",
+        "src/pages/WebRmmsCongTac/CommonTiles.tsx",
+        "src/pages/WebRmmsMobileA/PatrolHubPage.tsx",
+        "src/pages/WebRmmsMobileA/InspectHubPage.tsx"
+      ],
+      "services": [
+        "src/pages/WebRmmsCongTac/roleTabs.ts",
+        "src/pages/WebRmmsQuanLy/useQlTodoCounts.ts",
+        "src/services/quanLy/endpoint.ts",
+        "src/services/patrol/endpoint.ts"
+      ]
+    },
+    "L5_state": {
+      "exist": true,
+      "statusMd": null,
+      "store": "query ?vai= + state visited[] trong CongTacPage (không có store)"
+    },
+    "L6_api": {
+      "exist": true,
+      "backend": "Linm.RMMS.WebService",
+      "prefix": "api/v1/"
+    }
+  },
+  "urls": {
+    "mfeStdUrl": null,
+    "reviewUrl": null,
+    "mfeStdRoute": "/cong-tac"
+  },
+  "integrate": [
+    {
+      "uiCallSite": "src/pages/WebRmmsQuanLy/useQlTodoCounts.ts:28",
+      "apiRoute": "api/v1/patrol/check-ins",
+      "method": "GET"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsQuanLy/useQlTodoCounts.ts:29",
+      "apiRoute": "api/v1/patrol/findings/open",
+      "method": "GET"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsQuanLy/useQlTodoCounts.ts:31",
+      "apiRoute": "api/v1/patrol/duty-shifts",
+      "method": "GET"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsQuanLy/useQlTodoCounts.ts:32",
+      "apiRoute": "api/v1/maintenance/work-orders",
+      "method": "GET"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsMobileA/StaffSessionsPanel.tsx:146",
+      "apiRoute": "api/v1/patrol/sessions",
+      "method": "GET"
+    }
+  ],
+  "card": {
+    "summary": "Hub «Hoạt động» /cong-tac = tab 2 thanh đáy: mỗi vai một tab (Tuần đường · Tuần kiểm · Quản lý), chỉ hiện vai user có, mở sẵn vai mặc định hoặc ?vai=. Tab TD/TK tái dùng thân hub cũ (layout role-tab), tab QL gồm Nhân sự ca hôm nay, Sổ cần tôi ký (Mẫu 2/1/3/8), Đã xử lý, Giám sát; nhóm Chung (Lưu trữ · Chấm công) dưới mọi tab. Hub cũ /tuan-duong, /tuan-kiem, /cuc/tuan/* vẫn chạy.",
+    "routes": [
+      {
+        "route": "/cong-tac",
+        "page": "src/pages/WebRmmsCongTac/CongTacPage.tsx:23",
+        "children": [
+          "src/pages/WebRmmsCongTac/RoleTabBar.tsx:9",
+          "src/pages/WebRmmsMobileA/PatrolHubPage.tsx:83",
+          "src/pages/WebRmmsMobileA/InspectHubPage.tsx:62",
+          "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:70",
+          "src/pages/WebRmmsCongTac/CommonTiles.tsx:13"
+        ]
+      }
+    ],
+    "dataFlow": [
+      {
+        "step": 1,
+        "trigger": "open: hồ sơ vai → hubRoleTabs / defaultRoleTab / fieldTabSpec",
+        "apiRoute": null,
+        "method": null,
+        "evidence": "src/pages/WebRmmsCongTac/CongTacPage.tsx:26"
+      },
+      {
+        "step": 2,
+        "trigger": "có tab QL: số sổ hôm nay tải 1 lần (chấm vàng + tab QL) — check-ins tuần đường",
+        "apiRoute": "api/v1/patrol/check-ins",
+        "method": "GET",
+        "evidence": "src/pages/WebRmmsQuanLy/useQlTodoCounts.ts:28"
+      },
+      {
+        "step": 3,
+        "trigger": "cùng lượt: yêu cầu tuần kiểm open + overdue (Mẫu 1)",
+        "apiRoute": "api/v1/patrol/findings/open",
+        "method": "GET",
+        "evidence": "src/pages/WebRmmsQuanLy/useQlTodoCounts.ts:29"
+      },
+      {
+        "step": 4,
+        "trigger": "cùng lượt: ca trực chờ ký (Mẫu 3)",
+        "apiRoute": "api/v1/patrol/duty-shifts",
+        "method": "GET",
+        "evidence": "src/pages/WebRmmsQuanLy/useQlTodoCounts.ts:31"
+      },
+      {
+        "step": 5,
+        "trigger": "cùng lượt: việc xong chưa ghi sổ (Mẫu 8)",
+        "apiRoute": "api/v1/maintenance/work-orders",
+        "method": "GET",
+        "evidence": "src/pages/WebRmmsQuanLy/useQlTodoCounts.ts:32"
+      },
+      {
+        "step": 6,
+        "trigger": "tab TD/TK: ca của tôi (audience=self)",
+        "apiRoute": "api/v1/patrol/sessions",
+        "method": "GET",
+        "evidence": "src/pages/WebRmmsMobileA/PatrolHubPage.tsx:153"
+      },
+      {
+        "step": 7,
+        "trigger": "tab QL: Nhân sự ca hôm nay (audience=staff, patrolType theo pill)",
+        "apiRoute": "api/v1/patrol/sessions",
+        "method": "GET",
+        "evidence": "src/pages/WebRmmsMobileA/StaffSessionsPanel.tsx:146"
+      }
+    ],
+    "rules": [
+      {
+        "kind": "permission",
+        "text": "hubRoleTabs: td khi tuanDuong|quan-ly|cuc; tk khi tuanKiem|quan-ly|cuc; ql khi seesStaff|quan-ly; rỗng → ['td']",
+        "evidence": "src/pages/WebRmmsCongTac/roleTabs.ts:39"
+      },
+      {
+        "kind": "permission",
+        "text": "seesStaff: supervise:read | isManager | isDeclaredManager | viewAll* (hệ thống/tổ chức/khu/văn phòng)",
+        "evidence": "src/pages/WebRmmsCongTac/roleTabs.ts:14"
+      },
+      {
+        "kind": "state",
+        "text": "defaultRoleTab: ?vai= hợp lệ → vai theo menu mode → tab đầu",
+        "evidence": "src/pages/WebRmmsCongTac/roleTabs.ts:54"
+      },
+      {
+        "kind": "state",
+        "text": "fieldTabSpec: 1 tab td → «Tuần đường»; 1 tab tk → «Tuần kiểm»; ≥2 tab → «Hoạt động»",
+        "evidence": "src/pages/WebRmmsCongTac/roleTabs.ts:68"
+      },
+      {
+        "kind": "state",
+        "text": "Tab bar chỉ hiện khi ≥2 tab; tab đã mở giữ (hidden) không unmount",
+        "evidence": "src/pages/WebRmmsCongTac/CongTacPage.tsx:57"
+      },
+      {
+        "kind": "permission",
+        "text": "Công tác nghiệm thu hiện khi UI_PERMISSION_OFF hoặc acceptance:read",
+        "evidence": "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:94"
+      },
+      {
+        "kind": "state",
+        "text": "Có tab QL → InspectHubPage ẩn nhóm Giám sát (Ký nhật ký tuần đường + Sổ đã ký chỉ ở QL)",
+        "evidence": "src/pages/WebRmmsMobileA/InspectHubPage.tsx:500"
+      },
+      {
+        "kind": "permission",
+        "text": "Quản lý vào app → /cong-tac; foreignRolePath bị tắt khi UI_PERMISSION_OFF=true",
+        "evidence": "src/pages/WebRmmsShell/WebRmmsShellLayout.tsx:394"
+      }
+    ],
+    "native": {
+      "screens": [
+        {
+          "screen": "CongTacPage",
+          "blocks": [
+            "RoleTabBar (underline tabs + dot)",
+            "PatrolHub body (role-tab)",
+            "InspectHub body (role-tab)",
+            "ManagerTabPanel: Pills + StaffList compact, NavRow list x3 groups",
+            "CommonTiles 2-up"
+          ],
+          "mapRef": "docs/html-to-native-map.md"
+        }
+      ],
+      "nativeOnly": [
+        "gps"
+      ]
+    }
+  },
+  "sources": [
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "feat/osm-route-mapref", "path": "src/pages/WebRmmsCongTac/CongTacPage.tsx", "sha1": "110b1935a4a265bfb538af17699ed5da326727be" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "feat/osm-route-mapref", "path": "src/pages/WebRmmsCongTac/RoleTabBar.tsx", "sha1": "0285412b5daa40ec1cde48eb00ecdd5a43e3f134" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "feat/osm-route-mapref", "path": "src/pages/WebRmmsCongTac/CommonTiles.tsx", "sha1": "bddcb63dbd1eca75f28fdca9982b8a79a77d4d70" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "feat/osm-route-mapref", "path": "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx", "sha1": "7e6665c570ab57122402294b3b0d5e5ba0931772" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "feat/osm-route-mapref", "path": "src/pages/WebRmmsCongTac/roleTabs.ts", "sha1": "f9546a5bb655e00e8034b1a55efd0db8a66b273e" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "feat/osm-route-mapref", "path": "src/pages/WebRmmsCongTac/roleTabs.test.ts", "sha1": "c9c74df2a707bc5e593612e52b2b14a3795365f0" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "feat/osm-route-mapref", "path": "src/pages/WebRmmsQuanLy/useQlTodoCounts.ts", "sha1": "848e39a5f84f75a942ce50826009b1f2294d5027" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "feat/osm-route-mapref", "path": "docs/plan/hub-hoat-dong/ux-design.md", "sha1": "055f52ac6511e25add6751b084398d415f2210fd" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "feat/osm-route-mapref", "path": "docs/plan/hub-hoat-dong/plan.md", "sha1": "cc4a96c8ca52ce9e561dfd57fe146df4e1ad134b" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "feat/osm-route-mapref", "path": "src/index.tsx", "sha1": "285c4aa51b0be79b2228954a962e19b2fdc2b3de", "anchors": ["path=\"cong-tac\"", "WebRmmsCongTac/CongTacPage"], "span": 1 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "feat/osm-route-mapref", "path": "src/pages/WebRmmsShell/WebRmmsShellLayout.tsx", "sha1": "4cd362c652724977fa84fbb95185a39ff5d93749", "anchors": ["function tabsForMode(", "fieldTabSpec(hubRoleTabs(", "if (UI_PERMISSION_OFF) return;", "const onField = hasField && (fieldTabOn(path)"], "span": 30 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "feat/osm-route-mapref", "path": "src/services/auth/viewRoleRules.ts", "sha1": "992d1571203fbda79fef51d9d28dbb300d0eb6c8", "anchors": ["if (mode === 'quan-ly') return '/cong-tac';", "export function foreignRolePath("], "span": 30 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "feat/osm-route-mapref", "path": "src/services/auth/uiPermission.ts", "sha1": "212f38cc2b1091b3b9cc724808218e1ce8a8f96f", "anchors": ["export const UI_PERMISSION_OFF"], "span": 1 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "feat/osm-route-mapref", "path": "src/services/auth/rmmsMobilePerm.ts", "sha1": "d6927ef38b58a1ff8bff10752b3ef57d21a6c03a", "anchors": ["superviseRead: 'rmms-mobile:supervise:read'", "acceptanceRead: 'rmms-mobile:acceptance:read'", "bookSign: 'rmms-mobile:book:sign'"], "span": 1 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "feat/osm-route-mapref", "path": "src/services/shell/lookupStatic.ts", "sha1": "1eb7f24836edb98213e7703592fe43ab31acace8", "anchors": ["{ value: 'field', label:", "{ value: 'fieldTk', label:", "{ value: 'fieldActivity', label:"], "span": 1 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "feat/osm-route-mapref", "path": "src/pages/WebRmmsMobileA/PatrolHubPage.tsx", "sha1": "97d86f8012d3535c9c2c38b6f8393a1e38046701", "anchors": ["export const PatrolHubPage: React.FC<{ layout?: 'hub' | 'role-tab' }>", "allowed: staffAllowed && !roleTab", "data-testid=\"patrol-hero-incidents\"", "data-testid=\"row-hub-journal\"", "data-testid=\"row-hub-map\"", "data-testid=\"row-quick-cam-patrol\"", "{showSupervise && !roleTab ? (", "data-testid=\"btn-pin-here\"", "data-testid=\"row-quick-field-reflect\""], "span": 3 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "feat/osm-route-mapref", "path": "src/pages/WebRmmsMobileA/InspectHubPage.tsx", "sha1": "de6480d18932ba8a3cddbd5a73e315a3cbd80b71", "anchors": ["export const InspectHubPage: React.FC<{ layout?: 'hub' | 'role-tab'; managerTab?: boolean }>", "{roleTab && managerTab ? null : (", "testId: 'row-inspect-findings'", "testId: 'row-inspect-journal'", "testId: 'row-inspect-bien-ban'", "testId: 'row-inspect-frequency'", "testId: 'row-inspect-map'", "data-testid=\"row-inspect-supervise-road\"", "testId: 'row-inspect-signed-book'", "data-testid=\"btn-inspect-checkin\"", "data-testid=\"btn-inspect-pause"], "span": 3 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "feat/osm-route-mapref", "path": "src/pages/WebRmmsMobileA/StaffSessionsPanel.tsx", "sha1": "601d6b8562093be1f37d8a7f7b294284552ea4bd", "anchors": ["export function useStaffSessions(", "audience: 'staff',", "compact = false }) => {", "{compact ? null : (", "{!compact && state.items.length > 0 ? ("], "span": 16 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "feat/osm-route-mapref", "path": "src/pages/WebRmmsQuanLy/qlData.ts", "sha1": "b60d9a4e19180022c4aae58d91ef045aa43038dd", "anchors": ["export type QlTodoCounts = {", "export function qlTodoTotal("], "span": 15 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "feat/osm-route-mapref", "path": "src/pages/WebRmmsQuanLy/paths.ts", "sha1": "17c287e00855f04a59f5dc3413536e6fd060bdf7", "anchors": ["export const qlPaths = {", "export const HUB_BOOK_SEGMENT = {", "export function hubBook("], "span": 13 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "feat/osm-route-mapref", "path": "src/pages/WebRmmsQuanLy/lookupStatic.ts", "sha1": "343245920f0f5d0bd543897e78c0c94d135a28ab", "anchors": ["'ql.grp.staffToday'", "'ql.grp.todoBooks'", "'ql.grp.done'", "'ql.grp.supervise'", "'ql.book.journalM2'", "'ql.book.findingsM1'", "'ql.book.findingsM1Sub'", "'ql.book.dutyM3'", "'ql.book.dutyM3Sub'", "'ql.book.bdtxM8'", "'ql.book.bdtxM8Sub'", "'ql.todo.journalSub.today'", "'ql.book.signed'", "'ql.sup.road'", "'ql.sup.inspect'", "'ql.sup.camera'", "'ql.accept.row'"], "span": 1 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "feat/osm-route-mapref", "path": "src/pages/WebRmmsQuanLy/QlTodoPanel.tsx", "sha1": "5936ee22cf5038716ec11c8418b8cb12a67536e0", "anchors": ["export function shownCount("], "span": 3 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "feat/osm-route-mapref", "path": "src/services/quanLy/endpoint.ts", "sha1": "72b945f0cd229da33c74ca1586e6d07165dc482a", "anchors": ["const FINDING_OPEN = '/patrol/findings/open';", "openFindings: async", "dutyShifts: async", "bookWorkOrders: async"], "span": 8 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "feat/osm-route-mapref", "path": "src/pages/WebRmmsSupervise/superviseCheckIns.ts", "sha1": "d6aa49948136059ffe90e86594fa80414e64ce1c", "anchors": ["export async function loadRoadSuperviseCheckIns("], "span": 30 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "feat/osm-route-mapref", "path": "src/services/patrol/endpoint.ts", "sha1": "43cbced76f52586c637e389f7e6cd6d37edcf951", "anchors": ["const BASE = '/patrol/sessions';", "/patrol/check-ins?${qs}", "if (query.audience) qs.set('audience', query.audience);"], "span": 1 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "feat/osm-route-mapref", "path": "src/pages/WebRmmsMobileA/paths.ts", "sha1": "7ff7530f2396d347f52353bbe80208f344c22b9f", "anchors": ["roadJournal: '/tuan-duong/nhat-ky-tuan'", "roadMap: '/tuan-duong/ban-do'", "inspectFindings: '/tuan-kiem/phat-hien'", "inspectJournal: '/tuan-kiem/nhat-ky'", "patrolSession: (id: string)", "inspectSession: (id: string)"], "span": 1 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "feat/osm-route-mapref", "path": "src/pages/WebRmmsShell/paths.ts", "sha1": "42ecfd2f67afda0d4a359a35acf1986d8c64db0b", "anchors": ["offline: '/luu-tru'", "attendance: '/cham-cong'", "reflect: '/phan-anh'", "camPatrol: '/camera-tuan'"], "span": 1 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "feat/osm-route-mapref", "path": "docs/plan/cuc-layout-menu/menu-inventory.md", "sha1": "585882e47701d7b1fb630fba65daed768aef37d0", "anchors": ["Gói quyền TK thiếu"], "span": 1 },
+    { "repo": "Linm.RMMS.WebService", "branch": "feat/osm-route-mapref", "path": "api/src/RMMS.Service.Api/Domains/Patrol/Controllers/PatrolSessionsController.cs", "sha1": "05052aa8ce63160e8997cda3b9456cb5a58fd8c1", "anchors": ["[Route(\"api/v1/patrol/sessions\")]"], "span": 2 },
+    { "repo": "Linm.RMMS.WebService", "branch": "feat/osm-route-mapref", "path": "api/src/RMMS.Service.Api/Domains/Patrol/Controllers/PatrolFindingsController.cs", "sha1": "bb5d5d0903708b70d5ab675441a7be79b5f2a9f9", "anchors": ["[Route(\"api/v1/patrol/findings\")]", "[HttpGet(\"open\")]"], "span": 2 },
+    { "repo": "Linm.RMMS.WebService", "branch": "feat/osm-route-mapref", "path": "api/src/RMMS.Service.Api/Domains/Patrol/Controllers/PatrolDutyShiftsController.cs", "sha1": "3f772a900375462d61636485b328e06f7dbd8a8e", "anchors": ["Write: rmms-mobile:duty:write", "[Route(\"api/v1/patrol/duty-shifts\")]"], "span": 4 },
+    { "repo": "Linm.RMMS.WebService", "branch": "feat/osm-route-mapref", "path": "api/src/RMMS.Service.Api/Domains/Patrol/Controllers/PatrolCheckInsController.cs", "sha1": "1b554a04cf044b0c4aa862960305d26391a8e2c0", "anchors": ["[Route(\"api/v1/patrol/check-ins\")]"], "span": 1 },
+    { "repo": "Linm.RMMS.WebService", "branch": "feat/osm-route-mapref", "path": "api/src/RMMS.Service.Api/Domains/Maintenance/Controllers/WorkOrdersController.cs", "sha1": "1ffaf14055a54538359b6fe1627bb69349a41dde", "anchors": ["[Route(\"api/v1/maintenance/work-orders\")]"], "span": 1 }
+  ],
+  "watchDirs": [
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "feat/osm-route-mapref",
+      "path": "src/pages/WebRmmsCongTac",
+      "files": [
+        "CommonTiles.tsx",
+        "CongTacPage.tsx",
+        "ManagerTabPanel.tsx",
+        "RoleTabBar.tsx",
+        "congTac.module.css",
+        "roleTabs.test.ts",
+        "roleTabs.ts"
+      ]
+    }
+  ],
+  "sourceCommit": {
+    "Linm.Web.RMMS.Mobile": "4918fe02ef88220e5bc13d9cd61fc5a8236fcfc5",
+    "Linm.RMMS.WebService": "2ba6f3d4df413ecdb9bea803d68a18a6af5180de"
+  },
+  "fresh": true,
+  "skillVersion": "2026.12.02.1",
+  "updatedAt": "2026-12-02T18:21:02Z"
+}

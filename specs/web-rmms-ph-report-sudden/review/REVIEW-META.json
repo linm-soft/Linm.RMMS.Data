@@ -1,0 +1,28 @@
+{
+  "feature": "web-rmms-ph-report-sudden",
+  "status": "confirmed",
+  "role": "review",
+  "taskId": "task_e858ebf9",
+  "packKind": "list",
+  "changeScope": "edit_page",
+  "review_confirm": "approve",
+  "autoApprove": true,
+  "contentHash": "sha256:a67cfb1d001b27d52701d860af06b091469fcb6da3d3011a219e982334634f20",
+  "hashSkip": true,
+  "gates": {
+    "QUERY": "PASS",
+    "SEC": "PASS",
+    "UI-FN": "PASS",
+    "BE-FN": "PASS"
+  },
+  "blocking": [],
+  "debt": [
+    "GAP-PH-REPORT-SUDDEN-API",
+    "GAP-PH-SOURCE-FORM",
+    "GAP-QA-DEEPLINK-CUC"
+  ],
+  "sourceFormReady": false,
+  "writtenAt": "2026-11-14T14:20:00.000Z",
+  "findings": "specs/web-rmms-ph-report-sudden/review/findings.md",
+  "compact": "specs/web-rmms-ph-report-sudden/handoff/review-compact.md"
+}

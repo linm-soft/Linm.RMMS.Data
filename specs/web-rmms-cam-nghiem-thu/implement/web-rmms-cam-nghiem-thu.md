@@ -78,3 +78,6 @@
 ## next
 
 `/agent-qa` · roleOnly stop (GAP-PKT-ROLE-01)
+
+
+- 2026-12-01: Phần 1 (Kind bdtx/cong_viec, ký số, defect + confirm-fix, ListA tháng) đã triển khai BE+FE trên dev; xem `docs/superpowers/specs/2026-12-01-nghiem-thu-design.md` §5.7/5.8.

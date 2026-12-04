@@ -1,0 +1,418 @@
+{
+  "schemaVersion": "2",
+  "skillId": "gen-feature-harness",
+  "alias": "ban-do-tuan",
+  "slug": "web-rmms-patrol-map",
+  "hangMucCode": "04",
+  "title": "Bản đồ tuần",
+  "lane": "web",
+  "formType": "map",
+  "domain": "patrol",
+  "layers": {
+    "L1_context": {
+      "exist": true,
+      "path": "docs/context/features/web-rmms-patrol-map.md"
+    },
+    "L2_demo": {
+      "exist": false,
+      "path": null
+    },
+    "L3_specs": {
+      "exist": true,
+      "path": "specs/web-rmms-patrol-map",
+      "status": "done",
+      "prototype": "specs/web-rmms-patrol-map/ui/prototype/index.html"
+    },
+    "L4_app": {
+      "exist": true,
+      "mfe": "Linm.Web.RMMS.Mobile",
+      "pages": [
+        "src/pages/WebRmmsPatrolMap/PatrolMapPage.tsx",
+        "src/pages/WebRmmsPatrolMap/WebRmmsPatrolMapLayout.tsx"
+      ],
+      "services": [
+        "src/services/patrol/endpoint.ts",
+        "src/services/patrol/types.ts"
+      ]
+    },
+    "L5_state": {
+      "exist": true,
+      "statusMd": "specs/web-rmms-patrol-map/STATUS.md",
+      "store": null
+    },
+    "L6_api": {
+      "exist": true,
+      "backend": "Linm.RMMS.WebService",
+      "prefix": "api/v1/"
+    }
+  },
+  "urls": {
+    "mfeStdUrl": null,
+    "reviewUrl": null,
+    "mfeStdRoute": "/ban-do-tuan"
+  },
+  "integrate": [
+    {
+      "uiCallSite": "src/pages/WebRmmsPatrolMap/PatrolMapPage.tsx:245",
+      "apiRoute": "api/v1/patrol/sessions",
+      "method": "GET"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsPatrolMap/PatrolMapPage.tsx:235",
+      "apiRoute": "api/v1/patrol/sessions/{id}",
+      "method": "GET"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsPatrolMap/PatrolMapPage.tsx:268",
+      "apiRoute": "api/v1/patrol/sessions/{id}/check-ins",
+      "method": "GET"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsPatrolMap/PatrolMapPage.tsx:269",
+      "apiRoute": "api/v1/patrol/sessions/{id}/plan-points",
+      "method": "GET"
+    }
+  ],
+  "card": {
+    "summary": "Bản đồ ca tuần đang chạy trên web mobile: ghim các điểm tuần đã ghi và điểm kế tiếp của ca, vẽ hành trình, và mở màn ghi điểm tuần (kèm vị trí GPS nếu bấm Ghim vị trí hiện tại). Người đã đăng nhập dùng; khách thấy lời mời đăng nhập.",
+    "routes": [
+      {
+        "route": "/ban-do-tuan",
+        "page": "src/pages/WebRmmsPatrolMap/PatrolMapPage.tsx:170",
+        "children": [
+          "src/pages/WebRmmsPatrolMap/WebRmmsPatrolMapLayout.tsx:8",
+          "src/map/gisClipStack.ts:18",
+          "src/pages/WebRmmsPatrolMap/PatrolMapPage.tsx:505"
+        ]
+      },
+      {
+        "route": "/patrol-map",
+        "page": "src/pages/WebRmmsPatrolMap/aliasRedirects.tsx:6",
+        "children": []
+      },
+      {
+        "route": "/field/map",
+        "page": "src/pages/WebRmmsPatrolMap/aliasRedirects.tsx:6",
+        "children": []
+      }
+    ],
+    "dataFlow": [
+      {
+        "step": 1,
+        "trigger": "open (không có sessionId)",
+        "apiRoute": "api/v1/patrol/sessions",
+        "method": "GET",
+        "evidence": "src/pages/WebRmmsPatrolMap/PatrolMapPage.tsx:245"
+      },
+      {
+        "step": 2,
+        "trigger": "open, lần 1 rỗng → gọi lại không lọc status",
+        "apiRoute": "api/v1/patrol/sessions",
+        "method": "GET",
+        "evidence": "src/pages/WebRmmsPatrolMap/PatrolMapPage.tsx:253"
+      },
+      {
+        "step": 3,
+        "trigger": "open với ?sessionId=",
+        "apiRoute": "api/v1/patrol/sessions/{id}",
+        "method": "GET",
+        "evidence": "src/pages/WebRmmsPatrolMap/PatrolMapPage.tsx:235"
+      },
+      {
+        "step": 4,
+        "trigger": "có ca",
+        "apiRoute": "api/v1/patrol/sessions/{id}/check-ins",
+        "method": "GET",
+        "evidence": "src/pages/WebRmmsPatrolMap/PatrolMapPage.tsx:268"
+      },
+      {
+        "step": 5,
+        "trigger": "có ca",
+        "apiRoute": "api/v1/patrol/sessions/{id}/plan-points",
+        "method": "GET",
+        "evidence": "src/pages/WebRmmsPatrolMap/PatrolMapPage.tsx:269"
+      }
+    ],
+    "rules": [
+      {
+        "kind": "permission",
+        "text": "Chưa có access token → không gọi API, hiện lời mời đăng nhập",
+        "evidence": "src/pages/WebRmmsPatrolMap/PatrolMapPage.tsx:226"
+      },
+      {
+        "kind": "permission",
+        "text": "Cửa 'Bản đồ tuần' ở tab Tuần đường yêu cầu phiên nhân viên, chưa có thì mở đăng nhập",
+        "evidence": "src/pages/WebRmmsShell/FieldDoorsPage.tsx:203"
+      },
+      {
+        "kind": "permission",
+        "text": "BE: audience=self chỉ giữ ca của người gọi",
+        "evidence": "api/src/RMMS.Service.Api/Domains/Patrol/Services/PatrolSessionService.cs:2463"
+      },
+      {
+        "kind": "permission",
+        "text": "BE: mã quyền patrol.sessions.read mới là TODO, chưa gắn attribute",
+        "evidence": "api/src/RMMS.Service.Api/Domains/Patrol/Controllers/PatrolSessionsController.cs:29"
+      },
+      {
+        "kind": "state",
+        "text": "Ghi điểm tuần chỉ mở khi có ca đang chạy (isLiveActive); không thì toast",
+        "evidence": "src/pages/WebRmmsPatrolMap/PatrolMapPage.tsx:213"
+      },
+      {
+        "kind": "state",
+        "text": "Ca tuần kiểm đi màn ghi điểm của tuần kiểm, còn lại đi màn của tuần đường",
+        "evidence": "src/pages/WebRmmsPatrolMap/PatrolMapPage.tsx:217"
+      },
+      {
+        "kind": "state",
+        "text": "Nút Ghim vị trí khoá khi đang lấy vị trí",
+        "evidence": "src/pages/WebRmmsPatrolMap/PatrolMapPage.tsx:547"
+      },
+      {
+        "kind": "validation",
+        "text": "Toạ độ ngoài khung Việt Nam bị bỏ; lat/lng đảo chỗ thì tự đổi lại",
+        "evidence": "src/pages/WebRmmsPatrolMap/PatrolMapPage.tsx:84"
+      }
+    ],
+    "native": {
+      "screens": [
+        {
+          "screen": "PatrolMapPage",
+          "blocks": [
+            "TopBar + action Ghi điểm tuần",
+            "Map",
+            "LocateButton",
+            "PinPopup",
+            "NextStopCard",
+            "PrimaryButton Ghim vị trí",
+            "ChipRow nền bản đồ",
+            "ChipRow chú giải",
+            "Dialog định vị bị tắt"
+          ],
+          "mapRef": "docs/html-to-native-map.md"
+        }
+      ],
+      "nativeOnly": [
+        "gps",
+        "os-permission"
+      ]
+    }
+  },
+  "sources": [
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsShell/paths.ts",
+      "sha1": "52f26f415cccd11d938e32017672e367c9e81eea",
+      "anchors": [
+        "patrolMap"
+      ],
+      "span": 1
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/index.tsx",
+      "sha1": "47a0ef745bd7a74e359a48795b03755c471e9bb6",
+      "anchors": [
+        "ban-do-tuan",
+        "PatrolMapAliasRedirect"
+      ],
+      "span": 3
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsPatrolMap/PatrolMapPage.tsx",
+      "sha1": "9d037f16f8e26194a85b946e2643c963ae890747"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsPatrolMap/WebRmmsPatrolMapLayout.tsx",
+      "sha1": "106d4b63c9bfec728006beb94aed6d7905fc7438"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsPatrolMap/aliasRedirects.tsx",
+      "sha1": "4b38e69e34f16c3683c6931c0a0bbfdec25cf6b2"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsPatrolMap/paths.ts",
+      "sha1": "2a090c7110a0a9ffa3b1a1737d8d4629e8af48d3"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsPatrolMap/lookupStatic.ts",
+      "sha1": "d437e808eec7c51a2243f3b1e22568b3c72e23e7"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/services/patrol/endpoint.ts",
+      "sha1": "61e02c1b1264685851651991c08bc6c7fdae14af",
+      "anchors": [
+        "VITE_MOBILE_API_URL",
+        "const BASE =",
+        "getList: async",
+        "getById: async",
+        "getCheckIns: async",
+        "getPlanPoints: async"
+      ],
+      "span": 16
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/services/patrol/types.ts",
+      "sha1": "e8411f0e2655f388796600408d061f2488cb9b6d",
+      "anchors": [
+        "PATROL_TYPE_INSPECT",
+        "PATROL_STATUS_ACTIVE"
+      ],
+      "span": 1
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsMobileA/sessionView.ts",
+      "sha1": "f1fe0283d813274aa89c6811b83b68d8c71bac7b",
+      "anchors": [
+        "const CLOSED_STATUS",
+        "const OPEN_STATUS",
+        "export function isLiveActive"
+      ],
+      "span": 10
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsMobileA/paths.ts",
+      "sha1": "53867d31824a0af46bd67e95c35c33ba6fa7ec03",
+      "anchors": [
+        "checkIn:",
+        "checkInDraft",
+        "inspectCheckIn"
+      ],
+      "span": 1
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsShell/FieldDoorsPage.tsx",
+      "sha1": "a7f17a04002e2067b59eb55b927c586993599e44",
+      "anchors": [
+        "const requireStaff",
+        "paths.patrolMap"
+      ],
+      "span": 7
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsMobileA/PatrolDetailPage.tsx",
+      "sha1": "d76840465cd33ca3a9e6344c1db9e8bf8556ba52",
+      "anchors": [
+        "patrolMap",
+        "new URLSearchParams({ sessionId"
+      ],
+      "span": 2
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsSupervise/SuperviseDetailPage.tsx",
+      "sha1": "4e4c23021de7fce8872eecc3c52fe1f9a0841d90",
+      "anchors": [
+        "paths.patrolMap",
+        "qs.set("
+      ],
+      "span": 1
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/services/shell/chrome.ts",
+      "sha1": "439f85a828d7276cc39c695dc62d4a92937cc046",
+      "anchors": [
+        "export function hasAccessToken"
+      ],
+      "span": 3
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/shared/device/webDevicePermission.ts",
+      "sha1": "39a16dc1bace1aafe6cce08dcf0803138ac35170",
+      "anchors": [
+        "export function readBrowserGeolocation"
+      ],
+      "span": 30
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/map/gisClipStack.ts",
+      "sha1": "2e2db843e8d80cd432f418f95513041183211aa0",
+      "anchors": [
+        "VnClipMap",
+        "routeAlongRoads",
+        "linm-web-map-components"
+      ],
+      "span": 1
+    },
+    {
+      "repo": "Linm.RMMS.WebService",
+      "branch": "main",
+      "path": "api/src/RMMS.Service.Api/Domains/Patrol/Controllers/PatrolSessionsController.cs",
+      "sha1": "ca5fd8fff2730f5fa02d49d66996b1301a98e7ff",
+      "anchors": [
+        "api/v1/patrol/sessions",
+        "patrol.sessions.read",
+        "GetList(",
+        "GetById(Guid id",
+        "{id:guid}/check-ins",
+        "{id:guid}/plan-points"
+      ],
+      "span": 4
+    },
+    {
+      "repo": "Linm.RMMS.WebService",
+      "branch": "main",
+      "path": "api/src/RMMS.Service.Api/Domains/Patrol/Services/PatrolSessionService.cs",
+      "sha1": "d76ecac6f9c4c0ed3bd034fe9352f896c55db960",
+      "anchors": [
+        "private static IQueryable<PatrolSessionEntity> ApplyAudience"
+      ],
+      "span": 30
+    }
+  ],
+  "watchDirs": [
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsPatrolMap",
+      "files": [
+        "PatrolMapPage.tsx",
+        "WebRmmsPatrolMapLayout.tsx",
+        "aliasRedirects.tsx",
+        "index.ts",
+        "lookupStatic.ts",
+        "paths.ts",
+        "styles.module.css"
+      ]
+    }
+  ],
+  "sourceCommit": {
+    "Linm.Web.RMMS.Mobile": "95c9981db8e6e6d31f9994aa9d43136cf1b1a931",
+    "Linm.RMMS.WebService": "26a7465ea5709c338ac496ee2cb70822912bb285"
+  },
+  "fresh": true,
+  "skillVersion": "2026.11.28.16",
+  "updatedAt": "2026-11-27T21:27:41Z"
+}

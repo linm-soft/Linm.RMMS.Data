@@ -155,11 +155,15 @@ Bấm thẻ trên `/tuan-kiem` mở `/tuan-kiem/:sessionId` (cùng `PatrolDetail
 
 ## Notes — ca đã kết thúc và mở ca tuần kiểm (2026-11-11)
 
-Hub `/tuan-kiem` tải ca `Hoàn thành` trong ngày (`fromDate`/`toDate`, `patrolType=Tuần kiểm`; quản lý dùng `audience=staff`). Thẻ có nhân sự, mã ca, tuyến, lý trình. Mở ca gọi `GET api/v1/patrol/sessions/start-options?patrolType=Tuần kiểm`: ca Tuần kiểm gần nhất, không có thì đoạn tuyến user đã xác nhận. Tuần đường vẫn gọi start-options không `patrolType`. Verify: `yarn typecheck` · `dotnet build` API.
+Hub `/tuan-kiem` tải ca `Hoàn thành` trong ngày (`fromDate`/`toDate`, `patrolType=Tuần kiểm`; quản lý dùng `audience=staff`). Thẻ có nhân sự, mã ca, tuyến, lý trình. Mở ca gọi `GET api/v1/patrol/sessions/start-options?patrolType=Tuần kiểm`. User đã xác nhận tuyến thì API chỉ trả các đoạn đó. Chưa xác nhận thì dùng ca gần nhất. Tuần đường gọi start-options không `patrolType`, cùng luật. Verify: `yarn typecheck` · `dotnet build` API.
 
 ## Notes — số liệu TNGT (2026-11-11)
 
 Báo tai nạn và nhật ký loại TNGT ghi `AccidentVehicleCount`, `AccidentDeaths`, `AccidentInjuries` (nullable). Migration `Schema_PatrolAccidentCounts`. Verify: `yarn typecheck` · `dotnet build` API.
+
+## Notes — tuyến đã xác nhận (2026-11-14)
+
+`GetStartOptionsAsync`: đoạn `UserRouteSegments` của caller thắng lịch sử ca. UI hub tuần đường / tuần kiểm bind `items`, tiêu đề «Tuyến được giao», không câu trạng thái trống. `RouteCaptureControl assignedRoutes` trên điểm tuần, tuần kiểm và sự cố chỉ hiện các đoạn trong `auth/profile`. Verify: `yarn typecheck` trong `Linm.Web.RMMS.Mobile` · `dotnet build` API.
 
 ## Next
 
@@ -168,3 +172,39 @@ Báo tai nạn và nhật ký loại TNGT ghi `AccidentVehicleCount`, `AccidentD
 ## Print lock 2026-11-05
 
 Nút In trên nhật ký web mobile mở preview trong khung trang (`frame`), layout `Linm.Web.RMMS.Mobile/src/print/official`. Mỗi nhà thầu một cuốn. Quyển số để dấu chấm, người dùng ghi tay. Dòng in = điểm tuần đang hiện theo bộ lọc đã áp dụng. Tuần đường = Mẫu 2. Tuần kiểm = Mẫu 1. Bìa: `phongName`, không có thì `assigneeOrgName`. Cấm portal `document.body`. Cấm in note ca.
+
+## Notes — sổ tuần đường: nhãn in và nguồn sự cố (2026-11-15)
+
+Cột tình hình trên Mẫu 2 in `Thời tiết:`, `Sự cố:`, `Nội dung:`. Cột xử lý tại chỗ in `Kết quả:` trước nội dung đã làm. Dòng trống bỏ. Mẫu 1 giữ giá trị trần. Bộ lọc nhật ký tuần đường thêm hai ô Tuần đường và Sự cố, mặc định bật. `GET patrol/check-ins?sources=tuan-duong,su-co` trả điểm tuần và sự cố cùng kỳ, cùng phạm vi người gọi. Sự cố chỉ lên sổ khi lý trình giao đoạn tuyến của ca hoặc đoạn tuyến đã giao cho người trên ca. Lý trình hiện là phần giao nhau. Bỏ `sources` thì chỉ điểm tuần. Trạng thái ca chỉ lọc điểm tuần. Thẻ sự cố mở `/van-de/:id`. Verify: `node --experimental-strip-types --test src/print/official/checkInOfficialPrint.test.ts` · `yarn typecheck` · `dotnet build` API.
+
+## Notes — thẻ người nhận báo cáo (2026-11-15)
+
+Giám sát tuần đường, dòng thời gian, danh sách và chi tiết: khối đã ký là một thẻ. Header «Người nhận báo cáo» nền trong. Content đặc `#f7fafc`. Nền thẻ `rgba(255, 255, 255, 0.72)`. Nhãn nội dung «Nhận xét / Việc cần lưu ý hằng ngày». Nút ký trên hàng thời gian vẫn «Nhận xét» / «Đã nhận xét».
+
+## Notes — xử lý tại chỗ trên điểm tuần (2026-11-14)
+
+Ghi điểm tuần: Sự cố / vấn đề phát sinh là nút Có | Không. Mở form chưa chọn bên nào. Bấm lại nút đang chọn thì bỏ chọn. Checkbox «Đã giải quyết / xử lý tại chỗ» chỉ hiện khi Có, ngay dưới nút. Bật thì hiện mục «Kết quả», bắt buộc nhập trước khi lưu. Không thì không gửi kết quả. Cột `ResolvedOnSite` và `OnSiteResult` trên `rmms_patrol_check_ins`. Chi tiết ca và giám sát hiện «Kết quả» khi đã xử lý. Verify: `yarn typecheck` trong `Linm.Web.RMMS.Mobile`.
+
+## Notes — thời tiết và sự cố trên điểm tuần (2026-11-14)
+
+Ghi điểm tuần bắt buộc Thời tiết (`nang`, `mua`, `khong-mua`), Sự cố (`co`, `khong`) và ít nhất một ảnh. Các ô bắt buộc trên sheet có dấu *. Sổ Mẫu 1 và Mẫu 2 in hai dòng thời tiết và Có/Không trên nội dung. Điểm cũ để trống thì chỉ in nội dung.
+
+## Notes — nội dung sổ và thứ tự in (2026-11-14)
+
+Nội dung trên nhật ký và ô mô tả sổ dùng `white-space: pre-wrap` và `overflow-wrap: anywhere`. Điểm `resolvedOnSite` in cột xử lý tại chỗ (Mẫu 2) và nối vào mô tả (Mẫu 1); thẻ nhật ký và chi tiết hiện nội dung cùng kết quả xử lý. Preview A4 và PDF gắn class `pol-pre` ở cột nội dung Mẫu 1 và Mẫu 2. Nhật ký gọi `GET patrol/check-ins?sort=asc`, sổ gọi `GET patrol/findings?sort=asc`. API `OrderBy CreatedAt` rồi `Id`. UI bind `items`, không sort lại. Header nhật ký: nút In là icon `print`. Verify: `yarn typecheck` trong `Linm.Web.RMMS.Mobile` · `dotnet build` API · `node --experimental-strip-types --test src/print/official/checkInOfficialPrint.test.ts`.
+
+## Notes — danh sách ghi nhận sự cố (2026-11-17)
+
+`/tuan-duong/ghi-nhan` hiện mọi phiếu `GET incident/incidents`. Sổ tuần đường: điểm ca giữ theo ca; phiếu chưa gắn ca vẫn in, xếp sau ca của cùng người, theo thời gian. Nút In nhật ký và `GET report/patrol-print-lines` cùng luật. Verify: `yarn typecheck` trong `Linm.Web.RMMS.Mobile` · `dotnet build` API.
+
+## Notes — Chi tiết ca / đợt prototype A (2026-11-25)
+
+`PatrolDetailPage.tsx` tab info: `ca-summary` (row-code · row-route · row-chainage · row-coverage chỉ tuần đường · stat-points/photos/started|findings) · `caInfoGrid` · `caPointsHead` + `btn-pat-detail-map` (road `roadMapOf`, inspect `inspectMapOf`). `.caFoot` nền đặc. Nhãn mới trong `lookupStatic.ts` (`detail.stat.*`, `detail.section.caInfo`, `inspect.detail.section.info`, `detail.section.pointsN`, `detail.act.mapShort`). Verify: `yarn typecheck` trong `Linm.Web.RMMS.Mobile`.
+
+## Notes — Kết ca dock theo /review-actions-button (2026-11-25)
+
+`.caFoot` dời khỏi `.content` thành con cuối của `.detailPage` (`flex-shrink: 0`, nền `--rmms-m-card`, viền trên, safe-area). Nút `.caEnd` full width, cao `--rmms-m-control-h`, radius `--rmms-m-radius-control`, chữ `--rmms-m-field` 600. Giữ viền đỏ (hành động phá huỷ) chờ chốt style. GAP-ACT-DOCK-01 · GAP-ACT-HOST-01 đóng. Verify: `yarn typecheck` trong `Linm.Web.RMMS.Mobile`.
+
+## Notes — chụp ảnh có flash, camera sau (2026-12-04)
+
+Ảnh đêm bị tối. iPhone/iPad: nút «Chụp» mở app camera của máy (`capture="environment"`, không `multiple`), ảnh tạo trước lúc bấm bị loại. Android: **không** mở app camera của máy (S22 Ultra: Android tắt tab vì thiếu bộ nhớ → mất ảnh + form) → camera trong trang, luôn camera sau, icon flash (`torch` / `ImageCapture fillLightMode`), máy không hỗ trợ thì ẩn icon; ảnh `takePhoto` độ phân giải cảm biến. Máy tính: webcam trong trang. Áp `RouteCaptureControl` + `PhotoGeoPage`; `trainGuide` luôn camera trong trang. Luật: context §8. Verify: `node --test src/shared/capture/*.test.ts` · `yarn typecheck` · `yarn build` trong `Linm.Web.RMMS.Mobile`.

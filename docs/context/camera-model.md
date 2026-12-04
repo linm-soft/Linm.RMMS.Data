@@ -12,7 +12,7 @@ Tất cả các thiết bị trong danh sách này đều hỗ trợ **Edge AI (
 * **Trang:** [ids-tcm403-bi · BI(G)/G](https://www.hikvision.com/en/products/ITS-Products/traffic-cameras/urban-road-anpr-cameras/ids-tcm403-bi/?subName=iDS-TCM403-BI%28G%29%2FG)
 * **Nhận diện (hãng, 2026-10-07):** 9 loại Car / Van / Bus / Truck / Light Truck / SUV(MPV) / Pickup / Motorcycle / Tricycle · màu ban ngày · 212 hãng xe · biển (kể cả không biển và xe máy) · tới 3 làn · bắt xe > 99% · đọc biển > 98% · bắt nhầm < 2% · dải bắt 5–120 km/h. Event xe = ANPR. Không có event hướng, đổi làn, ngược chiều, vượt tốc, tốc độ thấp, ùn, dừng, mũ bảo hiểm. **Không** radar 77 GHz. Bản `/G`: LTE + GPS. Chi tiết: [`features/camera-vehicle-type.md`](features/camera-vehicle-type.md) §1b.
 * Lab ingest hiện tại vẫn là **iDS-TCM403-GIR** (có radar).
-* QL.5 (thuyết minh BCKTKT 18.9 + góp ý `docs/camera-info/bc-thuyet-minh/yeu-cau/`): cùng model này. Ranh giới AI, 04 camera/nút, sự kiện 4G: [`../camera-info/bc-thuyet-minh/tra-loi-yeu-cau-hikvision.md`](../camera-info/bc-thuyet-minh/tra-loi-yeu-cau-hikvision.md).
+* QL.5 (thuyết minh BCKTKT 18.9 + góp ý `docs/tinh-nang/03c-camera-connect/camera-info/bc-thuyet-minh/yeu-cau/`): cùng model này. Ranh giới AI, 04 camera/nút, sự kiện 4G: [`../tinh-nang/03c-camera-connect/camera-info/bc-thuyet-minh/tra-loi-yeu-cau-hikvision.md`](../tinh-nang/03c-camera-connect/camera-info/bc-thuyet-minh/tra-loi-yeu-cau-hikvision.md).
 
 ### 📡 Urban road / Radar-Assisted ANPR (ưu tiên ITS tốc độ + biển số)
 * **Model Đề xuất:** `iDS-TCM403-GIR`

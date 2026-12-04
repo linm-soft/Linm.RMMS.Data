@@ -46,7 +46,7 @@
 | DES-MOB-INC-LIST | `/web-rmms-shell/incident` | peer list embed |
 | DES-MOB-MNT-LIST | `/web-rmms-shell/work` | peer list embed |
 | DES-MOB-ME | `/web-rmms-shell/me` | profile·offline·signal·feedback·cam·ops·settings toast·logout |
-| DES-LEAVE | login dirty | LeaveConfirmModal · logout `useAlert.confirm` |
+| DES-LEAVE | login dirty | LeaveConfirmModal · logout `PhoneFrameConfirm` (Hủy closes · Xác nhận signs out) |
 | mfeStd alias | `/web-rmms-ui-align` | Navigate → `/web-rmms-home` |
 
 ## APIs wired (Live cite)
@@ -102,4 +102,10 @@
 | result | **PASS** · e2e S0/S1/QA-20 Aligned |
 | screens | specs/web-rmms-ui-align/qa/screens/{S0,S1,QA-20}.png |
 | next | /agent-review · cấm phase=done |
+
+## Notes
+
+Logout confirm on Tôi is `PhoneFrameConfirm` inside the outer phone frame. Hủy only closes. Xác nhận runs `signOutSession`, then guest home. A chrome refresh that finishes after the token is gone does not restore staff.
+
+Standalone toasts use `PhoneFrameToastHost` inside the outer phone frame. They no longer use the viewport-fixed shell toast.
 

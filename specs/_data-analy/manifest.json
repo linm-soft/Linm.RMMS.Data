@@ -541,6 +541,22 @@
                              "versionGate":  "ok",
                              "analyzedAt":  "2026-09-25T11:17:19.162Z",
                              "notes":  "roleOnly data_analy · task_6cee6055 · new_page · feature_context · TabBar Home·Field·Incident·Work · bỏ me* · Field 2 cửa · Mobile.Bff :5202 · phone 430 · demo N/A · cấm ERP"
+                         },
+                         {
+                             "id":  "feature-web-rmms-ph-plan-info-v1",
+                             "featureSlug":  "web-rmms-ph-plan-info",
+                             "catalogKind":  "maintenance-work-orders",
+                             "packKind":  "list",
+                             "status":  "done",
+                             "artifact":  "specs/_data-analy/features/web-rmms-ph-plan-info-control-hint.md",
+                             "realData":  "specs/_data-analy/features/web-rmms-ph-plan-info-real-data.md",
+                             "contentHash":  "sha256:d1c32dd7d30463f2ccc88a7703de2d1b8e720d6c5fb64b72e672bffe3dd66d55",
+                             "skillVersion":  "2026.09.05.03",
+                             "workflowVersion":  "2026.09.19.02",
+                             "rulesVersion":  "2026.11.14.4",
+                             "versionGate":  "ok",
+                             "analyzedAt":  "2026-11-14T00:08:19.122Z",
+                             "notes":  "roleOnly data_analy · task_a5ac705f · edit_page · feature_context · 1 nút planInfo · GET work-orders unfiltered · Mobile MFE 430 · demo N/A · cấm ERP · twin /hoat-dong/ke-hoach"
                          }
                      ]
 }

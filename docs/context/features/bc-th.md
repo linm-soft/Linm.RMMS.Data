@@ -23,16 +23,16 @@
 | Screen | `/td-tk` danh sách phiên · `/bao-cao/dashboard` đếm một ngày | `/td-tk/bc-th` |
 | Số liệu | List có phân trang · KPI dashboard không có series | `GET api/v1/patrol/bc-th/summary` |
 | Task | `GET api/v1/tasks/stats` theo người xem | `GET api/v1/tasks/stats/series?source=` |
-| Export | CSV từng báo cáo lưới | `bc-th.csv` · `bc-th.pdf` · `bc-th.docx` |
+| Export | CSV từng báo cáo lưới | `bc-th-{từ}-{đến}.csv` · `.pdf` · `.docx` · `.xlsx`. Đầu file PDF, Word, Excel ghi từ ngày đến ngày của bộ lọc |
 | DB | `rmms_patrol_sessions` · `tasks` | Không bảng mới, không migration |
 
 ## 3. Screens
 
 | Screen | Pattern | Zones |
 |--------|---------|-------|
-| `/td-tk/bc-th` | Full page report | Lọc grain + từ/đến + tuyến + mã khu · Xem · Làm mới · PDF · Word · CSV · thẻ · SVG · lưới chi tiết |
+| `/td-tk/bc-th` | Full page report | Lọc grain + từ/đến + tuyến + mã khu · Xem · Làm mới · PDF · Word · Excel · bốn thẻ · một khung tab |
 
-Chưa bấm Xem thì không gọi API. Bấm thẻ hoặc cột thì tải detail. Dòng phiên mở `/td-tk/{id}`.
+Chưa bấm Xem thì không gọi API. Công tắc **Danh sách | Dashboard** là một nút split (hai vế dính nhau, khe 1px), cùng cao nút Xem. Vế đang chọn là primary. Dashboard đang chọn. Bấm Xem thì vùng lưới hiện skeleton, filter giữ nguyên. Danh sách phân trang 20 dòng. Bộ lọc là ô tìm Khu quản lý, Văn phòng, Phòng/Công ty và Tuyến. Đổi khu xóa văn phòng và phòng. API lọc `zoneOrgCode`, `vpOrgCode`, `unitOrgCode`, `route`. Bốn thẻ đứng yên trên cùng. Khung tab giãn hết phần còn lại, `min-height` 280px. Một thanh cuộn nằm trong khung (bảng và biểu đồ), thẻ không cuộn theo. Cột số trên bảng bấm để xếp giảm, rồi tăng, rồi về thứ tự gốc. Danh sách là một dòng một phiên, bấm dòng mở `/td-tk/{id}`. Tab Khu, Văn phòng, Đơn vị: số ca, số lượt và số người tách tuần đường với tuần kiểm. Tab Nhân sự: Khu, Văn phòng, Công ty, Nhân sự, rồi số ca và số lượt của hai loại. Bấm một số mở các ca tương ứng; bấm một ca mở `/td-tk/{id}`.
 
 Nhãn trạng thái task trên lưới lấy `useFormOptions().taskStatusOptions`. Nhãn chỉ số trên thẻ lấy từ API (`label`), cùng chuỗi với PDF/Word.
 

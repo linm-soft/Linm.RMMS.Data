@@ -1,0 +1,36 @@
+{
+  "url": "http://localhost:9301/web-rmms-ph-storm-doc",
+  "productRoute": "/cuc/thien-tai?focus=stormDoc",
+  "twinRoute": "/hoat-dong/thien-tai",
+  "capturedAt": "2026-11-14T11:11:17.476Z",
+  "method": "_capture_ph_storm_doc.mjs",
+  "viewport": "430x900",
+  "steps": [
+    {
+      "id": "S0",
+      "result": "PASS",
+      "screenshot": "S0.png"
+    },
+    {
+      "id": "S1",
+      "result": "PASS",
+      "screenshot": "S1.png"
+    },
+    {
+      "id": "QA-20",
+      "result": "PASS",
+      "screenshot": "QA-20.png"
+    }
+  ],
+  "ok": true,
+  "hashes": {
+    "S0": "e14044110c89cb2c",
+    "S1": "541a905d5cc106cb",
+    "QA-20": "f1a11dd65bbde8c6"
+  },
+  "sizes": {
+    "S0": 16347,
+    "S1": 167419,
+    "QA-20": 50557
+  }
+}

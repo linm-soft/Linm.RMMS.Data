@@ -1,0 +1,96 @@
+# source: local-script/csdl-cuc-extract/5. M_u_T_ng h_p theo d_i tai n_n giao th_ng.docx
+# part: local-script/csdl-cuc-extract/5. M_u_T_ng h_p theo d_i tai n_n giao th_ng.docx
+# role: source
+# version: 1
+# versionDate: 2026-11-25
+# sha256: d23b2454d04804fea03b491a017738cbe6f86396c02f561c55c66fb9034424ed
+
+MẪU 5: TỔNG HỢP THEO DÕI TAI NẠN GIAO THÔNG
+
+
+1. Mẫu bìa
+
+
+
+
+
+
+
+
+
+Báo cáo tổng hợp tai nạn giao thông đường bộ hằng tháng .......
+(Bảng C.1 – TCVN 14182:2024)
+Mẫu 5
+
+Nhận xét và kiến nghị đối với các vị trí hay xảy ra TNGT: ……………………………………………….…………………………………………………………………..……………………………………………………………….……………………………………………………..…………………………. 
+…..……ngày…. tháng … năm …….…. 
+Đại diện đơn vị 
+Báo cáo tổng hợp tai nạn giao thông đường bộ 6 tháng/cả năm .......
+(Bảng C.2 – TCVN 14182:2024)
+Mẫu 5
+Nhận xét và kiến nghị đối với các vị trí hay xảy ra TNGT: ……………….……………………………………………………………………………………………………… …………………….………………………………………………………………………………………………… …………………….………………………………………………………………………………………………… ……………………….……………………………………………………………………………………………… 
+……. .. ngày…. tháng … năm ……. 
+Đại diện đơn vị 
+
+
+BẢNG THEO DÕI ĐIỂM HAY XẢY RA TẠN NẠN GIAO THÔNG; ĐIỂM TIỀM ẨN TAI NẠN GIAO THÔNG
+Mẫu 5
+
+……. .. ngày…. tháng … năm ……. 
+Đại diện đơn vị 
+CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+Độc lập - Tự do - Hạnh phúc 
+---------------
+ 
+TỔNG HỢP THEO DÕI TAI NẠN GIAO THÔNG 
+
+Nhà thầu quản lý, bảo dưỡng công trình đường bộ ............................................
+Lý trình: Km ….......................  QL.............
+Bắt đầu ngày: ......................./.................../................................
+Kết thúc ngày: ..................../..................../..............................
+
+ 
+..........., năm 20 .......
+ 
+TT | TNGT đường bộ (vụ) | TNGT đường bộ (vụ) | TNGT đường bộ (vụ) | Nguyên nhân xảy ra (theo kết luận của CA) | Nguyên nhân xảy ra (theo kết luận của CA) | Nguyên nhân xảy ra (theo kết luận của CA) | Thiệt hại | Thiệt hại | Thiệt hại | Thiệt hại | Ghi chú
+TT | Tên đường | Vị trí, lý trình | Tổng số vụ xảy ra | Do đường | Do người | Do phương tiện | Số người | Số người | Giá trị (triệu đồng) | Giá trị (triệu đồng) | Ghi chú
+TT | Tên đường | Vị trí, lý trình | Tổng số vụ xảy ra | Do đường | Do người | Do phương tiện | Chết | Bị thương | Cầu, đường | Phương tiện | Ghi chú
+ |  |  |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  |  |  | 
+STT | Quốc lộ | Số người chết | Số người bị thương | Số phương tiện hư hỏng | Ghi chú
+ |  |  |  |  | 
+ |  |  |  |  | 
+ |  |  |  |  | 
+ |  |  |  |  | 
+ |  |  |  |  | 
+TT | Tên đường | Lý trình | Địa danh | TNGT trong 12 tháng | TNGT trong 12 tháng | TNGT trong 12 tháng | Đánh giá | Mô tả hiện trạng | Mô tả hiện trạng | Mô tả hiện trạng | Xử lý sơ bộ | Biện phạm pháp khắc phục | Theo dõi quá trình xử lý | Ghi chú
+TT | Tên đường | Lý trình | Địa danh | Số vụ | Số người chết | Số người bị thương | Đánh giá | Tình trạng nền, mặt đường | Yếu tố hình học | Hệ thống ATGT | Xử lý sơ bộ | Biện phạm pháp khắc phục | Theo dõi quá trình xử lý | Ghi chú
+ |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  |  |  |  |  |  | 

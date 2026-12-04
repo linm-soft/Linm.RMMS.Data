@@ -1,0 +1,46 @@
+# source: ref-repo/khu-2-app/Ban hành QĐ/Sổ sách, biểu mãu trình LĐ Cục/4. Mẫu_Tổng hợp theo dõi kết quả đếm xe.docx
+# part: ref-repo/khu-2-app/Ban hành QĐ/Sổ sách, biểu mãu trình LĐ Cục/4. Mẫu_Tổng hợp theo dõi kết quả đếm xe.docx
+# role: source
+# version: 1
+# versionDate: 2026-11-25
+# sha256: 3718acf57ed17ad1d284022cd9b3e4d0b6add72d7b903fb3285b556e578dc0fe
+
+MẪU 4: TỔNG HỢP THEO DÕI KẾT QUẢ ĐẾM XE
+
+Tổng hợp kết quả đếm xe: Theo Phụ lục B TCVN 14182:2024
+1. Mẫu bìa
+
+
+
+
+
+
+
+
+
+
+Đếm thủ công : 	- Đếm tự động : 
+CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+Độc lập - Tự do - Hạnh phúc 
+---------------
+ 
+TỔNG HỢP THEO DÕI KẾT QUẢ ĐẾM XE 
+Nhà thầu quản lý, bảo dưỡng công trình đường bộ ............................................
+Trạm ……………………………………………………
+Lý trình: Km ….......................  QL.............
+Bắt đầu ngày: ......................./.................../................................
+Kết thúc ngày: ..................../..................../..............................
+
+ 
+..........., năm 20 .......
+ 
+TỔNG HỢP KẾT QUẢ ĐẾM XE QUÝ …... NĂM 20….                                                         MẪU 4 | TỔNG HỢP KẾT QUẢ ĐẾM XE QUÝ …... NĂM 20….                                                         MẪU 4 | TỔNG HỢP KẾT QUẢ ĐẾM XE QUÝ …... NĂM 20….                                                         MẪU 4 | TỔNG HỢP KẾT QUẢ ĐẾM XE QUÝ …... NĂM 20….                                                         MẪU 4 | TỔNG HỢP KẾT QUẢ ĐẾM XE QUÝ …... NĂM 20….                                                         MẪU 4 | TỔNG HỢP KẾT QUẢ ĐẾM XE QUÝ …... NĂM 20….                                                         MẪU 4 | TỔNG HỢP KẾT QUẢ ĐẾM XE QUÝ …... NĂM 20….                                                         MẪU 4 | TỔNG HỢP KẾT QUẢ ĐẾM XE QUÝ …... NĂM 20….                                                         MẪU 4 | TỔNG HỢP KẾT QUẢ ĐẾM XE QUÝ …... NĂM 20….                                                         MẪU 4 | TỔNG HỢP KẾT QUẢ ĐẾM XE QUÝ …... NĂM 20….                                                         MẪU 4 | TỔNG HỢP KẾT QUẢ ĐẾM XE QUÝ …... NĂM 20….                                                         MẪU 4 | TỔNG HỢP KẾT QUẢ ĐẾM XE QUÝ …... NĂM 20….                                                         MẪU 4 | TỔNG HỢP KẾT QUẢ ĐẾM XE QUÝ …... NĂM 20….                                                         MẪU 4 | TỔNG HỢP KẾT QUẢ ĐẾM XE QUÝ …... NĂM 20….                                                         MẪU 4 | TỔNG HỢP KẾT QUẢ ĐẾM XE QUÝ …... NĂM 20….                                                         MẪU 4 | TỔNG HỢP KẾT QUẢ ĐẾM XE QUÝ …... NĂM 20….                                                         MẪU 4 | TỔNG HỢP KẾT QUẢ ĐẾM XE QUÝ …... NĂM 20….                                                         MẪU 4 | TỔNG HỢP KẾT QUẢ ĐẾM XE QUÝ …... NĂM 20….                                                         MẪU 4 | TỔNG HỢP KẾT QUẢ ĐẾM XE QUÝ …... NĂM 20….                                                         MẪU 4 | TỔNG HỢP KẾT QUẢ ĐẾM XE QUÝ …... NĂM 20….                                                         MẪU 4
+Tên đường | Tên trạm/(lý trình) | Xe con/ xe bán tải/Xe Jip/ xe khách (dưới 12 ghế) | Xe khách (từ 12 đến dưới 25 ghế) | Xe khách (từ 25 đến dưới 30 ghế) | Xe khách (từ 31 ghế trở lên) | Xe bus (dưới 25 ghế) | Xe bus (từ 25 ghế trở lên) | Xe tải (2 trục, 4 bánh có tải trọng dưới 2 tấn) | Xe tải (2 trục, 4 bánh  có tải trọng từ 2 tấn đến dưới 4 tấn) | Xe tải (2 trục, 6 bánh  có tải trọng từ 2 tấn đến dưới 4 tấn) | Xe tải (2 trục, 6 bánh  có tải trọng từ 4 tấn đến dưới 10 tấn) | Xe tải (2 trục, 6 bánh  có tải trọng từ 10 tấn đến dưới 18 tấn) | Xe tải (3 trục, có tải trọng từ 4 tấn đến dưới 10 tấn) | Xe tải (>3 trục, có tải trọng từ 10 tấn đến dưới 18 tấn) | Xe tải (>3 trục, có tải trọng từ 18 tấn trở lên) | Xe đầu kéo kéo theo sơ mi- rơ mooc (>3 trục)/ xe chở hàng bằng container 20 feet) | Xe đầu kéo kéo theo sơ mi- rơ mooc (>3 trục)/ xe chở hàng bằng container 40 feet) | Máy kéo | Tổng cộng xe ô tô
+  |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |  
+  |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |  
+  |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |  
+  |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |  
+  |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |  
+  |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |  
+  |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |  
+  |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |  

@@ -160,6 +160,8 @@ DES-MOB-HOME staff: profileName · quick · grid · ops badge
 DES-MOB-PAT-HOME: door Tuần đường · door Tuần kiểm
 DES-MOB-INC-LIST / MNT-LIST: peer mount stubs (live BFF Dev)
 DES-MOB-ME: profile · offline · signal · feedback · cam · ops · settings(toast) · logout
+DES-MOB-ME logout confirm: inside `[data-phone-frame]` · Hủy closes · Xác nhận signs out then home guest
+Toast: inside `[data-phone-frame]` · top of the column · not the browser window
 DES-LEAVE: Ở lại / Rời
 ```
 

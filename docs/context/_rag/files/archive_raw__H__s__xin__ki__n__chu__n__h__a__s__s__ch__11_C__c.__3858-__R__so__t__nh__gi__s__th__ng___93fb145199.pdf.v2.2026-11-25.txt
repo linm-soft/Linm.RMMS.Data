@@ -1,0 +1,80 @@
+# source: archive_raw/Hồ sơ xin ý kiến chuẩn hóa sổ sách/11_Cục. 3858- Rà soát đánh giá sự thống nhất và các bất cập trong công tác ghi chép sổ sách nội nghiệp đối với công tác QL, BDTX.pdf
+# part: archive_raw/Hồ sơ xin ý kiến chuẩn hóa sổ sách/11_Cục. 3858- Rà soát đánh giá sự thống nhất và các bất cập trong công tác ghi chép sổ sách nội nghiệp đối với công tác QL, BDTX.pdf
+# role: source
+# version: 2
+# versionDate: 2026-11-25
+# sha256: 9b73da7d8739f9a55a33d8e1341a6bbd644e9d359605a5f28b08d70a35991f06
+
+BỘ XÂY DỰNG 
+CỤC ĐƯỜNG BỘ VIỆT NAM 
+Số:           /CĐBVN-QLBT 
+V/v rà soát, đánh giá sự thống nhất và 
+các bất cập trong công tác ghi chép sổ 
+sách nội nghiệp đối với công tác quản 
+lý, bảo dưỡng thường xuyên đồng thời 
+nghiên cứu số hoá để khắc phục bất 
+cập, đồng bộ dữ liệu, thuận lợi trong 
+quá trình thực hiện. 
+CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM 
+Độc lập - Tự do - Hạnh phúc 
+Hà Nội, ngày       tháng 6 năm 2026 
+Kính gửi: 
+- Các Khu Quản lý đường bộ I, II, III, IV; 
+- Phòng Quản lý, bảo trì; 
+- Phòng Kế hoạch - Tài chính; 
+- Phòng Khoa học Công nghệ, Môi trường và HTQT; 
+- Trung tâm Kỹ thuật và Công nghệ đường bộ phía Bắc. 
+Qua quá trình kiểm tra công tác ghi chép sổ sách nội nghiệp đối với công tác 
+quản lý, bảo dưỡng thường xuyên của một số đơn vị trên địa bàn Khu Quản lý 
+đường bộ I, Cục Đường bộ Việt Nam phát hiện một số bất cập, chưa thống nhất 
+về nội dung, số lượng sổ sách và cách ghi chép dẫn đến dữ liệu ghi chép thiếu 
+đồng bộ; nhiều khi mâu thuẫn với nhau, mâu thuẫn giữa sổ này với sổ khác; chồng 
+chéo, trùng lặp nội dung; chồng chéo, trùng lặp công việc thực hiện và trách nhiệm 
+giữa các cơ quan, đơn vị;  khó khăn trong cho các đơn vị trong quá trình ghi chép, 
+nhập số liệu, dữ liệu; khó khăn trong lưu trữ, cung cấp tài liệu và giải trình theo 
+yêu cầu của các cơ quan có thẩm quyền, … Để khắc phục tình trạng trên, Cục 
+Đường bộ yêu cầu các cơ quan, đơn vị thực hiện các nội dung sau: 
+1. Các Khu Quản lý đường bộ: Thực hiện rà soát, đánh giá tổng thể các tồn 
+tại nêu trên; nghiên cứu đề xuất giải khắc phục, đề xuất giải pháp số hoá dữ liệu. 
+Báo cáo gửi về Cục Đường bộ Việt Nam đồng thời gửi cho Khu Quản lý đường 
+bộ I để tổng hợp trước ngày 30/7/2026. 
+2. Giao Khu Quản lý đường bộ I: 
+- Chủ trì tổng hợp kết quả báo cáo của các đơn vị, báo cáo Cục Đường bộ 
+Việt Nam; nghiên cứu đề xuất dự án xây dựng phần mềm số hoá và ứng dụng để 
+triển khai thống nhất, báo cáo Cục Đường bộ Việt Nam trước ngày 20/8/2026; 
+- Phối hợp với Phòng Quản lý, bảo trì; Kế hoạch - Tài chính và Khoa học 
+Công nghệ, Môi trường và Hợp tác quốc tế tham mưu báo cáo Lãnh đạo Cục các 
+nội dung liên quan. 
+3858
+25
+
+2 
+3. Giao Phòng Khoa học Công nghệ, Môi trường và Hợp tác quốc tế chủ trì 
+nghiên cứu tham mưu báo cáo Lãnh đạo Cục về xây dựng, vận hành khai thác 
+phần mềm, ứng dụng. 
+4. Giao Phòng Kế hoạch - Tài chính chủ trì nghiên cứu, tham mưu về bố trí 
+danh mục kế hoạch dự án và bố trí kinh phí. 
+5. Giao Trung tâm Kỹ thuật và Công nghệ đường bộ phía Bắc chủ động phối 
+hợp với các Khu Quản lý đường bộ nghiên cứu, đề xuất tham gia xây dựng phần 
+mềm, ứng dụng. 
+6. Giao Phòng Quản lý, bảo trì chủ trì tổng hợp, tham mưu báo cáo Lãnh đạo 
+Cục tổng thể dự án. 
+Căn cứ nội dung trên, đề nghị các cơ quan, đơn vị triển khai thực hiện./. 
+Nơi nhận:                                                
+- Như trên; 
+- Cục trưởng (để b/c); 
+- Các Phó Cục trưởng (để p/h); 
+- Lưu: VT, QLBT(TQT 05b). 
+ 
+ 
+KT. CỤC TRƯỞNG 
+PHÓ CỤC TRƯỞNG  
+ 
+ 
+ 
+ 
+ 
+Nguyễn Thanh Hoài 
+ 
+ 
+ 

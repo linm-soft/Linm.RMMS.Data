@@ -74,6 +74,7 @@
 | T-UI-TRANSPORT-01 | HTTP | Dev | — | **done** | mobileApiBase only |
 | T-QA-EDIT-01 | delta | QA | 4 T-UI edit | **done** | S0/S1/QA-20 + Pattern B/route/user/transport |
 | T-REV-EDIT-01 | delta | Review | T-QA-EDIT | **done** | accept · P0=0 |
+| T-UI-SHELL-1203 | shell | Dev | — | **done** (code) | 2026-12-03 note: URL bỏ `/cuc` · Views chỉ admin · bảng back · ẩn tab · giữ cuộn · dock nút form — ctx §7 · typecheck + 697 test, **chưa** QA trình duyệt |
 
 ## Blockers / open questions
 

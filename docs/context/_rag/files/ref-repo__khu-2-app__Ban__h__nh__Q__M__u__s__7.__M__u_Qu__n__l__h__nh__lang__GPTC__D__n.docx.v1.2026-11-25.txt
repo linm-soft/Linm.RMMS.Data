@@ -1,0 +1,95 @@
+# source: ref-repo/khu-2-app/Ban hành QĐ/Mẫu sổ/7. Mẫu_Quản lý hành lang + GPTC + Dự án.docx
+# part: ref-repo/khu-2-app/Ban hành QĐ/Mẫu sổ/7. Mẫu_Quản lý hành lang + GPTC + Dự án.docx
+# role: source
+# version: 1
+# versionDate: 2026-11-25
+# sha256: be2c9f4dcb1bb28be1b1e95b8e0b5d1b210b399b13903107170f5770c35b01f1
+
+MẪU 7: SỔ QUẢN LÝ HÀNH LANG AN TOÀN ĐƯỜNG BỘ; GIẤY PHÉP THI CÔNG VÀ DỰ ÁN
+
+1. Mẫu bìa
+
+
+
+
+
+
+
+CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+Độc lập - Tự do - Hạnh phúc 
+---------------
+ 
+SỔ 
+QUẢN LÝ HÀNG LANG AN TOÀN ĐƯỜNG BỘ,
+GIẤY PHÉP THI CÔNG VÀ DỰ ÁN 
+Nhà thầu quản lý bảo dưỡng công trình đường bộ ............................................
+Từ Km …....................... đến Km .......................... QL.............
+Bắt đầu ngày: ......................./.................../................................
+Kết thúc ngày: ..................../..................../..............................
+ 
+..........., năm 20 .......
+ 
+SỔ QUẢN LÝ HÀNH LANG AN TOÀN ĐƯỜNG BỘ; GIẤY PHÉP THI CÔNG VÀ DỰ ÁN | SỔ QUẢN LÝ HÀNH LANG AN TOÀN ĐƯỜNG BỘ; GIẤY PHÉP THI CÔNG VÀ DỰ ÁN | SỔ QUẢN LÝ HÀNH LANG AN TOÀN ĐƯỜNG BỘ; GIẤY PHÉP THI CÔNG VÀ DỰ ÁN | SỔ QUẢN LÝ HÀNH LANG AN TOÀN ĐƯỜNG BỘ; GIẤY PHÉP THI CÔNG VÀ DỰ ÁN | SỔ QUẢN LÝ HÀNH LANG AN TOÀN ĐƯỜNG BỘ; GIẤY PHÉP THI CÔNG VÀ DỰ ÁN | SỔ QUẢN LÝ HÀNH LANG AN TOÀN ĐƯỜNG BỘ; GIẤY PHÉP THI CÔNG VÀ DỰ ÁN | SỔ QUẢN LÝ HÀNH LANG AN TOÀN ĐƯỜNG BỘ; GIẤY PHÉP THI CÔNG VÀ DỰ ÁN | SỔ QUẢN LÝ HÀNH LANG AN TOÀN ĐƯỜNG BỘ; GIẤY PHÉP THI CÔNG VÀ DỰ ÁN | SỔ QUẢN LÝ HÀNH LANG AN TOÀN ĐƯỜNG BỘ; GIẤY PHÉP THI CÔNG VÀ DỰ ÁN | SỔ QUẢN LÝ HÀNH LANG AN TOÀN ĐƯỜNG BỘ; GIẤY PHÉP THI CÔNG VÀ DỰ ÁN | SỔ QUẢN LÝ HÀNH LANG AN TOÀN ĐƯỜNG BỘ; GIẤY PHÉP THI CÔNG VÀ DỰ ÁN | SỔ QUẢN LÝ HÀNH LANG AN TOÀN ĐƯỜNG BỘ; GIẤY PHÉP THI CÔNG VÀ DỰ ÁN | SỔ QUẢN LÝ HÀNH LANG AN TOÀN ĐƯỜNG BỘ; GIẤY PHÉP THI CÔNG VÀ DỰ ÁN | SỔ QUẢN LÝ HÀNH LANG AN TOÀN ĐƯỜNG BỘ; GIẤY PHÉP THI CÔNG VÀ DỰ ÁN | SỔ QUẢN LÝ HÀNH LANG AN TOÀN ĐƯỜNG BỘ; GIẤY PHÉP THI CÔNG VÀ DỰ ÁN | SỔ QUẢN LÝ HÀNH LANG AN TOÀN ĐƯỜNG BỘ; GIẤY PHÉP THI CÔNG VÀ DỰ ÁN | SỔ QUẢN LÝ HÀNH LANG AN TOÀN ĐƯỜNG BỘ; GIẤY PHÉP THI CÔNG VÀ DỰ ÁN | SỔ QUẢN LÝ HÀNH LANG AN TOÀN ĐƯỜNG BỘ; GIẤY PHÉP THI CÔNG VÀ DỰ ÁN | SỔ QUẢN LÝ HÀNH LANG AN TOÀN ĐƯỜNG BỘ; GIẤY PHÉP THI CÔNG VÀ DỰ ÁN
+ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Mẫu 7
+TT | VI PHẠM HÀNH LANG AN TOÀN ĐƯỜNG BỘ | VI PHẠM HÀNH LANG AN TOÀN ĐƯỜNG BỘ | VI PHẠM HÀNH LANG AN TOÀN ĐƯỜNG BỘ | VI PHẠM HÀNH LANG AN TOÀN ĐƯỜNG BỘ | VI PHẠM HÀNH LANG AN TOÀN ĐƯỜNG BỘ | VI PHẠM HÀNH LANG AN TOÀN ĐƯỜNG BỘ | VI PHẠM HÀNH LANG AN TOÀN ĐƯỜNG BỘ | VI PHẠM HÀNH LANG AN TOÀN ĐƯỜNG BỘ | VI PHẠM HÀNH LANG AN TOÀN ĐƯỜNG BỘ | VI PHẠM HÀNH LANG AN TOÀN ĐƯỜNG BỘ | VI PHẠM HÀNH LANG AN TOÀN ĐƯỜNG BỘ | VI PHẠM HÀNH LANG AN TOÀN ĐƯỜNG BỘ | VI PHẠM HÀNH LANG AN TOÀN ĐƯỜNG BỘ | VI PHẠM HÀNH LANG AN TOÀN ĐƯỜNG BỘ | VI PHẠM HÀNH LANG AN TOÀN ĐƯỜNG BỘ | VI PHẠM HÀNH LANG AN TOÀN ĐƯỜNG BỘ | VI PHẠM HÀNH LANG AN TOÀN ĐƯỜNG BỘ | VI PHẠM HÀNH LANG AN TOÀN ĐƯỜNG BỘ
+TT | Ngày tháng năm | Ngày tháng năm | Lý trình | Lý trình | Địa phận | Tình trạng vi phạm | Tình trạng vi phạm | Tình trạng vi phạm | Tổ chức vi phạm | Tổ chức vi phạm | Biên bản làm việc của Hạt (xí nghiệp) | Biên bản làm việc của Hạt (xí nghiệp) | Biên bản làm việc của xã (nếu có) | Biên bản làm việc của xã (nếu có) | Biên bản vi phạm hành chính của Văn phòng | Biên bản vi phạm hành chính của Văn phòng | Hiện trạng | Xác nhận đơn vị
+  |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |  
+  |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |  
+  |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |  
+  |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |  
+  |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |  
+  |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |  
+  |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |  
+  |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |  
+  |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |  
+  |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |  
+  |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |  
+
+
+SỔ THEO DÕI GIẤY PHÉP THI CÔNG | 
+
+SỔ THEO DÕI GIẤY PHÉP THI CÔNG | 
+
+SỔ THEO DÕI GIẤY PHÉP THI CÔNG | 
+
+SỔ THEO DÕI GIẤY PHÉP THI CÔNG | 
+
+SỔ THEO DÕI GIẤY PHÉP THI CÔNG | 
+
+SỔ THEO DÕI GIẤY PHÉP THI CÔNG | 
+
+SỔ THEO DÕI GIẤY PHÉP THI CÔNG | 
+
+SỔ THEO DÕI GIẤY PHÉP THI CÔNG | 
+
+SỔ THEO DÕI GIẤY PHÉP THI CÔNG | 
+
+SỔ THEO DÕI GIẤY PHÉP THI CÔNG | 
+
+SỔ THEO DÕI GIẤY PHÉP THI CÔNG | 
+
+SỔ THEO DÕI GIẤY PHÉP THI CÔNG | 
+
+SỔ THEO DÕI GIẤY PHÉP THI CÔNG | 
+
+SỔ THEO DÕI GIẤY PHÉP THI CÔNG | 
+
+SỔ THEO DÕI GIẤY PHÉP THI CÔNG | 
+
+SỔ THEO DÕI GIẤY PHÉP THI CÔNG | 
+
+SỔ THEO DÕI GIẤY PHÉP THI CÔNG
+Số, ngày tháng giấy phép | Số, ngày tháng giấy phép | Đơn vị cấp | Đơn vị cấp | Chủ đầu tư | Chủ đầu tư | Chủ đầu tư | Đơn vị thi công | Tên công trình, hạng mục công trình | Tên công trình, hạng mục công trình | Lý trình | Lý trình | Ngày cấp | Ngày cấp | Ngày hết hạn | Ngày hết hạn | Ngày gia hạn
+  |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |  
+  |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |  
+  |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |  
+  |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |  
+  |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |  
+  |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |  
+  |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |  
+  |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |  
+  |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |  
+  |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |  
+  |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |  
+  |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |  
+  |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |  

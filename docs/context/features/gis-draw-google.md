@@ -141,7 +141,7 @@ Indexes: GIST(`Geom`) · `(LayerCode, Status)` · bbox query.
 
 | File | Dùng |
 |------|------|
-| `docs/1-ban-do.png` | SSOT UX hiện trường |
+| `docs/tinh-nang/02-gis/1-ban-do.png` | SSOT UX hiện trường |
 | `Linm.RMMS.Demo/docs/features/ref/1-ban-do.png` | Copy cho demo HTML |
 
 <!-- LEGACY-GOVONE-CAPTURE:START -->

@@ -1,7 +1,7 @@
 # Extract — Sổ chi tiết DA + biểu tổng hợp giải ngân (03 sheet)
 
 > **ID:** SRC-KCT-GN03 · **Status:** analyzed · 2026-08-29  
-> **Gốc:** `docs/Hồ sơ xin ý kiến chuẩn hóa sổ sách/Sổ chi tiết theo dõi từng dự án và biểu tổng hợp báo cáo giải ngân (03 sheet).xlsx` (135 537 bytes)  
+> **Gốc:** `docs/tai-lieu/02-so-sach-bieu-mau/Sổ chi tiết theo dõi từng dự án và biểu tổng hợp báo cáo giải ngân (03 sheet).xlsx` (135 537 bytes)  
 > **Copy archive:** `data-import/_archive/` (cùng size — skip)  
 > **Feature:** `kcht-cong-trinh` PH4 (sổ chi tiết) + PH5 BC3 (PHỤ LỤC 03)  
 > **Công văn:** [`Cung-cap-thong-tin-phan-mem.md`](../../tinh-nang/Cung-cap-thong-tin-phan-mem.md) PH4–PH5  

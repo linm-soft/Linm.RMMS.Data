@@ -1,0 +1,22 @@
+{
+  "url": "http://localhost:9301/web-rmms-ph-plan-z3-sudden",
+  "capturedAt": "2026-11-14T03:52:42.619Z",
+  "steps": [
+    {
+      "id": "S0",
+      "result": "PASS",
+      "screenshot": "S0.png"
+    },
+    {
+      "id": "S1",
+      "result": "PASS",
+      "screenshot": "S1.png"
+    },
+    {
+      "id": "QA-20",
+      "result": "PASS",
+      "screenshot": "QA-20.png"
+    }
+  ],
+  "ok": true
+}
