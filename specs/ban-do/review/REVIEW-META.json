@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1",
+  "feature": "ban-do",
+  "skillId": "agent-review-mobile",
+  "skillVersion": "2026.08.31.2",
+  "workflowVersion": "2026.11.18.1",
+  "rulesVersion": "2026.11.18.1",
+  "versionGate": "ok",
+  "status": "blocked",
+  "review_confirm": "fix_gaps",
+  "taskId": "task_95eae5a7",
+  "writtenAt": "2026-11-19T00:15:00.000Z",
+  "reviewHash": "sha256:qa-fail+no-png+security-pass",
+  "findingsCounts": { "P0": 2, "P1": 2, "P2": 0 },
+  "gaps": [
+    "GAP-QA-STORE-01",
+    "GAP-QA-STORE-03",
+    "GAP-MOB-E2E-VIS-01",
+    "GAP-QA-REAL-01"
+  ],
+  "next": "qa_fail_rollback",
+  "e2eCrawl": "skipped_role_gate"
+}

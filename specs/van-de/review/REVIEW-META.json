@@ -1,0 +1,14 @@
+{
+  "feature": "van-de",
+  "role": "review",
+  "status": "fix_gaps",
+  "review_confirm": "fix_gaps",
+  "taskId": "task_d6e841b0",
+  "skillVersion": "2026.11.18.1",
+  "contentHash": "sha256:van-de-review-fixgaps-20261120",
+  "contentHashPrior": "sha256:van-de-qa-fail-20261120",
+  "store_qa": "skip_capture",
+  "e2eOk": false,
+  "autoApprove": true,
+  "writtenAt": "2026-11-20T01:15:00.000Z"
+}

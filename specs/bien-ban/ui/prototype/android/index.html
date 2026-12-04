@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RMMS · Đề nghị biên bản · Android</title>
+  <style>
+    :root {
+      --blue:#0C84C0; --deep:#086A9A; --success:#3CB448; --warn:#FCB43C; --danger:#F03C30;
+      --surface:#F2F2F7; --card:#fff; --label:#1C1C1E; --muted:#8E8E93; --sep:#E5E5EA;
+    }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; font-family:Roboto,system-ui,sans-serif; background:#121212;
+      min-height:100vh; display:flex; align-items:center; justify-content:center;
+    }
+    .phone {
+      width:412px; height:915px; background:var(--surface); border-radius:28px;
+      overflow:hidden; position:relative; display:flex; flex-direction:column;
+      box-shadow:0 20px 60px rgba(0,0,0,.5);
+    }
+    .status {
+      height:28px; padding:6px 16px 0; font-size:12px; color:var(--muted);
+      display:flex; justify-content:space-between;
+    }
+    .stage {
+      position:absolute; top:34px; left:50%; transform:translateX(-50%);
+      display:flex; gap:6px; z-index:8;
+    }
+    .stage button {
+      border:0; border-radius:999px; background:rgba(0,0,0,.55); color:#fff;
+      font-size:11px; padding:4px 8px; cursor:pointer;
+    }
+    .stage button.active { background:var(--blue); }
+    .top {
+      height:56px; display:flex; align-items:center; gap:4px; padding:0 4px;
+      background:#fff; border-bottom:1px solid var(--sep);
+    }
+    .back {
+      border:0; background:transparent; width:44px; height:44px; display:grid;
+      place-items:center; cursor:pointer; color:var(--label);
+    }
+    .back svg { width:22px; height:22px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+    .top-title { font-size:18px; font-weight:600; color:var(--label); flex:1; }
+    .content { flex:1; overflow:auto; padding:12px 0 28px; }
+    .search-wrap { padding:0 16px 10px; }
+    .search {
+      width:100%; border:0; border-radius:12px; background:#E5E5EA; color:var(--label);
+      font:inherit; font-size:15px; padding:12px 14px; min-height:44px; outline:none;
+    }
+    .search::placeholder { color:var(--muted); }
+    .pills { display:flex; flex-wrap:wrap; gap:8px; padding:0 16px 12px; }
+    .pill {
+      border:0; border-radius:999px; padding:8px 14px; min-height:36px; font:inherit;
+      font-size:13px; font-weight:700; background:rgba(12,132,192,.14); color:var(--deep); cursor:pointer;
+    }
+    .pill:active { background:rgba(12,132,192,.28); }
+    .state { margin:28px 16px; font-size:14px; color:var(--muted); text-align:center; display:none; }
+    .state.show { display:block; }
+    .state.error { color:var(--danger); }
+    .guest { margin:28px 16px; text-align:center; display:none; }
+    .guest.show { display:block; }
+    .guest p { font-size:14px; color:var(--muted); line-height:1.4; margin:0 0 16px; }
+    .cta {
+      width:100%; border:0; border-radius:12px; background:var(--blue); color:#fff;
+      font-size:16px; font-weight:700; min-height:48px; cursor:pointer;
+    }
+    .cta:active { background:var(--deep); }
+    .list { display:flex; flex-direction:column; gap:10px; padding:0 16px; }
+    .row {
+      background:var(--card); border-radius:16px; padding:14px; cursor:pointer; text-align:left;
+      border:0; width:100%; font:inherit; color:inherit; display:block;
+      box-shadow:0 1px 2px rgba(0,0,0,.06);
+    }
+    .row:active { opacity:.9; }
+    .row-top { display:flex; align-items:flex-start; gap:8px; }
+    .code { font-size:16px; font-weight:700; color:var(--label); flex:1; }
+    .badge {
+      font-size:12px; font-weight:700; color:var(--deep); background:rgba(12,132,192,.12);
+      border-radius:999px; padding:4px 8px; white-space:nowrap;
+    }
+    .badge.warn { color:#B86B00; background:rgba(252,180,60,.22); }
+    .meta { margin-top:6px; font-size:13px; color:var(--muted); line-height:1.35; }
+    .body { margin-top:8px; font-size:14px; color:var(--label); line-height:1.35; }
+    .toast {
+      position:absolute; left:16px; right:16px; bottom:36px; background:#1C1C1E; color:#fff;
+      border-radius:12px; padding:12px 14px; font-size:14px; opacity:0; pointer-events:none;
+      transition:opacity .2s; z-index:5;
+    }
+    .toast.show { opacity:1; }
+  </style>
+</head>
+<body>
+  <div class="phone" id="BB-01" data-des-id="DES-MOB-BB-LIST" data-list-surface="cards" data-phone-frame="412" data-zone="BB-01">
+    <div class="status"><span>9:41</span><span>LTE</span></div>
+    <div class="stage" aria-label="Design states">
+      <button type="button" class="active" data-state="ready">List</button>
+      <button type="button" data-state="guest">Guest</button>
+      <button type="button" data-state="empty">Empty</button>
+      <button type="button" data-state="error">Error</button>
+      <button type="button" data-state="loading">Load</button>
+    </div>
+    <div class="top">
+      <button class="back" type="button" id="back" aria-label="Quay lại">
+        <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="top-title" id="pageTitle">Đề nghị biên bản</div>
+    </div>
+    <div class="content">
+      <div class="search-wrap" id="searchWrap">
+        <input class="search" id="search" type="search" placeholder="Tìm mã, tuyến, nội dung…" autocomplete="off" />
+      </div>
+      <div class="pills" id="BB-07" data-zone="BB-07" data-des-id="DES-MOB-BB-PILLS">
+        <button class="pill" type="button" id="btnCreateTd">Từ tuần đường</button>
+        <button class="pill" type="button" id="btnCreateTk">Từ tuần kiểm</button>
+      </div>
+      <div class="guest" id="guestGate" data-des-id="DES-MOB-BB-GUEST">
+        <p>Đăng nhập để xem đề nghị biên bản.</p>
+        <button class="cta" type="button" id="guestLogin">Đăng nhập</button>
+      </div>
+      <div class="state" id="listLoading">Đang tải…</div>
+      <div class="state error" id="listError">Không tải danh sách. Thử lại.</div>
+      <div class="state" id="listEmpty">Chưa có đề nghị hành lang<br /><span style="font-size:12px">Tạo đề nghị từ tuần đường hoặc tuần kiểm.</span></div>
+      <div class="list" id="opsList" data-list-surface="cards">
+        <button class="row" type="button" data-id="p-1" data-zone="row" data-des-id="DES-MOB-BB-CARD">
+          <div class="row-top">
+            <div class="code">ĐN-HL-2401</div>
+            <span class="badge">Mới</span>
+          </div>
+          <div class="meta">Hành lang · QL.1 · Km 12+100–12+250</div>
+          <div class="body">Lấn chiếm hành lang đoạn cầu</div>
+        </button>
+        <button class="row" type="button" data-id="p-2" data-zone="row" data-des-id="DES-MOB-BB-CARD">
+          <div class="row-top">
+            <div class="code">ĐN-HL-2398</div>
+            <span class="badge warn">Đang xử lý</span>
+          </div>
+          <div class="meta">Hành lang · HCM · Km 5+000</div>
+          <div class="body">Biển báo bị che · cần kiểm tra</div>
+        </button>
+      </div>
+    </div>
+    <div class="toast" id="toast">Không tải danh sách. Thử lại.</div>
+  </div>
+  <script>
+    (function () {
+      var loading = document.getElementById('listLoading');
+      var error = document.getElementById('listError');
+      var empty = document.getElementById('listEmpty');
+      var guest = document.getElementById('guestGate');
+      var list = document.getElementById('opsList');
+      var pills = document.getElementById('BB-07');
+      var searchWrap = document.getElementById('searchWrap');
+      var toast = document.getElementById('toast');
+      var stageBtns = document.querySelectorAll('.stage button');
+
+      function setState(name) {
+        loading.classList.toggle('show', name === 'loading');
+        error.classList.toggle('show', name === 'error');
+        empty.classList.toggle('show', name === 'empty');
+        guest.classList.toggle('show', name === 'guest');
+        var showChrome = name !== 'guest';
+        pills.style.display = showChrome ? '' : 'none';
+        searchWrap.style.display = showChrome ? '' : 'none';
+        list.style.display = (name === 'ready') ? '' : 'none';
+        stageBtns.forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-state') === name);
+        });
+        if (name === 'error') {
+          toast.classList.add('show');
+          setTimeout(function () { toast.classList.remove('show'); }, 1800);
+        }
+      }
+
+      stageBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setState(btn.getAttribute('data-state'));
+        });
+      });
+
+      document.getElementById('btnCreateTd').onclick = function () {
+        document.title = 'RMMS · nav → /bien-ban/td/new';
+      };
+      document.getElementById('btnCreateTk').onclick = function () {
+        document.title = 'RMMS · nav → /bien-ban/tk/new';
+      };
+      document.getElementById('guestLogin').onclick = function () {
+        document.title = 'RMMS · nav → login';
+      };
+      document.getElementById('back').onclick = function () {
+        document.title = 'RMMS · back → Field';
+      };
+      Array.prototype.forEach.call(list.querySelectorAll('.row'), function (row) {
+        row.addEventListener('click', function () {
+          document.title = 'RMMS · nav → /bien-ban/' + row.getAttribute('data-id');
+        });
+      });
+      var searchTimer;
+      document.getElementById('search').addEventListener('input', function () {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(function () {
+          document.title = 'RMMS · GET petitions search debounce';
+        }, 300);
+      });
+      setState('ready');
+    })();
+  </script>
+</body>
+</html>

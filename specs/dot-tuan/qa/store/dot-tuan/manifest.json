@@ -1,0 +1,62 @@
+{
+  "feature": "dot-tuan",
+  "capturedAt": "2026-11-20T03:20:31.000Z",
+  "iosDevice": "iPhone 17 Pro Max",
+  "androidDevice": null,
+  "method": "e2e-qa-mobile",
+  "iosPhase": "phase1_iphone",
+  "visualAlign": "SKIP",
+  "ok": false,
+  "error": "simctl launch FAIL: Simulator device failed to launch org.linmsoft.rmms (FBSOpenApplicationServiceErrorDomain code=4); installed bundle=com.drvn.rmms.store; android adb empty",
+  "cliOnce": true,
+  "steps": [
+    {
+      "id": "A10-BFF",
+      "result": "PASS",
+      "store": ["A10", "P11"],
+      "scenario": "App gọi BFF khi mở dot-tuan",
+      "expect": "BFF listen; dữ liệu thật — không mock in-app",
+      "actual": ":5202 listen · A10/P11"
+    },
+    {
+      "id": "A11-LAUNCH",
+      "result": "FAIL",
+      "store": [],
+      "scenario": "Cán bộ mở app trên iPhone",
+      "expect": "Thấy màn khách/home, title đọc được, không màn đen",
+      "actual": "simctl launch FAIL · org.linmsoft.rmms · installed=com.drvn.rmms.store · no PNG"
+    },
+    {
+      "id": "A9-LOGIN",
+      "result": "FAIL",
+      "store": [],
+      "scenario": "Cán bộ đăng nhập",
+      "expect": "Form tiếng Việt, vào được Trang chủ",
+      "actual": "Not run (blocked by A11)"
+    },
+    {
+      "id": "A3-CORE",
+      "result": "FAIL",
+      "store": [],
+      "scenario": "Cán bộ vào màn dot-tuan trên iPhone",
+      "expect": "Title Kết ca và card/CTA khớp prototype DES-MOB-DT-HUB",
+      "actual": "Not run · visual SKIP"
+    },
+    {
+      "id": "P6-CORE",
+      "result": "FAIL",
+      "store": [],
+      "scenario": "Cán bộ vào màn dot-tuan trên Android",
+      "expect": "Title và form khớp prototype",
+      "actual": "Not run · adb empty"
+    },
+    {
+      "id": "P6-CORE-2",
+      "result": "FAIL",
+      "store": [],
+      "scenario": "Cán bộ xem phần còn lại của màn dot-tuan trên Android",
+      "expect": "Fold tiếp theo cùng việc, không màn đen",
+      "actual": "Not run"
+    }
+  ]
+}

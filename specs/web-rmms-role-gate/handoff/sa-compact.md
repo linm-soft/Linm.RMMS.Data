@@ -2,32 +2,34 @@
 
 schemaVersion: 1
 feature: web-rmms-role-gate
-packKind: list
+packKind: shell
 role: sa
 status: done
-skillVersion: 2026.09.05.03
-writtenAt: 2026-09-30T16:30:00.000Z
-contentHash: sha256:cc33bfbc2361d40d732e6b018e209ccce2e8778cce33f39c7766119237ba4216
-taskId: task_99b2984a
+skillVersion: 2026.11.15.2
+writtenAt: 2026-11-18T13:20:00.000Z
+contentHash: sha256:b91063493cef4341a85c8f87155a86b1630a387773ebc55aa3e298a3eb54a798
+taskId: task_d591ceba
 autoApprove: ON
 changeScope: edit_page
 solution_confirm: approve
 
 ## Decisions
 - changeScope: edit_page · cấm new_page · cấm invent RoleGateController / role-gate/*
-- formPattern: Mobile full ≤430 · profile RO + visibility · assign peer · N/A ERP Modal · DES-GRID N/A
-- domain: Integration job-titles + Auth profile cite · DOMAIN-MAP add web-rmms-role-gate · cấm ERP.* · cấm web-bff Mobile
-- BFF: Mobile.Bff :5202 · enrich GET auth/profile từ rmms_users + job-title resolve
-- FormMode↔API: GET auth/profile(+jobTitleCode/packageCode/roleCaps) · GET/PUT job-titles · init-data +QL_HAT · cite Incident assign / findings / home-shell
-- entity/migration: **none new columns** · Seed_JobTitleQlHatNghiemThu (HAT-*→QL_HAT · NGHIEM-THU) · Dev Step 4b · SA skip run
+- formPattern: Mobile full ≤430 · profile RO + visibility · N/A ERP Modal · DES-GRID N/A
+- domain: Integration job-titles + Auth profile cite · DOMAIN-MAP keep · cấm ERP.* · cấm web-bff Mobile
+- BFF: Mobile.Bff :5202 · AuthProfileEnrichMiddleware · reuse Web BFF · GAP-MOB-BFF-01=no
+- FormMode↔API: GET auth/profile(+jobTitleCode/packageCode/roleCaps) · GET/PUT job-titles · init-data +QL_HAT · cite peers assign/findings/home-shell
+- entity/migration: **none new columns** · Seed_JobTitleQlHatNghiemThu · Dev Step 4b · SA skip
 - gates: TZ=required (dueAt) · XCO=n/a · SHARE=share_a (JobTitle) · AppUser tenant_keep
-- Delta: qlHat⇔packageCode=QL_HAT · cấm MANAGER→Giao · cấm SLA 24h · cấm tiền Mục IV
-- next: /agent-team-lead · roleOnly stop (GAP-PKT-ROLE-01) · e2eQa queued QA
+- mobile gaps: offline=cache last profile RO · GPS/camera/push=n/a · store no localhost · family 1
+- action-tree: 1 slug · cấm sibling/submit enqueue · GAP-MOB-ACT-02 peer endpoints
+- Delta: qlHat⇔QL_HAT · cấm MANAGER→Giao · cấm SLA 24h · dual native bind same BFF
+- next: team_lead-mobile · GAP-PKT-ROLE-01 · e2eQa queued QA · devSlash=/agent-dev-ios+/agent-dev-android
 
 ## Inventory (slim)
 | id | label | controlHint | notes |
 |----|-------|-------------|-------|
-| profile.jobTitleCode | chức danh | Text/Chip RO | profile enhance |
+| profile.jobTitleCode | chức danh | Text/Chip RO | profile enrich |
 | profile.packageCode | package | Chip RO | QL_HAT HAT-* |
 | roleCaps.* | caps | Flag RO | derived BE |
 | seed.packageHint | seed | Dropdown | init-data +QL_HAT |
@@ -37,24 +39,24 @@ solution_confirm: approve
 | home/hub/shell | nav | gated | roleCaps |
 
 ## Screens / zones (ids only)
-- RG-00 · RG-01 · RG-02 · RG-03a..d
-- reviewUrl= file:///D:/AI-QLBD/Linm.RMMS.Data/specs/web-rmms-role-gate/ui/prototype/index.html
+- RG-00 · RG-01 · RG-02 · RG-03a..d · DES-MOB-RG-*
+- reviewUrlIos= file:///Users/mac/LINM-ORG/AI-QLBD/Linm.RMMS.Data/specs/web-rmms-role-gate/ui/prototype/ios/index.html
+- reviewUrlAndroid= file:///Users/mac/LINM-ORG/AI-QLBD/Linm.RMMS.Data/specs/web-rmms-role-gate/ui/prototype/android/index.html
 - peerStdUrl= http://localhost:9301/web-rmms-role-gate
 - real_view_parity= v1
-- DES-GRID / LinErpListFilterBar: N/A
+- DES-GRID: N/A
 
 ## API / tasks (ids only)
-- FormMode↔API: API-01 enhance profile · API-02..05 job-titles · API-06/07 peers · Seed_JobTitleQlHatNghiemThu
-- entity/migration: Seed only · no Schema columns · Step 4b Dev
+- FormMode↔API: API-01 enrich profile · API-02..05 job-titles · API-06/07 peers · Seed_JobTitleQlHatNghiemThu
+- entity/migration: Seed only · no Schema · Step 4b Dev
 - TZ/XCO/SHARE: required / n/a / share_a
-- T-*: (team_lead) · devSlash=/agent-dev
+- T-*: (team_lead) · devSlash=/agent-dev-ios + /agent-dev-android
 
 ## UNCLEAR
-- none open · GAP-RG-DM/PROF/SEED + UNCLEAR-RG-NT-CODE resolved
+- none
 
 ## Full paths (Read only if needed)
-- solution: D:/AI-QLBD/Linm.RMMS.Data/specs/web-rmms-role-gate/be/solution-discovery.md
-- design compact: D:/AI-QLBD/Linm.RMMS.Data/specs/web-rmms-role-gate/handoff/design-compact.md
-- real-data: D:/AI-QLBD/Linm.RMMS.Data/specs/_data-analy/features/web-rmms-role-gate-real-data.md
-- DOMAIN-MAP: D:/AI-QLBD/Linm.RMMS.WebService/docs/DOMAIN-MAP.md
-- STATUS: D:/AI-QLBD/Linm.RMMS.Data/specs/web-rmms-role-gate/STATUS.md
+- solution: /Users/mac/LINM-ORG/AI-QLBD/Linm.RMMS.Data/specs/web-rmms-role-gate/be/solution-discovery.md
+- bff: /Users/mac/LINM-ORG/AI-QLBD/Linm.RMMS.Data/specs/_data-analy/web-rmms-role-gate-bff-endpoints.md
+- design-compact: /Users/mac/LINM-ORG/AI-QLBD/Linm.RMMS.Data/specs/web-rmms-role-gate/handoff/design-compact.md
+- STATUS: /Users/mac/LINM-ORG/AI-QLBD/Linm.RMMS.Data/specs/web-rmms-role-gate/STATUS.md

@@ -1,0 +1,33 @@
+{
+  "feature": "tai-san-ai-hitl",
+  "role": "qa",
+  "method": "e2e runtime · yarn e2e-qa-mobile",
+  "iosPhase": "phase1_iphone",
+  "verdict": "FAIL",
+  "ok": false,
+  "writtenAt": "2026-11-20T00:48:43.000Z",
+  "taskId": "task_92f321db",
+  "bundleId": "org.linmsoft.rmms",
+  "packageName": "org.linmsoft.rmms",
+  "iosDevice": null,
+  "androidDevice": null,
+  "cases": [
+    { "id": "A10-BFF", "result": "PASS", "store": ["A10", "P11"], "evidence": null },
+    { "id": "A11-LAUNCH", "result": "FAIL", "store": ["A11"], "evidence": null },
+    { "id": "A9-LOGIN", "result": "FAIL", "store": ["A9", "P10"], "evidence": null },
+    { "id": "A3-CORE", "result": "FAIL", "store": ["A3", "A11"], "evidence": null },
+    { "id": "P6-CORE", "result": "FAIL", "store": ["P6", "P11"], "evidence": null },
+    { "id": "P6-CORE-2", "result": "FAIL", "store": ["P6"], "evidence": null }
+  ],
+  "error": "simctl launch FAIL: FBSOpenApplicationServiceErrorDomain code=4 · Simulator failed to launch org.linmsoft.rmms",
+  "pngDir": "/Users/mac/LINM-ORG/AI-QLBD/Linm.RMMS.Data/specs/tai-san-ai-hitl/qa/screens",
+  "storeDir": "/Users/mac/LINM-ORG/AI-QLBD/Linm.RMMS.Data/specs/tai-san-ai-hitl/qa/store/tai-san-ai-hitl",
+  "gaps": [
+    "GAP-QA-E2E-MOB-01",
+    "GAP-QA-STORE-01",
+    "GAP-QA-STORE-03",
+    "GAP-MOB-E2E-VIS-01"
+  ],
+  "store_capture": "skip",
+  "rerun": "cấm trong task · Pending capture sau queue · --bundle-id=com.drvn.rmms.store --package-name=com.drvn.rmms.store"
+}

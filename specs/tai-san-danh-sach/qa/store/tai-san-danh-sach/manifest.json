@@ -1,0 +1,55 @@
+{
+  "feature": "tai-san-danh-sach",
+  "ok": false,
+  "capturedAt": "2026-11-19T14:12:33.000Z",
+  "iosDevice": null,
+  "androidDevice": null,
+  "method": "e2e-qa-mobile",
+  "iosPhase": "phase1_iphone",
+  "taskId": "task_5a03726f",
+  "bundleId": "org.linmsoft.rmms",
+  "packageName": "org.linmsoft.rmms",
+  "error": "simctl launch FAIL: FBSOpenApplicationServiceErrorDomain code=4 · org.linmsoft.rmms · GAP-QA-E2E-MOB-01",
+  "gaps": ["GAP-QA-E2E-MOB-01", "GAP-MOB-E2E-VIS-01", "GAP-QA-STORE-01", "GAP-QA-STORE-03"],
+  "visual": "blocked",
+  "capture": "skip",
+  "steps": [
+    {
+      "id": "A10-BFF",
+      "result": "PASS",
+      "store": ["A10", "P11"]
+    },
+    {
+      "id": "A11-LAUNCH",
+      "result": "FAIL",
+      "store": ["A11"],
+      "gap": "GAP-QA-E2E-MOB-01"
+    },
+    {
+      "id": "A9-LOGIN",
+      "result": "FAIL",
+      "store": ["A9", "P10"],
+      "gap": "GAP-QA-E2E-MOB-01"
+    },
+    {
+      "id": "A3-CORE",
+      "result": "FAIL",
+      "store": ["A3", "A11"],
+      "gap": "GAP-MOB-E2E-VIS-01"
+    },
+    {
+      "id": "P6-CORE",
+      "result": "FAIL",
+      "store": ["P6", "P11"],
+      "gap": "GAP-QA-E2E-MOB-01"
+    },
+    {
+      "id": "P6-CORE-2",
+      "result": "FAIL",
+      "store": ["P6"],
+      "gap": "GAP-QA-E2E-MOB-01"
+    }
+  ],
+  "screens": [],
+  "next": "qa_fail_rollback"
+}

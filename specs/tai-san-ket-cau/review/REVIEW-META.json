@@ -1,0 +1,12 @@
+{
+  "feature": "tai-san-ket-cau",
+  "status": "confirmed",
+  "review_confirm": "approve",
+  "taskId": "task_3e9ab517",
+  "writtenAt": "2026-11-19T15:33:28.000Z",
+  "skillVersion": "2026.11.18.1",
+  "rulesVersion": "2026.11.15.2",
+  "contentHash": "sha256:tsk-3e9ab517+static-dual-pass+qa-e2e-debt",
+  "verdict": "PASS_static",
+  "debt": ["GAP-QA-E2E-02", "GAP-QA-STORE-01", "GAP-MOB-E2E-VIS-01"]
+}

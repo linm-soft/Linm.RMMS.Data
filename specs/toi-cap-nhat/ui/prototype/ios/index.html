@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RMMS · Cập nhật thông tin · iOS</title>
+  <style>
+    :root {
+      --blue:#0C84C0; --deep:#086A9A; --success:#3CB448; --danger:#F03C30;
+      --surface:#F2F2F7; --card:#fff; --label:#1C1C1E; --muted:#8E8E93; --sep:#C6C6C8;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif; background:#1c1c1e; min-height:100vh; display:flex; align-items:center; justify-content:center; }
+    .phone { width:390px; height:844px; background:var(--surface); border-radius:44px; overflow:hidden; position:relative; display:flex; flex-direction:column; box-shadow:0 20px 60px rgba(0,0,0,.45); }
+    .nav { padding:54px 8px 8px; display:flex; align-items:center; gap:4px; background:linear-gradient(180deg,rgba(242,242,247,.96),rgba(242,242,247,.8)); }
+    .back { border:0; background:transparent; color:var(--blue); font-size:17px; display:inline-flex; align-items:center; gap:2px; padding:8px 10px; min-height:44px; cursor:pointer; }
+    .back svg { width:18px; height:18px; stroke:var(--blue); fill:none; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+    .content { flex:1; overflow:auto; padding:0 0 28px; -webkit-overflow-scrolling:touch; }
+    .large { font-size:34px; font-weight:700; letter-spacing:.3px; padding:4px 16px 14px; color:var(--label); }
+    .field { margin:0 16px 10px; background:var(--card); border-radius:12px; padding:0 14px; display:flex; align-items:center; gap:8px; min-height:52px; }
+    .field input { flex:1; border:0; outline:0; font-size:17px; font-family:inherit; background:transparent; padding:14px 0; color:var(--label); }
+    .field input::placeholder { color:var(--muted); }
+    .error { margin:0 16px 10px; font-size:14px; color:var(--danger); display:none; }
+    .error.show { display:block; }
+    .actions { padding:8px 16px 0; }
+    .btn { width:100%; border:0; background:var(--blue); color:#fff; border-radius:12px; min-height:48px; font-size:17px; font-weight:600; cursor:pointer; }
+    .btn:disabled { opacity:.45; cursor:default; }
+    .toast { position:absolute; left:16px; right:16px; bottom:36px; background:#1C1C1E; color:#fff; border-radius:12px; padding:12px 14px; font-size:15px; opacity:0; pointer-events:none; transition:opacity .2s; z-index:5; }
+    .toast.show { opacity:1; }
+    .mask { position:absolute; inset:0; background:rgba(0,0,0,.35); display:none; align-items:center; justify-content:center; z-index:6; }
+    .mask.show { display:flex; }
+    .dlg { width:270px; background:rgba(242,242,247,.96); border-radius:14px; overflow:hidden; text-align:center; }
+    .dlg h3 { margin:18px 16px 6px; font-size:17px; color:var(--label); }
+    .dlg p { margin:0 16px 16px; font-size:13px; color:var(--muted); line-height:1.35; }
+    .dlg .acts { display:flex; border-top:0.5px solid var(--sep); }
+    .dlg .acts button { flex:1; border:0; background:transparent; padding:12px; font-size:17px; color:var(--blue); cursor:pointer; }
+    .dlg .acts button.bad { color:var(--danger); font-weight:600; border-left:0.5px solid var(--sep); }
+  </style>
+</head>
+<body>
+  <div class="phone" id="ME-INFO" data-des-id="DES-MOB-INFO" data-zone="ME-INFO" data-phone-frame="430">
+    <div class="nav">
+      <button class="back" type="button" id="back" aria-label="Quay lại">
+        <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+        Tôi
+      </button>
+    </div>
+    <div class="content" id="infoSheet">
+      <div class="large" id="pageTitle">Cập nhật thông tin</div>
+      <div class="field">
+        <input id="fullName" type="text" placeholder="Họ tên" autocomplete="name" data-testid="fullName" />
+      </div>
+      <div class="field">
+        <input id="phone" type="tel" placeholder="Điện thoại" autocomplete="tel" data-testid="phone" />
+      </div>
+      <div class="field">
+        <input id="email" type="email" placeholder="Email" autocomplete="email" data-testid="email" />
+      </div>
+      <div class="error" id="formError">Không cập nhật được thông tin</div>
+      <div class="actions">
+        <button class="btn" type="button" id="infoSave" disabled>Lưu thông tin</button>
+      </div>
+    </div>
+    <div class="toast" id="toastOk">Đã cập nhật thông tin</div>
+    <div class="mask" id="leave-modal" role="dialog" aria-modal="true">
+      <div class="dlg">
+        <h3 id="leaveTitle">Rời khỏi trang?</h3>
+        <p id="leaveBody">Thay đổi chưa lưu sẽ bị mất.</p>
+        <div class="acts">
+          <button type="button" id="leaveStay">Ở lại</button>
+          <button type="button" class="bad" id="leaveGo">Rời đi</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var name = document.getElementById('fullName');
+      var phone = document.getElementById('phone');
+      var email = document.getElementById('email');
+      var btn = document.getElementById('infoSave');
+      var err = document.getElementById('formError');
+      var toast = document.getElementById('toastOk');
+      var leave = document.getElementById('leave-modal');
+      var saving = false;
+      var baseline = { fullName: 'Nguyễn Văn A', phone: '0901234567', email: 'a@example.com' };
+
+      name.value = baseline.fullName;
+      phone.value = baseline.phone;
+      email.value = baseline.email;
+
+      function dirty() {
+        return name.value !== baseline.fullName || phone.value !== baseline.phone || email.value !== baseline.email;
+      }
+      function emailOk() {
+        return !email.value || email.value.indexOf('@') >= 0;
+      }
+      function sync() {
+        var can = !!name.value.trim() && emailOk() && !saving;
+        btn.disabled = !can;
+        if (!err.dataset.sticky) err.classList.remove('show');
+      }
+      function showErr(msg) {
+        err.textContent = msg;
+        err.dataset.sticky = '1';
+        err.classList.add('show');
+      }
+      [name, phone, email].forEach(function (i) {
+        i.addEventListener('input', function () { err.dataset.sticky = ''; sync(); });
+      });
+      btn.addEventListener('click', function () {
+        if (btn.disabled || saving) return;
+        if (!name.value.trim()) {
+          showErr('Họ tên bắt buộc.');
+          return;
+        }
+        if (!emailOk()) {
+          showErr('Email không đúng định dạng.');
+          return;
+        }
+        saving = true;
+        btn.textContent = 'Đang lưu…';
+        sync();
+        setTimeout(function () {
+          saving = false;
+          btn.textContent = 'Lưu thông tin';
+          baseline = { fullName: name.value, phone: phone.value, email: email.value };
+          err.dataset.sticky = '';
+          err.classList.remove('show');
+          sync();
+          toast.classList.add('show');
+          setTimeout(function () { toast.classList.remove('show'); }, 1800);
+          document.title = 'RMMS · replace → toi';
+        }, 700);
+      });
+      document.getElementById('back').onclick = function () {
+        if (!dirty()) { document.title = 'RMMS · back → toi'; return; }
+        leave.classList.add('show');
+      };
+      document.getElementById('leaveStay').onclick = function () { leave.classList.remove('show'); };
+      document.getElementById('leaveGo').onclick = function () {
+        leave.classList.remove('show');
+        document.title = 'RMMS · leave → toi';
+      };
+      sync();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "feature": "cong-viec",
+  "packKind": "list",
+  "status": "confirmed",
+  "review_confirm": "fix_gaps",
+  "mode": "review-code",
+  "taskId": "task_d346d4a6",
+  "slash": "/agent-review-mobile",
+  "autoApprove": true,
+  "writtenAt": "2026-11-20T05:15:00.000Z",
+  "contentHash": "sha256:cong-viec-review-fixgaps-20261120a",
+  "contentHashPrior": "sha256:cong-viec-qa-fail-adb-20261120a",
+  "codeContract": "PASS",
+  "visual": "SKIP",
+  "gaps": [
+    "GAP-QA-E2E-MOB-02",
+    "GAP-QA-STORE-01",
+    "GAP-MOB-E2E-VIS-01"
+  ],
+  "next": "Pending capture → /agent-qa-mobile → review visual"
+}

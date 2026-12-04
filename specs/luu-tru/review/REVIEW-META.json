@@ -1,0 +1,12 @@
+{
+  "feature": "luu-tru",
+  "status": "done",
+  "review_confirm": "fix_gaps",
+  "ship": false,
+  "align_confirm": "blocked",
+  "taskId": "task_0e43419f",
+  "skillVersion": "2026.11.18.1",
+  "contentHash": "sha256:e65ac6fedc6acadd87f23da6fb1ee28196b6ad5883a7e9c123ed6fae29dfc507",
+  "writtenAt": "2026-11-19T12:26:35.000Z",
+  "autoApprove": true
+}

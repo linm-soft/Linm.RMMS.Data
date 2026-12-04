@@ -1,0 +1,12 @@
+{
+  "feature": "giam-sat-tuan-duong",
+  "status": "fix_gaps",
+  "review_confirm": "fix_gaps",
+  "taskId": "task_9456bf02",
+  "writtenAt": "2026-11-20T06:05:00.000Z",
+  "contentHash": "sha256:giam-sat-tuan-duong-review-fixgaps-20261120",
+  "priorQaHash": "sha256:giam-sat-tuan-duong-qa-fail-20261120",
+  "blockingGaps": ["GAP-QA-E2E-MOB-02", "GAP-MOB-E2E-VIS-01"],
+  "autoApprove": true,
+  "skillVersion": "2026.11.18.1"
+}

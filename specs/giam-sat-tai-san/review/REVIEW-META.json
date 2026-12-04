@@ -1,0 +1,11 @@
+{
+  "feature": "giam-sat-tai-san",
+  "status": "confirmed",
+  "review_confirm": "approve",
+  "autoApprove": true,
+  "taskId": "task_889bbb1c",
+  "skillVersion": "2026.11.18.1",
+  "writtenAt": "2026-11-20T03:30:00.000Z",
+  "verdict": "approve",
+  "residual": ["GAP-QA-E2E-MOB-02", "GAP-MOB-E2E-VIS-01"]
+}

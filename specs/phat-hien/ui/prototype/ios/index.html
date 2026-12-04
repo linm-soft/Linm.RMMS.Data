@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RMMS · Phiếu phát hiện · iOS · phat-hien</title>
+  <style>
+    :root {
+      --blue: #0C84C0; --red: #FF3B30; --gray: #8E8E93;
+      --surface: #F2F2F7; --card: #fff; --label: #1C1C1E; --muted: #8E8E93;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      background: #1c1c1e; color: var(--label);
+      min-height: 100vh; display: flex; align-items: center; justify-content: center; gap: 16px;
+    }
+    .phone {
+      width: 390px; height: 844px; background: var(--surface);
+      border-radius: 44px; overflow: hidden; position: relative;
+      box-shadow: 0 20px 60px rgba(0,0,0,.45);
+      display: flex; flex-direction: column;
+    }
+    .status-bar {
+      height: 54px; padding: 14px 28px 0; display: flex; justify-content: space-between;
+      font-size: 15px; font-weight: 600;
+    }
+    .nav-bar {
+      display: flex; align-items: center; min-height: 44px; padding: 0 8px 4px;
+    }
+    .nav-btn {
+      border: 0; background: transparent; color: var(--blue);
+      width: 44px; height: 44px; border-radius: 22px; cursor: pointer;
+      display: grid; place-items: center; font-size: 28px; line-height: 1;
+    }
+    .nav-title { flex: 1; }
+    .large-title {
+      font-size: 34px; font-weight: 700; letter-spacing: -0.5px;
+      padding: 0 16px 12px;
+    }
+    .content { flex: 1; overflow: auto; padding: 8px 0 96px; }
+    .state-panel {
+      margin: 24px 16px; padding: 28px 20px; text-align: center;
+      background: var(--card); border-radius: 16px;
+      display: none; flex-direction: column; align-items: center; gap: 10px;
+    }
+    .state-panel.on { display: flex; }
+    .spinner {
+      width: 28px; height: 28px; border: 3px solid rgba(12,132,192,.2);
+      border-top-color: var(--blue); border-radius: 50%;
+      animation: spin .8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .state-title { font-size: 18px; font-weight: 700; }
+    .state-hint { font-size: 14px; color: var(--muted); line-height: 1.45; max-width: 280px; }
+    .state-error { color: var(--red); font-size: 14px; line-height: 1.4; }
+    .btn {
+      border: 0; border-radius: 12px; padding: 14px 20px; font-size: 16px; font-weight: 600;
+      cursor: pointer; font-family: inherit; min-height: 44px;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .btn-primary {
+      margin-top: 8px; width: 100%; max-width: 280px;
+      background: var(--blue); color: #fff;
+    }
+    .resolve-note {
+      font-size: 13px; color: var(--muted); margin-top: 4px;
+    }
+    .toast {
+      position: absolute; left: 24px; right: 24px; bottom: 110px;
+      background: rgba(28,28,30,.92); color: #fff; border-radius: 12px;
+      padding: 12px 14px; font-size: 14px; display: none; z-index: 5;
+    }
+    .toast.on { display: block; }
+    .tab {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 84px;
+      background: rgba(255,255,255,.94); backdrop-filter: blur(12px);
+      border-top: 0.5px solid rgba(60,60,67,.18);
+      display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 0 20px;
+    }
+    .tab button {
+      border: 0; background: transparent; color: var(--muted);
+      font-size: 10px; display: flex; flex-direction: column; align-items: center; gap: 2px;
+      cursor: pointer; font-family: inherit;
+    }
+    .tab button.on { color: var(--blue); }
+    .tab .ico { font-size: 20px; }
+    .board {
+      width: 200px; background: #2c2c2e; color: #fff; border-radius: 12px;
+      padding: 12px; font-size: 12px; align-self: flex-start; margin-top: 40px;
+    }
+    .board h4 { margin: 0 0 8px; font-size: 13px; }
+    .board button, .board a {
+      display: block; width: 100%; text-align: left; margin: 4px 0;
+      border: 0; background: #3a3a3c; color: #64d2ff; border-radius: 8px;
+      padding: 8px 10px; cursor: pointer; font-family: inherit; font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone" id="sc-phat-hien" data-des="DES-MOB-PH-HUB" data-des-id="TK-02" data-feature="phat-hien">
+    <div class="status-bar"><span>9:41</span><span>●●● Wi‑Fi</span></div>
+    <div class="nav-bar">
+      <button class="nav-btn" type="button" aria-label="Back" title="→ home/Field">‹</button>
+      <div class="nav-title"></div>
+      <button class="nav-btn" type="button" aria-label="More">···</button>
+    </div>
+    <div class="large-title" id="pageTitle">Phiếu phát hiện</div>
+    <div class="content">
+      <div class="state-panel on" id="state-loading" data-zone="loading">
+        <div class="spinner" aria-hidden="true"></div>
+        <div class="state-title">Đang tải…</div>
+        <div class="state-hint">GET patrol/sessions · status=Đang tuần · audience=self</div>
+      </div>
+      <div class="state-panel" id="state-empty" data-zone="empty">
+        <div class="state-title" id="emptyTitle">Chưa có đợt</div>
+        <div class="state-hint" id="emptyHint">Mở đợt tuần kiểm trước khi lập phiếu.</div>
+        <button class="btn btn-primary" id="btnToInspect" type="button" data-nav="/tuan-kiem">Về tuần kiểm</button>
+      </div>
+      <div class="state-panel" id="state-error" data-zone="error">
+        <div class="state-title">Không tải được</div>
+        <div class="state-error" id="errorText">Không kết nối được máy chủ. Thử lại sau.</div>
+        <button class="btn btn-primary" type="button" data-nav="/tuan-kiem">Về tuần kiểm</button>
+      </div>
+      <div class="state-panel" id="state-guest" data-zone="guest">
+        <div class="state-title">Cần đăng nhập</div>
+        <div class="state-hint">Đăng nhập để mở phiếu phát hiện theo đợt tuần kiểm của bạn.</div>
+        <button class="btn btn-primary" id="guestLogin" type="button" data-nav="/login">Đăng nhập</button>
+      </div>
+      <div class="state-panel" id="state-resolve" data-zone="resolve">
+        <div class="spinner" aria-hidden="true"></div>
+        <div class="state-title">Đang mở đợt…</div>
+        <div class="resolve-note" id="resolveNote">replace → /phat-hien/:sessionId</div>
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <nav class="tab" data-des="DES-MOB-TABBAR" aria-label="Tab bar">
+      <button type="button"><span class="ico">⌂</span>Home</button>
+      <button type="button" class="on"><span class="ico">◉</span>Field</button>
+      <button type="button"><span class="ico">▣</span>Map</button>
+      <button type="button"><span class="ico">☰</span>List</button>
+      <button type="button"><span class="ico">☺</span>Me</button>
+    </nav>
+  </div>
+  <aside class="board" aria-label="State board">
+    <h4>TK-02 states</h4>
+    <button type="button" data-show="loading">loading</button>
+    <button type="button" data-show="empty">empty</button>
+    <button type="button" data-show="error">error</button>
+    <button type="button" data-show="guest">guest</button>
+    <button type="button" data-show="resolve">resolve → list</button>
+    <a href="../android/index.html#sc-phat-hien">Android twin</a>
+  </aside>
+  <script>
+    (function () {
+      var panels = ["loading", "empty", "error", "guest", "resolve"];
+      var toast = document.getElementById("toast");
+      function show(id) {
+        panels.forEach(function (p) {
+          document.getElementById("state-" + p).classList.toggle("on", p === id);
+        });
+        toast.classList.remove("on");
+        if (id === "error") {
+          toast.textContent = "Không tải được danh sách đợt.";
+          toast.classList.add("on");
+        }
+        if (id === "resolve") {
+          document.getElementById("resolveNote").textContent =
+            "replace → /phat-hien/sess-demo-1 (?status= forward)";
+        }
+      }
+      document.querySelectorAll("[data-show]").forEach(function (btn) {
+        btn.addEventListener("click", function () { show(btn.getAttribute("data-show")); });
+      });
+      document.querySelectorAll("[data-nav]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          toast.textContent = "nav → " + btn.getAttribute("data-nav");
+          toast.classList.add("on");
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

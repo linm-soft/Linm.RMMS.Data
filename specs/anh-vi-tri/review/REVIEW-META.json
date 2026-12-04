@@ -1,0 +1,20 @@
+{
+  "feature": "anh-vi-tri",
+  "status": "confirmed",
+  "role": "review",
+  "taskId": "task_a7552f70",
+  "review_confirm": "approve",
+  "autoApprove": true,
+  "skillVersion": "2026.11.18.1",
+  "rulesVersion": "2026.11.15.2",
+  "contentHash": "sha256:anh-vi-tri-review-sheet-20261120",
+  "writtenAt": "2026-11-20T04:35:20.000Z",
+  "must": 0,
+  "should": 0,
+  "could": 2,
+  "residual": [
+    "GAP-QA-E2E-MOB-02",
+    "GAP-MOB-E2E-VIS-01",
+    "DEV-OFFLINE-QUEUE"
+  ]
+}

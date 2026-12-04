@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RMMS · Chi tiết tuần đường · Android</title>
+  <style>
+    :root {
+      --blue: #0C84C0; --deep: #086A9A;
+      --surface: #FFFBFE; --card: #fff; --muted: #79747E; --label: #1C1B1F; --sep: #E7E0EC;
+      --outline: #79747E;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: Roboto, "Noto Sans", sans-serif;
+      background: #1c1c1e; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    }
+    .phone {
+      width: 412px; height: 915px; background: var(--surface); border-radius: 28px;
+      overflow: hidden; position: relative; display: flex; flex-direction: column;
+      box-shadow: 0 0 0 10px #111;
+    }
+    .status-sys { height: 28px; background: var(--card); }
+    .top-bar {
+      display: flex; align-items: center; gap: 4px;
+      padding: 8px 4px 12px; background: var(--card);
+      border-bottom: 1px solid var(--sep); min-height: 64px;
+    }
+    .icon-btn {
+      width: 48px; height: 48px; border: 0; background: transparent; color: var(--label);
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .top-title { font-size: 22px; font-weight: 500; color: var(--label); flex: 1; }
+    .content { flex: 1; overflow: auto; padding: 0 0 28px; }
+    .card-group {
+      margin: 16px; background: var(--card); border-radius: 12px; overflow: hidden;
+      border: 1px solid var(--sep);
+    }
+    .detail-field { padding: 16px; border-bottom: 1px solid var(--sep); }
+    .detail-field:last-child { border-bottom: 0; }
+    .detail-field[hidden] { display: none; }
+    .field-label { font-size: 13px; color: var(--muted); font-weight: 500; }
+    .field-value { font-size: 16px; color: var(--label); font-weight: 500; margin-top: 4px; line-height: 1.35; }
+    .loading, .empty {
+      margin: 24px 16px; background: var(--card); border-radius: 12px; padding: 28px 16px;
+      text-align: center; border: 1px solid var(--sep); display: none;
+    }
+    .loading.show, .empty.show { display: block; }
+    .loading-msg, .empty-msg { font-size: 16px; color: var(--label); line-height: 1.4; }
+    .btn-retry {
+      margin-top: 16px; min-height: 40px; padding: 0 24px; border-radius: 20px;
+      border: 1px solid var(--outline); background: #fff; color: var(--blue);
+      font-size: 16px; font-weight: 500; cursor: pointer;
+    }
+    .state-bar {
+      display: flex; gap: 6px; justify-content: center; padding: 8px 12px 0; flex-wrap: wrap;
+    }
+    .state-bar button {
+      border: 0; border-radius: 8px; padding: 6px 10px; font-size: 11px; cursor: pointer;
+      background: rgba(12,132,192,.12); color: var(--deep);
+    }
+    .ic { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.75;
+      stroke-linecap: round; stroke-linejoin: round; }
+    .toast {
+      position: absolute; left: 16px; right: 16px; bottom: 28px; z-index: 20;
+      background: #323232; color: #fff; border-radius: 8px;
+      padding: 12px 14px; font-size: 14px; display: none;
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  </svg>
+
+  <div class="phone" id="sc-cuc-tuan-tuan-duong-detail" data-des-id="DES-MOB-CTTDD" data-testid="cuc-tuan-tuan-duong-detail" data-zone="PH-10" data-feature="web-rmms-ph-patrol-road">
+    <div class="status-sys" aria-hidden="true"></div>
+    <div class="top-bar" data-des-id="DES-MOB-CTTDD-NAV">
+      <button type="button" class="icon-btn" aria-label="Back" id="btn-back" onclick="toast('Tuần đường')">
+        <svg class="ic" viewBox="0 0 24 24"><use href="#i-chevron-left"/></svg>
+      </button>
+      <div class="top-title">Chi tiết tuần đường</div>
+    </div>
+    <div class="state-bar" aria-label="Design states">
+      <button type="button" onclick="showState('content')">Nội dung</button>
+      <button type="button" onclick="showState('loading')">Đang tải</button>
+      <button type="button" onclick="showState('empty')">Empty</button>
+      <button type="button" onclick="hideNullDemo(true)">Hide-null</button>
+      <button type="button" onclick="hideNullDemo(false)">Full</button>
+      <button type="button" onclick="toast('Không tải được danh sách tuần đường.')">Toast lỗi</button>
+    </div>
+    <div class="content">
+      <div class="card-group" id="fields" data-des-id="DES-MOB-CTTDD-FIELDS">
+        <div class="detail-field" data-field="code">
+          <div class="field-label">Mã</div>
+          <div class="field-value">TD-2026-0042</div>
+        </div>
+        <div class="detail-field" data-field="type">
+          <div class="field-label">Loại tuần</div>
+          <div class="field-value">Tuần đường</div>
+        </div>
+        <div class="detail-field" data-field="route">
+          <div class="field-label">Tuyến</div>
+          <div class="field-value">QL.1A</div>
+        </div>
+        <div class="detail-field" data-field="km">
+          <div class="field-label">KM</div>
+          <div class="field-value">12+000 — 15+500</div>
+        </div>
+        <div class="detail-field" data-field="status">
+          <div class="field-label">Trạng thái</div>
+          <div class="field-value">Đang tuần</div>
+        </div>
+        <div class="detail-field" data-field="date">
+          <div class="field-label">Ngày tuần</div>
+          <div class="field-value">19/11/2026</div>
+        </div>
+        <div class="detail-field" data-field="started">
+          <div class="field-label">Bắt đầu</div>
+          <div class="field-value">19/11/2026 07:30</div>
+        </div>
+        <div class="detail-field" data-field="user">
+          <div class="field-label">Người tuần</div>
+          <div class="field-value">Nguyễn Văn B</div>
+        </div>
+        <div class="detail-field" data-field="zone">
+          <div class="field-label">Khu</div>
+          <div class="field-value">Khu QLĐB 1</div>
+        </div>
+        <div class="detail-field" data-field="checkIns">
+          <div class="field-label">Điểm tuần</div>
+          <div class="field-value">8</div>
+        </div>
+        <div class="detail-field" data-field="coverage">
+          <div class="field-label">Phủ sóng</div>
+          <div class="field-value">72%</div>
+        </div>
+        <div class="detail-field" data-field="note" id="row-note">
+          <div class="field-label">Ghi chú</div>
+          <div class="field-value">Đoạn Phan Rang ưu tiên</div>
+        </div>
+      </div>
+      <div class="loading" id="loading" data-des-id="DES-MOB-CTTDD-LOADING">
+        <div class="loading-msg">Đang tải…</div>
+      </div>
+      <div class="empty" id="empty" data-des-id="DES-MOB-CTTDD-EMPTY" data-field="emptyState">
+        <div class="empty-msg">Không tìm thấy phiên tuần đường.</div>
+        <button type="button" class="btn-retry" data-field="errorRetry" onclick="showState('content')">Thử lại</button>
+      </div>
+    </div>
+    <div class="toast" id="toast"></div>
+  </div>
+  <script>
+    function toast(msg) {
+      var el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window.__t);
+      window.__t = setTimeout(function () { el.classList.remove('show'); }, 1800);
+    }
+    function hideNullDemo(hide) {
+      document.getElementById('row-note').hidden = !!hide;
+      if (hide) toast('hide-null · Ghi chú ẩn');
+    }
+    function showState(state) {
+      var fields = document.getElementById('fields');
+      var loading = document.getElementById('loading');
+      var empty = document.getElementById('empty');
+      fields.style.display = state === 'content' ? 'block' : 'none';
+      loading.classList.toggle('show', state === 'loading');
+      empty.classList.toggle('show', state === 'empty');
+    }
+  </script>
+</body>
+</html>

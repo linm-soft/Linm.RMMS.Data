@@ -1,0 +1,11 @@
+{
+  "feature": "giam-sat-tuan-kiem",
+  "status": "fix_gaps",
+  "review_confirm": "fix_gaps",
+  "taskId": "task_25393545",
+  "contentHash": "sha256:giam-sat-tuan-kiem-review-fixgaps-20261120",
+  "priorQaHash": "sha256:giam-sat-tuan-kiem-qa-fail-20261120",
+  "writtenAt": "2026-11-20T14:40:00.000Z",
+  "autoApprove": true,
+  "skillVersion": "2026.11.18.1"
+}

@@ -1,0 +1,16 @@
+{
+  "feature": "giam-sat-tk-gs-td",
+  "status": "fix_gaps",
+  "review_confirm": "fix_gaps",
+  "taskId": "task_73a4839c",
+  "skillVersion": "2026.11.18.1",
+  "writtenAt": "2026-11-20T09:20:00.000Z",
+  "autoApprove": true,
+  "mustGaps": [
+    "GAP-QA-E2E-MOB-01",
+    "GAP-QA-STORE-01",
+    "GAP-MOB-E2E-VIS-01"
+  ],
+  "priorQa": "fail",
+  "priorDev": "confirmed"
+}

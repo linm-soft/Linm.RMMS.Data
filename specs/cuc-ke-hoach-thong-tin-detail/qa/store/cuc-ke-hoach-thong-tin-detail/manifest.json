@@ -1,0 +1,109 @@
+{
+  "feature": "cuc-ke-hoach-thong-tin-detail",
+  "capturedAt": "2026-11-18T20:45:20.399Z",
+  "iosDevice": "iPhone 17 Pro Max",
+  "method": "e2e-qa-mobile",
+  "steps": [
+    {
+      "id": "A10-BFF",
+      "result": "PASS",
+      "store": [
+        "A10",
+        "P11"
+      ],
+      "scenario": "App gọi BFF khi mở cuc-ke-hoach-thong-tin-detail",
+      "expect": "BFF listen; dữ liệu thật — không mock in-app",
+      "actual": "Chưa mô tả actual — QA Read PNG vs prototype"
+    },
+    {
+      "id": "MAESTRO-IOS",
+      "result": "FAIL",
+      "store": [
+        "A3",
+        "A9",
+        "A11"
+      ],
+      "error": "s.\n\nPossible causes:\n- Element selector may be incorrect - check if there are similar elements with slightly different names/properties.\n- Element may be temporarily unavailable due to loading state\n- This could be a real regression that needs to be addressed\n\n==== Debug output (logs & screenshots) ====\n\n/Users/mac/LINM-ORG/AI-QLBD/Linm.RMMS.Data/specs/cuc-ke-hoach-thong-tin-detail/qa/screens/_maestro_ios\n╭────────────────────────────────────────────────────────────────────────────────────────────────╮\n│                                                                                                │\n│   Debug tests faster by easy access to test recordings, maestro logs, screenshots, and more.   │\n│                                                                                                │\n│   Run your flows on Maestro Cloud:                                                             │\n│   maestro cloud app_file flows_folder/                                                         │\n│                                                                                                │\n╰────────────────────────────────────────────────────────────────────────────────────────────────╯",
+      "gap": "GAP-QA-STORE-01",
+      "actual": "Luồng iPhone dừng trước màn tính năng — cán bộ chưa vào được việc",
+      "scenario": "Luồng tự động iPhone tới cuc-ke-hoach-thong-tin-detail",
+      "expect": "Mọi bước tap/assert tới màn tính năng"
+    },
+    {
+      "id": "MAESTRO-AND",
+      "result": "FAIL",
+      "store": [
+        "P6"
+      ],
+      "error": "Running on Pixel_2\n > Flow android\nLaunch app \"com.drvn.rmms.store\" with clear state... COMPLETED\nAssert that id: sc-home is visible... FAILED\n\nAssertion is false: id: sc-home is visible\n\nAssertion 'id: sc-home is visible' failed. Check the UI hierarchy in debug artifacts to verify the element state and properties.\n\nPossible causes:\n- Element selector may be incorrect - check if there are similar elements with slightly different names/properties.\n- Element may be temporarily unavailable due to loading state\n- This could be a real regression that needs to be addressed\n\n==== Debug output (logs & screenshots) ====\n\n/Users/mac/LINM-ORG/AI-QLBD/Linm.RMMS.Data/specs/cuc-ke-hoach-thong-tin-detail/qa/screens/_maestro_android",
+      "gap": "GAP-QA-STORE-03",
+      "actual": "Luồng Android dừng — chưa thấy màn tính năng (thường sc-home / màn đen)",
+      "scenario": "Luồng tự động Android tới cuc-ke-hoach-thong-tin-detail",
+      "expect": "Mọi bước tap/assert tới màn tính năng"
+    },
+    {
+      "id": "A11-LAUNCH",
+      "result": "FAIL",
+      "store": [
+        "A11"
+      ],
+      "error": "Maestro iOS FAIL — không harvest fallback screenshot",
+      "gap": "GAP-QA-STORE-01",
+      "actual": "Không có ảnh màn này từ luồng vừa chạy — cấm dùng shot simctl rác",
+      "scenario": "Cán bộ mở app trên iPhone",
+      "expect": "Thấy màn khách/home, title đọc được, không màn đen"
+    },
+    {
+      "id": "A9-LOGIN",
+      "result": "FAIL",
+      "store": [
+        "A9",
+        "P10"
+      ],
+      "error": "Maestro iOS FAIL — không harvest fallback screenshot",
+      "gap": "GAP-QA-STORE-01",
+      "actual": "Không có ảnh màn này từ luồng vừa chạy — cấm dùng shot simctl rác",
+      "scenario": "Cán bộ đăng nhập",
+      "expect": "Form tiếng Việt, vào được Trang chủ"
+    },
+    {
+      "id": "A3-CORE",
+      "result": "FAIL",
+      "store": [
+        "A3",
+        "A11"
+      ],
+      "error": "Maestro iOS FAIL — không harvest fallback screenshot",
+      "gap": "GAP-QA-STORE-01",
+      "actual": "Không có ảnh màn này từ luồng vừa chạy — cấm dùng shot simctl rác",
+      "scenario": "Cán bộ vào màn cuc-ke-hoach-thong-tin-detail trên iPhone",
+      "expect": "Title và việc chính khớp prototype; làm được việc như người dùng cuối"
+    },
+    {
+      "id": "P6-CORE",
+      "result": "FAIL",
+      "store": [
+        "P6",
+        "P11"
+      ],
+      "error": "Maestro Android FAIL — không harvest fallback screenshot",
+      "gap": "GAP-QA-STORE-03",
+      "actual": "Không có ảnh màn này từ luồng vừa chạy — cấm dùng adb rác / màn đen",
+      "scenario": "Cán bộ vào màn cuc-ke-hoach-thong-tin-detail trên Android",
+      "expect": "Title và việc chính khớp prototype; làm được việc như người dùng cuối"
+    },
+    {
+      "id": "P6-CORE-2",
+      "result": "FAIL",
+      "store": [
+        "P6"
+      ],
+      "error": "Maestro Android FAIL — không harvest fallback screenshot",
+      "gap": "GAP-QA-STORE-03",
+      "actual": "Không có ảnh màn này từ luồng vừa chạy — cấm dùng adb rác / màn đen",
+      "scenario": "Cán bộ xem phần còn lại của màn cuc-ke-hoach-thong-tin-detail trên Android",
+      "expect": "Fold tiếp theo cùng việc, không màn đen"
+    }
+  ],
+  "ok": false
+}

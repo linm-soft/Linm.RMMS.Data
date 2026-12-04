@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RMMS · Kế hoạch bảo trì · Android</title>
+  <style>
+    :root {
+      --blue: #0C84C0; --sky-deep: #0B4F8A; --sky: #2A9AD4;
+      --card: #fff; --label: #1C1C1E; --muted: #79747E; --surface: #FFFBFE;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: Roboto, "Google Sans", system-ui, sans-serif;
+      background: #121212; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    }
+    .phone {
+      width: 412px; height: 915px; border-radius: 28px; overflow: hidden; position: relative;
+      display: flex; flex-direction: column; background: var(--surface);
+      box-shadow: 0 12px 40px rgba(0,0,0,.45);
+    }
+    .status-chrome {
+      height: 28px; padding: 6px 18px 0; display: flex; justify-content: space-between;
+      color: #1C1C1E; font-size: 12px; font-weight: 600; pointer-events: none; background: #fff;
+    }
+    .topbar {
+      background: #fff; padding: 8px 12px 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,.12);
+      display: grid; grid-template-columns: 40px 1fr; gap: 8px; align-items: center;
+    }
+    .nav-back {
+      width: 40px; height: 40px; border: 0; border-radius: 20px; background: transparent;
+      color: var(--label); font-size: 22px; line-height: 1; cursor: pointer; font-family: inherit;
+    }
+    #page-title {
+      font-size: 18px; font-weight: 600; color: var(--label); letter-spacing: 0; line-height: 1.25;
+    }
+    .content { flex: 1; overflow: auto; padding: 14px 16px 32px; }
+    .hub-row, .zone-head {
+      width: 100%; border: 0; background: var(--card); border-radius: 12px; padding: 14px 12px;
+      display: flex; align-items: center; gap: 12px; text-align: left; cursor: pointer;
+      font-family: inherit; color: var(--label); min-height: 56px;
+      box-shadow: 0 1px 3px rgba(0,0,0,.12), 0 1px 2px rgba(0,0,0,.08);
+    }
+    .hub-row { margin-bottom: 12px; min-height: 68px; }
+    .row-ico, .zone-ico {
+      width: 40px; height: 40px; border-radius: 12px; color: #fff;
+      display: grid; place-items: center; flex-shrink: 0; font-size: 15px; font-weight: 700;
+    }
+    .row-ico.info { background: var(--blue); }
+    .zone-ico { background: var(--sky-deep); }
+    .row-body { flex: 1; min-width: 0; }
+    .row-title, .zone-title { font-size: 16px; font-weight: 600; line-height: 1.3; }
+    .chev { color: var(--muted); font-size: 22px; flex-shrink: 0; }
+    .zones { display: flex; flex-direction: column; gap: 10px; }
+    .zone { background: transparent; }
+    .zone-panel { display: none; padding: 8px 0 0 0; }
+    .zone[data-open="1"] .zone-panel { display: block; }
+    .zone[data-open="1"] .chev-zone::before { content: "▾"; }
+    .zone:not([data-open="1"]) .chev-zone::before { content: "›"; }
+    .kid {
+      width: 100%; border: 0; background: var(--card); border-radius: 12px; padding: 14px;
+      margin-bottom: 8px; text-align: left; font-family: inherit; color: var(--label);
+      box-shadow: 0 1px 2px rgba(0,0,0,.08); cursor: default;
+    }
+    .kid-title { font-size: 16px; font-weight: 600; line-height: 1.3; }
+    .pending-copy { margin-top: 4px; font-size: 13px; color: var(--muted); line-height: 1.35; }
+    .kid[data-focus="1"] { outline: 2px solid var(--blue); outline-offset: 1px; }
+    .toast {
+      position: absolute; left: 24px; right: 24px; bottom: 36px; display: none;
+      background: #313033; color: #fff; border-radius: 8px; padding: 12px 14px;
+      font-size: 14px; text-align: center; z-index: 5;
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="phone" id="sc-cuc-ke-hoach" data-zone="LAY-PLAN" data-zone-hub="PH-HUB" data-testid="cuc-ke-hoach">
+    <div class="status-chrome" aria-hidden="true"><span>9:41</span><span>▮▮▮ 100%</span></div>
+    <header class="topbar">
+      <button type="button" class="nav-back" id="nav-back" aria-label="Quay lại">←</button>
+      <div id="page-title">Kế hoạch bảo trì</div>
+    </header>
+    <div class="content" id="content">
+      <button type="button" class="hub-row" id="row-plan-info" data-route="cuc-ke-hoach-thong-tin" data-field="planInfo">
+        <span class="row-ico info" aria-hidden="true">ℹ</span>
+        <span class="row-body"><span class="row-title">Thông tin chung</span></span>
+        <span class="chev">›</span>
+      </button>
+      <div class="zones" id="zones"></div>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+  </div>
+  <script>
+    (function () {
+      var ZONES = [
+        { id: 1, label: "Khu Quản lý đường bộ 1" },
+        { id: 2, label: "Khu Quản lý đường bộ 2" },
+        { id: 3, label: "Khu Quản lý đường bộ 3" },
+        { id: 4, label: "Khu Quản lý đường bộ 4" }
+      ];
+      var KIDS = [
+        { key: "Routine", cls: "kid-routine", label: "Bảo dưỡng thường xuyên" },
+        { key: "Periodic", cls: "kid-periodic", label: "Sửa chữa định kỳ" },
+        { key: "Emergency", cls: "kid-emergency", label: "Sửa chữa đột xuất" }
+      ];
+      var toastEl = document.getElementById("toast");
+      var toastTimer;
+      function toast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 1600);
+      }
+      function focusParam() {
+        try {
+          var q = new URLSearchParams(location.search);
+          return q.get("focus") || (location.hash.match(/focus=([^&]+)/) || [])[1] || "";
+        } catch (e) { return ""; }
+      }
+      function focusZoneId(f) {
+        if (!f) return 1;
+        if (f === "planPeriodic" || f === "planEmergency" || f === "planRoutine") return 1;
+        var m = f.match(/^planZone([2-4])(Routine|Periodic|Sudden|Emergency)$/);
+        if (m) return parseInt(m[1], 10);
+        return 1;
+      }
+      function focusKidKey(f) {
+        if (!f) return "";
+        if (f === "planPeriodic" || /Periodic$/.test(f)) return "Periodic";
+        if (f === "planEmergency" || /Sudden$|Emergency$/.test(f)) return "Emergency";
+        if (f === "planRoutine" || /Routine$/.test(f)) return "Routine";
+        return "";
+      }
+      var f0 = focusParam();
+      var openZ = focusZoneId(f0);
+      var kidKey = focusKidKey(f0);
+      var root = document.getElementById("zones");
+      ZONES.forEach(function (z) {
+        var wrap = document.createElement("div");
+        wrap.className = "zone";
+        wrap.id = "zone-" + z.id;
+        wrap.setAttribute("data-zone-id", String(z.id));
+        if (z.id === openZ) wrap.setAttribute("data-open", "1");
+        var head = document.createElement("button");
+        head.type = "button";
+        head.className = "zone-head";
+        head.setAttribute("aria-expanded", z.id === openZ ? "true" : "false");
+        head.innerHTML =
+          '<span class="zone-ico" aria-hidden="true">🛣</span>' +
+          '<span class="row-body"><span class="zone-title">' + z.label + "</span></span>" +
+          '<span class="chev chev-zone" aria-hidden="true"></span>';
+        head.addEventListener("click", function () {
+          var open = wrap.getAttribute("data-open") === "1";
+          wrap.setAttribute("data-open", open ? "0" : "1");
+          head.setAttribute("aria-expanded", open ? "false" : "true");
+        });
+        var panel = document.createElement("div");
+        panel.className = "zone-panel";
+        KIDS.forEach(function (k) {
+          var kid = document.createElement("div");
+          kid.className = "kid " + k.cls;
+          kid.setAttribute("data-kid", k.key);
+          kid.setAttribute("data-zone", String(z.id));
+          if (z.id === openZ && kidKey === k.key) kid.setAttribute("data-focus", "1");
+          kid.innerHTML =
+            '<div class="kid-title">' + k.label + "</div>" +
+            '<div class="pending-copy">Chưa có màn hình.</div>';
+          kid.addEventListener("click", function () { /* no-op placeholder */ });
+          panel.appendChild(kid);
+        });
+        wrap.appendChild(head);
+        wrap.appendChild(panel);
+        root.appendChild(wrap);
+      });
+      document.getElementById("row-plan-info").addEventListener("click", function () {
+        toast("→ cuc-ke-hoach-thong-tin");
+      });
+      document.getElementById("nav-back").addEventListener("click", function () {
+        toast("← cuc-dbvn");
+      });
+      var focused = document.querySelector('[data-focus="1"]');
+      if (focused) {
+        setTimeout(function () { focused.scrollIntoView({ block: "center", behavior: "smooth" }); }, 80);
+      }
+    })();
+  </script>
+</body>
+</html>

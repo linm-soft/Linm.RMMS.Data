@@ -1,0 +1,82 @@
+appId: com.drvn.rmms.store
+---
+# cuc-ke-hoach-thong-tin-detail · store A11/A9/A3 · guest → login → deep link list → row → #sc-cuc-ke-hoach-thong-tin-detail
+# Entry: linmrmms://app/cuc/ke-hoach/thong-tin · hub planInfo pending · **cấm** mfeStdUrl / start:std
+- launchApp:
+    clearState: true
+    clearKeychain: true
+- extendedWaitUntil:
+    visible:
+      id: "sc-home"
+    timeout: 25000
+- takeScreenshot: A11-LAUNCH
+- tapOn:
+    id: "btn-home-login"
+- extendedWaitUntil:
+    visible:
+      id: "f-user"
+    timeout: 15000
+- tapOn:
+    id: "f-user"
+- eraseText
+- inputText: "linm-soft"
+- tapOn:
+    text: "QUẢN LÝ BẢO TRÌ ĐƯỜNG BỘ"
+    optional: true
+- tapOn:
+    id: "f-pass"
+- eraseText
+- inputText: "Linm@2026"
+- tapOn:
+    text: "Not Now"
+    optional: true
+- takeScreenshot: A9-LOGIN
+- tapOn:
+    id: "btn-login"
+    optional: true
+- tapOn:
+    text: "Đăng nhập"
+    optional: true
+- tapOn:
+    text: "Not Now"
+    optional: true
+- pressKey: Enter
+- waitForAnimationToEnd:
+    timeout: 4000
+- extendedWaitUntil:
+    visible:
+      id: "sc-home"
+    timeout: 45000
+- openLink: linmrmms://app/cuc/ke-hoach/thong-tin
+- extendedWaitUntil:
+    visible:
+      id: "sc-cuc-ke-hoach-thong-tin"
+    timeout: 25000
+- extendedWaitUntil:
+    visible:
+      id: "list"
+    timeout: 25000
+    optional: true
+- tapOn:
+    id: "field-code"
+    optional: true
+- waitForAnimationToEnd:
+    timeout: 3000
+- extendedWaitUntil:
+    visible:
+      id: "cuc-ke-hoach-thong-tin-detail"
+    timeout: 25000
+- extendedWaitUntil:
+    visible: "Chi tiết kế hoạch"
+    timeout: 15000
+- assertVisible: "Mã"
+- assertVisible: "Tiêu đề"
+- assertVisible:
+    id: "field-code"
+    optional: true
+- assertVisible:
+    id: "field-title"
+    optional: true
+- takeScreenshot: A3-CORE
+- takeScreenshot: P6-CORE
+- takeScreenshot: P6-CORE-2

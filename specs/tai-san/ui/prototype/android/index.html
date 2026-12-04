@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>android/ · tai-san · RMMS</title>
+  <style>
+    :root {
+      --blue: #0C84C0; --deep: #086A9A; --sky: #2A9AD4;
+      --surface: #F2F2F7; --card: #fff; --muted: #8E8E93; --label: #1C1C1E;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: "Roboto", system-ui, sans-serif;
+      background: #1c1c1e; min-height: 100vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 10px; padding: 16px;
+    }
+    .board { color: #aaa; font: 600 12px/1.2 ui-monospace, monospace; letter-spacing: .04em; }
+    .mode { display: flex; gap: 8px; }
+    .mode button {
+      border: 0; border-radius: 999px; padding: 8px 14px; cursor: pointer;
+      font: 600 13px inherit; background: #333; color: #eee;
+    }
+    .mode button.on { background: var(--blue); color: #fff; }
+    .phone {
+      width: 412px; height: 915px; background: var(--surface); border-radius: 28px;
+      overflow: hidden; position: relative; display: flex; flex-direction: column;
+      box-shadow: 0 8px 32px rgba(0,0,0,.35);
+    }
+    .status-chrome {
+      height: 28px; padding: 6px 18px 0; display: flex; justify-content: space-between;
+      color: var(--label); font-size: 12px; font-weight: 600; pointer-events: none;
+      background: var(--card);
+    }
+    .topbar {
+      height: 56px; display: flex; align-items: center; gap: 4px;
+      padding: 0 8px; background: var(--card);
+      box-shadow: 0 1px 3px rgba(0,0,0,.08);
+    }
+    .topbar button {
+      border: 0; background: transparent; color: var(--label); font: 600 18px inherit;
+      width: 44px; height: 44px; cursor: pointer; border-radius: 22px;
+    }
+    .topbar .title { flex: 1; font-size: 20px; font-weight: 600; color: var(--label); }
+    .topbar .reload { color: var(--blue); font-size: 20px; }
+    .content { flex: 1; overflow: auto; padding: 12px 16px 100px; }
+    .guest {
+      display: none; flex-direction: column; align-items: center; justify-content: center;
+      gap: 16px; min-height: 400px; text-align: center; padding: 24px;
+    }
+    .guest.show { display: flex; }
+    .guest p { margin: 0; font-size: 16px; color: var(--muted); line-height: 1.4; }
+    .btn-primary {
+      border: 0; border-radius: 20px; padding: 12px 22px; min-width: 168px;
+      background: var(--blue); color: #fff; font: 600 15px inherit; cursor: pointer;
+      text-transform: none; letter-spacing: .01em;
+    }
+    .staff.hide { display: none; }
+    .loading { font-size: 13px; color: var(--muted); margin-bottom: 8px; display: none; }
+    .loading.show { display: block; }
+    .wallet {
+      border-radius: 16px; padding: 16px; margin-bottom: 16px; color: #fff;
+      background: linear-gradient(135deg, var(--deep), var(--blue) 55%, var(--sky));
+      elevation: 2;
+    }
+    .wallet .k { font-size: 12px; font-weight: 700; letter-spacing: .04em; opacity: .9; }
+    .wallet .t { font-size: 22px; font-weight: 700; margin: 6px 0 4px; }
+    .wallet .m { font-size: 13px; opacity: .95; }
+    .section { font-size: 13px; font-weight: 600; color: var(--muted); margin: 10px 0 10px; text-transform: none; }
+    .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 8px; }
+    .hub-tile {
+      border: 0; background: var(--card); border-radius: 16px; min-height: 92px;
+      padding: 14px 12px; text-align: left; cursor: pointer; font-family: inherit;
+      color: var(--label); box-shadow: 0 1px 3px rgba(0,0,0,.08);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .hub-tile .ico {
+      width: 40px; height: 40px; border-radius: 12px; background: var(--blue); color: #fff;
+      display: grid; place-items: center; font-size: 16px; font-weight: 700;
+    }
+    .hub-tile .t { font-size: 15px; font-weight: 600; line-height: 1.25; }
+    .list-row {
+      width: 100%; border: 0; background: var(--card); border-radius: 12px;
+      padding: 14px 14px; margin: 8px 0; display: flex; align-items: center; gap: 12px;
+      text-align: left; cursor: pointer; font-family: inherit; color: var(--label);
+      box-shadow: 0 1px 3px rgba(0,0,0,.06);
+    }
+    .list-row .body { flex: 1; font-size: 16px; font-weight: 600; }
+    .list-row .sub { display: block; font-size: 13px; font-weight: 400; color: var(--muted); margin-top: 2px; }
+    .list-row .chev { color: var(--muted); font-size: 22px; }
+    .ah07 { margin-top: 12px; }
+    .ah07.hide { display: none; }
+    .toast {
+      position: absolute; left: 24px; right: 24px; bottom: 104px; display: none;
+      background: #323232; color: #fff; border-radius: 8px; padding: 12px 14px;
+      font-size: 14px; text-align: center; z-index: 5;
+    }
+    .toast.show { display: block; }
+    .tabbar {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 80px;
+      background: var(--card); border-top: 1px solid #E0E0E0;
+      display: grid; grid-template-columns: repeat(3, 1fr); padding: 8px 8px 16px;
+      pointer-events: none;
+    }
+    .tab {
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      color: var(--muted); font-size: 12px; font-weight: 500;
+    }
+    .tab.on { color: var(--blue); }
+  </style>
+</head>
+<body>
+  <div class="board">android/ · #sc-tai-san · AH-02…AH-07</div>
+  <div class="mode">
+    <button type="button" id="mode-staff" class="on">Staff</button>
+    <button type="button" id="mode-guest">Guest</button>
+  </div>
+  <div class="phone" id="sc-tai-san" data-zone="AH-ROOT" data-testid="tai-san-hub">
+    <div class="status-chrome" aria-hidden="true"><span>9:41</span><span>▮▮▮ LTE</span></div>
+    <header class="topbar">
+      <button type="button" id="nav-back" aria-label="Trang chủ">←</button>
+      <span class="title" id="page-title">Tài sản</span>
+      <button type="button" class="reload" id="btn-reload" aria-label="Làm mới">↻</button>
+    </header>
+    <div class="content">
+      <div class="guest" id="guest-gate">
+        <p>Đăng nhập để mở Tài sản.</p>
+        <button type="button" class="btn-primary" id="guest-login">Đăng nhập</button>
+      </div>
+      <div class="staff" id="staff-hub">
+        <div class="loading" id="ah-loading">Đang tải…</div>
+        <div class="wallet" id="wallet" data-zone="AH-02">
+          <div class="k" id="wallet-eyebrow" data-zone="AH-02">Hồ sơ tài sản</div>
+          <div class="t" id="wallet-title" data-zone="AH-03">QL.1</div>
+          <div class="m" id="wallet-sub" data-zone="AH-04">128 loại tài sản</div>
+        </div>
+        <div class="section" id="sec-lookup">Tra cứu</div>
+        <div class="tiles">
+          <button type="button" class="hub-tile" id="tile-kcht" data-toast="Kết cấu hạ tầng" data-route="tai-san-ket-cau">
+            <span class="ico" aria-hidden="true">🏛</span><span class="t">Kết cấu hạ tầng</span>
+          </button>
+          <button type="button" class="hub-tile" id="tile-list" data-toast="Danh sách" data-route="tai-san-danh-sach">
+            <span class="ico" aria-hidden="true">☰</span><span class="t">Danh sách</span>
+          </button>
+        </div>
+        <div class="section" id="sec-collect">Thu thập</div>
+        <div class="tiles">
+          <button type="button" class="hub-tile" id="tile-collect" data-toast="Thêm thủ công" data-route="tai-san-thu-thap">
+            <span class="ico" aria-hidden="true">＋</span><span class="t">Thêm thủ công</span>
+          </button>
+          <button type="button" class="hub-tile" id="tile-ai" data-toast="Nhận diện ảnh" data-route="tai-san-ai">
+            <span class="ico" aria-hidden="true">📷</span><span class="t">Nhận diện ảnh</span>
+          </button>
+        </div>
+        <div class="section" id="sec-manage">Quản lý</div>
+        <div class="tiles" style="grid-template-columns:1fr">
+          <button type="button" class="hub-tile" id="tile-adjust" data-toast="Cập nhật / bớt" data-route="tai-san-dieu-chinh">
+            <span class="ico" aria-hidden="true">✎</span><span class="t">Cập nhật / bớt</span>
+          </button>
+        </div>
+        <button type="button" class="list-row" id="row-gis" data-zone="AH-06" data-nav="ban-do">
+          <span class="body">Xem bản đồ</span>
+          <span class="chev">›</span>
+        </button>
+        <div class="ah07" id="ah-07" data-zone="AH-07">
+          <div class="section" id="pending-title">Chờ xác nhận nhận diện</div>
+          <button type="button" class="list-row" id="pending-item" data-toast="Chờ xác nhận nhận diện" data-route="tai-san-ai-hitl">
+            <span class="body">Cống ngang <span class="sub">Bản nháp</span></span>
+            <span class="chev">›</span>
+          </button>
+          <button type="button" class="btn-primary" id="pending-cta" data-toast="Nhận diện ảnh" data-route="tai-san-ai" style="width:100%;margin-top:8px">Xem danh sách chờ</button>
+        </div>
+      </div>
+    </div>
+    <nav class="tabbar" aria-label="Shell tabs">
+      <div class="tab on"><span>⌂</span>Trang Chủ</div>
+      <div class="tab"><span>☰</span>Danh mục</div>
+      <div class="tab"><span>👤</span>Tôi</div>
+    </nav>
+    <div class="toast" id="toast" role="status"></div>
+  </div>
+  <script>
+    (function () {
+      var toast = document.getElementById("toast");
+      var guest = document.getElementById("guest-gate");
+      var staff = document.getElementById("staff-hub");
+      var loading = document.getElementById("ah-loading");
+      var btnStaff = document.getElementById("mode-staff");
+      var btnGuest = document.getElementById("mode-guest");
+      var timer;
+      function show(msg) {
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(timer);
+        timer = setTimeout(function () { toast.classList.remove("show"); }, 1600);
+      }
+      function setGuest(on) {
+        guest.classList.toggle("show", on);
+        staff.classList.toggle("hide", on);
+        btnGuest.classList.toggle("on", on);
+        btnStaff.classList.toggle("on", !on);
+        location.hash = on ? "guest" : "sc-tai-san";
+      }
+      setGuest(location.hash.indexOf("guest") >= 0);
+      btnStaff.onclick = function () { setGuest(false); };
+      btnGuest.onclick = function () { setGuest(true); };
+      document.getElementById("nav-back").onclick = function () { show("nav · trang-chu"); };
+      document.getElementById("guest-login").onclick = function () { show("nav · trang-chu"); };
+      document.getElementById("btn-reload").onclick = function () {
+        if (guest.classList.contains("show")) return;
+        loading.classList.add("show");
+        setTimeout(function () {
+          loading.classList.remove("show");
+          document.getElementById("wallet-title").textContent = "QL.1";
+          document.getElementById("wallet-sub").textContent = "128 loại tài sản";
+          show("Đã làm mới");
+        }, 600);
+      };
+      document.getElementById("row-gis").onclick = function () { show("nav · ban-do"); };
+      document.querySelectorAll("[data-toast]").forEach(function (el) {
+        el.addEventListener("click", function () { show(el.getAttribute("data-toast")); });
+      });
+    })();
+  </script>
+</body>
+</html>

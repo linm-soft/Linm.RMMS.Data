@@ -1,0 +1,23 @@
+{
+  "feature": "cuc-phien",
+  "taskId": "task_d63f365c",
+  "role": "qa",
+  "method": "e2e runtime · yarn e2e-qa-mobile",
+  "iosPhase": "phase1_iphone",
+  "writtenAt": "2026-11-18T16:17:49.000Z",
+  "ok": false,
+  "verdict": "FAIL",
+  "gap": ["GAP-QA-E2E-02"],
+  "cases": [
+    { "id": "A10-BFF", "result": "PASS", "png": null, "store": ["A10", "P11"] },
+    { "id": "A11-LAUNCH", "result": "FAIL", "png": null, "error": "simctl launch FAIL org.linmsoft.rmms FBSOpenApplicationServiceErrorDomain code=4" },
+    { "id": "A9-LOGIN", "result": "FAIL", "png": null, "error": "blocked by A11-LAUNCH" },
+    { "id": "A3-CORE", "result": "FAIL", "png": null, "error": "no harvest" },
+    { "id": "P6-CORE", "result": "FAIL", "png": null, "error": "no harvest" },
+    { "id": "P6-CORE-2", "result": "FAIL", "png": null, "error": "no harvest" }
+  ],
+  "screensDir": "/Users/mac/LINM-ORG/AI-QLBD/Linm.RMMS.Data/specs/cuc-phien/qa/screens",
+  "storeDir": "/Users/mac/LINM-ORG/AI-QLBD/Linm.RMMS.Data/specs/cuc-phien/qa/store/cuc-phien",
+  "captureSkipped": true,
+  "rerunPolicy": "Pending capture after queue"
+}

@@ -1,0 +1,107 @@
+{
+  "feature": "cuc-tuan-tuan-duong-detail",
+  "capturedAt": "2026-11-19T01:25:52.724Z",
+  "iosDevice": "iPhone 17 Pro Max",
+  "method": "e2e-qa-mobile",
+  "steps": [
+    {
+      "id": "A10-BFF",
+      "result": "PASS",
+      "store": [
+        "A10",
+        "P11"
+      ],
+      "scenario": "App gọi BFF khi mở cuc-tuan-tuan-duong-detail",
+      "expect": "BFF listen; dữ liệu thật — không mock in-app",
+      "actual": "Chưa mô tả actual — QA Read PNG vs prototype"
+    },
+    {
+      "id": "MAESTRO-IOS",
+      "result": "FAIL",
+      "store": [
+        "A3",
+        "A9",
+        "A11"
+      ],
+      "error": "TED\nTake screenshot A11-LAUNCH... COMPLETED\nTap on (Optional) id: f-user... COMPLETED\nTap on (Optional) \"Tài khoản\"... COMPLETED\nInput text linm-soft... COMPLETED\nTap on (Optional) \"QUẢN LÝ BẢO TRÌ ĐƯỜNG BỘ\"... COMPLETED\nTap on (Optional) \"RMMS\"... COMPLETED\nTap on (Optional) id: f-pass... COMPLETED\nTap on (Optional) \"Mật khẩu\"... COMPLETED\nInput text Linm@2026... COMPLETED\nTap on (Optional) \"Not Now\"... WARNED\nTake screenshot A9-LOGIN... COMPLETED\nTap on (Optional) id: btn-login... COMPLETED\nTap on (Optional) \"Đăng nhập\"... COMPLETED\nTap on (Optional) \"Not Now\"... WARNED\nAssert that id: sc-home is visible... FAILED\n\nAssertion is false: id: sc-home is visible\n\nAssertion 'id: sc-home is visible' failed. Check the UI hierarchy in debug artifacts to verify the element state and properties.\n\nPossible causes:\n- Element selector may be incorrect - check if there are similar elements with slightly different names/properties.\n- Element may be temporarily unavailable due to loading state\n- This could be a real regression that needs to be addressed\n\n==== Debug output (logs & screenshots) ====\n\n/Users/mac/LINM-ORG/AI-QLBD/Linm.RMMS.Data/specs/cuc-tuan-tuan-duong-detail/qa/screens/_maestro_ios",
+      "gap": "GAP-QA-STORE-01",
+      "actual": "Luồng iPhone dừng trước màn tính năng — cán bộ chưa vào được việc",
+      "scenario": "Luồng tự động iPhone tới cuc-tuan-tuan-duong-detail",
+      "expect": "Mọi bước tap/assert tới màn tính năng"
+    },
+    {
+      "id": "MAESTRO-AND",
+      "result": "FAIL",
+      "store": [
+        "P6"
+      ],
+      "error": "MMS\"... COMPLETED\nTap on (Optional) id: f-pass... COMPLETED\nTap on (Optional) \"Mật khẩu\"... WARNED\n\n\n Warning: Element not found: Text matching regex: Mật khẩu\nInput text Linm@2026... COMPLETED\nTap on (Optional) \"Not Now\"... WARNED\n\n\n Warning: Element not found: Text matching regex: Not Now\nTake screenshot A9-LOGIN... COMPLETED\nTap on (Optional) id: btn-login... COMPLETED\nTap on (Optional) \"Đăng nhập\"... WARNED\n\n\n Warning: Element not found: Text matching regex: Đăng nhập\nTap on (Optional) \"Not Now\"... WARNED\n\n\n Warning: Element not found: Text matching regex: Not Now\nAssert that id: sc-home is visible... FAILED\n\nAssertion is false: id: sc-home is visible\n\nAssertion 'id: sc-home is visible' failed. Check the UI hierarchy in debug artifacts to verify the element state and properties.\n\nPossible causes:\n- Element selector may be incorrect - check if there are similar elements with slightly different names/properties.\n- Element may be temporarily unavailable due to loading state\n- This could be a real regression that needs to be addressed\n\n==== Debug output (logs & screenshots) ====\n\n/Users/mac/LINM-ORG/AI-QLBD/Linm.RMMS.Data/specs/cuc-tuan-tuan-duong-detail/qa/screens/_maestro_android",
+      "gap": "GAP-QA-STORE-03",
+      "actual": "Luồng Android dừng — chưa thấy màn tính năng (thường sc-home / màn đen)",
+      "scenario": "Luồng tự động Android tới cuc-tuan-tuan-duong-detail",
+      "expect": "Mọi bước tap/assert tới màn tính năng"
+    },
+    {
+      "id": "A11-LAUNCH",
+      "result": "PASS",
+      "screenshot": "A11-LAUNCH.png",
+      "store": [
+        "A11"
+      ],
+      "actual": "PNG có nội dung, đúng px store — chưa = khớp design (QA Read)",
+      "scenario": "Cán bộ mở app trên iPhone",
+      "expect": "Thấy màn khách/home, title đọc được, không màn đen"
+    },
+    {
+      "id": "A9-LOGIN",
+      "result": "PASS",
+      "screenshot": "A9-LOGIN.png",
+      "store": [
+        "A9",
+        "P10"
+      ],
+      "actual": "PNG có nội dung, đúng px store — chưa = khớp design (QA Read)",
+      "scenario": "Cán bộ đăng nhập",
+      "expect": "Form tiếng Việt, vào được Trang chủ"
+    },
+    {
+      "id": "A3-CORE",
+      "result": "FAIL",
+      "store": [
+        "A3",
+        "A11"
+      ],
+      "error": "Maestro iOS FAIL — không harvest fallback screenshot",
+      "gap": "GAP-QA-STORE-01",
+      "actual": "Không có ảnh màn này từ luồng vừa chạy — cấm dùng shot simctl rác",
+      "scenario": "Cán bộ vào màn cuc-tuan-tuan-duong-detail trên iPhone",
+      "expect": "Title và việc chính khớp prototype; làm được việc như người dùng cuối"
+    },
+    {
+      "id": "P6-CORE",
+      "result": "FAIL",
+      "store": [
+        "P6",
+        "P11"
+      ],
+      "error": "Maestro Android FAIL — không harvest fallback screenshot",
+      "gap": "GAP-QA-STORE-03",
+      "actual": "Không có ảnh màn này từ luồng vừa chạy — cấm dùng adb rác / màn đen",
+      "scenario": "Cán bộ vào màn cuc-tuan-tuan-duong-detail trên Android",
+      "expect": "Title và việc chính khớp prototype; làm được việc như người dùng cuối"
+    },
+    {
+      "id": "P6-CORE-2",
+      "result": "FAIL",
+      "store": [
+        "P6"
+      ],
+      "error": "Maestro Android FAIL — không harvest fallback screenshot",
+      "gap": "GAP-QA-STORE-03",
+      "actual": "Không có ảnh màn này từ luồng vừa chạy — cấm dùng adb rác / màn đen",
+      "scenario": "Cán bộ xem phần còn lại của màn cuc-tuan-tuan-duong-detail trên Android",
+      "expect": "Fold tiếp theo cùng việc, không màn đen"
+    }
+  ],
+  "ok": false
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1",
+  "feature": "cuc",
+  "skillId": "agent-review-mobile",
+  "skillVersion": "2026.11.15.2",
+  "status": "blocked",
+  "review_confirm": "fix_gaps",
+  "align_confirm": "blocked",
+  "contentHash": "sha256:de99c5b606524fff7722a615572ccf49d5791aae93a20a994a8c17535bfac6bc",
+  "taskId": "task_e260c7ee",
+  "reviewedAt": "2026-11-18T15:37:04.000Z",
+  "findings": {
+    "p0Open": 3,
+    "mustAlignOpen": true,
+    "securityP0": 0
+  },
+  "gaps": [
+    "GAP-QA-E2E-MOB-01",
+    "GAP-MOB-E2E-VIS-01",
+    "GAP-QA-STORE-03"
+  ],
+  "next": "re_qa_with_bundle_id_com.drvn.rmms.store",
+  "autoCreated": false
+}

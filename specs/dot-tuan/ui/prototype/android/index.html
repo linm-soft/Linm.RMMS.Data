@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RMMS · Kết ca · Android · dot-tuan</title>
+  <style>
+    :root {
+      --blue: #0C84C0; --green: #34C759; --orange: #FF9500; --red: #B3261E;
+      --gray: #79747E; --surface: #F5F5F5; --card: #fff; --label: #1C1B1F; --muted: #49454F;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: Roboto, "Noto Sans", sans-serif;
+      background: #121212; color: var(--label);
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    }
+    .phone {
+      width: 412px; height: 915px; background: var(--surface);
+      border-radius: 28px; overflow: hidden; position: relative;
+      box-shadow: 0 20px 60px rgba(0,0,0,.45);
+      display: flex; flex-direction: column;
+    }
+    .status-bar {
+      height: 28px; padding: 6px 16px 0; display: flex; justify-content: space-between;
+      font-size: 12px; font-weight: 500;
+    }
+    .app-bar {
+      display: flex; align-items: center; min-height: 56px; padding: 0 4px;
+      background: var(--card); box-shadow: 0 1px 2px rgba(0,0,0,.08);
+    }
+    .nav-btn {
+      border: 0; background: transparent; color: var(--label);
+      width: 48px; height: 48px; border-radius: 24px; cursor: pointer;
+      display: grid; place-items: center; font-size: 22px;
+    }
+    .nav-title { flex: 1; font-size: 20px; font-weight: 500; padding-left: 4px; }
+    .content { flex: 1; overflow: auto; padding: 8px 0 88px; }
+    .state {
+      margin: 16px; padding: 16px; border-radius: 12px; background: var(--card);
+      font-size: 14px; color: var(--muted); text-align: center;
+      elevation: 1;
+    }
+    .banner {
+      margin: 8px 16px; padding: 12px 14px; border-radius: 8px;
+      background: #F9DEDC; color: var(--red); font-size: 14px; display: none;
+    }
+    .banner.on { display: block; }
+    .empty {
+      margin: 32px 16px; padding: 28px 20px; text-align: center;
+      background: var(--card); border-radius: 16px;
+    }
+    .empty h3 { margin: 0 0 8px; font-size: 18px; font-weight: 500; color: var(--label); }
+    .empty p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.4; }
+    .session-card {
+      margin: 12px 16px 16px; padding: 16px; border-radius: 16px; background: var(--card);
+      box-shadow: 0 1px 3px rgba(0,0,0,.12);
+    }
+    .card-code { font-size: 20px; font-weight: 600; }
+    .chip {
+      display: inline-block; margin-top: 10px; font-size: 12px; font-weight: 500;
+      padding: 4px 10px; border-radius: 8px;
+      background: #E8F5E9; color: #1B5E20;
+    }
+    .chip.paused { background: #FFF3E0; color: #E65100; }
+    .meta { margin-top: 14px; font-size: 14px; color: var(--muted); line-height: 1.55; }
+    .meta strong { color: var(--label); font-weight: 500; }
+    .btn {
+      border: 0; border-radius: 20px; padding: 14px; font-size: 15px; font-weight: 500;
+      cursor: pointer; font-family: inherit; width: calc(100% - 32px); margin: 0 16px 10px;
+      display: inline-flex; align-items: center; justify-content: center; min-height: 48px;
+    }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-ghost {
+      background: transparent; color: var(--blue);
+      border: 1px solid rgba(12,132,192,.40);
+    }
+    .toast {
+      position: absolute; left: 24px; right: 24px; bottom: 96px;
+      background: #313033; color: #fff; border-radius: 8px;
+      padding: 14px 16px; font-size: 14px; display: none; z-index: 5;
+    }
+    .toast.on { display: block; }
+    .nav {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 80px;
+      background: var(--card); border-top: 1px solid #E7E0EC;
+      display: grid; grid-template-columns: repeat(5, 1fr); padding: 8px 0 12px;
+    }
+    .nav button {
+      border: 0; background: transparent; color: var(--muted);
+      font-size: 11px; display: flex; flex-direction: column; align-items: center; gap: 2px;
+      cursor: pointer; font-family: inherit;
+    }
+    .nav button.on { color: var(--blue); }
+    .nav .ico { font-size: 22px; }
+    .board {
+      position: absolute; top: 12px; right: -220px; width: 200px;
+      background: #2c2c2e; color: #fff; border-radius: 12px; padding: 12px; font-size: 12px;
+    }
+    .board h4 { margin: 0 0 8px; font-size: 13px; }
+    .board a { color: #64d2ff; display: block; margin: 4px 0; }
+    .board button {
+      margin-top: 8px; width: 100%; border: 0; border-radius: 8px; padding: 8px;
+      background: #48484a; color: #fff; cursor: pointer; font-size: 12px;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="phone" id="sc-dot-tuan" data-des="DES-MOB-DT-HUB" data-feature="dot-tuan">
+    <div class="status-bar"><span>9:41</span><span>●●● 5G</span></div>
+    <div class="app-bar">
+      <button class="nav-btn" type="button" aria-label="Back" title="→ tuan-duong">←</button>
+      <div class="nav-title" id="pageTitle">Kết ca</div>
+    </div>
+    <div class="content">
+      <div class="banner" id="error" data-zone="error">Không tải được danh sách ca.</div>
+      <div class="state" id="loading" data-zone="loading">Đang tải…</div>
+      <div class="empty hidden" id="empty" data-zone="empty">
+        <h3 id="emptyTitle">Chưa có ca đang tuần</h3>
+        <p id="emptyHint">Mở ca tuần đường trước khi kết ca / bàn giao.</p>
+      </div>
+      <div class="session-card hidden" id="session-card" data-zone="card" data-des="DES-MOB-DT-CARD">
+        <div class="card-code" id="card-code">TD-2026-1142</div>
+        <span class="chip" id="card-status">Đang tuần</span>
+        <div class="meta">
+          <div><strong>Tuyến</strong> · <span id="card-route">QL1 · Km 12+300 → 18+100</span></div>
+          <div id="card-chainage-row"><strong>Lý trình</strong> · <span id="card-chainage">Km 15+050</span></div>
+        </div>
+      </div>
+      <div id="cta" class="hidden" data-des="DES-MOB-DT-CTA">
+        <button class="btn btn-primary" id="btn-close" type="button" data-nav="tuan-duong-ket-ca">Kết ca / bàn giao / tạm dừng</button>
+        <button class="btn btn-ghost" id="btn-petitions" type="button" data-nav="kien-nghi">Sổ kiến nghị</button>
+        <button class="btn btn-ghost" id="btn-inspect" type="button" data-nav="tuan-kiem">Tuần kiểm (phiếu / giao BDTX)</button>
+      </div>
+    </div>
+    <div class="toast" id="toast">Không tải ca</div>
+    <div class="nav" data-des="DES-MOB-TABBAR">
+      <button type="button"><span class="ico">⌂</span>Home</button>
+      <button type="button" class="on"><span class="ico">◎</span>Field</button>
+      <button type="button"><span class="ico">▦</span>Map</button>
+      <button type="button"><span class="ico">☰</span>Work</button>
+      <button type="button"><span class="ico">☺</span>Tôi</button>
+    </div>
+  </div>
+  <aside class="board">
+    <h4>Board · dot-tuan</h4>
+    <a href="#sc-dot-tuan">#sc-dot-tuan</a>
+    <a href="../ios/index.html#sc-dot-tuan">iOS twin</a>
+    <button type="button" id="sim-live">State: live</button>
+    <button type="button" id="sim-paused">State: paused</button>
+    <button type="button" id="sim-empty">State: empty</button>
+    <button type="button" id="sim-fail">State: fail</button>
+  </aside>
+  <script>
+    const el = (id) => document.getElementById(id);
+    function show(state) {
+      el('loading').classList.add('hidden');
+      el('empty').classList.add('hidden');
+      el('session-card').classList.add('hidden');
+      el('cta').classList.add('hidden');
+      el('error').classList.remove('on');
+      el('toast').classList.remove('on');
+      if (state === 'loading') { el('loading').classList.remove('hidden'); return; }
+      if (state === 'empty') { el('empty').classList.remove('hidden'); return; }
+      if (state === 'fail') {
+        el('error').classList.add('on');
+        el('toast').classList.add('on');
+        el('empty').classList.remove('hidden');
+        return;
+      }
+      el('session-card').classList.remove('hidden');
+      el('cta').classList.remove('hidden');
+      const paused = state === 'paused';
+      el('card-status').textContent = paused ? 'Tạm dừng' : 'Đang tuần';
+      el('card-status').classList.toggle('paused', paused);
+      el('card-code').textContent = 'TD-2026-1142';
+      el('card-route').textContent = 'QL1 · Km 12+300 → 18+100';
+      el('card-chainage').textContent = 'Km 15+050';
+    }
+    el('sim-live').onclick = () => show('live');
+    el('sim-paused').onclick = () => show('paused');
+    el('sim-empty').onclick = () => show('empty');
+    el('sim-fail').onclick = () => show('fail');
+    setTimeout(() => show('live'), 400);
+  </script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RMMS · Thông báo · iOS</title>
+  <style>
+    :root {
+      --blue:#0C84C0; --deep:#086A9A; --success:#3CB448; --warn:#FCB43C; --danger:#F03C30;
+      --surface:#F2F2F7; --card:#fff; --label:#1C1C1E; --muted:#8E8E93; --sep:#C6C6C8;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif; background:#1c1c1e; min-height:100vh; display:flex; align-items:center; justify-content:center; }
+    .phone { width:390px; height:844px; background:var(--surface); border-radius:44px; overflow:hidden; position:relative; display:flex; flex-direction:column; box-shadow:0 20px 60px rgba(0,0,0,.45); }
+    .nav { padding:54px 8px 8px; display:flex; align-items:center; gap:4px; background:linear-gradient(180deg,rgba(242,242,247,.96),rgba(242,242,247,.8)); }
+    .back { border:0; background:transparent; color:var(--blue); font-size:17px; display:inline-flex; align-items:center; gap:2px; padding:8px 10px; min-height:44px; cursor:pointer; }
+    .back svg { width:18px; height:18px; stroke:var(--blue); fill:none; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+    .spacer { flex:1; }
+    .reload { border:0; background:transparent; color:var(--blue); font-size:17px; font-weight:400; padding:8px 12px; min-height:44px; cursor:pointer; }
+    .content { flex:1; overflow:auto; padding:0 0 28px; -webkit-overflow-scrolling:touch; }
+    .large { font-size:34px; font-weight:700; letter-spacing:.3px; padding:4px 16px 12px; color:var(--label); }
+    .state { margin:24px 16px; font-size:15px; color:var(--muted); text-align:center; display:none; }
+    .state.show { display:block; }
+    .state.error { color:var(--danger); }
+    .guest { margin:24px 16px; text-align:center; display:none; }
+    .guest.show { display:block; }
+    .guest p { font-size:15px; color:var(--muted); line-height:1.4; margin:0 0 16px; }
+    .cta { width:100%; border:0; border-radius:12px; background:var(--blue); color:#fff; font-size:17px; font-weight:600; min-height:48px; cursor:pointer; }
+    .cta:active { background:var(--deep); }
+    .list { display:flex; flex-direction:column; gap:10px; padding:0 16px; }
+    .row { background:var(--card); border-radius:16px; padding:14px; cursor:pointer; text-align:left; border:0; width:100%; font:inherit; color:inherit; display:block; }
+    .row:active { opacity:.85; }
+    .row.read { opacity:.72; cursor:default; }
+    .row.read:active { opacity:.72; }
+    .row-top { display:flex; align-items:flex-start; gap:10px; }
+    .dot { width:10px; height:10px; border-radius:50%; background:var(--blue); margin-top:6px; flex:0 0 auto; }
+    .dot.off { background:transparent; }
+    .title { font-size:17px; font-weight:600; color:var(--label); line-height:1.25; flex:1; }
+    .row.unread .title { font-weight:700; }
+    .chips { margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; padding-left:20px; }
+    .chip { font-size:12px; font-weight:600; color:var(--deep); background:rgba(12,132,192,.12); border-radius:999px; padding:4px 8px; }
+    .when { margin-top:8px; font-size:13px; color:var(--muted); padding-left:20px; }
+    .toast { position:absolute; left:16px; right:16px; bottom:36px; background:#1C1C1E; color:#fff; border-radius:12px; padding:12px 14px; font-size:15px; opacity:0; pointer-events:none; transition:opacity .2s; z-index:5; }
+    .toast.show { opacity:1; }
+    .stage { position:absolute; top:12px; left:50%; transform:translateX(-50%); display:flex; gap:6px; z-index:8; }
+    .stage button { border:0; border-radius:999px; background:rgba(0,0,0,.55); color:#fff; font-size:11px; padding:4px 8px; cursor:pointer; }
+    .stage button.active { background:var(--blue); }
+  </style>
+</head>
+<body>
+  <div class="phone" id="OP-02" data-des-id="DES-MOB-INBOX" data-list-surface="inbox" data-phone-frame="390">
+    <div class="stage" aria-label="Design states">
+      <button type="button" class="active" data-state="ready">List</button>
+      <button type="button" data-state="guest">Guest</button>
+      <button type="button" data-state="empty">Empty</button>
+      <button type="button" data-state="error">Error</button>
+    </div>
+    <div class="nav">
+      <button class="back" type="button" id="back" aria-label="Quay lại">
+        <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+        Trang chủ
+      </button>
+      <span class="spacer"></span>
+      <button class="reload" type="button" id="btnReload">Làm mới</button>
+    </div>
+    <div class="content">
+      <div class="large" id="pageTitle">Thông báo</div>
+      <div class="guest" id="opsGuestGate">
+        <p>Đăng nhập để xem thông báo.</p>
+        <button class="cta" type="button" id="guestLoginCta">Đăng nhập</button>
+      </div>
+      <div class="state" id="listLoading">Đang tải…</div>
+      <div class="state error" id="listError">Không tải được thông báo. Thử lại.</div>
+      <div class="state" id="opsEmpty">Không có thông báo</div>
+      <div class="list" id="opsList" data-list-surface="inbox">
+        <button class="row unread" type="button" data-id="n-1" data-unread="true" data-zone="OP-03">
+          <div class="row-top">
+            <span class="dot" data-zone="OP-04" aria-label="Chưa đọc"></span>
+            <div class="title">Cảnh báo mưa lớn khu vực QL1</div>
+          </div>
+          <div class="chips">
+            <span class="chip">Cao</span>
+            <span class="chip">Sự cố</span>
+          </div>
+          <div class="when">19/11/2026 08:12</div>
+        </button>
+        <button class="row unread" type="button" data-id="n-2" data-unread="true" data-zone="OP-03">
+          <div class="row-top">
+            <span class="dot" data-zone="OP-04" aria-label="Chưa đọc"></span>
+            <div class="title">Nhắc lịch tuần tra đoạn Km12–Km18</div>
+          </div>
+          <div class="chips">
+            <span class="chip">Trung bình</span>
+            <span class="chip">Tuần tra</span>
+          </div>
+          <div class="when">19/11/2026 07:40</div>
+        </button>
+        <button class="row read" type="button" data-id="n-3" data-unread="false" data-zone="OP-03" disabled>
+          <div class="row-top">
+            <span class="dot off" aria-hidden="true"></span>
+            <div class="title">Thông báo bảo trì hệ thống đêm 18/11</div>
+          </div>
+          <div class="chips">
+            <span class="chip">Khác</span>
+          </div>
+          <div class="when">18/11/2026 21:05</div>
+        </button>
+        <button class="row read" type="button" data-id="n-4" data-unread="false" data-zone="OP-03" disabled>
+          <div class="row-top">
+            <span class="dot off" aria-hidden="true"></span>
+            <div class="title">—</div>
+          </div>
+          <div class="when">—</div>
+        </button>
+      </div>
+    </div>
+    <div class="toast" id="markReadError">Không đánh dấu đã đọc. Thử lại.</div>
+  </div>
+  <script>
+    (function () {
+      var loading = document.getElementById('listLoading');
+      var error = document.getElementById('listError');
+      var empty = document.getElementById('opsEmpty');
+      var guest = document.getElementById('opsGuestGate');
+      var list = document.getElementById('opsList');
+      var toast = document.getElementById('markReadError');
+      var stageBtns = document.querySelectorAll('.stage button');
+
+      function setState(name) {
+        loading.classList.toggle('show', name === 'loading');
+        error.classList.toggle('show', name === 'error');
+        empty.classList.toggle('show', name === 'empty');
+        guest.classList.toggle('show', name === 'guest');
+        list.style.display = (name === 'ready' || name === 'loading') ? '' : 'none';
+        if (name === 'loading') list.style.display = 'none';
+        stageBtns.forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-state') === name);
+        });
+      }
+
+      stageBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setState(btn.getAttribute('data-state'));
+        });
+      });
+
+      document.getElementById('btnReload').onclick = function () {
+        setState('loading');
+        setTimeout(function () { setState('ready'); }, 500);
+        document.title = 'RMMS · reload GET inbox';
+      };
+      document.getElementById('guestLoginCta').onclick = function () {
+        document.title = 'RMMS · nav → trang-chu';
+      };
+      document.getElementById('back').onclick = function () {
+        document.title = 'RMMS · back → shell/Home';
+      };
+      list.addEventListener('click', function (e) {
+        var row = e.target.closest('.row');
+        if (!row || row.getAttribute('data-unread') !== 'true') return;
+        row.classList.remove('unread');
+        row.classList.add('read');
+        row.setAttribute('data-unread', 'false');
+        row.disabled = true;
+        var dot = row.querySelector('.dot');
+        if (dot) { dot.classList.add('off'); dot.removeAttribute('aria-label'); }
+        document.title = 'RMMS · POST mark-read/' + row.getAttribute('data-id');
+      });
+      setState('ready');
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "feature": "tai-san-ai-hitl",
+  "status": "confirmed",
+  "review_confirm": "fix_gaps",
+  "taskId": "task_ff642fe6",
+  "autoApprove": true,
+  "skillVersion": "2026.11.18.1",
+  "contentHash": "sha256:tai-san-ai-hitl-review-fixgaps-20261120",
+  "contentHashPrior": "sha256:tai-san-ai-hitl-qa-fail-20261120",
+  "writtenAt": "2026-11-20T00:55:00.000Z"
+}

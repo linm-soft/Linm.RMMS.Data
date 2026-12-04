@@ -1,0 +1,83 @@
+appId: org.linmsoft.rmms
+---
+# tuan-duong-lich-su · store P6 ×2 · guest home → Auth login → tab field → hub → #sc-patrol-history (Pixel 1080×1920)
+# cấm hideKeyboard (BACK có thể về launcher)
+- launchApp:
+    clearState: true
+    clearKeychain: true
+- extendedWaitUntil:
+    visible:
+      id: "sc-home"
+    timeout: 20000
+- tapOn:
+    id: "btn-home-login"
+    optional: true
+- tapOn:
+    text: "Đăng nhập"
+    optional: true
+- extendedWaitUntil:
+    visible:
+      id: "f-user"
+    timeout: 15000
+- tapOn:
+    id: "f-user"
+- eraseText
+- inputText: "linm-soft"
+- tapOn: "QUẢN LÝ BẢO TRÌ ĐƯỜNG BỘ"
+- tapOn:
+    id: "f-pass"
+- eraseText
+- inputText: "Linm@2026"
+- pressKey: Enter
+- waitForAnimationToEnd:
+    timeout: 4000
+- tapOn:
+    id: "btn-login"
+    optional: true
+- tapOn:
+    text: "Đăng nhập"
+    optional: true
+- extendedWaitUntil:
+    visible:
+      id: "sc-home"
+    timeout: 45000
+- extendedWaitUntil:
+    visible: "Trang Chủ"
+    timeout: 15000
+- tapOn:
+    id: "tab-field"
+- extendedWaitUntil:
+    visible:
+      id: "sc-patrol-home"
+    timeout: 20000
+- scrollUntilVisible:
+    element:
+      id: "quickLichSu"
+    direction: DOWN
+    timeout: 15000
+- tapOn:
+    id: "quickLichSu"
+    optional: true
+- tapOn:
+    text: "Nhật ký"
+    optional: true
+- extendedWaitUntil:
+    visible:
+      id: "sc-patrol-history"
+    timeout: 20000
+- assertVisible: "Nhật ký tuần đường"
+- assertVisible: "Lọc"
+- assertVisible:
+    id: "history-search"
+- assertVisible:
+    text: "Hoàn thành"
+    optional: true
+- takeScreenshot: P6-CORE
+- scrollUntilVisible:
+    element: "Mất sóng"
+    direction: DOWN
+    timeout: 10000
+    optional: true
+- takeScreenshot: P6-CORE-2
+- assertVisible:
+    id: "sc-patrol-history"

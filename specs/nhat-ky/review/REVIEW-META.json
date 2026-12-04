@@ -1,0 +1,15 @@
+{
+  "feature": "nhat-ky",
+  "status": "confirmed",
+  "review_confirm": "approve",
+  "autoApprove": true,
+  "taskId": "task_ffec8d24",
+  "contentHash": "sha256:nhat-ky-control-hint-20261120",
+  "bffContentHash": "sha256:nhat-ky-bff-20261120",
+  "analyHash": "sha256:nhat-ky-control-hint-20261120",
+  "skillVersion": "2026.11.18.1",
+  "updatedAt": "2026-11-20T08:20:00.000Z",
+  "mustGaps": ["GAP-QA-E2E-LAUNCH-01"],
+  "shouldGaps": ["GAP-MOB-E2E-VIS-01"],
+  "niceGaps": ["DEBT-NK-SESSION-01"]
+}

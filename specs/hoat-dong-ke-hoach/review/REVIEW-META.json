@@ -1,0 +1,13 @@
+{
+  "feature": "hoat-dong-ke-hoach",
+  "status": "fix_gaps",
+  "review_confirm": "fix_gaps",
+  "taskId": "task_720638db",
+  "skillVersion": "2026.11.15.2",
+  "contentHash": "sha256:6cc24e1639b12e970b5a0e7f52d36cd5d492864f2f6f30bf5aae609b933700f9+review-fixgaps",
+  "priorHash": "sha256:6cc24e1639b12e970b5a0e7f52d36cd5d492864f2f6f30bf5aae609b933700f9",
+  "autoApprove": true,
+  "e2eQa": true,
+  "gaps": ["GAP-QA-E2E-MOB-02", "GAP-MOB-E2E-VIS-01", "GAP-QA-REAL-01"],
+  "updatedAt": "2026-11-20T07:05:00.000Z"
+}

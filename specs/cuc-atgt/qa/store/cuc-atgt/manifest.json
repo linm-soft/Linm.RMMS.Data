@@ -1,0 +1,24 @@
+{
+  "feature": "cuc-atgt",
+  "ok": false,
+  "capturedAt": "2026-11-19T07:12:00.000Z",
+  "iosDevice": "iPhone 17 Pro Max",
+  "androidDevice": null,
+  "method": "e2e-qa-mobile",
+  "iosPhase": "phase1_iphone",
+  "taskId": "task_9415a466",
+  "bundleIdAttempted": "com.drvn.rmms.store",
+  "bundleIdInstalled": "com.drvn.rmms.store",
+  "packageNameInstalled": "com.drvn.rmms.store",
+  "error": "Không có emulator adb · GAP-QA-E2E-MOB-02",
+  "gaps": ["GAP-QA-E2E-MOB-02", "GAP-MOB-E2E-VIS-01"],
+  "storeCapture": "skip",
+  "steps": [
+    { "id": "A10-BFF", "result": "PASS", "store": ["A10", "P11"] },
+    { "id": "A11-LAUNCH", "result": "FAIL", "store": ["A11"], "gap": "GAP-QA-E2E-MOB-02" },
+    { "id": "A9-LOGIN", "result": "FAIL", "store": ["A9", "P10"], "gap": "GAP-QA-E2E-MOB-02" },
+    { "id": "A3-CORE", "result": "FAIL", "store": ["A3", "A11"], "gap": "GAP-MOB-E2E-VIS-01" },
+    { "id": "P6-CORE", "result": "FAIL", "store": ["P6", "P11"], "gap": "GAP-QA-E2E-MOB-02" },
+    { "id": "P6-CORE-2", "result": "FAIL", "store": ["P6"], "gap": "GAP-MOB-E2E-VIS-01" }
+  ]
+}

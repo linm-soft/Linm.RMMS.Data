@@ -68,4 +68,4 @@ Sau login, **profile** mang package + vai theo chức danh. Tài khoản chỉ t
 | lane | phase | status | updatedAt |
 |------|-------|--------|-----------|
 | web | `done` | `done` | `2026-09-30T17:16:34.449Z` |
-| mobile | — | — | — |
+| mobile | `qa` | `await_confirm` | `2026-11-18T14:17:14.132Z` |

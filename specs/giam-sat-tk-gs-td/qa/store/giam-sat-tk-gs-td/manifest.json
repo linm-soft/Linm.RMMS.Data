@@ -1,0 +1,39 @@
+{
+  "feature": "giam-sat-tk-gs-td",
+  "packKind": "list",
+  "taskId": "task_cf763cbc",
+  "method": "e2e runtime · yarn e2e-qa-mobile",
+  "writtenAt": "2026-11-20T09:13:08.000Z",
+  "ok": false,
+  "verdict": "FAIL",
+  "cliOnce": true,
+  "store_capture": "skip",
+  "iosPhase": "phase1_iphone",
+  "dest": "iPhone 17 Pro Max",
+  "bundleIdAttempted": "org.linmsoft.rmms",
+  "packageNameAttempted": null,
+  "installedBundleHint": "com.drvn.rmms.store",
+  "cases": [
+    { "id": "A11-LAUNCH", "result": "FAIL", "evidence": null },
+    { "id": "A10-BFF", "result": "PASS", "evidence": null },
+    { "id": "A9-LOGIN", "result": "FAIL", "evidence": null },
+    { "id": "A3-CORE", "result": "FAIL", "evidence": null },
+    { "id": "P6-CORE", "result": "FAIL", "evidence": null },
+    { "id": "P6-CORE-2", "result": "FAIL", "evidence": null }
+  ],
+  "gaps": [
+    "GAP-QA-E2E-MOB-01",
+    "GAP-QA-STORE-01",
+    "GAP-MOB-E2E-VIS-01"
+  ],
+  "error": "simctl launch FAIL: open \"org.linmsoft.rmms\" failed (installed com.drvn.rmms.store)",
+  "next": "qa_fail_rollback",
+  "runtime": {
+    "api": "http://127.0.0.1:5101",
+    "bff": "http://127.0.0.1:5202",
+    "apiHealth": 200,
+    "bffHealth": 200,
+    "sim": "iPhone 17 Pro Max Booted",
+    "adb": "emulator-5554 at CLI start"
+  }
+}

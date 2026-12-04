@@ -2,24 +2,24 @@
 
 schemaVersion: 1
 feature: web-rmms-role-gate
-packKind: list
+packKind: shell
 role: data_analy
 status: done
-skillVersion: 2026.09.05.03
-writtenAt: 2026-09-30T16:08:25.000Z
-contentHash: sha256:cc33bfbc2361d40d732e6b018e209ccce2e8778cce33f39c7766119237ba4216
-taskId: task_e58600c5
+skillVersion: 2026.11.15.2
+writtenAt: 2026-11-18T12:48:00.000Z
+contentHash: sha256:b91063493cef4341a85c8f87155a86b1630a387773ebc55aa3e298a3eb54a798
+taskId: task_103f5856
 
 ## Decisions
 - changeScope: edit_page · cấm new_page · cấm route public mới
-- deltaCite: docs/plan/web-rmms-mobile/PLAN-3-VAI.md
+- packKind: shell (BY-URL) · prior STATUS list → align shell
 - formPattern: Mobile full 430 · profile gate + visibility · N/A ERP Modal
-- mfe: D:/AI-QLBD/MFE-Source/Linm.Web.RMMS.Mobile · mfeStdUrl http://localhost:9301/web-rmms-role-gate
-- be: D:/AI-QLBD/Linm.RMMS.WebService · Integration job-titles + Auth profile cite · cấm ERP.*
-- bff: Linm.RMMS.Mobile.Bff :5202 mobile-bff/api/v1 · cấm web-bff
+- mfe: MFE-Source/Linm.Web.RMMS.Mobile · mfeStdUrl http://localhost:9301/web-rmms-role-gate
+- be: Linm.RMMS.WebService · Integration job-titles + Auth profile · cấm ERP.*
+- bff: Linm.RMMS.Mobile.Bff :5202 mobile-bff/api/v1 · AuthProfileEnrichMiddleware · cấm web-bff
 - demo: N/A
-- Delta: HAT-TRUONG/HAT-PHO → packageHint QL_HAT · caps tuần đường/tuần kiểm/nghiệm thu từ chức danh · Giao việc chỉ QL_HAT · cấm MANAGER-RMMS suy giao · cấm SLA 24h · cấm tiền Mục IV · cấm iOS/Android
-- OUT: Excel · invent role-gate controller · chấm 100 điểm
+- Delta: mobile artifacts + BFF/action-tree · native bind same GET auth/profile · seed Live QL_HAT · không re-enqueue peers
+- OUT: Excel · invent role-gate controller · SLA 24h · tiền Mục IV
 
 ## Inventory (slim)
 | id | label | controlHint | notes |
@@ -29,30 +29,28 @@ taskId: task_e58600c5
 | roleCaps.* | caps | Flag RO | tuanDuong/tuanKiem/nghiemThu/qlHat |
 | seed.packageHint | seed | Dropdown | HAT-* → QL_HAT |
 | incident.btnAssign | Giao việc xử lý | Button gated | qlHat only |
-| assign.dueAt | hạn | DateTime | TT41 gợi ý · editable |
-| finding.btnPass/Fail | xác nhận | Button gated | tuanKiem only |
+| assign.dueAt | hạn | DateTime | TT41 · editable |
 | home/hub/shell | nav | gated | theo vai |
 
 ## Screens / zones (ids only)
 - RG-00 · RG-01 · RG-02 · RG-03a..d
-- reviewUrl= (Design next)
+- reviewUrl= (keep existing Design)
 - peerStdUrl= http://localhost:9301/web-rmms-role-gate
-- DES-GRID / LinErpListFilterBar: N/A phone
+- DES-GRID / export: N/A shell
 
 ## API / tasks (ids only)
-- FormMode↔API: GET auth/profile · GET/PUT integration/job-titles · cite Incident assign / findings / home-shell
-- real-data §A+§B: PASS
-- T-*: edit profile gate + seed HAT-* + visibility peers (PO/TL)
+- FormMode↔API: GET auth/profile (+enrich) · GET/PUT integration/job-titles · cite peers assign/findings
+- real-data §A+§B: PASS · bff table PASS · action-tree PASS
+- T-*: edit visibility bind native (PO/TL next) · no sibling enqueue
 
 ## UNCLEAR
-- UNCLEAR-RG-NT-CODE: seed chưa mã NGHIEM-THU riêng
-- GAP-RG-DM-01: DOMAIN-MAP thiếu slug
-- GAP-RG-PROF-01: profile DTO packageCode/roleCaps (SA)
+- none
 
 ## Full paths (Read only if needed)
-- control-hint: D:/AI-QLBD/Linm.RMMS.Data/specs/_data-analy/features/web-rmms-role-gate-control-hint.md
-- real-data: D:/AI-QLBD/Linm.RMMS.Data/specs/_data-analy/features/web-rmms-role-gate-real-data.md
-- context: D:/AI-QLBD/Linm.RMMS.Data/docs/context/features/web-rmms-role-gate.md
-- plan: D:/AI-QLBD/Linm.RMMS.Data/docs/plan/web-rmms-mobile/PLAN-3-VAI.md
-- seed: D:/AI-QLBD/Linm.RMMS.Data/docs/context/seed/job-title-seed.json
-- STATUS: D:/AI-QLBD/Linm.RMMS.Data/specs/web-rmms-role-gate/STATUS.md
+- control-hint: /Users/mac/LINM-ORG/AI-QLBD/Linm.RMMS.Data/specs/_data-analy/web-rmms-role-gate-control-hint.md
+- real-data: /Users/mac/LINM-ORG/AI-QLBD/Linm.RMMS.Data/specs/_data-analy/web-rmms-role-gate-real-data.md
+- bff: /Users/mac/LINM-ORG/AI-QLBD/Linm.RMMS.Data/specs/_data-analy/web-rmms-role-gate-bff-endpoints.md
+- action-tree: /Users/mac/LINM-ORG/AI-QLBD/Linm.RMMS.Data/specs/_data-analy/web-rmms-role-gate-action-tree.md
+- prior-web: /Users/mac/LINM-ORG/AI-QLBD/Linm.RMMS.Data/specs/_data-analy/features/web-rmms-role-gate-control-hint.md
+- context: /Users/mac/LINM-ORG/AI-QLBD/Linm.RMMS.Data/docs/context/features/web-rmms-role-gate.md
+- STATUS: /Users/mac/LINM-ORG/AI-QLBD/Linm.RMMS.Data/specs/web-rmms-role-gate/STATUS.md

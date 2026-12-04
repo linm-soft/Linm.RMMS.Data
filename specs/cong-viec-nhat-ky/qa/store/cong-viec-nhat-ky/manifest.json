@@ -1,0 +1,43 @@
+{
+  "feature": "cong-viec-nhat-ky",
+  "capturedAt": "2026-11-20T00:16:40.000Z",
+  "iosDevice": "iPhone 17 Pro Max",
+  "androidDevice": null,
+  "method": "e2e-qa-mobile",
+  "taskId": "task_93baa4be",
+  "store_capture": "skip",
+  "error": "Không có emulator adb · GAP-QA-E2E-MOB-02",
+  "steps": [
+    {
+      "id": "A10-BFF",
+      "result": "PASS",
+      "store": ["A10", "P11"]
+    },
+    {
+      "id": "A11-LAUNCH",
+      "result": "FAIL",
+      "store": ["A11"]
+    },
+    {
+      "id": "A9-LOGIN",
+      "result": "FAIL",
+      "store": ["A9", "P10"]
+    },
+    {
+      "id": "A3-CORE",
+      "result": "FAIL",
+      "store": ["A3", "A11"]
+    },
+    {
+      "id": "P6-CORE",
+      "result": "FAIL",
+      "store": ["P6", "P11"]
+    },
+    {
+      "id": "P6-CORE-2",
+      "result": "FAIL",
+      "store": ["P6"]
+    }
+  ],
+  "ok": false
+}

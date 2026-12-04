@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RMMS · Camera AI · iOS</title>
+  <style>
+    :root {
+      --blue:#0C84C0; --danger:#FF3B30; --surface:#F2F2F7; --card:#fff;
+      --label:#1C1C1E; --muted:#8E8E93; --sep:rgba(60,60,67,.29); --tab:#F9F9F9; --warn:#9A5B00; --warnbg:#FFF3E0;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+      font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif; background:#1c1c1e; color:var(--label); }
+    .phone { width:390px; height:844px; background:var(--surface); border-radius:44px; overflow:hidden;
+      position:relative; box-shadow:0 20px 60px rgba(0,0,0,.45); display:flex; flex-direction:column; }
+    .status-bar { height:54px; flex-shrink:0; }
+    .nav-bar { display:flex; align-items:center; padding:0 8px 8px; min-height:44px;
+      background:rgba(242,242,247,.92); border-bottom:1px solid var(--sep); }
+    .nav-btn { display:flex; align-items:center; gap:2px; border:0; background:none; color:var(--blue);
+      font-size:16px; cursor:pointer; padding:8px; max-width:140px; white-space:nowrap; }
+    .nav-btn svg { width:20px; height:20px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+    .nav-title { flex:1; text-align:center; font-size:17px; font-weight:600; }
+    .nav-spacer { width:100px; }
+    .content { flex:1; overflow:auto; padding:8px 0 96px; -webkit-overflow-scrolling:touch; }
+    .banner { margin:0 16px 8px; padding:10px 12px; border-radius:10px; font-size:13px; display:none; }
+    .banner.danger { background:#FFE5E3; color:var(--danger); }
+    .banner.soft { background:var(--warnbg); color:var(--warn); }
+    .banner.show { display:block; }
+    .banner ul { margin:4px 0 0; padding-left:18px; }
+    .section-label { margin:4px 32px 6px; font-size:13px; color:var(--muted); }
+    .photo-row { margin:0 16px 8px; background:var(--card); border-radius:12px; padding:12px;
+      display:flex; gap:10px; align-items:center; }
+    .photo-slot { width:72px; height:72px; border-radius:10px; background:var(--surface);
+      border:1px dashed #C7C7CC; display:flex; align-items:center; justify-content:center;
+      color:var(--muted); font-size:11px; overflow:hidden; }
+    .photo-slot.filled { border-style:solid; background:#E8F4FA; color:var(--blue); font-size:12px; font-weight:600; }
+    .cam-btn { width:48px; height:48px; border-radius:24px; border:0; background:var(--blue); color:#fff;
+      display:flex; align-items:center; justify-content:center; cursor:pointer; }
+    .cam-btn svg { width:22px; height:22px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+    .label { margin:8px 32px 4px; font-size:13px; color:var(--muted); }
+    .label.req::after { content:" *"; color:var(--danger); }
+    .field, .search { margin:0 16px 8px; background:var(--card); border-radius:12px; padding:0 14px;
+      min-height:48px; display:flex; align-items:center; gap:8px; }
+    .field.ro span { flex:1; font-size:16px; color:var(--label); }
+    .field.ro.poor span { color:var(--danger); font-size:15px; }
+    .retry { border:0; background:transparent; color:var(--blue); font-size:15px; min-height:44px; cursor:pointer; }
+    .search input { flex:1; border:0; outline:0; font-size:16px; font-family:inherit; background:transparent; padding:12px 0; color:var(--label); }
+    .search input::placeholder { color:var(--muted); }
+    .inline-err { margin:-2px 16px 8px; font-size:13px; color:var(--danger); display:none; }
+    .inline-err.show { display:block; }
+    .cta-col { padding:8px 16px 24px; display:flex; flex-direction:column; gap:8px; }
+    .btn { width:100%; border:0; border-radius:12px; padding:14px 16px; font-size:16px; font-weight:600; cursor:pointer; }
+    .btn-primary { background:var(--blue); color:#fff; }
+    .btn-primary:disabled { opacity:.45; cursor:not-allowed; }
+    .btn-secondary { background:var(--card); color:var(--label); }
+    .guest { display:none; flex:1; align-items:center; justify-content:center; flex-direction:column; padding:32px; text-align:center; gap:16px; }
+    .guest.show { display:flex; }
+    .guest p { margin:0; font-size:17px; }
+    .form-wrap.hide { display:none; }
+    .toast { position:absolute; left:24px; right:24px; bottom:110px; z-index:20;
+      background:rgba(28,28,30,.92); color:#fff; font-size:14px; padding:12px 14px; border-radius:12px;
+      opacity:0; transition:opacity .2s; pointer-events:none; text-align:center; }
+    .toast.show { opacity:1; }
+    .mask { position:absolute; inset:0; background:rgba(0,0,0,.35); display:none; align-items:center; justify-content:center; z-index:30; }
+    .mask.show { display:flex; }
+    .dlg { width:270px; background:rgba(242,242,247,.96); border-radius:14px; overflow:hidden; text-align:center; }
+    .dlg h3 { margin:18px 16px 6px; font-size:17px; }
+    .dlg p { margin:0 16px 16px; font-size:13px; color:var(--muted); line-height:1.35; }
+    .dlg .acts { display:flex; border-top:0.5px solid var(--sep); }
+    .dlg .acts button { flex:1; border:0; background:transparent; padding:12px; font-size:17px; color:var(--blue); cursor:pointer; }
+    .dlg .acts button.bad { color:var(--danger); font-weight:600; border-left:0.5px solid var(--sep); }
+    .tabbar { position:absolute; left:0; right:0; bottom:0; height:83px; background:rgba(249,249,249,.94);
+      border-top:1px solid var(--sep); display:flex; padding:6px 0 22px; z-index:10; }
+    .tab { flex:1; display:flex; flex-direction:column; align-items:center; gap:2px; font-size:10px;
+      color:var(--muted); background:none; border:0; cursor:pointer; }
+    .tab.on { color:var(--blue); }
+    .tab svg { width:24px; height:24px; fill:currentColor; stroke:none; }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <div class="status-bar" aria-hidden="true"></div>
+
+    <!-- #sc-tai-san-ai · DES-MOB-TAI-SAN-AI · AA-01..AA-09 · SCORE ẩn detect · hash skip -->
+    <div class="screen active" id="sc-tai-san-ai" data-des-id="DES-MOB-TAI-SAN-AI" data-tab="home">
+      <div class="nav-bar">
+        <button type="button" class="nav-btn" id="navBack" data-testid="AA-01" onclick="onBack()" aria-label="Tài sản">
+          <svg viewBox="0 0 24 24"><use href="#i-chevron-left"/></svg> Tài sản
+        </button>
+        <div class="nav-title">Camera AI</div>
+        <div class="nav-spacer" aria-hidden="true"></div>
+      </div>
+
+      <div class="guest" id="guestGate">
+        <p>Đăng nhập để dùng Camera AI.</p>
+        <button type="button" class="btn btn-primary" style="width:auto;padding:0 24px;" onclick="toast('→ login')">Đăng nhập</button>
+      </div>
+
+      <div class="content form-wrap" id="formWrap">
+        <div class="banner soft" id="nearbyWarn" data-testid="AA-07" role="status">Gần đây có ứng viên tương tự — kiểm tra trước khi gửi</div>
+        <div class="banner danger" id="errBanner" role="alert"></div>
+
+        <div class="section-label" data-testid="AA-02">Chụp tài sản / thiết bị mới</div>
+        <div class="photo-row" data-testid="AA-03">
+          <div class="photo-slot" id="photo-slot" aria-label="Ảnh">Chưa có</div>
+          <button type="button" class="cam-btn" id="addPhoto" onclick="onCapture()" aria-label="Chụp ảnh">
+            <svg viewBox="0 0 24 24"><use href="#i-camera"/></svg>
+          </button>
+        </div>
+        <div class="inline-err" id="err-photo">Cần ít nhất 1 ảnh.</div>
+
+        <div class="label req">Vị trí định vị</div>
+        <div class="field ro" id="gpsField" data-testid="AA-04">
+          <span id="gps">21.0285, 105.8542 · Acc 12m</span>
+          <button type="button" class="retry" id="gpsRetry" onclick="onGpsRetry()">Thử lại</button>
+        </div>
+        <div class="inline-err" id="err-gps">Bật GPS hoặc Acc ≤ 30m rồi gửi lại.</div>
+
+        <div class="label req">Tuyến đường</div>
+        <div class="search">
+          <input id="route" data-testid="AA-05" type="search" placeholder="Tìm tuyến đường…" autocomplete="off" />
+        </div>
+        <div class="inline-err" id="err-route">Chọn tuyến đường.</div>
+
+        <div class="label">Ca tuần</div>
+        <div class="field ro" data-testid="AA-06">
+          <span id="patrolTrip">—</span>
+        </div>
+
+        <div class="cta-col">
+          <button type="button" class="btn btn-primary" id="btnSend" data-testid="AA-08" onclick="onSend()">Gửi nhận diện</button>
+          <button type="button" class="btn btn-secondary" id="btnCancel" data-testid="AA-09" onclick="onCancel()">Hủy</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+    <div class="mask" id="leave-modal" role="dialog" aria-modal="true">
+      <div class="dlg">
+        <h3>Huỷ thay đổi?</h3>
+        <p>Thay đổi chưa lưu sẽ bị mất.</p>
+        <div class="acts">
+          <button type="button" onclick="closeLeave()">Ở lại</button>
+          <button type="button" class="bad" onclick="toast('→ hub tai-san'); closeLeave()">Thoát</button>
+        </div>
+      </div>
+    </div>
+
+    <nav class="tabbar" aria-label="Shell Tab 5">
+      <button type="button" class="tab on" data-tab="home"><svg viewBox="0 0 24 24"><use href="#i-home"/></svg>Trang Chủ</button>
+      <button type="button" class="tab" data-tab="field"><svg viewBox="0 0 24 24"><use href="#i-mappin"/></svg>Tuần đường</button>
+      <button type="button" class="tab" data-tab="incident"><svg viewBox="0 0 24 24"><use href="#i-warning"/></svg>Vấn đề</button>
+      <button type="button" class="tab" data-tab="work"><svg viewBox="0 0 24 24"><use href="#i-wrench"/></svg>Công việc</button>
+      <button type="button" class="tab" data-tab="me"><svg viewBox="0 0 24 24"><use href="#i-person"/></svg>Tôi</button>
+    </nav>
+  </div>
+
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-2h6l2 2h3v11H4V8z"/><circle cx="12" cy="13.5" r="3.2"/></symbol>
+    <symbol id="i-mappin" viewBox="0 0 24 24"><path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.2"/></symbol>
+    <symbol id="i-warning" viewBox="0 0 24 24"><path d="M12 3.5 22 20H2L12 3.5z"/><path d="M12 10v5"/><path d="M12 17.5h.01"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11.5 12 4l8 7.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-8.5z"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0-5.6 5.6L3 18v3h3l5.9-5.9a4 4 0 0 0 5.6-5.6l-2.5 2.5-2.5-2.5 2.5-2.5z"/></symbol>
+    <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 19.5c1.8-3.2 4.2-4.5 7-4.5s5.2 1.3 7 4.5"/></symbol>
+  </svg>
+
+  <script>
+    /** Pack proto: Pattern B · SCORE ẩn · hash skip · AA-* · cấm hardcode % */
+    const q = new URLSearchParams(location.search);
+    const guest = q.has('guest');
+    const gpsPoor = q.has('gpspoor');
+    const forceAttempt = q.has('attempt');
+    const detecting = q.has('detecting');
+    let hasPhoto = false;
+    let dirty = false;
+    let validationAttempted = forceAttempt;
+
+    const btnSend = document.getElementById('btnSend');
+    const photoSlot = document.getElementById('photo-slot');
+    const gpsEl = document.getElementById('gps');
+    const gpsField = document.getElementById('gpsField');
+    const routeEl = document.getElementById('route');
+    const nearby = document.getElementById('nearbyWarn');
+
+    if (guest) {
+      document.getElementById('guestGate').classList.add('show');
+      document.getElementById('formWrap').classList.add('hide');
+    }
+    if (gpsPoor) {
+      gpsEl.textContent = 'Acc 48m · độ chính xác kém';
+      gpsField.classList.add('poor');
+    }
+    if (!q.has('nonearby')) nearby.classList.add('show');
+    if (detecting) btnSend.disabled = true;
+    if (forceAttempt) showValidation();
+
+    routeEl.addEventListener('input', () => { dirty = true; });
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2400);
+    }
+    function clearErr() {
+      ['err-photo','err-gps','err-route'].forEach(id => document.getElementById(id).classList.remove('show'));
+      const b = document.getElementById('errBanner');
+      b.classList.remove('show');
+      b.innerHTML = '';
+    }
+    function showValidation() {
+      const errs = [];
+      clearErr();
+      if (!hasPhoto) { errs.push('Cần ít nhất 1 ảnh'); document.getElementById('err-photo').classList.add('show'); }
+      if (gpsPoor) { errs.push('GPS Acc > 30m hoặc bị tắt'); document.getElementById('err-gps').classList.add('show'); }
+      if (!routeEl.value.trim()) { errs.push('Chọn tuyến đường'); document.getElementById('err-route').classList.add('show'); }
+      if (errs.length) {
+        const b = document.getElementById('errBanner');
+        b.innerHTML = '<strong>Kiểm tra lại:</strong><ul>' + errs.map(e => '<li>'+e+'</li>').join('') + '</ul>';
+        b.classList.add('show');
+      }
+      return errs.length === 0;
+    }
+    function onCapture() {
+      hasPhoto = true; dirty = true;
+      photoSlot.classList.add('filled');
+      photoSlot.textContent = 'Ảnh';
+      toast('Đã chụp · sẵn sàng upload');
+      if (validationAttempted) showValidation();
+    }
+    function onGpsRetry() {
+      if (gpsPoor) toast('Vẫn Acc kém — báo lúc gửi');
+      else { gpsEl.textContent = '21.0285, 105.8542 · Acc 8m'; toast('Đã cập nhật vị trí'); }
+    }
+    function onSend() {
+      if (detecting) return;
+      validationAttempted = true;
+      if (!showValidation()) return;
+      btnSend.disabled = true;
+      toast('Đã gửi nhận diện · AC-20261120-0001');
+      setTimeout(() => {
+        btnSend.disabled = false;
+        toast('→ tai-san-ai-hitl');
+      }, 1200);
+    }
+    function onCancel() { onBack(); }
+    function onBack() {
+      if (dirty || hasPhoto || routeEl.value.trim()) {
+        document.getElementById('leave-modal').classList.add('show');
+      } else toast('→ hub tai-san');
+    }
+    function closeLeave() { document.getElementById('leave-modal').classList.remove('show'); }
+  </script>
+</body>
+</html>

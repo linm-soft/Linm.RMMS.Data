@@ -149,9 +149,9 @@
 | `integration` | Open API | 18 / 18-P2 | P1-900 khung · P2-CR | done | catalog | [ctx](features/integration.md) | [ST](../../specs/integration/STATUS.md) |
 | `feedback` | Góp ý nội bộ | — | support P1 | `done` / `done` | catalog | [ctx](features/feedback.md) | [ST](../../specs/feedback/STATUS.md) |
 | `users` | QL user / TC | — | support P1 | `done` / `done` | catalog | [ctx](features/users.md) | [ST](../../specs/users/STATUS.md) |
-| `login` | Login + HĐ TK | — | P1 / P1.5 | `data_analy` / `paused` | none | [ctx](features/login.md) | [ST](../../specs/login/STATUS.md) |
+| `login` | Login + HĐ TK | — | P1 / P1.5 | `data_analy` / `draft` | none | [ctx](features/login.md) | [ST](../../specs/login/STATUS.md) |
 | `login-forgot` | Quên MK | — | P1-900 | done | none | [ctx](features/login-forgot.md) | [ST](../../specs/login-forgot/STATUS.md) |
-| `home` | Home mobile | B | P1-900 | done | none | [ctx](features/home.md) | [ST](../../specs/home/STATUS.md) |
+| `home` | Home mobile | B | P1-900 | `data_analy` / `idle_review` | none | [ctx](features/home.md) | [ST](../../specs/home/STATUS.md) |
 | `me` | Profile mobile | B | P1-900 | done | none | [ctx](features/me.md) | [ST](../../specs/me/STATUS.md) |
 | `supervise` | Giám sát mobile | B | P1-900 | done | none | [ctx](features/supervise.md) | [ST](../../specs/supervise/STATUS.md) |
 | `mobile-p1` | IA mobile P1 | B | P1-900 | design await_confirm | proto | [brief](../../map-feature/mobile-design-brief.md) | [ST](../../specs/mobile-p1/STATUS.md) |
@@ -197,10 +197,10 @@
 | `so-ts-rescue-vehicle` | Sổ TS — Xe cứu hộ | — | support | `sa` / `pending` | none | [ctx](features/so-ts-rescue-vehicle.md) | [ST](../../specs/so-ts-rescue-vehicle/STATUS.md) |
 | `field-reflect` | [Mobile] [Tuần đường] -> Ghi nhận hư hỏng | — | support | `qa` / `idle_review` | none | [ctx](features/field-reflect.md) | [ST](../../specs/field-reflect/STATUS.md) |
 | `khu-1-pilot` | Pilot dữ liệu Khu I | — | support | `dev` / `pending` | none | [ctx](features/khu-1-pilot.md) | [ST](../../specs/khu-1-pilot/STATUS.md) |
-| `nghiem-thu` | Công tác nghiệm thu — 10 công việc BDTX + chỉ số | — | support | `done` / `in_progress` | proto | [ctx](features/nghiem-thu.md) | [ST](../../specs/nghiem-thu/STATUS.md) |
+| `nghiem-thu` | Công tác nghiệm thu — 10 công việc BDTX + chỉ số | — | support | `data_analy` / `draft` | proto | [ctx](features/nghiem-thu.md) | [ST](../../specs/nghiem-thu/STATUS.md) |
 | `nghiem-thu-mau` | Catalog mẫu NT TT 41 + criteria | — | support | `data_analy` / `pending_confirm` | none | [ctx](features/nghiem-thu-mau.md) | — |
 | `nghiem-thu-create` | [Mobile] [Công tác nghiệm thu] -> Tạo nghiệm thu | — | support | `review` / `idle_review` | proto | [ctx](features/nghiem-thu-create.md) | [ST](../../specs/nghiem-thu-create/STATUS.md) |
-| `nghiem-thu-detail` | [Mobile] [Công tác nghiệm thu] -> Chi tiết nghiệm thu | — | support | `dev` / `idle_review` | none | [ctx](features/nghiem-thu-detail.md) | [ST](../../specs/nghiem-thu-detail/STATUS.md) |
+| `nghiem-thu-detail` | [Mobile] [Công tác nghiệm thu] -> Chi tiết nghiệm thu | — | support | `data_analy` / `draft` | none | [ctx](features/nghiem-thu-detail.md) | [ST](../../specs/nghiem-thu-detail/STATUS.md) |
 | `mnt-list` | [Mobile] Công việc | — | support | `qa` / `idle_review` | none | [ctx](features/mnt-list.md) | [ST](../../specs/mnt-list/STATUS.md) |
 | `cam-view` | [Mobile] Camera xem | — | support | `qa` / `idle_review` | data_analy PASS · handoff PO | [ctx](features/cam-view.md) | [ST](../../specs/cam-view/STATUS.md) |
 | `cam-patrol` | [Mobile] [Tuần đường] -> Thu thập camera | — | support | `qa` / `idle_review` | none | [ctx](features/cam-patrol.md) | [ST](../../specs/cam-patrol/STATUS.md) |
@@ -279,7 +279,7 @@
 | `gps-route-capture` | Fill tuyến theo GPS | — | P1 | `context` / `draft` | none | [ctx](features/gps-route-capture.md) | — |
 | `lin-image-view-capture` | LinImageView và capture ảnh | — | P1 | `context` / `draft` | none | [ctx](features/lin-image-view-capture.md) | — |
 | `train-capture-guide` | Hướng dẫn chụp ảnh train | — | P1 | `dev` / `in_progress` | none | [ctx](features/train-capture-guide.md) | [ST](../../specs/train-capture-guide/STATUS.md) |
-| `web-rmms-role-gate` | Quyền QL_HAT và vai theo chức danh | — | support | `done` / `done` | none | [ctx](features/web-rmms-role-gate.md) | [ST](../../specs/web-rmms-role-gate/STATUS.md) |
+| `web-rmms-role-gate` | Quyền QL_HAT và vai theo chức danh | — | support | `qa` / `await_confirm` | none | [ctx](features/web-rmms-role-gate.md) | [ST](../../specs/web-rmms-role-gate/STATUS.md) |
 | `web-rmms-cam-checkin` | Camera check-in tuần đường | — | support | `done` / `done` | none | [ctx](features/web-rmms-cam-checkin.md) | [ST](../../specs/web-rmms-cam-checkin/STATUS.md) |
 | `web-rmms-cam-journal` | Camera nhật ký tuần đường | — | support | `done` / `done` | none | [ctx](features/web-rmms-cam-journal.md) | [ST](../../specs/web-rmms-cam-journal/STATUS.md) |
 | `web-rmms-cam-incident` | Camera sự cố theo vai | — | support | `done` / `done` | none | [ctx](features/web-rmms-cam-incident.md) | [ST](../../specs/web-rmms-cam-incident/STATUS.md) |
@@ -290,6 +290,145 @@
 | `tuan-kiem-context` | Chuỗi sự cố, sổ nhật ký, báo cáo tuần kiểm | — | support | `dev` / `in_progress` | none | [ctx](features/tuan-kiem-context.md) | [ST](../../specs/tuan-kiem-context/STATUS.md) |
 | `quan-ly-context` | Ba vai — nghiệm thu và giao việc thuộc Quản lý | — | support | `context` / `draft` | none | [ctx](features/quan-ly-context.md) | [ST](../../specs/quan-ly-context/STATUS.md) |
 | `review-rmms-role` | Rà màn phone theo 3 vai, đúng nút | — | support | `dev` / `in_progress` | none | [ctx](features/review-rmms-role.md) | [ST](../../specs/review-rmms-role/STATUS.md) |
+| `toi` | toi | — | support | `done` / `done` | none | [ctx](features/toi.md) | [ST](../../specs/toi/STATUS.md) |
+| `dang-nhap` | dang-nhap | — | support | `done` / `done` | none | [ctx](features/dang-nhap.md) | [ST](../../specs/dang-nhap/STATUS.md) |
+| `trang-chu` | trang-chu | — | support | `qa` / `await_confirm` | none | [ctx](features/trang-chu.md) | [ST](../../specs/trang-chu/STATUS.md) |
+| `cuc` | cuc | — | support | `done` / `done` | none | [ctx](features/cuc.md) | [ST](../../specs/cuc/STATUS.md) |
+| `cuc-thong-tin` | cuc-thong-tin | — | support | `team_lead` / `blocked` | none | [ctx](features/cuc-thong-tin.md) | [ST](../../specs/cuc-thong-tin/STATUS.md) |
+| `cuc-dbvn` | cuc-dbvn | — | support | `review` / `pending` | none | [ctx](features/cuc-dbvn.md) | [ST](../../specs/cuc-dbvn/STATUS.md) |
+| `cuc-ke-hoach` | cuc-ke-hoach | — | support | `done` / `done` | none | [ctx](features/cuc-ke-hoach.md) | [ST](../../specs/cuc-ke-hoach/STATUS.md) |
+| `cuc-tai-san` | cuc-tai-san | — | support | `done` / `done` | none | [ctx](features/cuc-tai-san.md) | [ST](../../specs/cuc-tai-san/STATUS.md) |
+| `cuc-tuan` | cuc-tuan | — | support | `done` / `done` | none | [ctx](features/cuc-tuan.md) | [ST](../../specs/cuc-tuan/STATUS.md) |
+| `cuc-nghiem-thu` | cuc-nghiem-thu | — | support | `done` / `done` | none | [ctx](features/cuc-nghiem-thu.md) | [ST](../../specs/cuc-nghiem-thu/STATUS.md) |
+| `cuc-thien-tai` | cuc-thien-tai | — | support | `done` / `done` | none | [ctx](features/cuc-thien-tai.md) | [ST](../../specs/cuc-thien-tai/STATUS.md) |
+| `cuc-atgt` | cuc-atgt | — | support | `done` / `done` | none | [ctx](features/cuc-atgt.md) | [ST](../../specs/cuc-atgt/STATUS.md) |
+| `cuc-bao-cao` | cuc-bao-cao | — | support | `data_analy` / `in_progress` | none | [ctx](features/cuc-bao-cao.md) | [ST](../../specs/cuc-bao-cao/STATUS.md) |
+| `cuc-van-hanh` | cuc-van-hanh | — | support | `done` / `done` | none | [ctx](features/cuc-van-hanh.md) | [ST](../../specs/cuc-van-hanh/STATUS.md) |
+| `cuc-khu` | cuc-khu | — | support | `done` / `done` | none | [ctx](features/cuc-khu.md) | [ST](../../specs/cuc-khu/STATUS.md) |
+| `tai-san` | tai-san | — | support | `done` / `done` | none | [ctx](features/tai-san.md) | [ST](../../specs/tai-san/STATUS.md) |
+| `tai-san-ket-cau` | tai-san-ket-cau | — | support | `done` / `done` | none | [ctx](features/tai-san-ket-cau.md) | [ST](../../specs/tai-san-ket-cau/STATUS.md) |
+| `cham-cong` | cham-cong | — | support | `done` / `done` | none | [ctx](features/cham-cong.md) | [ST](../../specs/cham-cong/STATUS.md) |
+| `giam-sat-tai-san` | giam-sat-tai-san | — | support | `done` / `done` | none | [ctx](features/giam-sat-tai-san.md) | [ST](../../specs/giam-sat-tai-san/STATUS.md) |
+| `tuan-duong` | tuan-duong | — | support | `done` / `done` | none | [ctx](features/tuan-duong.md) | [ST](../../specs/tuan-duong/STATUS.md) |
+| `tuan-kiem` | tuan-kiem | — | support | `done` / `done` | none | [ctx](features/tuan-kiem.md) | [ST](../../specs/tuan-kiem/STATUS.md) |
+| `nhat-ky` | nhat-ky | — | support | `done` / `done` | none | [ctx](features/nhat-ky.md) | [ST](../../specs/nhat-ky/STATUS.md) |
+| `phat-hien` | phat-hien | — | support | `done` / `done` | none | [ctx](features/phat-hien.md) | [ST](../../specs/phat-hien/STATUS.md) |
+| `dot-tuan` | dot-tuan | — | support | `done` / `done` | none | [ctx](features/dot-tuan.md) | [ST](../../specs/dot-tuan/STATUS.md) |
+| `hoat-dong` | hoat-dong | — | support | `done` / `done` | none | [ctx](features/hoat-dong.md) | [ST](../../specs/hoat-dong/STATUS.md) |
+| `hoat-dong-ke-hoach` | hoat-dong-ke-hoach | — | support | `done` / `done` | none | [ctx](features/hoat-dong-ke-hoach.md) | [ST](../../specs/hoat-dong-ke-hoach/STATUS.md) |
+| `hoat-dong-tai-san` | hoat-dong-tai-san | — | support | `done` / `done` | none | [ctx](features/hoat-dong-tai-san.md) | [ST](../../specs/hoat-dong-tai-san/STATUS.md) |
+| `hoat-dong-tuan` | hoat-dong-tuan | — | support | `done` / `done` | none | [ctx](features/hoat-dong-tuan.md) | [ST](../../specs/hoat-dong-tuan/STATUS.md) |
+| `hoat-dong-nghiem-thu` | hoat-dong-nghiem-thu | — | support | `data_analy` / `draft` | none | [ctx](features/hoat-dong-nghiem-thu.md) | [ST](../../specs/hoat-dong-nghiem-thu/STATUS.md) |
+| `hoat-dong-thien-tai` | hoat-dong-thien-tai | — | support | `data_analy` / `draft` | none | [ctx](features/hoat-dong-thien-tai.md) | [ST](../../specs/hoat-dong-thien-tai/STATUS.md) |
+| `hoat-dong-atgt` | hoat-dong-atgt | — | support | `data_analy` / `draft` | none | [ctx](features/hoat-dong-atgt.md) | [ST](../../specs/hoat-dong-atgt/STATUS.md) |
+| `hoat-dong-bao-cao` | hoat-dong-bao-cao | — | support | `data_analy` / `draft` | none | [ctx](features/hoat-dong-bao-cao.md) | [ST](../../specs/hoat-dong-bao-cao/STATUS.md) |
+| `cuc-mang-luoi` | cuc-mang-luoi | — | support | `data_analy` / `blocked` | none | [ctx](features/cuc-mang-luoi.md) | [ST](../../specs/cuc-mang-luoi/STATUS.md) |
+| `cuc-phien` | cuc-phien | — | support | `done` / `done` | none | [ctx](features/cuc-phien.md) | [ST](../../specs/cuc-phien/STATUS.md) |
+| `cuc-ke-hoach-thong-tin` | cuc-ke-hoach-thong-tin | — | support | `done` / `done` | none | [ctx](features/cuc-ke-hoach-thong-tin.md) | [ST](../../specs/cuc-ke-hoach-thong-tin/STATUS.md) |
+| `cuc-tai-san-tra-cuu` | cuc-tai-san-tra-cuu | — | support | `done` / `done` | none | [ctx](features/cuc-tai-san-tra-cuu.md) | [ST](../../specs/cuc-tai-san-tra-cuu/STATUS.md) |
+| `cuc-tuan-tuan-duong` | cuc-tuan-tuan-duong | — | support | `done` / `done` | none | [ctx](features/cuc-tuan-tuan-duong.md) | [ST](../../specs/cuc-tuan-tuan-duong/STATUS.md) |
+| `cuc-tuan-tuan-kiem` | cuc-tuan-tuan-kiem | — | support | `done` / `done` | none | [ctx](features/cuc-tuan-tuan-kiem.md) | [ST](../../specs/cuc-tuan-tuan-kiem/STATUS.md) |
+| `cuc-nghiem-thu-danh-sach` | cuc-nghiem-thu-danh-sach | — | support | `done` / `done` | none | [ctx](features/cuc-nghiem-thu-danh-sach.md) | [ST](../../specs/cuc-nghiem-thu-danh-sach/STATUS.md) |
+| `cuc-bao-cao-thong-ke` | cuc-bao-cao-thong-ke | — | support | `data_analy` / `in_progress` | none | [ctx](features/cuc-bao-cao-thong-ke.md) | [ST](../../specs/cuc-bao-cao-thong-ke/STATUS.md) |
+| `cuc-bao-cao-nhat-ky-tuan-kiem` | cuc-bao-cao-nhat-ky-tuan-kiem | — | support | `data_analy` / `in_progress` | none | [ctx](features/cuc-bao-cao-nhat-ky-tuan-kiem.md) | [ST](../../specs/cuc-bao-cao-nhat-ky-tuan-kiem/STATUS.md) |
+| `toi-thiet-bi` | toi-thiet-bi | — | support | `done` / `done` | none | [ctx](features/toi-thiet-bi.md) | [ST](../../specs/toi-thiet-bi/STATUS.md) |
+| `toi-gop-y` | toi-gop-y | — | support | `done` / `done` | none | [ctx](features/toi-gop-y.md) | [ST](../../specs/toi-gop-y/STATUS.md) |
+| `thong-bao` | thong-bao | — | support | `done` / `done` | none | [ctx](features/thong-bao.md) | [ST](../../specs/thong-bao/STATUS.md) |
+| `luu-tru` | luu-tru | — | support | `done` / `done` | none | [ctx](features/luu-tru.md) | [ST](../../specs/luu-tru/STATUS.md) |
+| `tai-san-danh-sach` | tai-san-danh-sach | — | support | `done` / `done` | none | [ctx](features/tai-san-danh-sach.md) | [ST](../../specs/tai-san-danh-sach/STATUS.md) |
+| `tai-san-dieu-chinh` | tai-san-dieu-chinh | — | support | `done` / `done` | none | [ctx](features/tai-san-dieu-chinh.md) | [ST](../../specs/tai-san-dieu-chinh/STATUS.md) |
+| `van-de` | van-de | — | support | `done` / `done` | none | [ctx](features/van-de.md) | [ST](../../specs/van-de/STATUS.md) |
+| `bien-ban` | bien-ban | — | support | `done` / `done` | none | [ctx](features/bien-ban.md) | [ST](../../specs/bien-ban/STATUS.md) |
+| `cong-viec` | cong-viec | — | support | `done` / `done` | none | [ctx](features/cong-viec.md) | [ST](../../specs/cong-viec/STATUS.md) |
+| `cong-viec-nhat-ky` | cong-viec-nhat-ky | — | support | `done` / `done` | none | [ctx](features/cong-viec-nhat-ky.md) | [ST](../../specs/cong-viec-nhat-ky/STATUS.md) |
+| `cham-cong-report` | cham-cong-report | — | support | `data_analy` / `in_progress` | none | [ctx](features/cham-cong-report.md) | [ST](../../specs/cham-cong-report/STATUS.md) |
+| `cham-cong-day` | cham-cong-day | — | support | `done` / `done` | none | [ctx](features/cham-cong-day.md) | [ST](../../specs/cham-cong-day/STATUS.md) |
+| `giam-sat` | giam-sat | — | support | `done` / `done` | none | [ctx](features/giam-sat.md) | [ST](../../specs/giam-sat/STATUS.md) |
+| `giam-sat-tuan-duong` | giam-sat-tuan-duong | — | support | `done` / `done` | none | [ctx](features/giam-sat-tuan-duong.md) | [ST](../../specs/giam-sat-tuan-duong/STATUS.md) |
+| `giam-sat-tuan-kiem` | giam-sat-tuan-kiem | — | support | `done` / `done` | none | [ctx](features/giam-sat-tuan-kiem.md) | [ST](../../specs/giam-sat-tuan-kiem/STATUS.md) |
+| `giam-sat-tk-gs-td` | giam-sat-tk-gs-td | — | support | `done` / `done` | none | [ctx](features/giam-sat-tk-gs-td.md) | [ST](../../specs/giam-sat-tk-gs-td/STATUS.md) |
+| `tuan-duong-lich-su` | tuan-duong-lich-su | — | support | `done` / `done` | none | [ctx](features/tuan-duong-lich-su.md) | [ST](../../specs/tuan-duong-lich-su/STATUS.md) |
+| `tuan-kiem-nhom` | tuan-kiem-nhom | — | support | `data_analy` / `draft` | none | [ctx](features/tuan-kiem-nhom.md) | [ST](../../specs/tuan-kiem-nhom/STATUS.md) |
+| `tuan-kiem-so` | tuan-kiem-so | — | support | `data_analy` / `draft` | none | [ctx](features/tuan-kiem-so.md) | [ST](../../specs/tuan-kiem-so/STATUS.md) |
+| `nhat-ky-session` | nhat-ky-session | — | support | `data_analy` / `draft` | none | [ctx](features/nhat-ky-session.md) | [ST](../../specs/nhat-ky-session/STATUS.md) |
+| `phat-hien-session` | phat-hien-session | — | support | `data_analy` / `draft` | none | [ctx](features/phat-hien-session.md) | [ST](../../specs/phat-hien-session/STATUS.md) |
+| `kien-nghi` | kien-nghi | — | support | `data_analy` / `draft` | none | [ctx](features/kien-nghi.md) | [ST](../../specs/kien-nghi/STATUS.md) |
+| `tan-suat` | tan-suat | — | support | `data_analy` / `draft` | none | [ctx](features/tan-suat.md) | [ST](../../specs/tan-suat/STATUS.md) |
+| `hoat-dong-ke-hoach-thong-tin` | hoat-dong-ke-hoach-thong-tin | — | support | `data_analy` / `draft` | none | [ctx](features/hoat-dong-ke-hoach-thong-tin.md) | [ST](../../specs/hoat-dong-ke-hoach-thong-tin/STATUS.md) |
+| `hoat-dong-tai-san-tra-cuu` | hoat-dong-tai-san-tra-cuu | — | support | `data_analy` / `draft` | none | [ctx](features/hoat-dong-tai-san-tra-cuu.md) | [ST](../../specs/hoat-dong-tai-san-tra-cuu/STATUS.md) |
+| `hoat-dong-tuan-tuan-duong` | hoat-dong-tuan-tuan-duong | — | support | `data_analy` / `draft` | none | [ctx](features/hoat-dong-tuan-tuan-duong.md) | [ST](../../specs/hoat-dong-tuan-tuan-duong/STATUS.md) |
+| `hoat-dong-tuan-tuan-kiem` | hoat-dong-tuan-tuan-kiem | — | support | `data_analy` / `draft` | none | [ctx](features/hoat-dong-tuan-tuan-kiem.md) | [ST](../../specs/hoat-dong-tuan-tuan-kiem/STATUS.md) |
+| `hoat-dong-nghiem-thu-danh-sach` | hoat-dong-nghiem-thu-danh-sach | — | support | `data_analy` / `draft` | none | [ctx](features/hoat-dong-nghiem-thu-danh-sach.md) | [ST](../../specs/hoat-dong-nghiem-thu-danh-sach/STATUS.md) |
+| `hoat-dong-bao-cao-thong-ke` | hoat-dong-bao-cao-thong-ke | — | support | `data_analy` / `draft` | none | [ctx](features/hoat-dong-bao-cao-thong-ke.md) | [ST](../../specs/hoat-dong-bao-cao-thong-ke/STATUS.md) |
+| `hoat-dong-bao-cao-nhat-ky-tuan-kiem` | hoat-dong-bao-cao-nhat-ky-tuan-kiem | — | support | `data_analy` / `draft` | none | [ctx](features/hoat-dong-bao-cao-nhat-ky-tuan-kiem.md) | [ST](../../specs/hoat-dong-bao-cao-nhat-ky-tuan-kiem/STATUS.md) |
+| `cuc-ban-do-so` | cuc-ban-do-so | — | support | `data_analy` / `blocked` | none | [ctx](features/cuc-ban-do-so.md) | [ST](../../specs/cuc-ban-do-so/STATUS.md) |
+| `ban-do` | ban-do | — | support | `done` / `done` | none | [ctx](features/ban-do.md) | [ST](../../specs/ban-do/STATUS.md) |
+| `ban-do-tuan` | ban-do-tuan | — | support | `done` / `done` | none | [ctx](features/ban-do-tuan.md) | [ST](../../specs/ban-do-tuan/STATUS.md) |
+| `giam-sat-ban-do` | giam-sat-ban-do | — | support | `dev` / `blocked` | none | [ctx](features/giam-sat-ban-do.md) | [ST](../../specs/giam-sat-ban-do/STATUS.md) |
+| `giam-sat-ban-do-camera` | giam-sat-ban-do-camera | — | support | `done` / `done` | none | [ctx](features/giam-sat-ban-do-camera.md) | [ST](../../specs/giam-sat-ban-do-camera/STATUS.md) |
+| `cuc-duong-day-nong` | cuc-duong-day-nong | — | support | `dev` / `blocked` | none | [ctx](features/cuc-duong-day-nong.md) | [ST](../../specs/cuc-duong-day-nong/STATUS.md) |
+| `cuc-mang-luoi-detail` | cuc-mang-luoi-detail | — | support | `done` / `done` | none | [ctx](features/cuc-mang-luoi-detail.md) | [ST](../../specs/cuc-mang-luoi-detail/STATUS.md) |
+| `cuc-ke-hoach-thong-tin-detail` | cuc-ke-hoach-thong-tin-detail | — | support | `done` / `done` | none | [ctx](features/cuc-ke-hoach-thong-tin-detail.md) | [ST](../../specs/cuc-ke-hoach-thong-tin-detail/STATUS.md) |
+| `cuc-tai-san-tra-cuu-detail` | cuc-tai-san-tra-cuu-detail | — | support | `done` / `done` | none | [ctx](features/cuc-tai-san-tra-cuu-detail.md) | [ST](../../specs/cuc-tai-san-tra-cuu-detail/STATUS.md) |
+| `cuc-tuan-tuan-duong-detail` | cuc-tuan-tuan-duong-detail | — | support | `done` / `done` | none | [ctx](features/cuc-tuan-tuan-duong-detail.md) | [ST](../../specs/cuc-tuan-tuan-duong-detail/STATUS.md) |
+| `cuc-tuan-tuan-kiem-detail` | cuc-tuan-tuan-kiem-detail | — | support | `done` / `done` | none | [ctx](features/cuc-tuan-tuan-kiem-detail.md) | [ST](../../specs/cuc-tuan-tuan-kiem-detail/STATUS.md) |
+| `cuc-nghiem-thu-danh-sach-detail` | cuc-nghiem-thu-danh-sach-detail | — | support | `done` / `done` | none | [ctx](features/cuc-nghiem-thu-danh-sach-detail.md) | [ST](../../specs/cuc-nghiem-thu-danh-sach-detail/STATUS.md) |
+| `cuc-bao-cao-nhat-ky-tuan-kiem-detail` | cuc-bao-cao-nhat-ky-tuan-kiem-detail | — | support | `data_analy` / `in_progress` | none | [ctx](features/cuc-bao-cao-nhat-ky-tuan-kiem-detail.md) | [ST](../../specs/cuc-bao-cao-nhat-ky-tuan-kiem-detail/STATUS.md) |
+| `cuc-ha-tang` | cuc-ha-tang | — | support | `done` / `done` | none | [ctx](features/cuc-ha-tang.md) | [ST](../../specs/cuc-ha-tang/STATUS.md) |
+| `toi-ly-trinh` | toi-ly-trinh | — | support | `done` / `done` | none | [ctx](features/toi-ly-trinh.md) | [ST](../../specs/toi-ly-trinh/STATUS.md) |
+| `toi-doi-mat-khau` | toi-doi-mat-khau | — | support | `done` / `done` | none | [ctx](features/toi-doi-mat-khau.md) | [ST](../../specs/toi-doi-mat-khau/STATUS.md) |
+| `toi-cap-nhat` | toi-cap-nhat | — | support | `done` / `done` | none | [ctx](features/toi-cap-nhat.md) | [ST](../../specs/toi-cap-nhat/STATUS.md) |
+| `toi-gop-y-moi` | toi-gop-y-moi | — | support | `done` / `done` | none | [ctx](features/toi-gop-y-moi.md) | [ST](../../specs/toi-gop-y-moi/STATUS.md) |
+| `toi-gop-y-detail` | toi-gop-y-detail | — | support | `done` / `done` | none | [ctx](features/toi-gop-y-detail.md) | [ST](../../specs/toi-gop-y-detail/STATUS.md) |
+| `xac-nhan-tuyen` | xac-nhan-tuyen | — | support | `done` / `done` | none | [ctx](features/xac-nhan-tuyen.md) | [ST](../../specs/xac-nhan-tuyen/STATUS.md) |
+| `cau-hinh-chuc-vu` | cau-hinh-chuc-vu | — | support | `done` / `done` | none | [ctx](features/cau-hinh-chuc-vu.md) | [ST](../../specs/cau-hinh-chuc-vu/STATUS.md) |
+| `tai-san-thu-thap` | tai-san-thu-thap | — | support | `done` / `done` | none | [ctx](features/tai-san-thu-thap.md) | [ST](../../specs/tai-san-thu-thap/STATUS.md) |
+| `tai-san-ai` | tai-san-ai | — | support | `done` / `done` | none | [ctx](features/tai-san-ai.md) | [ST](../../specs/tai-san-ai/STATUS.md) |
+| `tai-san-ai-hitl` | tai-san-ai-hitl | — | support | `done` / `done` | none | [ctx](features/tai-san-ai-hitl.md) | [ST](../../specs/tai-san-ai-hitl/STATUS.md) |
+| `camera-tuan` | camera-tuan | — | support | `team_lead` / `blocked` | none | [ctx](features/camera-tuan.md) | [ST](../../specs/camera-tuan/STATUS.md) |
+| `chup-hien-truong` | chup-hien-truong | — | support | `done` / `done` | none | [ctx](features/chup-hien-truong.md) | [ST](../../specs/chup-hien-truong/STATUS.md) |
+| `anh-vi-tri` | anh-vi-tri | — | support | `done` / `done` | none | [ctx](features/anh-vi-tri.md) | [ST](../../specs/anh-vi-tri/STATUS.md) |
+| `phan-anh` | phan-anh | — | support | `done` / `done` | none | [ctx](features/phan-anh.md) | [ST](../../specs/phan-anh/STATUS.md) |
+| `van-de-moi` | van-de-moi | — | support | `done` / `done` | none | [ctx](features/van-de-moi.md) | [ST](../../specs/van-de-moi/STATUS.md) |
+| `van-de-checklist` | van-de-checklist | — | support | `done` / `done` | none | [ctx](features/van-de-checklist.md) | [ST](../../specs/van-de-checklist/STATUS.md) |
+| `van-de-detail` | van-de-detail | — | support | `dev` / `in_progress` | none | [ctx](features/van-de-detail.md) | [ST](../../specs/van-de-detail/STATUS.md) |
+| `bien-ban-td-new` | bien-ban-td-new | — | support | `data_analy` / `draft` | none | [ctx](features/bien-ban-td-new.md) | [ST](../../specs/bien-ban-td-new/STATUS.md) |
+| `bien-ban-tk-new` | bien-ban-tk-new | — | support | `data_analy` / `draft` | none | [ctx](features/bien-ban-tk-new.md) | [ST](../../specs/bien-ban-tk-new/STATUS.md) |
+| `bien-ban-detail` | bien-ban-detail | — | support | `data_analy` / `draft` | none | [ctx](features/bien-ban-detail.md) | [ST](../../specs/bien-ban-detail/STATUS.md) |
+| `cong-viec-detail` | cong-viec-detail | — | support | `data_analy` / `draft` | none | [ctx](features/cong-viec-detail.md) | [ST](../../specs/cong-viec-detail/STATUS.md) |
+| `cong-viec-tien-do` | cong-viec-tien-do | — | support | `data_analy` / `draft` | none | [ctx](features/cong-viec-tien-do.md) | [ST](../../specs/cong-viec-tien-do/STATUS.md) |
+| `cong-viec-trao-doi` | cong-viec-trao-doi | — | support | `data_analy` / `draft` | none | [ctx](features/cong-viec-trao-doi.md) | [ST](../../specs/cong-viec-trao-doi/STATUS.md) |
+| `van-de-trao-doi` | van-de-trao-doi | — | support | `data_analy` / `draft` | none | [ctx](features/van-de-trao-doi.md) | [ST](../../specs/van-de-trao-doi/STATUS.md) |
+| `uoc-luong` | uoc-luong | — | support | `data_analy` / `draft` | none | [ctx](features/uoc-luong.md) | [ST](../../specs/uoc-luong/STATUS.md) |
+| `cham-cong-log` | cham-cong-log | — | support | `data_analy` / `draft` | none | [ctx](features/cham-cong-log.md) | [ST](../../specs/cham-cong-log/STATUS.md) |
+| `giam-sat-tk-gs-td-detail` | giam-sat-tk-gs-td-detail | — | support | `data_analy` / `draft` | none | [ctx](features/giam-sat-tk-gs-td-detail.md) | [ST](../../specs/giam-sat-tk-gs-td-detail/STATUS.md) |
+| `giam-sat-detail` | giam-sat-detail | — | support | `data_analy` / `draft` | none | [ctx](features/giam-sat-detail.md) | [ST](../../specs/giam-sat-detail/STATUS.md) |
+| `tuan-duong-mo-ca` | tuan-duong-mo-ca | — | support | `data_analy` / `draft` | none | [ctx](features/tuan-duong-mo-ca.md) | [ST](../../specs/tuan-duong-mo-ca/STATUS.md) |
+| `tuan-duong-diem-tuan` | tuan-duong-diem-tuan | — | support | `data_analy` / `draft` | none | [ctx](features/tuan-duong-diem-tuan.md) | [ST](../../specs/tuan-duong-diem-tuan/STATUS.md) |
+| `tuan-duong-detail` | tuan-duong-detail | — | support | `data_analy` / `draft` | none | [ctx](features/tuan-duong-detail.md) | [ST](../../specs/tuan-duong-detail/STATUS.md) |
+| `tuan-duong-session-diem-tuan` | tuan-duong-session-diem-tuan | — | support | `data_analy` / `draft` | none | [ctx](features/tuan-duong-session-diem-tuan.md) | [ST](../../specs/tuan-duong-session-diem-tuan/STATUS.md) |
+| `tuan-duong-ket-ca` | tuan-duong-ket-ca | — | support | `data_analy` / `draft` | none | [ctx](features/tuan-duong-ket-ca.md) | [ST](../../specs/tuan-duong-ket-ca/STATUS.md) |
+| `tuan-kiem-mo-dot` | tuan-kiem-mo-dot | — | support | `data_analy` / `draft` | none | [ctx](features/tuan-kiem-mo-dot.md) | [ST](../../specs/tuan-kiem-mo-dot/STATUS.md) |
+| `tuan-kiem-detail` | tuan-kiem-detail | — | support | `data_analy` / `draft` | none | [ctx](features/tuan-kiem-detail.md) | [ST](../../specs/tuan-kiem-detail/STATUS.md) |
+| `tuan-kiem-diem-tuan` | tuan-kiem-diem-tuan | — | support | `data_analy` / `draft` | none | [ctx](features/tuan-kiem-diem-tuan.md) | [ST](../../specs/tuan-kiem-diem-tuan/STATUS.md) |
+| `tuan-kiem-ket-ca` | tuan-kiem-ket-ca | — | support | `data_analy` / `draft` | none | [ctx](features/tuan-kiem-ket-ca.md) | [ST](../../specs/tuan-kiem-ket-ca/STATUS.md) |
+| `tuan-kiem-viec` | tuan-kiem-viec | — | support | `data_analy` / `draft` | none | [ctx](features/tuan-kiem-viec.md) | [ST](../../specs/tuan-kiem-viec/STATUS.md) |
+| `tuan-kiem-so-line` | tuan-kiem-so-line | — | support | `data_analy` / `draft` | none | [ctx](features/tuan-kiem-so-line.md) | [ST](../../specs/tuan-kiem-so-line/STATUS.md) |
+| `nhat-ky-moi` | nhat-ky-moi | — | support | `data_analy` / `draft` | none | [ctx](features/nhat-ky-moi.md) | [ST](../../specs/nhat-ky-moi/STATUS.md) |
+| `nhat-ky-line` | nhat-ky-line | — | support | `data_analy` / `draft` | none | [ctx](features/nhat-ky-line.md) | [ST](../../specs/nhat-ky-line/STATUS.md) |
+| `phat-hien-moi` | phat-hien-moi | — | support | `data_analy` / `draft` | none | [ctx](features/phat-hien-moi.md) | [ST](../../specs/phat-hien-moi/STATUS.md) |
+| `phat-hien-review` | phat-hien-review | — | support | `data_analy` / `draft` | none | [ctx](features/phat-hien-review.md) | [ST](../../specs/phat-hien-review/STATUS.md) |
+| `phat-hien-sua` | phat-hien-sua | — | support | `data_analy` / `draft` | none | [ctx](features/phat-hien-sua.md) | [ST](../../specs/phat-hien-sua/STATUS.md) |
+| `phat-hien-detail` | phat-hien-detail | — | support | `data_analy` / `draft` | none | [ctx](features/phat-hien-detail.md) | [ST](../../specs/phat-hien-detail/STATUS.md) |
+| `kien-nghi-moi` | kien-nghi-moi | — | support | `data_analy` / `draft` | none | [ctx](features/kien-nghi-moi.md) | [ST](../../specs/kien-nghi-moi/STATUS.md) |
+| `kien-nghi-detail` | kien-nghi-detail | — | support | `data_analy` / `draft` | none | [ctx](features/kien-nghi-detail.md) | [ST](../../specs/kien-nghi-detail/STATUS.md) |
+| `hoat-dong-ke-hoach-thong-tin-detail` | hoat-dong-ke-hoach-thong-tin-detail | — | support | `data_analy` / `draft` | none | [ctx](features/hoat-dong-ke-hoach-thong-tin-detail.md) | [ST](../../specs/hoat-dong-ke-hoach-thong-tin-detail/STATUS.md) |
+| `hoat-dong-tai-san-tra-cuu-detail` | hoat-dong-tai-san-tra-cuu-detail | — | support | `data_analy` / `draft` | none | [ctx](features/hoat-dong-tai-san-tra-cuu-detail.md) | [ST](../../specs/hoat-dong-tai-san-tra-cuu-detail/STATUS.md) |
+| `hoat-dong-tuan-tuan-duong-detail` | hoat-dong-tuan-tuan-duong-detail | — | support | `data_analy` / `draft` | none | [ctx](features/hoat-dong-tuan-tuan-duong-detail.md) | [ST](../../specs/hoat-dong-tuan-tuan-duong-detail/STATUS.md) |
+| `hoat-dong-tuan-tuan-kiem-detail` | hoat-dong-tuan-tuan-kiem-detail | — | support | `data_analy` / `draft` | none | [ctx](features/hoat-dong-tuan-tuan-kiem-detail.md) | [ST](../../specs/hoat-dong-tuan-tuan-kiem-detail/STATUS.md) |
+| `hoat-dong-nghiem-thu-danh-sach-detail` | hoat-dong-nghiem-thu-danh-sach-detail | — | support | `data_analy` / `draft` | none | [ctx](features/hoat-dong-nghiem-thu-danh-sach-detail.md) | [ST](../../specs/hoat-dong-nghiem-thu-danh-sach-detail/STATUS.md) |
+| `hoat-dong-bao-cao-nhat-ky-tuan-kiem-detail` | hoat-dong-bao-cao-nhat-ky-tuan-kiem-detail | — | support | `data_analy` / `draft` | none | [ctx](features/hoat-dong-bao-cao-nhat-ky-tuan-kiem-detail.md) | [ST](../../specs/hoat-dong-bao-cao-nhat-ky-tuan-kiem-detail/STATUS.md) |
+| `nghiem-thu-moi` | nghiem-thu-moi | — | support | `data_analy` / `draft` | none | [ctx](features/nghiem-thu-moi.md) | [ST](../../specs/nghiem-thu-moi/STATUS.md) |
 **Báo cáo `rpt-*`:** xem [§ Reports](#17--dashboard--báo-cáo). Pipeline STATUS **done** hết (release: P1 / P1.5 / P2 / P3 theo từng slug).
 
 **Draft mobile (CTX/analy):** `incident-list` — [STATUS](../../specs/). `cam-view` data_analy **PASS** → PO pending. `incident-create` · `field-reflect` · `cam-patrol` · `mnt-list` đã có CTX + data_analy (hoặc done).

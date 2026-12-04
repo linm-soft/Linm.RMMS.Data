@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RMMS · Vận hành · Android</title>
+  <style>
+    :root {
+      --blue: #0C84C0; --deep: #086A9A;
+      --surface: #FFFBFE; --card: #fff; --muted: #79747E; --label: #1C1B1F; --sep: #E7E0EC;
+      --patrol: #245a86; --inspect: #3a6b93; --incident: #d5765d;
+      --wnew: #4b8962; --wprog: #d19d4d; --wdone: #3b958b; --wover: #b3261e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: "Roboto", "Noto Sans", sans-serif;
+      background: #1c1c1e; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    }
+    .phone {
+      width: 412px; height: 915px; background: var(--surface); border-radius: 28px;
+      overflow: hidden; position: relative; display: flex; flex-direction: column;
+      box-shadow: 0 20px 60px rgba(0,0,0,.45);
+    }
+    .status-chrome {
+      height: 28px; padding: 6px 18px 0; display: flex; justify-content: space-between;
+      color: var(--label); font-size: 12px; font-weight: 500; background: var(--card);
+    }
+    .top-bar {
+      display: flex; align-items: center; gap: 4px; padding: 8px 4px 12px;
+      background: var(--card); border-bottom: 1px solid var(--sep); min-height: 56px;
+    }
+    .icon-btn {
+      width: 48px; height: 48px; border: 0; background: transparent; color: var(--label);
+      font-size: 22px; cursor: pointer; border-radius: 24px;
+    }
+    .nav-title {
+      flex: 1; font-size: 20px; font-weight: 500; color: var(--label); letter-spacing: 0.15px;
+      padding-right: 48px;
+    }
+    .state-bar { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; padding: 10px 12px 0; }
+    .state-bar button {
+      border: 0; border-radius: 16px; padding: 8px 12px; font-size: 11px; cursor: pointer;
+      background: rgba(12,132,192,.12); color: var(--deep); min-height: 32px;
+    }
+    .content { flex: 1; overflow: auto; padding: 0 0 28px; }
+    .filter-row {
+      margin: 12px 16px 0; background: var(--card); border-radius: 16px; padding: 14px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      min-height: 56px; border: 0; width: calc(100% - 32px); font: inherit; cursor: pointer;
+      box-shadow: 0 1px 2px rgba(0,0,0,.08); text-align: left; color: var(--label);
+    }
+    .filter-label { font-size: 16px; font-weight: 500; }
+    .filter-meta { font-size: 13px; color: var(--muted); }
+    .dash-grid {
+      margin: 12px 16px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    }
+    .hub-tile {
+      background: var(--card); border-radius: 16px; padding: 16px; min-height: 104px;
+      border: 0; text-align: left; cursor: pointer; font: inherit; color: var(--label);
+      box-shadow: 0 1px 2px rgba(0,0,0,.08); display: flex; flex-direction: column; gap: 8px;
+    }
+    .hub-tile.span2 { grid-column: 1 / -1; }
+    .hub-tile .glyph {
+      width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
+    }
+    .hub-tile .tile-title { font-size: 16px; font-weight: 500; line-height: 1.25; }
+    .hub-tile .tile-count { font-size: 28px; font-weight: 700; letter-spacing: -0.3px; }
+    .sec-work { margin: 20px 16px 8px; font-size: 16px; font-weight: 500; color: var(--label); }
+    .work-grid {
+      margin: 0 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    }
+    .empty, .error-band, .skel-wrap {
+      margin: 24px 16px; background: var(--card); border-radius: 16px; padding: 28px 16px; text-align: center;
+    }
+    .empty-msg, .error-msg { font-size: 16px; color: var(--label); line-height: 1.4; }
+    .btn-retry {
+      margin-top: 16px; min-height: 48px; padding: 0 24px; border-radius: 20px;
+      border: 1px solid var(--blue); background: #fff; color: var(--blue);
+      font-size: 14px; font-weight: 500; cursor: pointer; letter-spacing: 0.1px;
+    }
+    .skel-bar {
+      height: 14px; border-radius: 6px; background: linear-gradient(90deg,#E7E0EC,#F3EDF7,#E7E0EC);
+      background-size: 200% 100%; margin: 10px 0; animation: shimmer 1.2s infinite;
+    }
+    @keyframes shimmer { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
+    [hidden] { display: none !important; }
+    .sheet-backdrop {
+      position: absolute; inset: 0; background: rgba(0,0,0,.4); z-index: 10;
+      display: none; align-items: flex-end;
+    }
+    .sheet-backdrop.open { display: flex; }
+    .sheet {
+      width: 100%; background: var(--card); border-radius: 28px 28px 0 0; padding: 20px 16px 32px;
+    }
+    .sheet-handle {
+      width: 32px; height: 4px; border-radius: 2px; background: var(--sep); margin: 0 auto 12px;
+    }
+    .sheet-title { font-size: 18px; font-weight: 500; text-align: center; margin-bottom: 16px; }
+    .field-label { font-size: 12px; color: var(--muted); margin: 12px 0 4px; letter-spacing: 0.4px; }
+    .date-input {
+      width: 100%; min-height: 48px; border: 1px solid var(--sep); border-radius: 12px;
+      padding: 0 14px; font: inherit; font-size: 16px; color: var(--label); background: #fff;
+    }
+    .sheet-actions { display: flex; gap: 12px; margin-top: 20px; }
+    .btn-today, .btn-apply {
+      flex: 1; min-height: 48px; border-radius: 20px; font: inherit; font-size: 14px;
+      font-weight: 500; cursor: pointer; letter-spacing: 0.1px;
+    }
+    .btn-today { border: 1px solid var(--blue); background: #fff; color: var(--blue); }
+    .btn-apply { border: 0; background: var(--blue); color: #fff; }
+    .toast {
+      position: absolute; left: 16px; right: 16px; bottom: 28px; z-index: 20;
+      background: #313033; color: #fff; border-radius: 8px;
+      padding: 14px 16px; font-size: 14px; display: none; text-align: center;
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="phone" id="sc-cuc-van-hanh" data-des-id="DES-MOB-CUC-VAN-HANH" data-testid="cuc-ops">
+    <div class="status-chrome" aria-hidden="true"><span>9:41</span><span>▮▮▮</span></div>
+    <div class="top-bar" data-des-id="DES-MOB-CUC-VAN-HANH-NAV">
+      <button type="button" class="icon-btn" id="nav-back" aria-label="Quay lại">←</button>
+      <div class="nav-title" id="nav-title" data-field="title">Khu QLĐB III</div>
+    </div>
+    <div class="state-bar" aria-label="Design states">
+      <button type="button" onclick="showState('default')">KPI</button>
+      <button type="button" onclick="showState('loading')">Đang tải</button>
+      <button type="button" onclick="showState('empty')">Empty</button>
+      <button type="button" onclick="showState('error')">Lỗi</button>
+      <button type="button" onclick="openSheet()">Lọc</button>
+    </div>
+    <div class="content">
+      <div class="skel-wrap" id="panel-loading" hidden data-des-id="DES-MOB-CUC-VAN-HANH-LOADING" aria-busy="true">
+        <div class="skel-bar"></div><div class="skel-bar"></div><div class="skel-bar"></div><div class="skel-bar"></div>
+      </div>
+      <div class="empty" id="panel-empty" hidden data-des-id="DES-MOB-CUC-VAN-HANH-EMPTY" data-field="emptyAuth">
+        <div class="empty-msg"> </div>
+      </div>
+      <div class="error-band" id="panel-error" hidden data-des-id="DES-MOB-CUC-VAN-HANH-ERROR">
+        <div class="error-msg" data-field="errLoad">Không tải được số liệu.</div>
+        <button type="button" class="btn-retry" id="btn-retry" data-field="btnRetry">Thử lại</button>
+      </div>
+      <div id="panel-main" data-des-id="DES-MOB-CUC-VAN-HANH-LEAD">
+        <button type="button" class="filter-row" id="filter-btn" data-field="filterBtn" data-des-id="DES-MOB-CUC-VAN-HANH-FILTER">
+          <span class="filter-label">Lọc thời gian</span>
+          <span class="filter-meta" id="filter-meta" data-field="filterMeta">19/11 – 19/11</span>
+        </button>
+        <div class="dash-grid" id="lead-grid">
+          <button type="button" class="hub-tile" id="card-patrol" data-field="cardPatrol" data-nav="giam-sat">
+            <span class="glyph" style="background:var(--patrol)" aria-hidden="true"></span>
+            <span class="tile-title">Tuần đường</span>
+            <span class="tile-count" data-bind="patrolCount">12</span>
+          </button>
+          <button type="button" class="hub-tile" id="card-inspect" data-field="cardInspect" data-nav="cuc-phien">
+            <span class="glyph" style="background:var(--inspect)" aria-hidden="true"></span>
+            <span class="tile-title">Tuần kiểm</span>
+            <span class="tile-count" data-bind="inspectCount">5</span>
+          </button>
+          <button type="button" class="hub-tile span2" id="card-incident" data-field="cardIncident" data-nav="van-de">
+            <span class="glyph" style="background:var(--incident)" aria-hidden="true"></span>
+            <span class="tile-title">Sự cố</span>
+            <span class="tile-count" data-bind="incidentCount">3</span>
+          </button>
+        </div>
+        <div id="work-block" data-des-id="DES-MOB-CUC-VAN-HANH-WORK">
+          <div class="sec-work" data-field="secWork">Công việc</div>
+          <div class="work-grid">
+            <button type="button" class="hub-tile" id="card-work-new" data-field="cardWorkNew" data-nav="cong-viec" data-status="new">
+              <span class="glyph" style="background:var(--wnew)" aria-hidden="true"></span>
+              <span class="tile-title">Tạo mới</span>
+              <span class="tile-count" data-bind="workNewCount">2</span>
+            </button>
+            <button type="button" class="hub-tile" id="card-work-prog" data-field="cardWorkProg" data-nav="cong-viec" data-status="in_progress">
+              <span class="glyph" style="background:var(--wprog)" aria-hidden="true"></span>
+              <span class="tile-title">Đang thực hiện</span>
+              <span class="tile-count" data-bind="workInProgressCount">4</span>
+            </button>
+            <button type="button" class="hub-tile" id="card-work-done" data-field="cardWorkDone" data-nav="cong-viec" data-status="done">
+              <span class="glyph" style="background:var(--wdone)" aria-hidden="true"></span>
+              <span class="tile-title">Hoàn thành</span>
+              <span class="tile-count" data-bind="workDoneCount">8</span>
+            </button>
+            <button type="button" class="hub-tile" id="card-work-over" data-field="cardWorkOver" data-nav="cong-viec" data-overdue="1">
+              <span class="glyph" style="background:var(--wover)" aria-hidden="true"></span>
+              <span class="tile-title">Trễ hạn</span>
+              <span class="tile-count" data-bind="workOverdueCount">1</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sheet-backdrop" id="sheet-backdrop" data-des-id="DES-MOB-CUC-VAN-HANH-SHEET">
+      <div class="sheet" role="dialog" aria-label="Bộ lọc">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="sheet-title" data-field="filterSheet">Bộ lọc</div>
+        <div class="field-label">Từ ngày</div>
+        <input class="date-input date-from" id="draft-from" data-field="draftFrom" type="date" value="2026-11-19" />
+        <div class="field-label">Đến ngày</div>
+        <input class="date-input date-to" id="draft-to" data-field="draftTo" type="date" value="2026-11-19" />
+        <div class="sheet-actions">
+          <button type="button" class="btn-today" id="btn-today" data-field="btnToday">Hôm nay</button>
+          <button type="button" class="btn-apply" id="btn-apply" data-field="btnApply">Áp dụng</button>
+        </div>
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+  </div>
+  <script>
+    (function () {
+      var toast = document.getElementById("toast");
+      var timer;
+      function show(msg) {
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(timer);
+        timer = setTimeout(function () { toast.classList.remove("show"); }, 1600);
+      }
+      function fmt(iso) {
+        var p = iso.split("-");
+        return p[2] + "/" + p[1];
+      }
+      function syncMeta() {
+        var a = document.getElementById("draft-from").value;
+        var b = document.getElementById("draft-to").value;
+        document.getElementById("filter-meta").textContent = fmt(a) + " – " + fmt(b);
+      }
+      window.showState = function (s) {
+        document.getElementById("panel-loading").hidden = s !== "loading";
+        document.getElementById("panel-empty").hidden = s !== "empty";
+        document.getElementById("panel-error").hidden = s !== "error";
+        document.getElementById("panel-main").hidden = s !== "default";
+      };
+      window.openSheet = function () {
+        document.getElementById("sheet-backdrop").classList.add("open");
+      };
+      function closeSheet() {
+        document.getElementById("sheet-backdrop").classList.remove("open");
+      }
+      document.getElementById("nav-back").addEventListener("click", function () { show("← cuc-khu"); });
+      document.getElementById("filter-btn").addEventListener("click", openSheet);
+      document.getElementById("sheet-backdrop").addEventListener("click", function (e) {
+        if (e.target === this) closeSheet();
+      });
+      document.getElementById("btn-today").addEventListener("click", function () {
+        document.getElementById("draft-from").value = "2026-11-19";
+        document.getElementById("draft-to").value = "2026-11-19";
+      });
+      document.getElementById("btn-apply").addEventListener("click", function () {
+        syncMeta();
+        closeSheet();
+        show("GET dashboard?from&to");
+      });
+      document.getElementById("btn-retry").addEventListener("click", function () {
+        showState("default");
+        show("re-GET dashboard");
+      });
+      document.querySelectorAll(".hub-tile[data-nav]").forEach(function (el) {
+        el.addEventListener("click", function () {
+          var nav = el.getAttribute("data-nav");
+          var st = el.getAttribute("data-status");
+          var ov = el.getAttribute("data-overdue");
+          var q = "group&from&to";
+          if (nav === "cuc-phien") q = "zone&from&to";
+          if (st) q += "&status=" + st;
+          if (ov) q += "&overdue=1";
+          show("→ " + nav + "?" + q);
+        });
+      });
+      showState("default");
+      syncMeta();
+    })();
+  </script>
+</body>
+</html>

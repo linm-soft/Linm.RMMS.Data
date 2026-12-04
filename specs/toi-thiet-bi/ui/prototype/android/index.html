@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RMMS · Thiết bị đăng nhập · Android</title>
+  <style>
+    :root {
+      --blue:#0C84C0; --deep:#086A9A; --success:#3CB448; --warn:#FCB43C; --danger:#F03C30;
+      --surface:#F2F2F7; --card:#fff; --label:#1C1C1E; --muted:#8E8E93; --sep:#E5E5EA;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Roboto,system-ui,sans-serif; background:#121212; min-height:100vh; display:flex; align-items:center; justify-content:center; }
+    .phone { width:412px; height:915px; background:var(--surface); border-radius:28px; overflow:hidden; position:relative; display:flex; flex-direction:column; box-shadow:0 20px 60px rgba(0,0,0,.5); }
+    .status { height:28px; padding:6px 16px 0; font-size:12px; color:var(--muted); display:flex; justify-content:space-between; }
+    .top { height:56px; display:flex; align-items:center; gap:4px; padding:0 4px; background:#fff; border-bottom:1px solid var(--sep); }
+    .back { border:0; background:transparent; width:44px; height:44px; display:grid; place-items:center; cursor:pointer; color:var(--label); }
+    .back svg { width:22px; height:22px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+    .top-title { font-size:18px; font-weight:600; color:var(--label); }
+    .content { flex:1; overflow:auto; padding:12px 0 28px; }
+    .hint { margin:0 16px 12px; font-size:14px; line-height:1.4; color:var(--muted); }
+    .state { margin:28px 16px; font-size:14px; color:var(--muted); text-align:center; display:none; }
+    .state.show { display:block; }
+    .state.error { color:var(--danger); }
+    .list { display:flex; flex-direction:column; gap:10px; padding:0 16px; }
+    .card { background:var(--card); border-radius:16px; padding:14px; box-shadow:0 1px 2px rgba(0,0,0,.06); }
+    .card-top { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+    .title { font-size:16px; font-weight:600; color:var(--label); line-height:1.3; }
+    .badge { font-size:12px; font-weight:700; color:var(--blue); background:rgba(12,132,192,.12); border-radius:999px; padding:4px 8px; white-space:nowrap; }
+    .meta { margin-top:10px; display:grid; gap:6px; }
+    .row { display:flex; justify-content:space-between; gap:12px; font-size:14px; }
+    .row .k { color:var(--muted); }
+    .row .v { color:var(--label); text-align:right; }
+    .danger { margin-top:10px; width:100%; border:0; background:transparent; color:var(--danger); font-size:15px; font-weight:700; min-height:44px; padding:10px 0 0; cursor:pointer; text-align:left; }
+    .danger:disabled { opacity:.45; cursor:default; }
+    .toast { position:absolute; left:16px; right:16px; bottom:28px; background:#323232; color:#fff; border-radius:8px; padding:12px 14px; font-size:14px; opacity:0; pointer-events:none; transition:opacity .2s; z-index:5; }
+    .toast.show { opacity:1; }
+    .mask { position:absolute; inset:0; background:rgba(0,0,0,.4); display:none; align-items:center; justify-content:center; z-index:6; }
+    .mask.show { display:flex; }
+    .dlg { width:300px; background:#fff; border-radius:12px; overflow:hidden; padding:20px 20px 12px; }
+    .dlg h3 { margin:0 0 8px; font-size:18px; color:var(--label); }
+    .dlg p { margin:0 0 16px; font-size:14px; color:var(--muted); line-height:1.4; }
+    .dlg .acts { display:flex; justify-content:flex-end; gap:4px; }
+    .dlg .acts button { border:0; background:transparent; padding:10px 12px; font-size:14px; font-weight:700; color:var(--blue); border-radius:8px; cursor:pointer; }
+    .dlg .acts button.bad { color:var(--danger); }
+  </style>
+</head>
+<body>
+  <div class="phone" id="ME-DEVICES" data-des-id="DES-MOB-DEVICES" data-phone-frame="412">
+    <div class="status"><span>9:41</span><span>LTE</span></div>
+    <div class="top">
+      <button class="back" type="button" id="back" aria-label="Quay lại">
+        <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="top-title" id="pageTitle">Thiết bị đăng nhập</div>
+    </div>
+    <div class="content">
+      <p class="hint" id="devicesHint">Mỗi thiết bị / cài đặt là một phiên đăng nhập. Bạn có thể đăng xuất phiên trên thiết bị khác.</p>
+      <div class="state" id="devicesLoading">Đang tải…</div>
+      <div class="state error" id="devicesError">Không tải được danh sách thiết bị.</div>
+      <div class="state" id="devicesEmpty">Chưa có thiết bị. Đăng nhập lại để phiên hiện tại được ghi nhận.</div>
+      <div class="list" id="devicesList" data-field="device">
+        <article class="card" data-device-id="dev-current" data-current="true">
+          <div class="card-top">
+            <div class="title">Pixel 8</div>
+            <span class="badge">Thiết bị này</span>
+          </div>
+          <div class="meta">
+            <div class="row"><span class="k">Đăng nhập</span><span class="v">19/11/2026 07:05</span></div>
+            <div class="row"><span class="k">Dùng gần nhất</span><span class="v">19/11/2026 07:32</span></div>
+          </div>
+          <button class="danger" type="button" data-revoke>Đăng xuất thiết bị</button>
+        </article>
+        <article class="card" data-device-id="dev-other" data-current="false">
+          <div class="card-top">
+            <div class="title">Galaxy Tab S9</div>
+          </div>
+          <div class="meta">
+            <div class="row"><span class="k">Đăng nhập</span><span class="v">12/11/2026 18:40</span></div>
+            <div class="row"><span class="k">Dùng gần nhất</span><span class="v">18/11/2026 21:10</span></div>
+          </div>
+          <button class="danger" type="button" data-revoke>Đăng xuất thiết bị</button>
+        </article>
+      </div>
+    </div>
+    <div class="toast" id="toastOk">Đã đăng xuất thiết bị</div>
+    <div class="mask" id="confirmRevoke" role="dialog" aria-modal="true">
+      <div class="dlg">
+        <h3>Đăng xuất thiết bị này?</h3>
+        <p id="confirmLabel">Galaxy Tab S9</p>
+        <div class="acts">
+          <button type="button" id="confirmCancel">Huỷ</button>
+          <button type="button" class="bad" id="confirmOk">Đăng xuất</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var pending = null;
+      var mask = document.getElementById('confirmRevoke');
+      var toast = document.getElementById('toastOk');
+      var confirmLabel = document.getElementById('confirmLabel');
+      var list = document.getElementById('devicesList');
+      function showToast() {
+        toast.classList.add('show');
+        setTimeout(function () { toast.classList.remove('show'); }, 2200);
+      }
+      list.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-revoke]');
+        if (!btn || btn.disabled) return;
+        var card = btn.closest('.card');
+        pending = { btn: btn, card: card, current: card.getAttribute('data-current') === 'true' };
+        confirmLabel.textContent = card.querySelector('.title').textContent;
+        mask.classList.add('show');
+      });
+      document.getElementById('confirmCancel').onclick = function () {
+        pending = null;
+        mask.classList.remove('show');
+      };
+      document.getElementById('confirmOk').onclick = function () {
+        if (!pending) return;
+        pending.btn.disabled = true;
+        mask.classList.remove('show');
+        showToast();
+        if (!pending.current) {
+          pending.card.remove();
+          if (!list.querySelector('.card')) {
+            document.getElementById('devicesEmpty').classList.add('show');
+          }
+        }
+        pending = null;
+      };
+      document.getElementById('back').onclick = function () {
+        document.title = 'RMMS · back → toi';
+      };
+    })();
+  </script>
+</body>
+</html>

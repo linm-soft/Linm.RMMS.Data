@@ -1,0 +1,20 @@
+{
+  "feature": "cuc-tuan-tuan-kiem-detail",
+  "status": "fix_gaps",
+  "review_confirm": "fix_gaps",
+  "taskId": "task_6e390225",
+  "skillVersion": "2026.11.18.1",
+  "rulesVersion": "2026.11.15.2",
+  "contentHash": "sha256:cttkd-detail-review-fixgaps-20261119",
+  "priorQaHash": "sha256:cttkd-detail-qa-fail-launch-20261119",
+  "autoApprove": true,
+  "post_review": "skip",
+  "gaps": [
+    "GAP-QA-LAUNCH-01",
+    "GAP-QA-STORE-03",
+    "GAP-MOB-E2E-VIS-01",
+    "GAP-QA-REAL-01"
+  ],
+  "next": "qa_fail_rollback",
+  "updatedAt": "2026-11-19T03:15:00.000Z"
+}

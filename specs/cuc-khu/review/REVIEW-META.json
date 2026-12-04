@@ -1,0 +1,20 @@
+{
+  "feature": "cuc-khu",
+  "status": "fix_gaps",
+  "review_confirm": "fix_gaps",
+  "align_confirm": "blocked",
+  "taskId": "task_266e15f9",
+  "priorQaTaskId": "task_fa9a7019",
+  "writtenAt": "2026-11-19T11:48:31.000Z",
+  "skillVersion": "2026.11.18.1",
+  "rulesVersion": "2026.11.15.2",
+  "autoApprove": true,
+  "post_review": "re_qa",
+  "gaps": [
+    "GAP-QA-E2E-MOB-02",
+    "GAP-MOB-E2E-VIS-01",
+    "GAP-QA-STORE-01",
+    "GAP-QA-STORE-03",
+    "GAP-QA-REAL-01"
+  ]
+}

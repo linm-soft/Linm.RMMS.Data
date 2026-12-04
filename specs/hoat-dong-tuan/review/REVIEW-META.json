@@ -1,0 +1,10 @@
+{
+  "feature": "hoat-dong-tuan",
+  "status": "fix_gaps",
+  "review_confirm": "fix_gaps",
+  "taskId": "task_fa6236d0",
+  "contentHash": "sha256:cb1dd7e0088be1beec70e9b7ee6b0613bae251d52e9089c493aed87ad13873c4",
+  "writtenAt": "2026-11-20T17:35:00.000Z",
+  "autoApprove": true,
+  "skillVersion": "2026.11.18.1"
+}

@@ -1,0 +1,33 @@
+{
+  "feature": "tai-san-ai",
+  "role": "qa",
+  "method": "e2e runtime · yarn e2e-qa-mobile",
+  "iosPhase": "phase1_iphone",
+  "verdict": "FAIL",
+  "ok": false,
+  "writtenAt": "2026-11-19T22:41:40.999Z",
+  "taskId": "task_81fe2ee0",
+  "bundleId": "com.drvn.rmms.store",
+  "packageName": "com.drvn.rmms.store",
+  "iosDevice": "iPhone 17 Pro Max",
+  "androidDevice": "Pixel_2",
+  "cases": [
+    { "id": "A10-BFF", "result": "PASS", "store": ["A10", "P11"], "evidence": null },
+    { "id": "A11-LAUNCH", "result": "PASS", "store": ["A11"], "evidence": "A11-LAUNCH.png" },
+    { "id": "A9-LOGIN", "result": "PASS", "store": ["A9", "P10"], "evidence": "A9-LOGIN.png" },
+    { "id": "A3-CORE", "result": "FAIL", "store": ["A3", "A11"], "evidence": null },
+    { "id": "P6-CORE", "result": "FAIL", "store": ["P6", "P11"], "evidence": null },
+    { "id": "P6-CORE-2", "result": "FAIL", "store": ["P6"], "evidence": null }
+  ],
+  "error": "Maestro iOS/Android FAIL assert sc-home · no CORE harvest · auto-gen e2e flow ≠ hub tile-ai → #sc-tai-san-ai",
+  "pngDir": "/Users/mac/LINM-ORG/AI-QLBD/Linm.RMMS.Data/specs/tai-san-ai/qa/screens",
+  "storeDir": "/Users/mac/LINM-ORG/AI-QLBD/Linm.RMMS.Data/specs/tai-san-ai/qa/store/tai-san-ai",
+  "gaps": [
+    "GAP-QA-STORE-01",
+    "GAP-QA-STORE-03",
+    "GAP-MOB-E2E-VIS-01",
+    "GAP-QA-E2E-FLOW-01"
+  ],
+  "store_capture": "skip",
+  "rerun": "cấm trong task · Pending capture sau queue · fix qa/e2e/{ios,android}.yaml hub #tile-ai → #sc-tai-san-ai · --bundle-id=com.drvn.rmms.store --package-name=com.drvn.rmms.store"
+}

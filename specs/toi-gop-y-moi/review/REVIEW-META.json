@@ -1,0 +1,13 @@
+{
+  "feature": "toi-gop-y-moi",
+  "status": "confirmed",
+  "review_confirm": "approve",
+  "skillVersion": "2026.11.18.1",
+  "analyHash": "sha256:tgym-control-20261119a",
+  "bffContentHash": "sha256:tgym-bff-20261119a",
+  "taskId": "task_f69b1e61",
+  "writtenAt": "2026-11-19T13:00:05.000Z",
+  "visual": "skip",
+  "qaE2e": "fail_infra",
+  "autoCreated": false
+}

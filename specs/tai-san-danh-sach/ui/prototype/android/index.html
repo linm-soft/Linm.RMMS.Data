@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RMMS · Danh sách tài sản · Android · tai-san-danh-sach</title>
+  <style>
+    :root {
+      --blue: #0C84C0; --deep: #086A9A;
+      --surface: #FFFBFE; --card: #FFFBFE; --muted: #79747E; --label: #1C1B1F; --sep: #CAC4D0;
+      --info-bg: #E8F4FB; --bar: #FFFBFE;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: "Roboto", "Google Sans", system-ui, sans-serif;
+      background: #1c1c1e; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    }
+    .phone {
+      width: 412px; height: 915px; background: var(--surface); border-radius: 28px;
+      overflow: hidden; position: relative; display: flex; flex-direction: column;
+      border: 1px solid #333;
+    }
+    .status-chrome {
+      height: 36px; padding: 10px 20px 0; display: flex; justify-content: space-between;
+      color: var(--label); font-size: 13px; font-weight: 500; pointer-events: none; background: var(--bar);
+    }
+    .topbar {
+      display: flex; align-items: center; gap: 4px; padding: 8px 8px 14px;
+      background: var(--bar); box-shadow: 0 1px 2px rgba(0,0,0,.08);
+    }
+    .back {
+      border: 0; background: transparent; color: var(--label); font-size: 22px;
+      font-family: inherit; cursor: pointer; padding: 8px 12px; min-width: 48px; min-height: 48px;
+    }
+    .nav-title {
+      flex: 1; font-size: 20px; font-weight: 500; color: var(--label);
+      letter-spacing: 0; padding-right: 48px;
+    }
+    .search-wrap { margin: 12px 16px 8px; }
+    .search-field {
+      display: flex; align-items: center; gap: 8px;
+      background: #E7E0EC; border-radius: 28px; padding: 12px 16px; min-height: 48px;
+    }
+    .search-field input {
+      flex: 1; border: 0; background: transparent; font: inherit; font-size: 16px;
+      color: var(--label); outline: none; min-width: 0;
+    }
+    .search-field input::placeholder { color: var(--muted); }
+    .content { flex: 1; overflow: auto; padding: 0 0 16px; }
+    .card {
+      margin: 0 16px 12px; background: var(--card); border-radius: 20px; overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,.12); border: 0; width: calc(100% - 32px);
+      text-align: left; font: inherit; color: inherit; cursor: pointer; display: block; padding: 0;
+    }
+    .card-body { padding: 16px; }
+    .card-title { font-size: 16px; font-weight: 600; color: var(--label); }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .chip {
+      font-size: 13px; font-weight: 500; padding: 4px 10px; border-radius: 8px;
+      background: var(--info-bg); color: var(--deep);
+    }
+    .meta { font-size: 13px; color: var(--muted); margin-top: 8px; line-height: 1.4; }
+    .pager {
+      margin: 8px 16px 16px; display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; font-size: 13px; color: var(--muted);
+    }
+    .pager button {
+      border: 0; background: #E8DEF8; color: var(--deep); font: inherit; font-size: 14px; font-weight: 600;
+      min-width: 72px; min-height: 48px; border-radius: 20px; cursor: pointer;
+    }
+    .pager button:disabled { color: var(--sep); background: #F3EDF7; cursor: default; }
+    .state-panel {
+      display: none; margin: 32px 16px; padding: 24px 16px; border-radius: 16px;
+      background: var(--card); text-align: center; box-shadow: 0 1px 2px rgba(0,0,0,.08);
+    }
+    .state-panel.show { display: block; }
+    .state-msg { font-size: 16px; color: var(--label); line-height: 1.4; }
+    .retry, .primary {
+      margin-top: 16px; border: 0; background: var(--blue); color: #fff; font: inherit;
+      font-size: 16px; font-weight: 600; border-radius: 20px; padding: 12px 24px; min-height: 48px; cursor: pointer;
+    }
+    .primary:disabled { opacity: 0.38; cursor: default; }
+    .loading {
+      display: none; margin: 40px 16px; text-align: center; font-size: 16px; color: var(--muted);
+    }
+    .loading.show { display: block; }
+    .detail { display: none; margin: 8px 16px 16px; background: var(--card); border-radius: 20px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+    .detail.show { display: block; }
+    .field { margin-bottom: 16px; }
+    .field-label { font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+    .field-value { font-size: 16px; color: var(--label); font-weight: 500; }
+    .toast {
+      position: absolute; left: 16px; right: 16px; bottom: 28px; z-index: 20;
+      background: #313033; color: #fff; border-radius: 8px;
+      padding: 14px 16px; font-size: 14px; display: none; text-align: center;
+    }
+    .toast.show { display: block; }
+    .ic { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.75;
+      stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; color: var(--muted); }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16.5 16.5 21 21"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></symbol>
+  </svg>
+
+  <!-- Design annotate: feature=tai-san-danh-sach · Android 412×915 · AL-03..AL-13 · pageSize=50 -->
+  <div class="phone" id="sc-tai-san-danh-sach" data-des-id="DES-MOB-ASSET-LIST" data-testid="tai-san-danh-sach" data-route="/tai-san/danh-sach" data-page-size="50">
+    <div class="status-chrome" aria-hidden="true"><span>9:41</span><span>▮▮▮ LTE</span></div>
+    <header class="topbar">
+      <button type="button" class="back" id="nav-back" aria-label="Quay lại">←</button>
+      <h1 class="nav-title" id="page-title">Danh sách tài sản</h1>
+    </header>
+
+    <div id="list-chrome">
+      <div class="search-wrap" id="search-wrap" data-des-id="DES-MOB-ASSET-LIST-SEARCH" data-zone="AL-03">
+        <div class="search-field">
+          <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+          <input id="search-input" name="search" type="search" placeholder="Tìm mã / loại / tuyến…" autocomplete="off" />
+        </div>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="state-panel" id="guest-panel">
+        <div class="state-msg">Đăng nhập để xem danh sách tài sản.</div>
+        <button type="button" class="primary" id="guest-login">Đăng nhập</button>
+      </div>
+
+      <div class="loading" id="loading">Đang tải…</div>
+      <div class="state-panel" id="empty-panel" data-zone="AL-05">
+        <div class="state-msg" id="empty-msg">Không có tài sản</div>
+        <button type="button" class="retry" id="empty-retry">Thử lại</button>
+      </div>
+      <div class="state-panel" id="error-panel" data-zone="AL-05">
+        <div class="state-msg" id="error-msg">Không tải được danh sách</div>
+        <button type="button" class="retry" id="error-retry">Thử lại</button>
+      </div>
+
+      <div id="list" data-zone="AL-04" data-des-id="DES-MOB-ASSET-LIST-CARD">
+        <button type="button" class="card" data-id="ra-1" data-zone="AL-06" data-lat="10.7769" data-lng="106.7009">
+          <div class="card-body">
+            <div class="card-title" data-field="name">Cầu vượt Km 12+500</div>
+            <div class="chips"><span class="chip" data-field="type">Cầu</span></div>
+            <div class="meta">TS-QL1-012 · QL.1 · Km 12+500</div>
+          </div>
+        </button>
+        <button type="button" class="card" data-id="ra-2" data-zone="AL-06" data-lat="" data-lng="">
+          <div class="card-body">
+            <div class="card-title" data-field="name">Biển báo giao thông đoạn 08</div>
+            <div class="chips"><span class="chip" data-field="type">Biển báo</span></div>
+            <div class="meta">TS-QL14-088 · QL.14 · Km —</div>
+          </div>
+        </button>
+      </div>
+
+      <div class="pager" id="pager" data-des-id="DES-MOB-ASSET-LIST-PAGER">
+        <button type="button" id="pager-prev" disabled aria-label="Trước">Trước</button>
+        <span id="pager-label">Trang 1 · 50/trang</span>
+        <button type="button" id="pager-next" aria-label="Sau">Sau</button>
+      </div>
+
+      <div class="detail" id="detail-panel" data-des-id="DES-MOB-ASSET-DETAIL" data-zone="AL-11">
+        <div class="field"><div class="field-label">Tên tài sản</div><div class="field-value" data-field="detail.name">Cầu vượt Km 12+500</div></div>
+        <div class="field"><div class="field-label">Tên loại</div><div class="field-value" data-field="detail.type">Cầu</div></div>
+        <div class="field"><div class="field-label">Mã TS</div><div class="field-value" data-field="detail.code">TS-QL1-012</div></div>
+        <div class="field"><div class="field-label">Trạng thái</div><div class="field-value" data-field="detail.status">Hoạt động</div></div>
+        <div class="field"><div class="field-label">Cập nhật lần cuối</div><div class="field-value" data-field="detail.updated">19/11/2026 10:15</div></div>
+        <div class="field"><div class="field-label">KM</div><div class="field-value" data-field="detail.km">12+500</div></div>
+        <div class="field"><div class="field-label">Định vị</div><div class="field-value" data-field="detail.gps">10.7769, 106.7009</div></div>
+        <div class="field"><div class="field-label">Tuyến</div><div class="field-value" data-field="detail.route">QL.1</div></div>
+        <button type="button" class="primary" id="pin-map" data-des-id="DES-MOB-ASSET-PIN" data-zone="AL-12">
+          <svg class="ic" style="color:#fff;vertical-align:-3px;margin-right:6px" aria-hidden="true"><use href="#i-map"/></svg>
+          Xem trên bản đồ
+        </button>
+      </div>
+
+      <div class="state-panel" id="detail-empty" data-zone="AL-13">
+        <div class="state-msg" id="detail-empty-msg">Không tìm thấy tài sản</div>
+        <button type="button" class="retry" id="detail-retry">Thử lại</button>
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+  </div>
+
+  <script>
+    (function () {
+      var toast = document.getElementById("toast");
+      var list = document.getElementById("list");
+      var pager = document.getElementById("pager");
+      var listChrome = document.getElementById("list-chrome");
+      var detail = document.getElementById("detail-panel");
+      var detailEmpty = document.getElementById("detail-empty");
+      var emptyPanel = document.getElementById("empty-panel");
+      var errorPanel = document.getElementById("error-panel");
+      var guestPanel = document.getElementById("guest-panel");
+      var loading = document.getElementById("loading");
+      var pageTitle = document.getElementById("page-title");
+      var pinMap = document.getElementById("pin-map");
+      var searchInput = document.getElementById("search-input");
+      var modeDetail = false;
+      var currentId = null;
+      var hasCoords = true;
+      var timer;
+      var debounce;
+      var mode = (location.hash || "").replace(/^#/, "");
+
+      function show(msg) {
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(timer);
+        timer = setTimeout(function () { toast.classList.remove("show"); }, 1600);
+      }
+      function hideAll() {
+        list.classList.add("hidden");
+        pager.classList.add("hidden");
+        listChrome.classList.add("hidden");
+        detail.classList.remove("show");
+        detailEmpty.classList.remove("show");
+        emptyPanel.classList.remove("show");
+        errorPanel.classList.remove("show");
+        guestPanel.classList.remove("show");
+        loading.classList.remove("show");
+      }
+      function showList() {
+        hideAll();
+        modeDetail = false;
+        currentId = null;
+        pageTitle.textContent = "Danh sách tài sản";
+        listChrome.classList.remove("hidden");
+        list.classList.remove("hidden");
+        pager.classList.remove("hidden");
+      }
+      function showDetail(id, coords) {
+        hideAll();
+        modeDetail = true;
+        currentId = id;
+        hasCoords = !!coords;
+        pageTitle.textContent = "Chi tiết tài sản";
+        detail.classList.add("show");
+        pinMap.disabled = !hasCoords;
+      }
+      function setMode(m) {
+        hideAll();
+        if (m === "guest") {
+          guestPanel.classList.add("show");
+          pageTitle.textContent = "Danh sách tài sản";
+        } else if (m === "empty") {
+          listChrome.classList.remove("hidden");
+          emptyPanel.classList.add("show");
+        } else if (m === "error" || m === "offline") {
+          listChrome.classList.remove("hidden");
+          errorPanel.classList.add("show");
+        } else if (m === "loading") {
+          listChrome.classList.remove("hidden");
+          loading.classList.add("show");
+        } else if (m === "detail" || m.indexOf("detail") === 0) {
+          showDetail("ra-1", true);
+        } else if (m === "detail-empty" || m === "notFound") {
+          modeDetail = true;
+          pageTitle.textContent = "Chi tiết tài sản";
+          detailEmpty.classList.add("show");
+        } else {
+          showList();
+        }
+      }
+
+      if (mode.indexOf("guest") >= 0) setMode("guest");
+      else if (mode.indexOf("empty") >= 0) setMode("empty");
+      else if (mode.indexOf("error") >= 0 || mode.indexOf("offline") >= 0) setMode("error");
+      else if (mode.indexOf("loading") >= 0) setMode("loading");
+      else if (mode.indexOf("notFound") >= 0 || mode.indexOf("detail-empty") >= 0) setMode("detail-empty");
+      else if (mode.indexOf("detail") >= 0) setMode("detail");
+      else setMode("list");
+
+      document.getElementById("nav-back").addEventListener("click", function () {
+        if (modeDetail) {
+          showList();
+          show("Clear ?id= · list");
+        } else {
+          show("Back → /tai-san");
+        }
+      });
+      document.getElementById("guest-login").addEventListener("click", function () {
+        show("→ /trang-chu");
+      });
+      searchInput.addEventListener("input", function () {
+        clearTimeout(debounce);
+        debounce = setTimeout(function () {
+          show("GET search page=1 pageSize=50 · debounce 320ms");
+        }, 320);
+      });
+      Array.prototype.forEach.call(document.querySelectorAll(".card"), function (card) {
+        card.addEventListener("click", function () {
+          var id = card.getAttribute("data-id");
+          var lat = card.getAttribute("data-lat");
+          var lng = card.getAttribute("data-lng");
+          showDetail(id, lat && lng);
+          show("?id=" + id + " · GET /{id}");
+        });
+      });
+      pinMap.addEventListener("click", function () {
+        if (pinMap.disabled) {
+          show("Pin disabled · thiếu coords");
+          return;
+        }
+        show("→ /ban-do?focus=" + (currentId || "ra-1"));
+      });
+      document.getElementById("pager-prev").addEventListener("click", function () { show("GET page−1 · size 50"); });
+      document.getElementById("pager-next").addEventListener("click", function () { show("GET page+1 · size 50"); });
+      document.getElementById("empty-retry").addEventListener("click", function () { show("re-GET list"); setMode("list"); });
+      document.getElementById("error-retry").addEventListener("click", function () { show("re-GET list"); setMode("list"); });
+      document.getElementById("detail-retry").addEventListener("click", function () { show("re-GET detail"); showDetail("ra-1", true); });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1",
+  "feature": "dang-nhap",
+  "skillId": "agent-review-mobile",
+  "skillVersion": "2026.11.18.1",
+  "rulesVersion": "2026.11.15.2",
+  "workflowVersion": "2026.11.18.1",
+  "status": "blocked",
+  "review_confirm": "fix_gaps",
+  "align_confirm": "blocked",
+  "taskId": "task_f1db6963",
+  "autoApprove": true,
+  "e2eQa": true,
+  "packKind": "shell",
+  "contentHash": "sha256:5e477596185ad016424f84cb697ea22393bacd8b75813817ae87f67eb4dbc22f",
+  "analyHashPrior": "sha256:574ca993e1ce7ef35f53cdb214766946d102519c60049d9ff5266450c0ef2899",
+  "versionGate": "ok",
+  "p0Open": 4,
+  "gaps": [
+    "GAP-QA-E2E-MOB-01",
+    "GAP-QA-E2E-02",
+    "GAP-MOB-E2E-VIS-01",
+    "GAP-QA-STORE-03",
+    "GAP-QA-REAL-01"
+  ],
+  "reviewedAt": "2026-11-18T18:28:00.000Z"
+}

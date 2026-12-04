@@ -1,0 +1,11 @@
+{
+  "feature": "hoat-dong-tai-san",
+  "status": "fix_gaps",
+  "review_confirm": "fix_gaps",
+  "taskId": "task_445a1ecd",
+  "writtenAt": "2026-11-20T15:40:00.000Z",
+  "contentHash": "sha256:1ae47497f0bec42c3dc5e4eb2720e473515e3e3bbf023683ab1e0bc553fcfdec",
+  "autoApprove": true,
+  "e2eQa": true,
+  "slash": "/agent-review-mobile"
+}

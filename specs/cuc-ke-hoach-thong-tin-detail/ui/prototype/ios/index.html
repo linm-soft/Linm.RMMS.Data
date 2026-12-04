@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RMMS · Chi tiết kế hoạch · iOS</title>
+  <style>
+    :root {
+      --blue: #0C84C0; --deep: #086A9A;
+      --surface: #F2F2F7; --card: #fff; --muted: #8E8E93; --label: #1C1C1E; --sep: #C7C7CC;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      background: #1c1c1e; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    }
+    .phone {
+      width: 390px; height: 844px; background: var(--surface); border-radius: 44px;
+      overflow: hidden; position: relative; display: flex; flex-direction: column;
+      box-shadow: 0 20px 60px rgba(0,0,0,.45);
+    }
+    .nav-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 54px 8px 10px; background: rgba(255,255,255,.92); border-bottom: 0.5px solid var(--sep);
+      min-height: 96px;
+    }
+    .nav-btn {
+      min-width: 44px; min-height: 44px; border: 0; background: transparent; color: var(--blue);
+      font: inherit; font-size: 17px; font-weight: 500; cursor: pointer;
+      display: flex; align-items: center; gap: 2px; padding: 0 8px;
+    }
+    .nav-title { font-size: 17px; font-weight: 600; color: var(--label); letter-spacing: -0.2px; }
+    .nav-spacer { width: 120px; }
+    .content { flex: 1; overflow: auto; padding: 0 0 28px; }
+    .card-group {
+      margin: 16px; background: var(--card); border-radius: 12px; overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,.04);
+    }
+    .detail-field { padding: 14px 16px; border-bottom: 0.5px solid #EFEFF4; }
+    .detail-field:last-child { border-bottom: 0; }
+    .field-label { font-size: 13px; color: var(--muted); font-weight: 500; }
+    .field-value { font-size: 16px; color: var(--label); font-weight: 600; margin-top: 4px; line-height: 1.35; }
+    .loading, .empty {
+      margin: 24px 16px; background: var(--card); border-radius: 12px; padding: 28px 16px;
+      text-align: center; display: none;
+    }
+    .loading.show, .empty.show { display: block; }
+    .loading-msg, .empty-msg { font-size: 16px; color: var(--label); line-height: 1.4; }
+    .btn-retry {
+      margin-top: 16px; min-height: 44px; padding: 0 20px; border-radius: 10px;
+      border: 1px solid var(--blue); background: #fff; color: var(--blue);
+      font-size: 16px; font-weight: 600; cursor: pointer;
+    }
+    .state-bar {
+      display: flex; gap: 6px; justify-content: center; padding: 8px 12px 0; flex-wrap: wrap;
+    }
+    .state-bar button {
+      border: 0; border-radius: 8px; padding: 6px 10px; font-size: 11px; cursor: pointer;
+      background: rgba(12,132,192,.12); color: var(--deep);
+    }
+    .ic { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.75;
+      stroke-linecap: round; stroke-linejoin: round; }
+    .ic-sm { width: 18px; height: 18px; }
+    .toast {
+      position: absolute; left: 16px; right: 16px; bottom: 28px; z-index: 20;
+      background: rgba(28,28,30,.92); color: #fff; border-radius: 12px;
+      padding: 12px 14px; font-size: 15px; display: none;
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  </svg>
+
+  <div class="phone" id="sc-cuc-ke-hoach-thong-tin-detail" data-des-id="DES-MOB-PLAN-INFO-DETAIL" data-testid="cuc-ke-hoach-thong-tin-detail" data-zone="PH-10">
+    <div class="nav-bar" data-des-id="DES-MOB-PLAN-INFO-DETAIL-NAV">
+      <button type="button" class="nav-btn" aria-label="Back" id="btn-back" onclick="toast('Thông tin chung')">
+        <svg class="ic ic-sm" viewBox="0 0 24 24"><use href="#i-chevron-left"/></svg> Thông tin chung
+      </button>
+      <div class="nav-title">Chi tiết kế hoạch</div>
+      <div class="nav-spacer"></div>
+    </div>
+    <div class="state-bar" aria-label="Design states">
+      <button type="button" onclick="showState('content')">Nội dung</button>
+      <button type="button" onclick="showState('loading')">Đang tải</button>
+      <button type="button" onclick="showState('empty')">Empty</button>
+      <button type="button" onclick="toast('Không tải được kế hoạch.')">Toast lỗi</button>
+    </div>
+    <div class="content">
+      <div class="card-group" id="fields" data-des-id="DES-MOB-PLAN-INFO-DETAIL-FIELDS">
+        <div class="detail-field" data-field="code">
+          <div class="field-label">Mã</div>
+          <div class="field-value" id="field-code">KH-2026-0012</div>
+        </div>
+        <div class="detail-field" data-field="title">
+          <div class="field-label">Tiêu đề</div>
+          <div class="field-value" id="field-title">Vá ổ gà QL.1A Km 12+200</div>
+        </div>
+        <div class="detail-field" data-field="route">
+          <div class="field-label">Tuyến</div>
+          <div class="field-value" id="field-route">QL.1A</div>
+        </div>
+        <div class="detail-field" data-field="workType">
+          <div class="field-label">Loại việc</div>
+          <div class="field-value" id="field-workType">Sửa chữa</div>
+        </div>
+        <div class="detail-field" data-field="status">
+          <div class="field-label">Trạng thái</div>
+          <div class="field-value" id="field-status">Đang thực hiện</div>
+        </div>
+        <div class="detail-field" data-field="dueAt">
+          <div class="field-label">Hạn</div>
+          <div class="field-value" id="field-dueAt">2026-11-30</div>
+        </div>
+        <div class="detail-field" data-field="progress">
+          <div class="field-label">Tiến độ</div>
+          <div class="field-value" id="field-progress">45%</div>
+        </div>
+        <div class="detail-field" data-field="team">
+          <div class="field-label">Đơn vị</div>
+          <div class="field-value" id="field-team">Đội QLĐB 1</div>
+        </div>
+        <div class="detail-field" data-field="assignee">
+          <div class="field-label">Người nhận</div>
+          <div class="field-value" id="field-assignee">Nguyễn Văn A</div>
+        </div>
+        <div class="detail-field" data-field="note">
+          <div class="field-label">Ghi chú</div>
+          <div class="field-value" id="field-note">Ưu tiên đoạn Phan Rang</div>
+        </div>
+      </div>
+      <div class="loading" id="loading" data-des-id="DES-MOB-PLAN-INFO-DETAIL-LOADING">
+        <div class="loading-msg">Đang tải…</div>
+      </div>
+      <div class="empty" id="empty" data-des-id="DES-MOB-PLAN-INFO-DETAIL-EMPTY" data-field="emptyState">
+        <div class="empty-msg">Không tìm thấy kế hoạch.</div>
+        <button type="button" class="btn-retry" data-field="errorRetry" onclick="showState('content')">Thử lại</button>
+      </div>
+    </div>
+    <div class="toast" id="toast"></div>
+  </div>
+  <script>
+    function toast(msg) {
+      var el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window.__t);
+      window.__t = setTimeout(function () { el.classList.remove('show'); }, 1800);
+    }
+    function showState(state) {
+      var fields = document.getElementById('fields');
+      var loading = document.getElementById('loading');
+      var empty = document.getElementById('empty');
+      fields.style.display = state === 'content' ? 'block' : 'none';
+      loading.classList.toggle('show', state === 'loading');
+      empty.classList.toggle('show', state === 'empty');
+    }
+  </script>
+</body>
+</html>

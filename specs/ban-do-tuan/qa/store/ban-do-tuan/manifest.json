@@ -1,0 +1,25 @@
+{
+  "feature": "ban-do-tuan",
+  "capturedAt": "2026-11-18T20:06:51.000Z",
+  "iosDevice": "iPhone 17 Pro Max",
+  "androidDevice": "Pixel_2",
+  "bundleId": "com.drvn.rmms",
+  "packageName": "org.linmsoft.rmms",
+  "method": "e2e-qa-mobile",
+  "ok": false,
+  "error": "simctl launch FAIL: Simulator device failed to launch org.linmsoft.rmms (FBSOpenApplicationServiceErrorDomain code=4)",
+  "steps": [
+    { "id": "A10-BFF", "result": "PASS", "store": ["A10", "P11"] },
+    { "id": "A11-LAUNCH", "result": "FAIL", "store": ["A11"] },
+    { "id": "A9-LOGIN", "result": "SKIP", "store": ["A9", "P10"] },
+    { "id": "A3-CORE", "result": "SKIP", "store": ["A3", "A11"] },
+    { "id": "P6-CORE", "result": "SKIP", "store": ["P6", "P11"] },
+    { "id": "P6-CORE-2", "result": "SKIP", "store": ["P6"] }
+  ],
+  "visual": {
+    "ios": "BLOCKED",
+    "android": "BLOCKED",
+    "mustOpen": 1,
+    "visionSkipped": true
+  }
+}

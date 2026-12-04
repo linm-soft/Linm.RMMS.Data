@@ -1,0 +1,19 @@
+{
+  "feature": "tuan-kiem",
+  "status": "fix_gaps",
+  "review_confirm": "fix_gaps",
+  "ship": false,
+  "taskId": "task_f3313018",
+  "writtenAt": "2026-11-19T23:49:11.000Z",
+  "skillVersion": "2026.11.18.1",
+  "rulesVersion": "2026.11.15.2",
+  "contentHash": "sha256:a7c3e91f2b84d056e1f90c4a8b6d2e7f3c1a9b0d5e8f4a2c7b1d6e0f9a3c5d8",
+  "gaps": [
+    "GAP-QA-E2E-XCODE-LOCK-01",
+    "GAP-MOB-E2E-VIS-01",
+    "GAP-QA-STORE-01"
+  ],
+  "next": "/agent-qa-mobile",
+  "autoApprove": true,
+  "autoCreated": false
+}

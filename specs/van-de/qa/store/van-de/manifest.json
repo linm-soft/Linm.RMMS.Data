@@ -1,0 +1,53 @@
+{
+  "feature": "van-de",
+  "capturedAt": "2026-11-19T18:09:21.000Z",
+  "iosDevice": "iPhone 17 Pro Max",
+  "androidDevice": "Pixel_2",
+  "method": "e2e-qa-mobile",
+  "runs": 1,
+  "store_qa": "skip_capture",
+  "steps": [
+    {
+      "id": "A10-BFF",
+      "result": "PASS",
+      "store": ["A10", "P11"]
+    },
+    {
+      "id": "A11-LAUNCH",
+      "result": "FAIL",
+      "store": ["A11"],
+      "error": "simctl launch FAIL: FBSOpenApplicationServiceErrorDomain code=4 — Simulator failed to launch org.linmsoft.rmms (app not installed)",
+      "gap": "GAP-MOB-E2E-LAUNCH-01"
+    },
+    {
+      "id": "A9-LOGIN",
+      "result": "FAIL",
+      "store": ["A9", "P10"],
+      "error": "not reached — blocked by A11-LAUNCH",
+      "gap": "GAP-MOB-E2E-CAPTURE-01"
+    },
+    {
+      "id": "A3-CORE",
+      "result": "FAIL",
+      "store": ["A3", "A11"],
+      "error": "not reached — blocked by A11-LAUNCH",
+      "gap": "GAP-MOB-E2E-CAPTURE-01"
+    },
+    {
+      "id": "P6-CORE",
+      "result": "FAIL",
+      "store": ["P6", "P11"],
+      "error": "not reached — blocked by A11-LAUNCH",
+      "gap": "GAP-MOB-E2E-CAPTURE-01"
+    },
+    {
+      "id": "P6-CORE-2",
+      "result": "FAIL",
+      "store": ["P6"],
+      "error": "not reached — blocked by A11-LAUNCH",
+      "gap": "GAP-MOB-E2E-CAPTURE-01"
+    }
+  ],
+  "ok": false,
+  "error": "simctl launch FAIL: An error was encountered processing the command (domain=FBSOpenApplicationServiceErrorDomain, code=4): Simulator device failed to launch org.linmsoft.rmms."
+}

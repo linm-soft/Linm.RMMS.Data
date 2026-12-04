@@ -1,0 +1,18 @@
+{
+  "feature": "cuc-tai-san-tra-cuu-detail",
+  "status": "fix_gaps",
+  "review_confirm": "fix_gaps",
+  "taskId": "task_f477296e",
+  "skillVersion": "2026.11.15.2",
+  "rulesVersion": "2026.11.15.2",
+  "contentHash": "sha256:road-assets-id+mobile-bff-getbyid+dual-ph10-20261119+review-fixgaps",
+  "updatedAt": "2026-11-18T23:10:00.000Z",
+  "gaps": [
+    "GAP-QA-E2E-MOB-02",
+    "GAP-QA-STORE-01",
+    "GAP-QA-STORE-03",
+    "GAP-MOB-E2E-VIS-01",
+    "GAP-QA-REAL-01"
+  ],
+  "autoCreated": false
+}

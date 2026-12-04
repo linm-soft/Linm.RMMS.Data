@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1",
+  "feature": "toi",
+  "taskId": "task_1d0a542d",
+  "status": "done",
+  "review_confirm": "approve",
+  "autoApprove": true,
+  "skillId": "agent-review-mobile",
+  "skillVersion": "2026.11.15.2",
+  "workflowVersion": "2026.11.15.2",
+  "rulesVersion": "2026.11.15.2",
+  "versionGate": "ok",
+  "analyHash": "sha256:3b5c7f6df88c3fb7054c1eb3a309f66fa7b56fb06cecaa878e710e4b0b389d6b",
+  "reviewHash": "sha256:toi-review-2026-11-18-approve",
+  "p0": [],
+  "mustAlignOpen": 0,
+  "gapMobAct03Open": 0,
+  "findingsCounts": {
+    "p0": 0,
+    "must": 0,
+    "debt": 1
+  },
+  "ready_to_submit": false,
+  "reviewedAt": "2026-11-18T11:40:11.000Z",
+  "artifacts": [
+    "specs/toi/review/findings.md",
+    "specs/toi/qa/e2e/CLICKABLES.md",
+    "specs/toi/handoff/review-compact.md"
+  ]
+}

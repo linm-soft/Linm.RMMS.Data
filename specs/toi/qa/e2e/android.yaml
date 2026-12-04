@@ -1,0 +1,70 @@
+appId: com.drvn.rmms.store
+---
+# toi · Me hub S-TOI-01 — guest home → login → tab Tôi → #meRoot
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "sc-home"
+    timeout: 20000
+- takeScreenshot: A11-LAUNCH
+- tapOn:
+    id: "btn-home-login"
+    optional: true
+- tapOn:
+    text: "Đăng nhập"
+    optional: true
+- extendedWaitUntil:
+    visible:
+      id: "f-user"
+    timeout: 15000
+- tapOn:
+    id: "f-user"
+    optional: true
+- tapOn:
+    text: "Tài khoản"
+    optional: true
+- inputText: "linm-soft"
+- tapOn:
+    id: "f-pass"
+    optional: true
+- tapOn:
+    text: "Mật khẩu"
+    optional: true
+- inputText: "Linm@2026"
+- tapOn:
+    text: "RMMS"
+    optional: true
+- takeScreenshot: A9-LOGIN
+- tapOn:
+    id: "btn-login"
+    optional: true
+- tapOn:
+    text: "Đăng nhập"
+    optional: true
+- extendedWaitUntil:
+    visible:
+      id: "sc-home"
+    timeout: 30000
+- tapOn:
+    id: "tab-me"
+    optional: true
+- tapOn:
+    text: "Tôi"
+    optional: true
+- tapOn:
+    point: "90%,96%"
+    optional: true
+- extendedWaitUntil:
+    visible:
+      id: "meRoot"
+    timeout: 20000
+- takeScreenshot: A3-CORE
+- swipe:
+    direction: UP
+    duration: 400
+- takeScreenshot: P6-CORE
+- swipe:
+    direction: UP
+    duration: 400
+- takeScreenshot: P6-CORE-2

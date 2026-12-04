@@ -1,0 +1,18 @@
+{
+  "feature": "thong-bao",
+  "status": "done",
+  "review_confirm": "fix_gaps",
+  "ship": false,
+  "align_confirm": "blocked",
+  "taskId": "task_1f7e0e5e",
+  "priorTaskId": "task_9ff85d5c",
+  "skillVersion": "2026.11.18.1",
+  "contentHashPrior": "sha256:thong-bao-analy-20261119",
+  "writtenAt": "2026-11-19T10:45:00.000Z",
+  "autoApprove": true,
+  "gaps": [
+    "GAP-QA-STORE-01",
+    "GAP-QA-STORE-03",
+    "GAP-MOB-E2E-VIS-01"
+  ]
+}

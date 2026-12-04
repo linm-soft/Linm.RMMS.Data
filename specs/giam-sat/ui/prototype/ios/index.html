@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RMMS · Giám sát tuần đường · iOS · giam-sat</title>
+  <style>
+    :root {
+      --blue:#0C84C0; --green:#34C759; --surface:#F2F2F7; --card:#fff;
+      --label:#1C1C1E; --muted:#8E8E93; --danger:#F03C30;
+    }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;
+      background:#1c1c1e; color:var(--label);
+      min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px;
+    }
+    .note { color:#888; font-size:11px; text-align:center; }
+    .phone {
+      width:390px; height:844px; background:var(--surface);
+      border-radius:44px; overflow:hidden; position:relative;
+      box-shadow:0 20px 60px rgba(0,0,0,.45);
+      display:flex; flex-direction:column;
+    }
+    .nav-bar {
+      display:flex; align-items:center; min-height:44px;
+      padding:54px 4px 8px; background:var(--card);
+      border-bottom:0.5px solid rgba(60,60,67,.12);
+    }
+    .nav-btn {
+      border:0; background:transparent; color:var(--blue);
+      min-height:44px; padding:0 8px; cursor:pointer; font-family:inherit;
+      font-size:15px; font-weight:600; display:inline-flex; align-items:center; gap:4px;
+    }
+    .nav-title { flex:1; text-align:center; font-size:17px; font-weight:600; }
+    .seg {
+      display:flex; margin:12px 16px 8px; padding:2px;
+      background:rgba(118,118,128,.12); border-radius:9px;
+    }
+    .seg button {
+      flex:1; border:0; border-radius:7px; padding:8px 6px; min-height:32px;
+      font-size:13px; font-weight:500; background:transparent;
+      color:var(--label); cursor:pointer; font-family:inherit;
+    }
+    .seg button.on {
+      background:var(--card); font-weight:600;
+      box-shadow:0 1px 3px rgba(0,0,0,.08);
+    }
+    .filter-chip {
+      display:none; margin:0 16px 8px; padding:8px 12px; border-radius:10px;
+      background:rgba(12,132,192,.10); color:var(--blue); font-size:13px; font-weight:600;
+    }
+    .filter-chip.on { display:block; }
+    .summary {
+      display:grid; grid-template-columns:repeat(3,1fr); gap:8px;
+      margin:0 16px 10px;
+    }
+    .summary.hide { display:none; }
+    .sum-cell {
+      background:var(--card); border-radius:12px; padding:10px 8px; text-align:center;
+      cursor:pointer; border:0; font-family:inherit; color:inherit;
+    }
+    .sum-cell.on { outline:2px solid var(--blue); }
+    .sum-n { font-size:20px; font-weight:700; color:var(--blue); }
+    .sum-l { font-size:11px; color:var(--muted); margin-top:2px; font-weight:600; }
+    .group-panel {
+      display:none; margin:0 16px 10px; background:var(--card); border-radius:12px; overflow:hidden;
+    }
+    .group-panel.on { display:block; }
+    .group-row {
+      width:100%; border:0; border-bottom:0.5px solid rgba(60,60,67,.12);
+      background:transparent; padding:12px 14px; text-align:left; font:inherit;
+      font-size:15px; cursor:pointer; color:var(--label);
+    }
+    .group-row:last-child { border-bottom:0; }
+    .group-row.active { color:var(--blue); font-weight:600; }
+    .content { flex:1; overflow:auto; padding:0 0 34px; -webkit-overflow-scrolling:touch; }
+    .rich-card {
+      background:var(--card); border-radius:14px; margin:0 16px 12px;
+      overflow:hidden; box-shadow:0 1px 4px rgba(0,0,0,.06); cursor:pointer;
+    }
+    .rc-main { display:flex; align-items:flex-start; gap:12px; padding:14px; }
+    .rc-body { flex:1; min-width:0; }
+    .rc-title { font-size:17px; font-weight:700; letter-spacing:-0.3px; margin-bottom:6px; }
+    .rc-line {
+      font-size:13px; color:rgba(60,60,67,.62); margin-bottom:4px; line-height:1.35;
+      display:flex; align-items:flex-start; gap:8px;
+    }
+    .rc-line .ic { margin-top:1px; flex-shrink:0; color:rgba(60,60,67,.42); }
+    .rc-time { font-size:13px; color:rgba(60,60,67,.4); margin-top:8px; }
+    .rc-thumb {
+      width:56px; height:56px; border-radius:8px; flex-shrink:0;
+      background:linear-gradient(145deg,#cbd5e1,#94a3b8);
+    }
+    .rc-thumb.alt { background:linear-gradient(145deg,#94a3b8,#64748b); }
+    .rc-meta {
+      padding:10px 14px; font-size:13px; font-weight:600;
+      color:#1B5E20; border-top:0.5px solid rgba(60,60,67,.08);
+      background:rgba(52,199,89,.08);
+    }
+    .btn-more {
+      display:none; margin:4px 16px 16px; width:calc(100% - 32px); min-height:44px;
+      border:0; border-radius:12px; background:rgba(118,118,128,.12);
+      color:var(--blue); font-size:16px; font-weight:600; font-family:inherit; cursor:pointer;
+    }
+    .btn-more.on { display:block; }
+    .state {
+      display:none; margin:32px 16px; text-align:center; color:var(--muted); font-size:15px; line-height:1.4;
+    }
+    .state.on { display:block; }
+    .state.error { color:var(--danger); }
+    .state .btn {
+      margin-top:12px; min-height:44px; padding:0 20px; border:0; border-radius:12px;
+      background:var(--blue); color:#fff; font-size:16px; font-weight:600; font-family:inherit; cursor:pointer;
+    }
+    .state .btn.ghost { background:rgba(118,118,128,.12); color:var(--label); }
+    .toast, .nav-cue {
+      position:absolute; left:16px; right:16px; z-index:45;
+      background:rgba(28,28,30,.92); color:#fff; font-size:14px; font-weight:500;
+      padding:10px 14px; border-radius:12px; text-align:center;
+      opacity:0; pointer-events:none; transition:.25s ease;
+    }
+    .toast { bottom:40px; }
+    .nav-cue { top:110px; background:rgba(12,132,192,.95); font-weight:600; font-size:13px; }
+    .toast.show, .nav-cue.show { opacity:1; }
+    .sheet-mask {
+      position:absolute; inset:0; background:rgba(0,0,0,.35); z-index:50;
+      display:none; align-items:flex-end; justify-content:center;
+    }
+    .sheet-mask.open { display:flex; }
+    .sheet {
+      width:100%; background:var(--card); border-radius:16px 16px 0 0;
+      padding:12px 16px 28px; max-height:78%; overflow:auto;
+      box-shadow:0 -8px 24px rgba(0,0,0,.18);
+    }
+    .sheet-handle {
+      width:36px; height:5px; border-radius:3px; background:rgba(60,60,67,.18);
+      margin:0 auto 12px;
+    }
+    .sheet-title { font-size:17px; font-weight:700; text-align:center; margin-bottom:14px; }
+    .field-label { font-size:13px; color:var(--muted); margin:0 0 6px; }
+    .field-input {
+      width:100%; min-height:44px; border-radius:10px; border:0.5px solid rgba(60,60,67,.18);
+      background:var(--surface); padding:10px 12px; font-size:16px; font-family:inherit;
+      color:var(--label); margin-bottom:12px;
+    }
+    .date-row { display:flex; gap:10px; }
+    .date-row > div { flex:1; }
+    .sheet-actions { display:flex; gap:10px; margin-top:4px; flex-wrap:wrap; }
+    .btn-primary, .btn-ghost, .btn-sec {
+      flex:1; min-height:44px; border:0; border-radius:12px;
+      font-size:16px; font-weight:600; font-family:inherit; cursor:pointer;
+    }
+    .btn-primary { background:var(--blue); color:#fff; min-width:40%; }
+    .btn-ghost { background:transparent; color:var(--blue); }
+    .btn-sec { background:rgba(118,118,128,.12); color:var(--label); flex:1 1 100%; }
+    .ic {
+      width:1em; height:1em; display:inline-block; vertical-align:-0.125em;
+      fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round;
+    }
+    .ic-sm { font-size:15px; }
+    .sprites { position:absolute; width:0; height:0; overflow:hidden; }
+    .home-indicator {
+      position:absolute; left:50%; bottom:8px; transform:translateX(-50%);
+      width:134px; height:5px; background:#000; border-radius:3px; opacity:.35;
+    }
+    .board {
+      display:flex; gap:6px; flex-wrap:wrap; justify-content:center; max-width:390px;
+    }
+    .board button {
+      border:0; border-radius:8px; padding:6px 10px; font-size:11px;
+      background:rgba(255,255,255,.12); color:#ddd; cursor:pointer; font-family:inherit;
+    }
+    .board button.on { background:var(--blue); color:#fff; }
+  </style>
+</head>
+<body>
+  <p class="note">prototype · iOS · giam-sat · SUP-01 · GET patrol/check-ins · cấm attendance primary</p>
+  <svg class="sprites" aria-hidden="true">
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M6 20V6l6-2 6 2v14"/><path d="M10 10h.01M14 10h.01M10 14h.01M14 14h.01"/></symbol>
+    <symbol id="i-mappin" viewBox="0 0 24 24"><path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.2"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-8 5 5 0 0 0-9.5-1.5A3.5 3.5 0 0 0 7 18z"/></symbol>
+  </svg>
+  <div class="phone" id="sc-giam-sat" data-des-id="DES-MOB-SUP" data-zone="SUP-01" data-feature="giam-sat" data-phone-frame="390" data-testid="rmms-giam-sat-list">
+    <div class="nav-bar" data-des-id="DES-MOB-SUP-NAV">
+      <button class="nav-btn" type="button" id="navBack" aria-label="Quay lại">
+        <svg class="ic ic-sm" viewBox="0 0 24 24"><use href="#i-chevron-left"/></svg> Trang Chủ
+      </button>
+      <div class="nav-title" id="pageTitle">Giám sát tuần đường</div>
+      <button class="nav-btn" type="button" id="navFilter" data-field="navFilter">Lọc</button>
+    </div>
+    <div class="seg" id="sup-segment" data-des-id="DES-MOB-SUP-SEG" role="tablist">
+      <button class="on" type="button" id="segList" data-field="segList">Danh sách điểm tuần</button>
+      <button type="button" id="segMap" data-field="segMap">Bản đồ</button>
+    </div>
+    <div class="filter-chip" id="chipRow" data-des-id="DES-MOB-SUP-FILTER-CHIP" data-field="chipRow"></div>
+    <div class="summary" id="summaryBar" data-des-id="DES-MOB-SUP-SUM" data-zone="SUP-09">
+      <button type="button" class="sum-cell" id="summaryKhu" data-field="summaryKhu" data-col="khu"><div class="sum-n">3</div><div class="sum-l">Khu</div></button>
+      <button type="button" class="sum-cell" id="summaryVp" data-field="summaryVp" data-col="vp"><div class="sum-n">5</div><div class="sum-l">Văn phòng</div></button>
+      <button type="button" class="sum-cell" id="summaryPhong" data-field="summaryPhong" data-col="phong"><div class="sum-n">8</div><div class="sum-l">Phòng</div></button>
+    </div>
+    <div class="group-panel" id="groupPanel" data-zone="SUP-10">
+      <button type="button" class="group-row" data-group="Khu IV">Khu IV</button>
+      <button type="button" class="group-row" data-group="VP-IV.1">VP-IV.1</button>
+      <button type="button" class="group-row" data-group="Phòng TT">Phòng TT</button>
+    </div>
+    <div class="content" id="listPane" data-des-id="DES-MOB-SUP-LIST" data-zone="SUP-04">
+      <div class="state" id="state-loading">Đang tải…</div>
+      <div class="state" id="state-empty" data-des-id="DES-MOB-SUP-EMPTY">Không có điểm tuần · thử đổi lọc</div>
+      <div class="state error" id="state-error">Không tải được danh sách<br/><button class="btn" type="button" id="btnRetry">Thử lại</button></div>
+      <div class="state" id="state-offline">Mất sóng — không giả dữ liệu<br/><button class="btn" type="button" id="btnRetryOff">Thử lại</button></div>
+      <div class="state" id="state-guest">Bạn chưa đăng nhập<br/><button class="btn" type="button" id="btnLogin">Đăng nhập</button></div>
+      <div id="cardList">
+        <div class="rich-card" data-id="ci-1" data-session="s-1" data-route="QL.1" data-day="2026-11-20" onclick="onCard('ci-1')">
+          <div class="rc-main">
+            <div class="rc-body">
+              <div class="rc-title" data-field="cardTitle">Nguyễn Văn A</div>
+              <div class="rc-line"><svg class="ic ic-sm" viewBox="0 0 24 24"><use href="#i-building"/></svg> Khu IV · VP-IV.1 · Phòng TT</div>
+              <div class="rc-line"><svg class="ic ic-sm" viewBox="0 0 24 24"><use href="#i-mappin"/></svg> Dự kiến: QL.1 · Thực tế: Km 1556+000</div>
+              <div class="rc-line"><svg class="ic ic-sm" viewBox="0 0 24 24"><use href="#i-cloud"/></svg> Nắng · Không sự cố · Đã xử lý</div>
+              <div class="rc-line">Nội dung: Kiểm tra mặt đường… <span style="color:var(--blue)">xem thêm</span></div>
+              <div class="rc-time" data-field="checkInAt">20/11/2026 08:40</div>
+            </div>
+            <div class="rc-thumb" data-field="thumb"></div>
+          </div>
+          <div class="rc-meta">Điểm tuần đã ghi</div>
+        </div>
+        <div class="rich-card" data-id="ci-2" data-session="s-2" data-route="QL.1" data-day="2026-11-20" onclick="onCard('ci-2')">
+          <div class="rc-main">
+            <div class="rc-body">
+              <div class="rc-title">Trần Khánh</div>
+              <div class="rc-line"><svg class="ic ic-sm" viewBox="0 0 24 24"><use href="#i-building"/></svg> Khu IV · VP-IV.2 · —</div>
+              <div class="rc-line"><svg class="ic ic-sm" viewBox="0 0 24 24"><use href="#i-mappin"/></svg> Dự kiến: QL.1 · Thực tế: Km 1561+134</div>
+              <div class="rc-line"><svg class="ic ic-sm" viewBox="0 0 24 24"><use href="#i-cloud"/></svg> Mưa nhẹ · Vết nứt · Theo dõi</div>
+              <div class="rc-line">Nội dung: Ghi nhận vết nứt nhỏ… <span style="color:var(--blue)">xem thêm</span></div>
+              <div class="rc-time">20/11/2026 09:12</div>
+            </div>
+            <div class="rc-thumb alt"></div>
+          </div>
+          <div class="rc-meta">Điểm tuần đã ghi</div>
+        </div>
+      </div>
+      <button class="btn-more on" type="button" id="loadMore" data-field="loadMore">Tải thêm</button>
+    </div>
+    <div class="nav-cue" id="navCue" role="status"></div>
+    <div class="toast" id="toast" role="status"></div>
+    <div class="sheet-mask" id="filterSheet" data-des-id="DES-MOB-SUP-FILTER" data-zone="SUP-02">
+      <div class="sheet" role="dialog" aria-labelledby="filterTitle" onclick="event.stopPropagation()">
+        <div class="sheet-handle"></div>
+        <div class="sheet-title" id="filterTitle">Lọc</div>
+        <label class="field-label" for="filterSearch">Tìm kiếm</label>
+        <input class="field-input" id="filterSearch" data-field="filterSearch" type="search" placeholder="Họ tên / nội dung" autocomplete="off" />
+        <label class="field-label" for="filterRoute">Tuyến</label>
+        <input class="field-input" id="filterRoute" data-field="filterRoute" type="text" placeholder="VD: QL.1" autocomplete="off" />
+        <div class="date-row">
+          <div>
+            <label class="field-label" for="filterFrom">Từ ngày</label>
+            <input class="field-input" id="filterFrom" data-field="filterFrom" type="date" />
+          </div>
+          <div>
+            <label class="field-label" for="filterTo">Đến ngày</label>
+            <input class="field-input" id="filterTo" data-field="filterTo" type="date" />
+          </div>
+        </div>
+        <div class="sheet-actions">
+          <button class="btn-sec" type="button" id="filterToday" data-field="filterToday">Hôm nay</button>
+          <button class="btn-ghost" type="button" id="filterClear" data-field="filterClear">Xóa lọc</button>
+          <button class="btn-primary" type="button" id="filterApply" data-field="filterApply">Áp dụng</button>
+        </div>
+      </div>
+    </div>
+    <div class="home-indicator"></div>
+  </div>
+  <div class="board" aria-label="state board">
+    <button type="button" class="on" data-state="ready">ready</button>
+    <button type="button" data-state="loading">loading</button>
+    <button type="button" data-state="empty">empty</button>
+    <button type="button" data-state="error">error</button>
+    <button type="button" data-state="offline">offline</button>
+    <button type="button" data-state="guest">guest</button>
+    <button type="button" data-state="filter">filter</button>
+  </div>
+  <script>
+    var filter = { search:'', route:'', from:'', to:'', group:'' };
+    var expandedCol = null;
+    var states = ['loading','empty','error','offline','guest'];
+    function $(id){ return document.getElementById(id); }
+    function toast(msg){
+      var el=$('toast'); el.textContent=msg; el.classList.add('show');
+      clearTimeout(window.__t); window.__t=setTimeout(function(){ el.classList.remove('show'); },2200);
+    }
+    function navCue(msg){
+      var el=$('navCue'); el.textContent=msg; el.classList.add('show');
+      clearTimeout(window.__n); window.__n=setTimeout(function(){ el.classList.remove('show'); },1600);
+    }
+    function setUiState(name){
+      states.forEach(function(s){ $('state-'+s).classList.toggle('on', s===name); });
+      var showList = name==='ready' || name==='filter';
+      $('cardList').style.display = showList ? '' : 'none';
+      $('loadMore').classList.toggle('on', showList);
+      $('summaryBar').classList.toggle('hide', !showList && name!=='empty');
+      if(name==='empty'){ $('summaryBar').classList.remove('hide'); $('cardList').style.display='none'; $('loadMore').classList.remove('on'); }
+      if(name==='guest'||name==='error'||name==='offline'||name==='loading'){ $('summaryBar').classList.add('hide'); $('groupPanel').classList.remove('on'); }
+      document.querySelectorAll('.board button').forEach(function(b){ b.classList.toggle('on', b.dataset.state===name || (name==='ready'&&b.dataset.state==='ready')); });
+      if(name==='filter'){ openFilter(); setUiState('ready'); document.querySelectorAll('.board button').forEach(function(b){ b.classList.toggle('on', b.dataset.state==='filter'); }); return; }
+      if(name!=='filter') closeFilter();
+    }
+    function openFilter(){
+      $('filterSearch').value=filter.search;
+      $('filterRoute').value=filter.route;
+      $('filterFrom').value=filter.from;
+      $('filterTo').value=filter.to;
+      $('filterSheet').classList.add('open');
+    }
+    function closeFilter(){ $('filterSheet').classList.remove('open'); }
+    function chipText(){
+      var parts=[];
+      if(filter.search) parts.push(filter.search);
+      if(filter.route) parts.push(filter.route);
+      if(filter.from||filter.to) parts.push((filter.from||'…')+' → '+(filter.to||'…'));
+      if(filter.group) parts.push('Nhóm: '+filter.group);
+      return parts.length ? ('Lọc: '+parts.join(' · ')) : '';
+    }
+    function refreshFilterUi(){
+      var t=chipText();
+      $('chipRow').classList.toggle('on', !!t);
+      $('chipRow').textContent=t;
+      var cards=document.querySelectorAll('#cardList .rich-card');
+      var shown=0;
+      cards.forEach(function(c){
+        var okRoute=!filter.route || (c.getAttribute('data-route')||'').indexOf(filter.route)!==-1;
+        var okFrom=!filter.from || (c.getAttribute('data-day')||'')>=filter.from;
+        var okTo=!filter.to || (c.getAttribute('data-day')||'')<=filter.to;
+        var ok=okRoute&&okFrom&&okTo;
+        c.style.display=ok?'':'none';
+        if(ok) shown++;
+      });
+      if(shown===0 && document.querySelector('.board button.on')?.dataset.state==='ready'){
+        /* keep ready with empty message via state-empty overlay only when board empty */
+      }
+    }
+    function onCard(id){ navCue('→ /giam-sat/'+id+' (giam-sat-detail)'); }
+    function todayStr(){
+      var d=new Date();
+      return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    }
+    $('navFilter').onclick=openFilter;
+    $('filterSheet').onclick=function(e){ if(e.target===$('filterSheet')) closeFilter(); };
+    $('filterApply').onclick=function(){
+      filter.search=($('filterSearch').value||'').trim();
+      filter.route=($('filterRoute').value||'').trim();
+      filter.from=$('filterFrom').value||'';
+      filter.to=$('filterTo').value||'';
+      closeFilter(); refreshFilterUi();
+      /* live GET — cấm toast giả filter */
+    };
+    $('filterClear').onclick=function(){
+      filter={search:'',route:'',from:'',to:'',group:''};
+      $('filterSearch').value=''; $('filterRoute').value='';
+      $('filterFrom').value=''; $('filterTo').value='';
+      document.querySelectorAll('.group-row').forEach(function(r){ r.classList.remove('active'); });
+      document.querySelectorAll('.sum-cell').forEach(function(c){ c.classList.remove('on'); });
+      expandedCol=null; $('groupPanel').classList.remove('on');
+      closeFilter(); refreshFilterUi();
+    };
+    $('filterToday').onclick=function(){
+      var t=todayStr();
+      $('filterFrom').value=t; $('filterTo').value=t;
+    };
+    $('segMap').onclick=function(){
+      $('segList').classList.add('on'); $('segMap').classList.remove('on');
+      navCue('→ /giam-sat/ban-do · reset seg list');
+    };
+    $('segList').onclick=function(){
+      $('segList').classList.add('on'); $('segMap').classList.remove('on');
+    };
+    document.querySelectorAll('.sum-cell').forEach(function(btn){
+      btn.onclick=function(){
+        var col=btn.dataset.col;
+        if(expandedCol===col){ expandedCol=null; btn.classList.remove('on'); $('groupPanel').classList.remove('on'); return; }
+        expandedCol=col;
+        document.querySelectorAll('.sum-cell').forEach(function(c){ c.classList.toggle('on', c===btn); });
+        $('groupPanel').classList.add('on');
+      };
+    });
+    document.querySelectorAll('.group-row').forEach(function(row){
+      row.onclick=function(){
+        var g=row.dataset.group;
+        if(filter.group===g){ filter.group=''; row.classList.remove('active'); }
+        else {
+          filter.group=g;
+          document.querySelectorAll('.group-row').forEach(function(r){ r.classList.toggle('active', r===row); });
+        }
+        refreshFilterUi();
+      };
+    });
+    $('loadMore').onclick=function(){ navCue('page++ append · HasMore'); };
+    $('btnRetry').onclick=function(){ setUiState('ready'); };
+    $('btnRetryOff').onclick=function(){ setUiState('ready'); };
+    $('btnLogin').onclick=function(){ navCue('→ /dang-nhap'); };
+    $('navBack').onclick=function(){ navCue('pop → Home/Field'); };
+    document.querySelectorAll('.board button').forEach(function(b){
+      b.addEventListener('click', function(){ setUiState(b.dataset.state); });
+    });
+    (function boot(){
+      var q=new URLSearchParams(location.search);
+      if(q.get('empty')==='1') setUiState('empty');
+      else if(q.get('error')==='1') setUiState('error');
+      else if(q.get('guest')==='1') setUiState('guest');
+      else if(q.get('offline')==='1') setUiState('offline');
+      else if(q.get('filter')==='1'){ setUiState('ready'); openFilter(); }
+      else setUiState('ready');
+      if(location.hash!=='#sc-giam-sat') location.hash='sc-giam-sat';
+      var g=q.get('group')||''; var from=q.get('from')||''; var to=q.get('to')||'';
+      if(g||from||to){ filter.group=g; filter.from=from; filter.to=to; refreshFilterUi(); }
+    })();
+  </script>
+</body>
+</html>

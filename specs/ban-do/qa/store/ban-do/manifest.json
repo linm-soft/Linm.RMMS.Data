@@ -1,0 +1,55 @@
+{
+  "feature": "ban-do",
+  "packKind": "map",
+  "taskId": "task_ae19cda6",
+  "role": "qa",
+  "method": "e2e runtime · yarn e2e-qa-mobile",
+  "writtenAt": "2026-11-18T17:09:33.000Z",
+  "ok": false,
+  "verdict": "FAIL",
+  "iosPhase": "phase1_iphone",
+  "capture": "skip",
+  "steps": [
+    {
+      "id": "A10-BFF",
+      "result": "PASS",
+      "store": ["A10", "P11"]
+    },
+    {
+      "id": "A11-LAUNCH",
+      "result": "FAIL",
+      "store": ["A11"],
+      "error": "simctl launch FAIL · bundle org.linmsoft.rmms ≠ installed com.drvn.rmms.store · FBSOpenApplicationServiceErrorDomain code=4",
+      "gap": "GAP-QA-STORE-01"
+    },
+    {
+      "id": "A9-LOGIN",
+      "result": "FAIL",
+      "store": ["A9", "P10"],
+      "error": "not reached"
+    },
+    {
+      "id": "A3-CORE",
+      "result": "FAIL",
+      "store": ["A3", "A11"],
+      "error": "not reached",
+      "gap": "GAP-QA-STORE-01"
+    },
+    {
+      "id": "P6-CORE",
+      "result": "FAIL",
+      "store": ["P6", "P11"],
+      "error": "not reached",
+      "gap": "GAP-QA-STORE-03"
+    },
+    {
+      "id": "P6-CORE-2",
+      "result": "FAIL",
+      "store": ["P6"],
+      "error": "not reached"
+    }
+  ],
+  "gaps": ["GAP-QA-STORE-01", "GAP-QA-STORE-03"],
+  "screens": [],
+  "next": "qa_fail_rollback"
+}

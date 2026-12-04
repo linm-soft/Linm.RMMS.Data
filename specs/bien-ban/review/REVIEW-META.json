@@ -1,0 +1,17 @@
+{
+  "feature": "bien-ban",
+  "role": "review",
+  "status": "fix_gaps",
+  "review_confirm": "fix_gaps",
+  "taskId": "task_9b30fc86",
+  "packKind": "list",
+  "autoApprove": true,
+  "contentHash": "sha256:bien-ban-review-fixgaps-20261120a",
+  "contentHashPrior": "sha256:bien-ban-qa-fail-20261119a",
+  "gaps": ["GAP-QA-E2E-MOB-01", "GAP-MOB-E2E-VIS-01"],
+  "productAlign": "PASS",
+  "qaE2e": "FAIL",
+  "writtenAt": "2026-11-20T03:00:00.000Z",
+  "skillVersion": "2026.11.18.1",
+  "rulesVersion": "2026.11.15.2"
+}

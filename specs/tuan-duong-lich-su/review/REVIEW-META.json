@@ -1,0 +1,15 @@
+{
+  "feature": "tuan-duong-lich-su",
+  "status": "fix_gaps",
+  "review_confirm": "fix_gaps",
+  "taskId": "task_8add0960",
+  "skillVersion": "2026.11.18.1",
+  "contentHash": "sha256:abe24fea811cac1fefbf07ec42e030c566b9d97b8720243ca92b3e696f561a06",
+  "priorQaHash": "sha256:abe24fea811cac1fefbf07ec42e030c566b9d97b8720243ca92b3e696f561a06",
+  "writtenAt": "2026-11-20T11:15:00.000Z",
+  "blocking": [
+    "GAP-QA-E2E-LAUNCH-01",
+    "GAP-MOB-E2E-VIS-01"
+  ],
+  "autoApprove": true
+}

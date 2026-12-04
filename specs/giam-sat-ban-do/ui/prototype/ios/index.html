@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>RMMS Giám sát bản đồ — iPhone · giam-sat-ban-do</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <style>
+    :root {
+      --rmms-blue: #0C84C0; --track: #0A84FF; --green: #34C759; --orange: #FF9500; --red: #F03C30;
+      --ios-gray: #8E8E93; --ios-gray3: #C7C7CC; --ios-gray5: #E5E5EA; --ios-gray6: #F2F2F7;
+      --ios-label: #000; --ios-secondary: rgba(60,60,67,.6); --card: #fff;
+      --safe-top: 47px; --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { min-height: 100%; font-family: var(--font); background: #121214; color: var(--ios-label); -webkit-font-smoothing: antialiased; }
+    .stage { min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 24px 16px 40px; gap: 16px;
+      background: radial-gradient(ellipse at 20% 0%, #2c2c2e 0%, transparent 50%), #121214; }
+    .stage-meta { color: #ebebf5; text-align: center; max-width: 420px; }
+    .stage-meta h1 { font-size: 17px; font-weight: 600; }
+    .stage-meta p { margin-top: 6px; font-size: 13px; color: rgba(235,235,245,.55); line-height: 1.4; }
+    .phone { width: 390px; height: 844px; border-radius: 47px; background: #000; padding: 11px;
+      box-shadow: 0 0 0 2px #3a3a3c, 0 40px 80px rgba(0,0,0,.55); position: relative; flex-shrink: 0; }
+    .phone-screen { width: 100%; height: 100%; border-radius: 38px; overflow: hidden; background: var(--ios-gray6); position: relative; display: flex; flex-direction: column; }
+    .notch { position: absolute; top: 11px; left: 50%; transform: translateX(-50%); width: 126px; height: 37px; background: #000; border-radius: 0 0 20px 20px; z-index: 50; pointer-events: none; }
+    .status-bar { height: var(--safe-top); padding: 14px 28px 0; display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; position: relative; z-index: 40; background: rgba(255,255,255,.92); }
+    .nav-bar { display: flex; align-items: center; justify-content: space-between; padding: 4px 8px 8px; background: rgba(255,255,255,.92); border-bottom: 0.5px solid var(--ios-gray5); z-index: 30; }
+    .nav-btn { border: 0; background: transparent; color: var(--rmms-blue); font-size: 17px; font-weight: 400; display: flex; align-items: center; gap: 2px; padding: 8px; cursor: pointer; min-height: 44px; }
+    .nav-title { font-size: 17px; font-weight: 600; position: absolute; left: 50%; transform: translateX(-50%); max-width: 180px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .seg { display: flex; margin: 0 12px 8px; background: var(--ios-gray5); border-radius: 9px; padding: 2px; }
+    .seg button { flex: 1; border: 0; background: transparent; font-size: 13px; font-weight: 600; padding: 7px 6px; border-radius: 7px; color: var(--ios-label); cursor: pointer; }
+    .seg button.on { background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+    .map-wrap { flex: 1; min-height: 0; position: relative; }
+    #map-gsbd-host { width: 100%; height: 100%; }
+    .map-bar { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; flex-wrap: wrap; gap: 6px; z-index: 500; }
+    .mb { border: 0; background: rgba(255,255,255,.92); color: var(--ios-label); font-size: 13px; font-weight: 600; padding: 8px 12px; border-radius: 18px; box-shadow: 0 1px 4px rgba(0,0,0,.15); cursor: pointer; min-height: 36px; }
+    .mb.on { background: var(--rmms-blue); color: #fff; }
+    .empty-float { position: absolute; left: 16px; right: 16px; top: 56px; z-index: 510; background: rgba(255,255,255,.94); border-radius: 12px; padding: 12px 14px; font-size: 15px; color: var(--ios-secondary); box-shadow: 0 4px 16px rgba(0,0,0,.12); display: none; }
+    .empty-float.show { display: block; }
+    .sheet { position: absolute; left: 0; right: 0; bottom: 0; height: 42%; max-height: 58%; background: #fff; border-radius: 16px 16px 0 0; box-shadow: 0 -4px 24px rgba(0,0,0,.12); z-index: 600; display: flex; flex-direction: column; transition: height .2s ease; }
+    .sheet.collapsed { height: 72px; }
+    .sheet-handle { width: 36px; height: 5px; border-radius: 100px; background: var(--ios-gray3); margin: 8px auto 4px; }
+    .sheet-head { display: flex; align-items: center; justify-content: space-between; padding: 0 12px 8px; gap: 8px; }
+    .sheet-seg { display: flex; flex: 1; background: var(--ios-gray5); border-radius: 8px; padding: 2px; }
+    .sheet-seg button { flex: 1; border: 0; background: transparent; font-size: 13px; font-weight: 600; padding: 6px; border-radius: 6px; cursor: pointer; }
+    .sheet-seg button.on { background: #fff; }
+    .sheet-toggle { border: 0; background: transparent; color: var(--rmms-blue); font-size: 13px; font-weight: 600; cursor: pointer; padding: 8px; min-height: 44px; }
+    .query { padding: 0 12px 8px; display: flex; flex-direction: column; gap: 8px; }
+    .search { display: flex; align-items: center; gap: 8px; background: var(--ios-gray6); border-radius: 10px; padding: 10px 12px; font-size: 15px; color: var(--ios-secondary); }
+    .search input { border: 0; background: transparent; flex: 1; font-size: 15px; outline: none; color: var(--ios-label); }
+    .dates { display: flex; gap: 8px; align-items: center; }
+    .dates input { flex: 1; border: 0; background: var(--ios-gray6); border-radius: 10px; padding: 10px; font-size: 13px; }
+    .btn-today { border: 0; background: transparent; color: var(--rmms-blue); font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; padding: 8px; min-height: 44px; }
+    .sheet-body { flex: 1; min-height: 0; overflow-y: auto; padding: 0 0 16px; -webkit-overflow-scrolling: touch; }
+    .user-head { padding: 8px 16px 4px; font-size: 13px; font-weight: 600; color: var(--ios-secondary); display: flex; align-items: center; gap: 8px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--rmms-blue); }
+    .ca-row { padding: 12px 16px; border-bottom: 0.5px solid var(--ios-gray5); cursor: pointer; }
+    .ca-row.on { background: rgba(12,132,192,.08); }
+    .ca-row .t { font-size: 15px; font-weight: 600; }
+    .ca-row .s { font-size: 13px; color: var(--ios-secondary); margin-top: 2px; }
+    .detail { padding: 8px 16px 16px; display: none; }
+    .detail.show { display: block; }
+    .detail .lab { font-size: 13px; color: var(--ios-secondary); margin-top: 10px; }
+    .detail .val { font-size: 15px; font-weight: 500; margin-top: 2px; }
+    .photos { display: flex; gap: 8px; margin-top: 10px; }
+    .photos .ph { width: 72px; height: 72px; border-radius: 10px; background: linear-gradient(135deg, #d7eaf4, #b8d4e8); }
+    .photos .empty { font-size: 13px; color: var(--ios-secondary); padding: 12px 0; }
+    .list-pane.show { display: block; }
+    .list-pane { display: none; }
+    .home-ind { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); width: 134px; height: 5px; border-radius: 100px; background: #000; z-index: 70; }
+    .toast { position: absolute; left: 24px; right: 24px; bottom: 96px; z-index: 800; background: rgba(28,28,30,.92); color: #fff; font-size: 14px; padding: 12px 14px; border-radius: 12px; text-align: center; opacity: 0; pointer-events: none; transition: opacity .2s; }
+    .toast.show { opacity: 1; }
+    .pin-label { background: var(--green); color: #fff; border-radius: 12px; padding: 2px 7px; font-size: 11px; font-weight: 700; box-shadow: 0 1px 4px rgba(0,0,0,.25); }
+    svg.ic { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+  </svg>
+  <div class="stage">
+    <div class="stage-meta">
+      <h1>giam-sat-ban-do · iOS board</h1>
+      <p>DES-MOB-GSBD · GSBD-01..11 · Leaflet stand-in · native = MapLibre clip · RO · cấm Ghim/camera/Fit</p>
+    </div>
+    <div class="phone">
+      <div class="phone-screen" id="app">
+        <div class="notch"></div>
+        <div class="screen" id="sc-giam-sat-ban-do" data-des-id="DES-MOB-GSBD" data-zone="GSBD-00">
+          <div class="status-bar"><span>9:41</span><span>LTE</span></div>
+          <div class="nav-bar" data-zone="GSBD-01" style="position:relative">
+            <button type="button" class="nav-btn" id="btn-gsbd-back" aria-label="Giám sát" onclick="toast('← pop giam-sat')">
+              <svg class="ic" viewBox="0 0 24 24"><use href="#i-chevron-left"/></svg> Giám sát
+            </button>
+            <div class="nav-title">Giám sát tuần đường</div>
+            <div style="width:72px"></div>
+          </div>
+          <div class="seg" data-zone="GSBD-02">
+            <button type="button" id="seg-gsbd-list" onclick="toast('→ giam-sat list')">Danh sách điểm tuần</button>
+            <button type="button" class="on" id="seg-gsbd-map">Bản đồ</button>
+          </div>
+          <div class="map-wrap" data-des-id="DES-MOB-OMS-GSBD" data-zone="GSBD-03">
+            <div id="map-gsbd-host" role="application" aria-label="Bản đồ giám sát"></div>
+            <div class="map-bar" data-zone="GSBD-04">
+              <button type="button" class="mb on" id="mb-clip" onclick="setBase('clip')">Tiêu chuẩn</button>
+              <button type="button" class="mb" id="mb-sat" onclick="setBase('sat')">Vệ tinh</button>
+              <button type="button" class="mb" id="mb-locate" data-zone="GSBD-05" onclick="locateMe()">Vị trí của tôi</button>
+            </div>
+            <div class="empty-float" id="empty-float" data-zone="GSBD-11">Chưa có ca trong khoảng ngày</div>
+            <div class="sheet" id="gsbd-sheet" data-des-id="DES-MOB-GSBD-SHEET" data-zone="GSBD-07">
+              <div class="sheet-handle"></div>
+              <div class="sheet-head">
+                <div class="sheet-seg">
+                  <button type="button" class="on" id="sheet-tab-list" onclick="showSheet('list')">Danh sách</button>
+                  <button type="button" id="sheet-tab-detail" onclick="showSheet('detail')">Chi tiết</button>
+                </div>
+                <button type="button" class="sheet-toggle" id="sheet-toggle" onclick="toggleSheet()">Thu gọn</button>
+              </div>
+              <div class="query" data-zone="GSBD-06">
+                <div class="search">
+                  <svg class="ic" viewBox="0 0 24 24"><use href="#i-search"/></svg>
+                  <input id="gsbd-search" type="search" placeholder="Tìm người, tuyến, điểm" aria-label="Tìm người, tuyến, điểm" />
+                </div>
+                <div class="dates">
+                  <input id="gsbd-from" type="date" aria-label="Từ ngày" value="2026-11-18" />
+                  <input id="gsbd-to" type="date" aria-label="Đến ngày" value="2026-11-19" />
+                  <button type="button" class="btn-today" id="btn-today" onclick="setToday()">Hôm nay</button>
+                </div>
+              </div>
+              <div class="sheet-body">
+                <div class="list-pane show" id="sheet-list" data-zone="GSBD-08">
+                  <div class="user-head"><span class="dot" style="background:#0C84C0"></span>Nguyễn Văn A</div>
+                  <div class="ca-row on" id="ca-row-1" onclick="selectCa(1)">
+                    <div class="t">PAT-20261119-0012 · QL.1</div>
+                    <div class="s">Đang tuần · 3 điểm · Km 1556+000</div>
+                  </div>
+                  <div class="user-head"><span class="dot" style="background:#FF9500"></span>Trần Khánh</div>
+                  <div class="ca-row" id="ca-row-2" onclick="selectCa(2)">
+                    <div class="t">PAT-20261119-0008 · HCM</div>
+                    <div class="s">Hoàn thành · 2 điểm</div>
+                  </div>
+                </div>
+                <div class="detail" id="sheet-detail" data-zone="GSBD-10">
+                  <div class="lab">Điểm</div><div class="val" id="hit-place">Km 1556+000 · Xuân Hải</div>
+                  <div class="lab">Tổ / đơn vị</div><div class="val" id="hit-org">Tổ tuần đường · VP-IV.1</div>
+                  <div class="lab">Nội dung</div><div class="val" id="hit-content">Đã ghi điểm tuần · mặt đường ổn</div>
+                  <div class="lab">Tuyến dự kiến</div><div class="val" id="hit-planned">QL.1 · Km 1551–1561</div>
+                  <div class="lab">Tuyến thực tế</div><div class="val" id="hit-actual">Km 1556+000</div>
+                  <div class="lab">Thời gian</div><div class="val" id="hit-time">19/11/2026 08:40 (ICT)</div>
+                  <div class="lab">Tọa độ</div><div class="val" id="hit-geo">10.78912 · 106.70145</div>
+                  <div class="lab">Ảnh</div>
+                  <div class="photos" id="hit-photos" aria-label="Ảnh điểm tuần">
+                    <div class="ph" title="photo RO"></div>
+                    <div class="ph" title="photo RO"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="home-ind"></div>
+          <div class="toast" id="toast"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script>
+    /* Prototype SSOT only · native MapLibre + BFF · cấm ship hardcode */
+    const CAs = {
+      1: { color: '#0C84C0', track: [[10.7865,106.6988],[10.7878,106.7001],[10.7891,106.7015],[10.7904,106.7028]],
+           pins: [{lat:10.7865,lng:106.6988,n:1},{lat:10.7891,lng:106.7015,n:2},{lat:10.7904,lng:106.7028,n:3}],
+           place: 'Km 1556+000 · Xuân Hải', org: 'Tổ tuần đường · VP-IV.1' },
+      2: { color: '#FF9500', track: [[10.7840,106.6960],[10.7855,106.6975],[10.7870,106.6990]],
+           pins: [{lat:10.7840,lng:106.6960,n:1},{lat:10.7870,lng:106.6990,n:2}],
+           place: 'Km 1548+200 · Phước Dinh', org: 'Chi cục II.2' }
+    };
+    let map, trackLayer, pinLayer, meMarker, baseMode = 'clip', selected = 1, sheetOpen = true;
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg; el.classList.add('show');
+      clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove('show'), 1800);
+    }
+    function setBase(mode) {
+      baseMode = mode;
+      document.getElementById('mb-clip').classList.toggle('on', mode === 'clip');
+      document.getElementById('mb-sat').classList.toggle('on', mode === 'sat');
+      const el = map.getContainer();
+      el.style.filter = mode === 'sat' ? 'saturate(1.35) contrast(1.05)' : '';
+      toast(mode === 'sat' ? 'Basemap · Vệ tinh (clip)' : 'Basemap · Tiêu chuẩn (clip)');
+    }
+    function locateMe() {
+      if (!navigator.geolocation) { toast('Không lấy được vị trí'); return; }
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const { latitude: lat, longitude: lng } = pos.coords;
+          if (meMarker) map.removeLayer(meMarker);
+          meMarker = L.circleMarker([lat, lng], { radius: 7, color: '#fff', weight: 2, fillColor: '#0A84FF', fillOpacity: 1 }).addTo(map);
+          map.setView([lat, lng], 15);
+          toast('Vị trí của tôi');
+        },
+        () => toast('Không lấy được vị trí'),
+        { timeout: 5000 }
+      );
+    }
+    function setToday() {
+      const d = new Date();
+      const iso = d.toISOString().slice(0, 10);
+      document.getElementById('gsbd-from').value = iso;
+      document.getElementById('gsbd-to').value = iso;
+      toast('Hôm nay · rebind overlay');
+    }
+    function showSheet(which) {
+      document.getElementById('sheet-tab-list').classList.toggle('on', which === 'list');
+      document.getElementById('sheet-tab-detail').classList.toggle('on', which === 'detail');
+      document.getElementById('sheet-list').classList.toggle('show', which === 'list');
+      document.getElementById('sheet-detail').classList.toggle('show', which === 'detail');
+    }
+    function toggleSheet() {
+      sheetOpen = !sheetOpen;
+      document.getElementById('gsbd-sheet').classList.toggle('collapsed', !sheetOpen);
+      document.getElementById('sheet-toggle').textContent = sheetOpen ? 'Thu gọn' : 'Mở rộng';
+    }
+    function renderOverlay(id) {
+      const ca = CAs[id];
+      if (trackLayer) map.removeLayer(trackLayer);
+      if (pinLayer) map.removeLayer(pinLayer);
+      trackLayer = L.polyline(ca.track, { color: ca.color, weight: 4, opacity: 0.9 }).addTo(map);
+      pinLayer = L.layerGroup();
+      ca.pins.forEach((p) => {
+        const m = L.marker([p.lat, p.lng], {
+          icon: L.divIcon({ className: '', html: `<div class="pin-label">${p.n}</div>`, iconSize: [22, 18], iconAnchor: [11, 9] })
+        });
+        m.on('click', () => {
+          document.getElementById('hit-place').textContent = ca.place;
+          document.getElementById('hit-org').textContent = ca.org;
+          document.getElementById('hit-geo').textContent = `${p.lat.toFixed(5)} · ${p.lng.toFixed(5)}`;
+          showSheet('detail');
+          if (!sheetOpen) toggleSheet();
+        });
+        pinLayer.addLayer(m);
+      });
+      pinLayer.addTo(map);
+      map.fitBounds(trackLayer.getBounds().pad(0.25));
+      document.getElementById('empty-float').classList.remove('show');
+    }
+    function selectCa(id) {
+      selected = id;
+      document.querySelectorAll('.ca-row').forEach((el) => el.classList.remove('on'));
+      document.getElementById('ca-row-' + id).classList.add('on');
+      renderOverlay(id);
+      showSheet('list');
+      toast('Chọn ca · fit overlay');
+    }
+    function initMap() {
+      map = L.map('map-gsbd-host', { zoomControl: false, attributionControl: false }).setView([10.788, 106.700], 14);
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', { maxZoom: 19 }).addTo(map);
+      /* Board stand-in only · native R2 = BFF clip MVT · cấm OSM.org chip */
+      setTimeout(() => { map.invalidateSize(); renderOverlay(1); }, 80);
+    }
+    document.getElementById('gsbd-search').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') toast('Search · rebind ?search=');
+    });
+    document.getElementById('gsbd-to').addEventListener('change', () => {
+      const from = new Date(document.getElementById('gsbd-from').value);
+      const to = new Date(document.getElementById('gsbd-to').value);
+      const days = (to - from) / 86400000;
+      if (days > 62) toast('Khoảng ngày tối đa 62 ngày');
+      else toast('Lọc ngày · rebind');
+    });
+    initMap();
+    if (location.hash !== '#sc-giam-sat-ban-do') location.hash = 'sc-giam-sat-ban-do';
+  </script>
+</body>
+</html>

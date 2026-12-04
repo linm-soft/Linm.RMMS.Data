@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RMMS · Góp ý hệ thống · Android</title>
+  <style>
+    :root {
+      --blue:#0C84C0; --deep:#086A9A; --success:#3CB448; --warn:#FCB43C; --danger:#F03C30;
+      --surface:#F2F2F7; --card:#fff; --label:#1C1C1E; --muted:#8E8E93; --sep:#E5E5EA;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Roboto,system-ui,sans-serif; background:#121212; min-height:100vh; display:flex; align-items:center; justify-content:center; }
+    .phone { width:412px; height:915px; background:var(--surface); border-radius:28px; overflow:hidden; position:relative; display:flex; flex-direction:column; box-shadow:0 20px 60px rgba(0,0,0,.5); }
+    .status { height:28px; padding:6px 16px 0; font-size:12px; color:var(--muted); display:flex; justify-content:space-between; }
+    .top { height:56px; display:flex; align-items:center; gap:4px; padding:0 4px; background:#fff; border-bottom:1px solid var(--sep); }
+    .back { border:0; background:transparent; width:44px; height:44px; display:grid; place-items:center; cursor:pointer; color:var(--label); }
+    .back svg { width:22px; height:22px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+    .top-title { font-size:18px; font-weight:600; color:var(--label); }
+    .content { flex:1; overflow:auto; padding:12px 0 28px; }
+    .cta { margin:0 16px 12px; width:calc(100% - 32px); border:0; border-radius:12px; background:var(--blue); color:#fff; font-size:16px; font-weight:700; min-height:48px; cursor:pointer; }
+    .cta:active { background:var(--deep); }
+    .filters { display:flex; gap:8px; padding:0 16px 12px; overflow-x:auto; }
+    .chip { flex:0 0 auto; border:1px solid var(--sep); background:#fff; color:var(--label); border-radius:999px; padding:8px 14px; font-size:13px; font-weight:600; min-height:36px; cursor:pointer; }
+    .chip.active { background:var(--blue); border-color:var(--blue); color:#fff; }
+    .state { margin:28px 16px; font-size:14px; color:var(--muted); text-align:center; display:none; }
+    .state.show { display:block; }
+    .state.error { color:var(--danger); }
+    .list { display:flex; flex-direction:column; gap:10px; padding:0 16px; }
+    .card { background:var(--card); border-radius:16px; padding:14px; cursor:pointer; text-align:left; border:0; width:100%; font:inherit; color:inherit; box-shadow:0 1px 2px rgba(0,0,0,.06); }
+    .card:active { opacity:.9; }
+    .card-top { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+    .title { font-size:16px; font-weight:600; color:var(--label); line-height:1.3; }
+    .badge { font-size:12px; font-weight:700; border-radius:999px; padding:4px 8px; white-space:nowrap; }
+    .badge.pending { color:#9A6B00; background:rgba(252,180,60,.18); }
+    .badge.confirmed, .badge.doing { color:var(--deep); background:rgba(12,132,192,.12); }
+    .badge.done { color:#1B7A24; background:rgba(60,180,72,.14); }
+    .badge.rejected { color:var(--danger); background:rgba(240,60,48,.12); }
+    .meta { margin-top:10px; display:grid; gap:4px; font-size:13px; color:var(--muted); line-height:1.35; }
+    .when { margin-top:10px; font-size:13px; color:var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="phone" id="FEEDBACK-LIST" data-des-id="DES-MOB-FEEDBACK-LIST" data-phone-frame="412">
+    <div class="status"><span>9:41</span><span>LTE</span></div>
+    <div class="top">
+      <button class="back" type="button" id="back" aria-label="Quay lại">
+        <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="top-title" id="pageTitle">Góp ý hệ thống</div>
+    </div>
+    <div class="content">
+      <button class="cta" type="button" id="btnNew">Gửi góp ý mới</button>
+      <div class="filters" id="statusFilter" role="tablist" aria-label="Lọc trạng thái">
+        <button class="chip active" type="button" data-status="" role="tab" aria-selected="true">Tất cả</button>
+        <button class="chip" type="button" data-status="pending" role="tab">Chờ xác nhận</button>
+        <button class="chip" type="button" data-status="confirmed" role="tab">Đã xác nhận</button>
+        <button class="chip" type="button" data-status="doing" role="tab">Đang thực hiện</button>
+        <button class="chip" type="button" data-status="done" role="tab">Đã thực hiện</button>
+        <button class="chip" type="button" data-status="rejected" role="tab">Loại bỏ</button>
+      </div>
+      <div class="state" id="listLoading">Đang tải…</div>
+      <div class="state error" id="listError">Không tải được danh sách góp ý.</div>
+      <div class="state" id="listEmpty">Chưa có góp ý.</div>
+      <div class="list" id="feedbackList" data-field="feedback">
+        <button class="card" type="button" data-id="fb-1" data-status="pending">
+          <div class="card-top">
+            <div class="title">Màn hình Bản đồ tuần</div>
+            <span class="badge pending">Chờ xác nhận</span>
+          </div>
+          <div class="meta">
+            <div>Người gửi: Nguyễn Văn A</div>
+          </div>
+          <div class="when">19/11/2026 08:12</div>
+        </button>
+        <button class="card" type="button" data-id="fb-2" data-status="doing">
+          <div class="card-top">
+            <div class="title">FB-2026-0042</div>
+            <span class="badge doing">Đang thực hiện</span>
+          </div>
+          <div class="meta">
+            <div>Tên ticket: Sửa lỗi GPS</div>
+            <div>Số ticket: TK-118</div>
+            <div>Dự kiến hoàn thành: 25/11/2026</div>
+            <div>Ghi chú: Đã giao đội field</div>
+          </div>
+          <div class="when">18/11/2026 16:40</div>
+        </button>
+        <button class="card" type="button" data-id="fb-3" data-status="done">
+          <div class="card-top">
+            <div class="title">Đề xuất tối ưu offline</div>
+            <span class="badge done">Đã thực hiện</span>
+          </div>
+          <div class="when">12/11/2026 09:05</div>
+        </button>
+        <button class="card" type="button" data-id="fb-4" data-status="rejected">
+          <div class="card-top">
+            <div class="title">—</div>
+            <span class="badge rejected">Loại bỏ</span>
+          </div>
+          <div class="meta">
+            <div>Ghi chú: Trùng ticket cũ</div>
+          </div>
+          <div class="when">—</div>
+        </button>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var chips = document.querySelectorAll('#statusFilter .chip');
+      var cards = document.querySelectorAll('#feedbackList .card');
+      var empty = document.getElementById('listEmpty');
+      function applyFilter(status) {
+        var visible = 0;
+        cards.forEach(function (card) {
+          var match = !status || card.getAttribute('data-status') === status;
+          card.style.display = match ? '' : 'none';
+          if (match) visible++;
+        });
+        empty.classList.toggle('show', visible === 0);
+      }
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          chips.forEach(function (c) {
+            c.classList.remove('active');
+            c.setAttribute('aria-selected', 'false');
+          });
+          chip.classList.add('active');
+          chip.setAttribute('aria-selected', 'true');
+          applyFilter(chip.getAttribute('data-status') || '');
+        });
+      });
+      document.getElementById('btnNew').onclick = function () {
+        document.title = 'RMMS · nav → toi-gop-y-moi';
+      };
+      document.getElementById('feedbackList').addEventListener('click', function (e) {
+        var card = e.target.closest('.card');
+        if (!card) return;
+        document.title = 'RMMS · nav → toi-gop-y-detail/' + card.getAttribute('data-id');
+      });
+      document.getElementById('back').onclick = function () {
+        document.title = 'RMMS · back → toi';
+      };
+    })();
+  </script>
+</body>
+</html>

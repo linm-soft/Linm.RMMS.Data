@@ -1,0 +1,62 @@
+{
+  "feature": "toi-ly-trinh",
+  "capturedAt": "2026-11-19T08:06:31.000Z",
+  "iosDevice": "iPhone 17 Pro Max",
+  "androidDevice": "Pixel_2",
+  "method": "e2e-qa-mobile",
+  "iosPhase": "phase1_iphone",
+  "visualAlign": "SKIP",
+  "ok": false,
+  "error": "simctl launch FAIL: Simulator device failed to launch org.linmsoft.rmms (FBSOpenApplicationServiceErrorDomain code=4)",
+  "cliOnce": true,
+  "steps": [
+    {
+      "id": "A10-BFF",
+      "result": "PASS",
+      "store": ["A10", "P11"],
+      "scenario": "App gọi BFF khi mở toi-ly-trinh",
+      "expect": "BFF listen; dữ liệu thật — không mock in-app",
+      "actual": ":5202 listen · A10/P11"
+    },
+    {
+      "id": "A11-LAUNCH",
+      "result": "FAIL",
+      "store": [],
+      "scenario": "Cán bộ mở app trên iPhone",
+      "expect": "Thấy màn khách/home, title đọc được, không màn đen",
+      "actual": "simctl launch FAIL · org.linmsoft.rmms · no PNG"
+    },
+    {
+      "id": "A9-LOGIN",
+      "result": "FAIL",
+      "store": [],
+      "scenario": "Cán bộ đăng nhập",
+      "expect": "Form tiếng Việt, vào được Trang chủ",
+      "actual": "Not run (blocked by A11)"
+    },
+    {
+      "id": "A3-CORE",
+      "result": "FAIL",
+      "store": [],
+      "scenario": "Cán bộ vào màn toi-ly-trinh trên iPhone",
+      "expect": "Title và việc chính khớp prototype DES-MOB-CHAINAGE",
+      "actual": "Not run · visual SKIP"
+    },
+    {
+      "id": "P6-CORE",
+      "result": "FAIL",
+      "store": [],
+      "scenario": "Cán bộ vào màn toi-ly-trinh trên Android",
+      "expect": "Title và việc chính khớp prototype",
+      "actual": "Not run"
+    },
+    {
+      "id": "P6-CORE-2",
+      "result": "FAIL",
+      "store": [],
+      "scenario": "Cán bộ xem phần còn lại của màn toi-ly-trinh trên Android",
+      "expect": "Fold tiếp theo cùng việc, không màn đen",
+      "actual": "Not run"
+    }
+  ]
+}

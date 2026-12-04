@@ -1,0 +1,23 @@
+{
+  "feature": "cuc-ha-tang",
+  "status": "fix_gaps",
+  "review_confirm": "fix_gaps",
+  "align_confirm": "blocked",
+  "taskId": "task_17ae8329",
+  "priorQaTaskId": "task_de8c589c",
+  "contentHash": "sha256:fff7499e63cad5b9b8b6e710536496dfdd98d0349b15f053e933ab03deb0925d",
+  "skillVersion": "2026.11.18.1",
+  "rulesVersion": "2026.11.15.2",
+  "writtenAt": "2026-11-19T06:42:01.000Z",
+  "gaps": [
+    "GAP-QA-E2E-MOB-02",
+    "GAP-MOB-E2E-VIS-01",
+    "GAP-QA-STORE-01",
+    "GAP-QA-STORE-03",
+    "GAP-QA-REAL-01"
+  ],
+  "storeCapture": "skip",
+  "png": [],
+  "autoApprove": true,
+  "post_review": "re_qa"
+}

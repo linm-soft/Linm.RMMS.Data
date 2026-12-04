@@ -1,0 +1,14 @@
+{
+  "feature": "cong-viec-nhat-ky",
+  "status": "confirmed",
+  "review_confirm": "approve",
+  "path": "review-code",
+  "autoApprove": true,
+  "taskId": "task_bfa72564",
+  "writtenAt": "2026-11-20T00:18:25.000Z",
+  "contentHash": "sha256:cong-viec-nhat-ky-review-20261120a",
+  "contentHashPrior": "sha256:cong-viec-nhat-ky-qa-fail-adb-20261120a",
+  "skillVersion": "2026.11.18.1",
+  "visual": "skip",
+  "residual": ["GAP-QA-E2E-MOB-02", "GAP-MOB-E2E-VIS-01"]
+}

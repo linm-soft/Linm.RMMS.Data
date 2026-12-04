@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RMMS · Xác nhận tuyến · Android</title>
+  <style>
+    :root {
+      --blue:#0C84C0; --deep:#086A9A; --success:#3CB448; --danger:#F03C30;
+      --surface:#F2F2F7; --card:#fff; --label:#1C1C1E; --muted:#8E8E93; --sep:#E5E5EA;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Roboto,system-ui,sans-serif; background:#121212; min-height:100vh; display:flex; align-items:center; justify-content:center; }
+    .phone { width:412px; height:915px; background:var(--surface); border-radius:28px; overflow:hidden; position:relative; display:flex; flex-direction:column; box-shadow:0 20px 60px rgba(0,0,0,.5); }
+    .status { height:28px; padding:6px 16px 0; font-size:12px; color:var(--muted); display:flex; justify-content:space-between; }
+    .top { height:56px; display:flex; align-items:center; gap:4px; padding:0 4px; background:#fff; border-bottom:1px solid var(--sep); }
+    .back { border:0; background:transparent; width:44px; height:44px; display:grid; place-items:center; cursor:pointer; color:var(--label); }
+    .back svg { width:22px; height:22px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+    .top-title { font-size:18px; font-weight:600; color:var(--label); }
+    .content { flex:1; overflow:auto; padding:12px 0 28px; }
+    .lead { margin:0 16px 12px; font-size:14px; color:var(--muted); line-height:1.4; }
+    .check { margin:0 16px 10px; background:var(--card); border-radius:12px; padding:12px 14px; display:flex; align-items:center; gap:12px; min-height:48px; box-shadow:0 1px 2px rgba(0,0,0,.06); }
+    .check input { width:20px; height:20px; accent-color:var(--blue); }
+    .check label { font-size:16px; color:var(--label); flex:1; }
+    .hint { margin:0 16px 12px; font-size:13px; color:var(--muted); line-height:1.35; }
+    .row { margin:0 16px 12px; background:var(--card); border-radius:16px; padding:12px 14px; box-shadow:0 1px 2px rgba(0,0,0,.06); }
+    .rowHead { display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; }
+    .rowTitle { font-size:13px; font-weight:700; color:var(--muted); letter-spacing:.2px; }
+    .remove { border:0; background:transparent; color:var(--danger); font-size:14px; font-weight:600; padding:6px 0; cursor:pointer; }
+    .field { background:var(--surface); border-radius:10px; padding:0 12px; margin-bottom:8px; display:flex; align-items:center; min-height:44px; }
+    .field input { flex:1; border:0; outline:0; font-size:16px; font-family:inherit; background:transparent; padding:12px 0; color:var(--label); }
+    .field input::placeholder { color:var(--muted); }
+    .km { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px; }
+    .locate { width:100%; border:1px solid var(--blue); background:transparent; color:var(--blue); border-radius:10px; min-height:40px; font-size:14px; font-weight:700; cursor:pointer; }
+    .add { margin:0 16px 10px; border:0; background:transparent; color:var(--blue); font-size:16px; font-weight:700; padding:10px 0; cursor:pointer; text-align:left; }
+    .error { margin:0 16px 10px; font-size:13px; color:var(--danger); display:none; }
+    .error.show { display:block; }
+    .actions { padding:4px 16px 0; }
+    .btn { width:100%; border:0; background:var(--blue); color:#fff; border-radius:12px; min-height:48px; font-size:16px; font-weight:700; cursor:pointer; }
+    .btn:disabled { opacity:.45; cursor:default; }
+    .toast { position:absolute; left:16px; right:16px; bottom:28px; background:#323232; color:#fff; border-radius:8px; padding:12px 14px; font-size:14px; opacity:0; pointer-events:none; transition:opacity .2s; z-index:5; }
+    .toast.show { opacity:1; }
+  </style>
+</head>
+<body>
+  <div class="phone" id="ROUTE-CONFIRM" data-des-id="DES-MOB-ROUTE-CONFIRM" data-feature="web-rmms-route-confirm" data-testid="rmms-route-confirm-page" data-phone-frame="412">
+    <div class="status"><span>9:41</span><span>LTE</span></div>
+    <div class="top">
+      <button class="back" type="button" id="back" aria-label="Quay lại">
+        <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="top-title" id="pageTitle">Xác nhận</div>
+    </div>
+    <div class="content" id="formSheet">
+      <p class="lead" id="lead">Xác nhận tuyến và lý trình trước khi vào màn hình.</p>
+      <div class="check">
+        <input type="checkbox" id="isManager" data-field="isManager" data-testid="isManager" />
+        <label for="isManager">Tôi là quản lý</label>
+      </div>
+      <p class="hint" id="routeHint">Phải có ít nhất 1 tuyến và lý trình.</p>
+      <div id="routeRows" data-field="route"></div>
+      <button class="add" type="button" id="addRoute" data-field="addRoute">Thêm tuyến</button>
+      <div class="error" id="formError" data-field="formError" role="alert"></div>
+      <div class="actions">
+        <button class="btn" type="button" id="save" data-field="save" data-testid="save">Xác nhận</button>
+      </div>
+    </div>
+    <div class="toast" id="toastMsg"></div>
+  </div>
+  <script>
+    (function () {
+      var params = new URLSearchParams(location.search);
+      var updating = params.get('cap-nhat') === '1';
+      var routeRequired = true;
+      var saving = false;
+      var rowsEl = document.getElementById('routeRows');
+      var hint = document.getElementById('routeHint');
+      var err = document.getElementById('formError');
+      var saveBtn = document.getElementById('save');
+      var mgr = document.getElementById('isManager');
+      var toast = document.getElementById('toastMsg');
+      var rowSeq = 0;
+
+      document.getElementById('pageTitle').textContent = updating ? 'Cập nhật' : 'Xác nhận';
+
+      function showErr(msg) {
+        err.textContent = msg || '';
+        err.classList.toggle('show', !!msg);
+      }
+      function syncHint() {
+        if (mgr.checked || !routeRequired) {
+          hint.textContent = 'Tuyến và lý trình không bắt buộc.';
+        } else {
+          hint.textContent = 'Phải có ít nhất 1 tuyến và lý trình.';
+        }
+      }
+      function addRow(seed) {
+        rowSeq += 1;
+        var n = rowsEl.children.length + 1;
+        var wrap = document.createElement('section');
+        wrap.className = 'row';
+        wrap.dataset.row = String(rowSeq);
+        wrap.innerHTML =
+          '<div class="rowHead"><span class="rowTitle">Tuyến ' + n + '</span>' +
+          '<button class="remove" type="button" data-remove>Xóa tuyến</button></div>' +
+          '<div class="field"><input type="search" placeholder="Tuyến đường" data-route value="' + (seed && seed.routeCode || '') + '" /></div>' +
+          '<div class="km"><div class="field"><input type="number" inputmode="decimal" placeholder="Từ km" data-from value="' + (seed && seed.kmFrom != null ? seed.kmFrom : '') + '" /></div>' +
+          '<div class="field"><input type="number" inputmode="decimal" placeholder="Đến km" data-to value="' + (seed && seed.kmTo != null ? seed.kmTo : '') + '" /></div></div>' +
+          '<button class="locate" type="button" data-locate>Lấy vị trí</button>';
+        wrap.querySelector('[data-remove]').onclick = function () {
+          wrap.remove();
+          renumber();
+          showErr('');
+        };
+        wrap.querySelector('[data-locate]').onclick = function () {
+          toast.textContent = 'GPS optional · shared locate';
+          toast.classList.add('show');
+          setTimeout(function () { toast.classList.remove('show'); }, 1600);
+        };
+        rowsEl.appendChild(wrap);
+      }
+      function renumber() {
+        Array.prototype.forEach.call(rowsEl.querySelectorAll('.rowTitle'), function (el, i) {
+          el.textContent = 'Tuyến ' + (i + 1);
+        });
+      }
+      function collect() {
+        var segs = [];
+        Array.prototype.forEach.call(rowsEl.querySelectorAll('.row'), function (row) {
+          segs.push({
+            routeCode: (row.querySelector('[data-route]').value || '').trim(),
+            kmFrom: row.querySelector('[data-from]').value,
+            kmTo: row.querySelector('[data-to]').value
+          });
+        });
+        return segs;
+      }
+      function validate(segs) {
+        var need = routeRequired && !mgr.checked;
+        if (need && segs.length === 0) return 'Phải có ít nhất 1 tuyến và lý trình.';
+        for (var i = 0; i < segs.length; i++) {
+          var s = segs[i];
+          var started = !!(s.routeCode || s.kmFrom !== '' || s.kmTo !== '');
+          if (!started) continue;
+          if (!s.routeCode || s.kmFrom === '' || s.kmTo === '') return 'Chọn tuyến và nhập lý trình từ km, đến km.';
+          if (Number(s.kmTo) < Number(s.kmFrom)) return 'Km đến phải lớn hơn hoặc bằng km từ.';
+        }
+        if (need) {
+          var filled = segs.filter(function (s) { return s.routeCode && s.kmFrom !== '' && s.kmTo !== ''; });
+          if (!filled.length) return 'Phải có ít nhất 1 tuyến và lý trình.';
+        }
+        return '';
+      }
+
+      mgr.onchange = function () { syncHint(); showErr(''); };
+      document.getElementById('addRoute').onclick = function () { addRow(); showErr(''); };
+      document.getElementById('back').onclick = function () {
+        document.title = updating ? 'RMMS · back → /toi/ly-trinh' : 'RMMS · back → /trang-chu';
+      };
+      saveBtn.onclick = function () {
+        if (saving) return;
+        var segs = collect();
+        var msg = validate(segs);
+        if (msg) { showErr(msg); return; }
+        saving = true;
+        saveBtn.disabled = true;
+        saveBtn.textContent = 'Đang lưu…';
+        showErr('');
+        setTimeout(function () {
+          saving = false;
+          saveBtn.disabled = false;
+          saveBtn.textContent = 'Xác nhận';
+          document.title = updating
+            ? 'RMMS · POST OK → /toi/ly-trinh'
+            : 'RMMS · POST OK → /trang-chu';
+        }, 500);
+      };
+
+      addRow({ routeCode: 'QL.1A', kmFrom: '12.35', kmTo: '18.12' });
+      syncHint();
+    })();
+  </script>
+</body>
+</html>

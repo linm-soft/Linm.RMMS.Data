@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RMMS · Danh sách công việc · iOS</title>
+  <style>
+    :root {
+      --blue:#0C84C0; --deep:#086A9A; --success:#3CB448; --warn:#FCB43C; --danger:#F03C30;
+      --surface:#F2F2F7; --card:#fff; --label:#1C1C1E; --muted:#8E8E93; --sep:#C6C6C8;
+      --warn-bg:#FFF6E5; --ok-bg:#E8F8EC; --info-bg:#E8F4FA; --gray-bg:#EFEFF4;
+    }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;
+      background:#1c1c1e; min-height:100vh; display:flex; align-items:center; justify-content:center;
+    }
+    .phone {
+      width:390px; height:844px; background:var(--surface); border-radius:44px;
+      overflow:hidden; position:relative; display:flex; flex-direction:column;
+      box-shadow:0 20px 60px rgba(0,0,0,.45);
+    }
+    .stage {
+      position:absolute; top:10px; left:50%; transform:translateX(-50%);
+      display:flex; gap:4px; z-index:40; flex-wrap:wrap; justify-content:center; max-width:360px;
+    }
+    .stage button {
+      border:0; border-radius:999px; background:rgba(0,0,0,.55); color:#fff;
+      font-size:10px; padding:3px 7px; cursor:pointer;
+    }
+    .stage button.active { background:var(--blue); }
+    .nav {
+      padding:54px 8px 8px; display:flex; align-items:center; gap:4px;
+      background:linear-gradient(180deg,rgba(242,242,247,.96),rgba(242,242,247,.8));
+    }
+    .back {
+      border:0; background:transparent; color:var(--blue); font-size:17px;
+      display:inline-flex; align-items:center; gap:2px; padding:8px 10px; min-height:44px; cursor:pointer;
+    }
+    .back svg { width:18px; height:18px; stroke:var(--blue); fill:none; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+    .spacer { flex:1; }
+    .filter-btn {
+      border:0; background:transparent; color:var(--blue); font-size:16px; font-weight:500;
+      padding:8px 12px; min-height:44px; cursor:pointer;
+    }
+    .content { flex:1; overflow:auto; padding:0 0 28px; -webkit-overflow-scrolling:touch; }
+    .large { font-size:34px; font-weight:700; letter-spacing:.3px; padding:4px 16px 10px; color:var(--label); }
+    .org-band {
+      margin:0 16px 10px; padding:10px 12px; background:var(--card); border-radius:12px;
+      font-size:13px; color:var(--muted); display:flex; justify-content:space-between; gap:8px;
+      box-shadow:0 1px 2px rgba(0,0,0,.04);
+    }
+    .org-band strong { color:var(--label); font-weight:600; }
+    .scope {
+      margin:0 16px 10px; padding:8px 12px; border-radius:10px; background:var(--info-bg);
+      font-size:13px; color:var(--deep); display:none;
+    }
+    .scope.show { display:block; }
+    .search-wrap { padding:0 16px 10px; }
+    .search {
+      width:100%; border:0; border-radius:12px; background:#E5E5EA; color:var(--label);
+      font:inherit; font-size:16px; padding:10px 14px; min-height:40px; outline:none;
+    }
+    .search::placeholder { color:var(--muted); }
+    .hub {
+      margin:0 16px 12px; width:calc(100% - 32px); display:flex; align-items:center; gap:12px;
+      padding:12px 14px; border:0; border-radius:14px; background:var(--card); cursor:pointer;
+      text-align:left; font:inherit; color:inherit; box-shadow:0 1px 3px rgba(0,0,0,.04);
+    }
+    .hub-ico {
+      width:40px; height:40px; border-radius:10px; background:rgba(12,132,192,.14); color:var(--deep);
+      display:grid; place-items:center; flex:0 0 40px; font-size:20px; font-weight:700;
+    }
+    .hub-txt { flex:1; }
+    .hub-title { font-size:16px; font-weight:600; color:var(--label); }
+    .hub-sub { font-size:12px; color:var(--muted); margin-top:2px; }
+    .hub-chev { color:var(--muted); font-size:20px; }
+    .state { margin:24px 16px; font-size:15px; color:var(--muted); text-align:center; display:none; }
+    .state.show { display:block; }
+    .state.error { color:var(--danger); }
+    .list { display:flex; flex-direction:column; gap:10px; padding:0 16px; }
+    .card {
+      background:var(--card); border-radius:16px; padding:14px; text-align:left;
+      border:0; width:100%; font:inherit; color:inherit; display:block;
+      box-shadow:0 1px 3px rgba(0,0,0,.04); cursor:pointer;
+    }
+    .card:active { opacity:.88; }
+    .card-title { font-size:17px; font-weight:700; color:var(--label); letter-spacing:-0.2px; }
+    .card-org { margin-top:4px; font-size:13px; color:var(--muted); }
+    .card-facts { margin-top:8px; font-size:14px; color:var(--label); line-height:1.4; }
+    .card-facts span { color:var(--muted); }
+    .status {
+      margin-top:10px; padding:8px 10px; border-radius:10px; font-size:13px; font-weight:600;
+    }
+    .status.warn { background:var(--warn-bg); color:#B86B00; }
+    .status.info { background:var(--info-bg); color:var(--deep); }
+    .status.ok { background:var(--ok-bg); color:#1F7A34; }
+    .status.gray { background:var(--gray-bg); color:var(--muted); }
+    .actions {
+      display:flex; gap:6px; margin-top:10px; padding-top:10px; border-top:0.5px solid var(--sep);
+    }
+    .act {
+      flex:1; border:0; border-radius:10px; background:#F2F2F7; color:var(--deep);
+      font:inherit; font-size:11px; font-weight:600; padding:8px 4px; min-height:40px; cursor:pointer;
+    }
+    .act:active { background:#E5E5EA; }
+    .sheet-mask {
+      position:absolute; inset:0; background:rgba(0,0,0,.35); display:none; z-index:20;
+    }
+    .sheet-mask.show { display:block; }
+    .sheet {
+      position:absolute; left:0; right:0; bottom:0; background:var(--card);
+      border-radius:16px 16px 0 0; padding:12px 16px 28px; z-index:21; display:none;
+      box-shadow:0 -8px 24px rgba(0,0,0,.12);
+    }
+    .sheet.show { display:block; }
+    .sheet-handle {
+      width:36px; height:5px; border-radius:999px; background:#D1D1D6; margin:0 auto 12px;
+    }
+    .sheet h3 { margin:0 0 12px; font-size:17px; color:var(--label); }
+    .field { margin-bottom:12px; }
+    .field label { display:block; font-size:13px; color:var(--muted); margin-bottom:6px; }
+    .field input, .field select {
+      width:100%; border:0; border-radius:12px; background:#F2F2F7; padding:12px 14px;
+      font:inherit; font-size:16px; color:var(--label); min-height:44px;
+    }
+    .sheet-actions { display:flex; gap:10px; margin-top:8px; }
+    .sheet-actions button {
+      flex:1; border:0; border-radius:12px; min-height:48px; font:inherit; font-size:16px;
+      font-weight:600; cursor:pointer;
+    }
+    .btn-sec { background:#E5E5EA; color:var(--label); }
+    .btn-pri { background:var(--blue); color:#fff; }
+    .toast {
+      position:absolute; left:16px; right:16px; bottom:36px; background:#1C1C1E; color:#fff;
+      border-radius:12px; padding:12px 14px; font-size:15px; opacity:0; pointer-events:none;
+      transition:opacity .2s; z-index:30;
+    }
+    .toast.show { opacity:1; }
+  </style>
+</head>
+<body>
+  <div class="phone" id="GV-W" data-des-id="DES-MOB-CV-LIST" data-list-surface="cards" data-phone-frame="390" data-zone="GV-W" data-filter="sheet+orgBand" data-export="none">
+    <div class="stage" aria-label="Design states">
+      <button type="button" class="active" data-state="ready">List</button>
+      <button type="button" data-state="empty">Empty</button>
+      <button type="button" data-state="filterEmpty">Filter∅</button>
+      <button type="button" data-state="error">Error</button>
+      <button type="button" data-state="offline">Offline</button>
+      <button type="button" data-state="loading">Load</button>
+      <button type="button" data-state="watchOnly">Watch</button>
+      <button type="button" data-state="filter">Filter</button>
+    </div>
+    <div class="nav">
+      <button class="back" type="button" id="back" aria-label="Quay lại">
+        <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+        Trang chủ
+      </button>
+      <span class="spacer"></span>
+      <button class="filter-btn" type="button" id="btnFilter">Lọc</button>
+    </div>
+    <div class="content">
+      <div class="large" id="pageTitle">Danh sách công việc</div>
+      <div class="org-band" id="orgBand" data-des-id="DES-MOB-CV-ORG" data-zone="orgBand">
+        <span>Tất cả đơn vị</span>
+        <strong id="orgSummary">2 công việc</strong>
+      </div>
+      <div class="scope" id="scopeIncident" data-zone="scope.incident">Đang lọc theo sự cố SC-1024</div>
+      <div class="search-wrap" id="mnt-search" data-des-id="DES-MOB-CV-SEARCH" data-zone="mnt-search">
+        <input class="search" id="search" type="search" placeholder="Tìm kiếm công việc…" autocomplete="off" />
+      </div>
+      <button class="hub" type="button" id="row-mnt-hub" data-des-id="DES-MOB-CV-HUB" data-zone="row-mnt-hub">
+        <div class="hub-ico">+</div>
+        <div class="hub-txt">
+          <div class="hub-title">Giao việc xử lý</div>
+          <div class="hub-sub">Chỉ quản lý hạt · mở vấn đề / giao việc</div>
+        </div>
+        <span class="hub-chev">›</span>
+      </button>
+      <div class="state" id="listLoading">Đang tải…</div>
+      <div class="state error" id="listError">Không tải được danh sách công việc.</div>
+      <div class="state" id="listEmpty">Chưa có công việc</div>
+      <div class="state" id="listFilterEmpty">Không có công việc trong khoảng ngày đã chọn.</div>
+      <div class="list" id="opsList" data-list-surface="cards">
+        <div class="card" data-id="wo-1" data-zone="WORK-L" data-des-id="DES-MOB-CV-CARD" id="WORK-L">
+          <div class="card-title">Sửa lan can Km12</div>
+          <div class="card-org">Khu 1 · VP QL1 · Phòng KT</div>
+          <div class="card-facts">
+            <div><span>Giao</span> Tổ A · Nguyễn Văn A</div>
+            <div><span>Hạn</span> hôm nay · QL.1 · Km 12+050</div>
+            <div><span>SĐT</span> 0901 234 567</div>
+          </div>
+          <div class="status warn">Tình trạng xử lý: Chờ xử lý</div>
+          <div class="actions" data-des-id="DES-MOB-CV-ACTIONS">
+            <button class="act" type="button" data-act="chat">Trao đổi</button>
+            <button class="act" type="button" data-act="progress">Tiến độ</button>
+            <button class="act" type="button" data-act="estimate">Ước lượng</button>
+          </div>
+        </div>
+        <div class="card" data-id="wo-2" data-zone="WORK-L" data-des-id="DES-MOB-CV-CARD">
+          <div class="card-title">Vá ổ gà đoạn cầu</div>
+          <div class="card-org">Khu 2 · VP HCM · Phòng KT</div>
+          <div class="card-facts">
+            <div><span>Giao</span> Tổ B · Trần Thị B</div>
+            <div><span>Hạn</span> +2 ngày · HCM · Km 5+000</div>
+            <div><span>Từ sự cố</span> SC-988</div>
+          </div>
+          <div class="status info">Tình trạng xử lý: Đang xử lý</div>
+          <div class="actions" data-des-id="DES-MOB-CV-ACTIONS">
+            <button class="act" type="button" data-act="chat">Trao đổi</button>
+            <button class="act" type="button" data-act="progress">Tiến độ</button>
+            <button class="act" type="button" data-act="estimate">Ước lượng</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sheet-mask" id="sheetMask"></div>
+    <div class="sheet" id="filter.sheet" data-des-id="DES-MOB-CV-FILTER" data-zone="filter.sheet">
+      <div class="sheet-handle"></div>
+      <h3>Bộ lọc</h3>
+      <div class="field">
+        <label for="filterRoute">Tuyến</label>
+        <select id="filterRoute">
+          <option value="">Tất cả tuyến</option>
+          <option>QL.1</option>
+          <option>HCM</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="filterFrom">Từ ngày</label>
+        <input id="filterFrom" type="date" value="2026-11-20" />
+      </div>
+      <div class="field">
+        <label for="filterTo">Đến ngày</label>
+        <input id="filterTo" type="date" value="2026-11-20" />
+      </div>
+      <div class="sheet-actions">
+        <button class="btn-sec" type="button" id="filterToday">Hôm nay</button>
+        <button class="btn-pri" type="button" id="filterApply">Áp dụng</button>
+      </div>
+    </div>
+    <div class="toast" id="toast">Không tải được danh sách công việc.</div>
+  </div>
+  <script>
+    (function () {
+      var loading = document.getElementById('listLoading');
+      var error = document.getElementById('listError');
+      var empty = document.getElementById('listEmpty');
+      var filterEmpty = document.getElementById('listFilterEmpty');
+      var list = document.getElementById('opsList');
+      var hub = document.getElementById('row-mnt-hub');
+      var toast = document.getElementById('toast');
+      var sheet = document.getElementById('filter.sheet');
+      var mask = document.getElementById('sheetMask');
+      var stageBtns = document.querySelectorAll('.stage button');
+      var orgSummary = document.getElementById('orgSummary');
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        setTimeout(function () { toast.classList.remove('show'); }, 1800);
+      }
+
+      function openSheet(open) {
+        sheet.classList.toggle('show', open);
+        mask.classList.toggle('show', open);
+      }
+
+      function setState(name) {
+        openSheet(name === 'filter');
+        loading.classList.toggle('show', name === 'loading');
+        error.classList.toggle('show', name === 'error');
+        empty.classList.toggle('show', name === 'empty');
+        filterEmpty.classList.toggle('show', name === 'filterEmpty');
+        var showList = name === 'ready' || name === 'watchOnly' || name === 'filter';
+        list.style.display = showList ? '' : 'none';
+        hub.style.display = (name === 'watchOnly') ? 'none' : '';
+        Array.prototype.forEach.call(list.querySelectorAll('.act'), function (btn) {
+          var act = btn.getAttribute('data-act');
+          var hideWatch = name === 'watchOnly' && (act === 'chat' || act === 'progress' || act === 'estimate');
+          btn.style.display = hideWatch ? 'none' : '';
+        });
+        orgSummary.textContent = (name === 'empty' || name === 'filterEmpty' || name === 'error' || name === 'offline' || name === 'loading')
+          ? '0 công việc' : '2 công việc';
+        stageBtns.forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-state') === name);
+        });
+        if (name === 'error') showToast('Không tải được danh sách công việc.');
+        if (name === 'offline') showToast('Mất sóng — không giả dữ liệu.');
+      }
+
+      stageBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setState(btn.getAttribute('data-state'));
+        });
+      });
+
+      document.getElementById('btnFilter').onclick = function () { openSheet(true); };
+      mask.onclick = function () { openSheet(false); };
+      document.getElementById('filterApply').onclick = function () {
+        openSheet(false);
+        document.title = 'RMMS · filter apply · GET work-orders';
+        showToast('Đã áp dụng bộ lọc');
+      };
+      document.getElementById('filterToday').onclick = function () {
+        var today = '2026-11-20';
+        document.getElementById('filterFrom').value = today;
+        document.getElementById('filterTo').value = today;
+      };
+      document.getElementById('row-mnt-hub').onclick = function () {
+        document.title = 'RMMS · nav → /van-de | ?mode=assign';
+      };
+      document.getElementById('back').onclick = function () {
+        document.title = 'RMMS · back → trang-chu';
+      };
+      Array.prototype.forEach.call(list.querySelectorAll('.card'), function (card) {
+        card.addEventListener('click', function (e) {
+          if (e.target.closest('.act')) return;
+          document.title = 'RMMS · nav → cong-viec-detail?id=' + card.getAttribute('data-id');
+        });
+      });
+      Array.prototype.forEach.call(list.querySelectorAll('.act'), function (btn) {
+        btn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var act = btn.getAttribute('data-act');
+          var map = {
+            chat: 'cong-viec-trao-doi',
+            progress: 'cong-viec-tien-do',
+            log: 'cong-viec-nhat-ky',
+            estimate: 'uoc-luong?entry=work'
+          };
+          document.title = 'RMMS · nav → /' + map[act];
+        });
+      });
+      var searchTimer;
+      document.getElementById('search').addEventListener('input', function () {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(function () {
+          document.title = 'RMMS · GET search debounce';
+        }, 300);
+      });
+      setState('ready');
+    })();
+  </script>
+</body>
+</html>

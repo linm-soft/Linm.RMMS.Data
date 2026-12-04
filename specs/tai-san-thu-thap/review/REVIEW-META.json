@@ -1,0 +1,17 @@
+{
+  "feature": "tai-san-thu-thap",
+  "status": "fix_gaps",
+  "review_confirm": "fix_gaps",
+  "taskId": "task_9ee58a7d",
+  "autoApprove": true,
+  "ship": false,
+  "skillVersion": "2026.11.18.1",
+  "rulesVersion": "2026.11.15.2",
+  "writtenAt": "2026-11-19T20:29:45.000Z",
+  "next": "qa_fail_rollback",
+  "gaps": [
+    "GAP-QA-E2E-MOB-01",
+    "GAP-MOB-E2E-VIS-01",
+    "GAP-MOB-ASSET-COLLECT-MEDIA-01"
+  ]
+}

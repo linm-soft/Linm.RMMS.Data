@@ -1,0 +1,55 @@
+{
+  "feature": "van-de-checklist",
+  "ok": false,
+  "capturedAt": "2026-11-20T09:53:47.000Z",
+  "iosDevice": "iPhone 17 Pro Max",
+  "androidDevice": "none",
+  "method": "e2e-qa-mobile",
+  "iosPhase": "phase1_iphone",
+  "taskId": "task_061d5cbb",
+  "bundleId": "org.linmsoft.rmms",
+  "packageName": "org.linmsoft.rmms",
+  "installedIosBundle": "com.drvn.rmms.store",
+  "error": "simctl launch FAIL · org.linmsoft.rmms not installed · FBS code=4 · GAP-QA-E2E-MOB-02",
+  "gaps": ["GAP-QA-E2E-MOB-02", "GAP-MOB-E2E-VIS-01"],
+  "steps": [
+    {
+      "id": "A10-BFF",
+      "result": "PASS",
+      "store": ["A10", "P11"]
+    },
+    {
+      "id": "A11-LAUNCH",
+      "result": "FAIL",
+      "store": ["A11"],
+      "gap": "GAP-QA-E2E-MOB-02"
+    },
+    {
+      "id": "A9-LOGIN",
+      "result": "FAIL",
+      "store": ["A9", "P10"],
+      "gap": "GAP-QA-E2E-MOB-02"
+    },
+    {
+      "id": "A3-CORE",
+      "result": "FAIL",
+      "store": ["A3", "A11"],
+      "gap": "GAP-MOB-E2E-VIS-01"
+    },
+    {
+      "id": "P6-CORE",
+      "result": "FAIL",
+      "store": ["P6", "P11"],
+      "gap": "GAP-QA-E2E-MOB-02"
+    },
+    {
+      "id": "P6-CORE-2",
+      "result": "FAIL",
+      "store": ["P6"],
+      "gap": "GAP-QA-E2E-MOB-02"
+    }
+  ],
+  "screens": [],
+  "storeCapture": "skip",
+  "rollbackHint": "qa_fail_rollback · Pending capture — install/align CLI bundle to com.drvn.rmms.store on sim + Pixel adb then re-QA; cấm re-run in this task"
+}

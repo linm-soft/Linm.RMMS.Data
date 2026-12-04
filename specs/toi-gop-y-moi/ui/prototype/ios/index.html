@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RMMS · Gửi góp ý · iOS</title>
+  <style>
+    :root {
+      --blue:#0C84C0; --deep:#086A9A; --success:#3CB448; --danger:#F03C30;
+      --surface:#F2F2F7; --card:#fff; --label:#1C1C1E; --muted:#8E8E93; --sep:#C6C6C8;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif; background:#1c1c1e; min-height:100vh; display:flex; align-items:center; justify-content:center; }
+    .phone { width:390px; height:844px; background:var(--surface); border-radius:44px; overflow:hidden; position:relative; display:flex; flex-direction:column; box-shadow:0 20px 60px rgba(0,0,0,.45); }
+    .nav { padding:54px 8px 8px; display:flex; align-items:center; gap:4px; background:linear-gradient(180deg,rgba(242,242,247,.96),rgba(242,242,247,.8)); }
+    .back { border:0; background:transparent; color:var(--blue); font-size:17px; display:inline-flex; align-items:center; gap:2px; padding:8px 10px; min-height:44px; cursor:pointer; }
+    .back svg { width:18px; height:18px; stroke:var(--blue); fill:none; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+    .content { flex:1; overflow:auto; padding:0 0 28px; -webkit-overflow-scrolling:touch; }
+    .large { font-size:34px; font-weight:700; letter-spacing:.3px; padding:4px 16px 12px; color:var(--label); }
+    .label { margin:0 16px 6px; font-size:13px; color:var(--muted); }
+    .field { margin:0 16px 10px; background:var(--card); border-radius:12px; padding:0 14px; min-height:48px; display:flex; align-items:center; }
+    .field input, .area textarea { flex:1; width:100%; border:0; outline:0; font-size:17px; font-family:inherit; background:transparent; color:var(--label); padding:12px 0; }
+    .field input::placeholder, .area textarea::placeholder { color:var(--muted); }
+    .area { margin:0 16px 8px; background:var(--card); border-radius:12px; padding:4px 14px; }
+    .area textarea { min-height:120px; resize:none; line-height:1.35; }
+    .hint { margin:0 16px 10px; font-size:13px; color:var(--muted); line-height:1.35; }
+    .upload { margin:4px 16px 8px; display:flex; flex-wrap:wrap; gap:8px; }
+    .thumb {
+      width:72px; height:72px; border-radius:10px; background:#E5E5EA; position:relative;
+      display:grid; place-items:center; overflow:hidden; cursor:pointer; border:0;
+    }
+    .thumb.add { border:1.5px dashed var(--sep); background:var(--card); color:var(--blue); font-size:28px; font-weight:300; }
+    .thumb img { width:100%; height:100%; object-fit:cover; }
+    .thumb .pin {
+      position:absolute; width:14px; height:14px; border-radius:50%; background:var(--danger);
+      border:2px solid #fff; transform:translate(-50%,-50%); pointer-events:none;
+    }
+    .error { margin:0 16px 10px; font-size:14px; color:var(--danger); display:none; }
+    .error.show { display:block; }
+    .actions { padding:8px 16px 0; }
+    .btn { width:100%; border:0; background:var(--blue); color:#fff; border-radius:12px; min-height:48px; font-size:17px; font-weight:600; cursor:pointer; }
+    .btn:disabled { opacity:.45; cursor:default; }
+    .toast { position:absolute; left:16px; right:16px; bottom:36px; background:#1C1C1E; color:#fff; border-radius:12px; padding:12px 14px; font-size:15px; opacity:0; pointer-events:none; transition:opacity .2s; z-index:5; text-align:center; }
+    .toast.show { opacity:1; }
+    .mask { position:absolute; inset:0; background:rgba(0,0,0,.35); display:none; align-items:center; justify-content:center; z-index:6; }
+    .mask.show { display:flex; }
+    .dlg { width:270px; background:rgba(242,242,247,.96); border-radius:14px; overflow:hidden; text-align:center; }
+    .dlg h3 { margin:18px 16px 6px; font-size:17px; color:var(--label); }
+    .dlg p { margin:0 16px 16px; font-size:13px; color:var(--muted); line-height:1.35; }
+    .dlg .acts { display:flex; border-top:0.5px solid var(--sep); }
+    .dlg .acts button { flex:1; border:0; background:transparent; padding:12px; font-size:17px; color:var(--blue); cursor:pointer; }
+    .dlg .acts button.bad { color:var(--danger); font-weight:600; border-left:0.5px solid var(--sep); }
+  </style>
+</head>
+<body>
+  <div class="phone" id="FEEDBACK-FORM" data-des-id="DES-MOB-FEEDBACK-FORM" data-zone="FEEDBACK-FORM" data-phone-frame="390">
+    <div class="nav">
+      <button class="back" type="button" id="back" aria-label="Quay lại">
+        <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+        Góp ý
+      </button>
+    </div>
+    <div class="content" id="feedbackForm">
+      <div class="large" id="pageTitle">Gửi góp ý</div>
+      <div class="label" for="screenName">Màn hình/tính năng</div>
+      <div class="field">
+        <input id="screenName" type="text" maxlength="256" placeholder="Màn hình hoặc tính năng cần góp ý" data-testid="screenName" />
+      </div>
+      <div class="label" for="body">Nội dung</div>
+      <div class="area">
+        <textarea id="body" maxlength="4000" placeholder="Mô tả việc cần sửa hoặc bổ sung" data-testid="body"></textarea>
+      </div>
+      <div class="label">Hình ảnh đính kèm</div>
+      <div class="upload" id="images" data-testid="images">
+        <button type="button" class="thumb add" id="btnAddImage" aria-label="Thêm ảnh">+</button>
+      </div>
+      <div class="hint" id="imageHint">Có thể gửi không kèm ảnh. JPEG/PNG/WebP, tối đa 10MB, tối đa 10 ảnh.</div>
+      <div class="hint" id="pinHint">Chạm màn hình để pin input bạn muốn mention.</div>
+      <div class="error" id="formError">Không gửi được góp ý</div>
+      <div class="actions">
+        <button class="btn" type="button" id="btnSend" disabled>Gửi góp ý</button>
+      </div>
+    </div>
+    <div class="toast" id="toastOk">Đã gửi góp ý</div>
+    <div class="mask" id="leave-modal" role="dialog" aria-modal="true">
+      <div class="dlg">
+        <h3 id="leaveTitle">Rời khỏi trang?</h3>
+        <p id="leaveBody">Thay đổi chưa lưu sẽ bị mất.</p>
+        <div class="acts">
+          <button type="button" id="leaveStay">Ở lại</button>
+          <button type="button" class="bad" id="leaveGo">Rời đi</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var screen = document.getElementById('screenName');
+      var body = document.getElementById('body');
+      var btn = document.getElementById('btnSend');
+      var err = document.getElementById('formError');
+      var toast = document.getElementById('toastOk');
+      var leave = document.getElementById('leave-modal');
+      var images = document.getElementById('images');
+      var addBtn = document.getElementById('btnAddImage');
+      var saving = false;
+      var thumbs = [];
+      var pinSoftDemo = false;
+
+      function dirty() {
+        return !!(screen.value.trim() || body.value.trim() || thumbs.length);
+      }
+      function canSubmit() {
+        return screen.value.trim().length > 0 && body.value.trim().length > 0 && !saving;
+      }
+      function sync() {
+        btn.disabled = !canSubmit();
+        err.classList.remove('show');
+      }
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        setTimeout(function () { toast.classList.remove('show'); }, 2200);
+      }
+      function placePin(thumbEl, ev) {
+        var rect = thumbEl.getBoundingClientRect();
+        var nx = (ev.clientX - rect.left) / rect.width;
+        var ny = (ev.clientY - rect.top) / rect.height;
+        var pin = document.createElement('span');
+        pin.className = 'pin';
+        pin.style.left = (nx * 100) + '%';
+        pin.style.top = (ny * 100) + '%';
+        thumbEl.appendChild(pin);
+        pinSoftDemo = true;
+      }
+      function addThumb() {
+        if (thumbs.length >= 10) return;
+        var el = document.createElement('button');
+        el.type = 'button';
+        el.className = 'thumb';
+        el.setAttribute('aria-label', 'Ảnh ' + (thumbs.length + 1));
+        el.style.background = 'linear-gradient(135deg,#CFE8F5,#9BCDE8)';
+        el.addEventListener('click', function (ev) {
+          placePin(el, ev);
+        });
+        images.insertBefore(el, addBtn);
+        thumbs.push(el);
+        sync();
+      }
+
+      screen.addEventListener('input', sync);
+      body.addEventListener('input', sync);
+      addBtn.addEventListener('click', addThumb);
+
+      btn.addEventListener('click', function () {
+        if (!canSubmit()) {
+          if (!screen.value.trim()) { err.textContent = 'Nhập màn hình hoặc tính năng.'; err.classList.add('show'); return; }
+          if (!body.value.trim()) { err.textContent = 'Nhập nội dung góp ý.'; err.classList.add('show'); return; }
+          return;
+        }
+        saving = true;
+        btn.textContent = 'Đang gửi…';
+        btn.disabled = true;
+        setTimeout(function () {
+          saving = false;
+          btn.textContent = 'Gửi góp ý';
+          if (pinSoftDemo) {
+            showToast('Đã gửi góp ý, chưa lưu được ghim.');
+          } else {
+            showToast('Đã gửi góp ý');
+          }
+          screen.value = '';
+          body.value = '';
+          thumbs.forEach(function (t) { t.remove(); });
+          thumbs = [];
+          pinSoftDemo = false;
+          sync();
+        }, 700);
+      });
+
+      document.getElementById('back').addEventListener('click', function () {
+        if (dirty()) leave.classList.add('show');
+      });
+      document.getElementById('leaveStay').addEventListener('click', function () {
+        leave.classList.remove('show');
+      });
+      document.getElementById('leaveGo').addEventListener('click', function () {
+        leave.classList.remove('show');
+        screen.value = '';
+        body.value = '';
+        thumbs.forEach(function (t) { t.remove(); });
+        thumbs = [];
+        pinSoftDemo = false;
+        sync();
+      });
+      sync();
+    })();
+  </script>
+</body>
+</html>

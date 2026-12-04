@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RMMS · Chi tiết góp ý · Android</title>
+  <style>
+    :root {
+      --md-primary:#0C84C0; --deep:#086A9A; --success:#3CB448; --warn:#FCB43C; --danger:#B3261E;
+      --surface:#F2F2F7; --card:#fff; --label:#1C1C1E; --muted:#8E8E93; --sep:rgba(60,60,67,.22);
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+      font-family:"Roboto","Noto Sans",system-ui,sans-serif; background:#121212; color:var(--label); }
+    .phone { width:412px; height:915px; background:var(--surface); border-radius:28px; overflow:hidden;
+      position:relative; box-shadow:0 20px 60px rgba(0,0,0,.5); display:flex; flex-direction:column; }
+    .status-bar { height:36px; flex-shrink:0; }
+    .top-bar { display:flex; align-items:center; min-height:56px; padding:0 4px;
+      background:var(--card); border-bottom:1px solid var(--sep); }
+    .icon-btn { width:48px; height:48px; border:0; background:none; border-radius:24px; color:var(--label);
+      cursor:pointer; display:grid; place-items:center; }
+    .icon-btn svg { width:24px; height:24px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+    .nav-title { flex:1; font-size:20px; font-weight:500; padding-right:48px; }
+    .content { flex:1; overflow:auto; padding:12px 0 28px; }
+    .state { margin:24px 16px; font-size:15px; color:var(--muted); text-align:center; display:none; }
+    .state.show { display:block; }
+    .state.error { color:var(--danger); }
+    .card { background:var(--card); border-radius:12px; margin:0 16px 12px; padding:14px 16px;
+      box-shadow:0 1px 2px rgba(0,0,0,.06); }
+    .field { margin-bottom:12px; }
+    .field:last-child { margin-bottom:0; }
+    .field label { display:block; font-size:13px; color:var(--muted); margin-bottom:4px; }
+    .field .value { font-size:16px; line-height:1.35; color:var(--label); white-space:pre-wrap; }
+    .row-meta { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+    .badge { font-size:12px; font-weight:600; border-radius:999px; padding:4px 8px; white-space:nowrap; }
+    .badge.pending { color:#9A6B00; background:rgba(252,180,60,.18); }
+    .badge.confirmed, .badge.doing { color:var(--deep); background:rgba(12,132,192,.12); }
+    .badge.done { color:#1B7A24; background:rgba(60,180,72,.14); }
+    .badge.rejected { color:var(--danger); background:rgba(179,38,30,.12); }
+    .shots { display:flex; gap:10px; flex-wrap:wrap; margin-top:8px; }
+    .shot { width:72px; height:72px; border-radius:10px; background:linear-gradient(135deg,#d9eef8,#b7d9ea);
+      position:relative; overflow:hidden; }
+    .pin { position:absolute; width:14px; height:14px; border-radius:50%; background:var(--danger);
+      border:2px solid #fff; left:58%; top:42%; transform:translate(-50%,-50%); }
+    .miss-msg { font-size:13px; color:var(--muted); margin-top:6px; display:none; }
+    .miss-msg.show { display:block; }
+    .ghost { border:0; background:transparent; color:var(--md-primary); font-size:15px; font-weight:500;
+      padding:8px 0; cursor:pointer; }
+    .timeline { margin-top:8px; display:none; }
+    .timeline.show { display:block; }
+    .tl-item { font-size:13px; color:var(--muted); padding:6px 0; border-top:1px solid var(--sep); }
+    .admin { display:none; margin:0 16px 12px; gap:8px; flex-wrap:wrap; }
+    .admin.show { display:flex; }
+    .btn { border:0; border-radius:24px; padding:12px 14px; font-size:16px; font-weight:600; cursor:pointer; min-height:48px; }
+    .btn-ghost { background:#E5E5EA; color:var(--label); border-radius:20px; }
+    .btn-primary { background:var(--md-primary); color:#fff; flex:1; min-width:140px; }
+    .btn-primary:disabled, .btn-ghost:disabled { opacity:.45; cursor:not-allowed; }
+    .btn-primary.busy { opacity:.7; }
+    .form { display:none; margin:0 16px 12px; background:var(--card); border-radius:12px; padding:14px 16px;
+      box-shadow:0 1px 2px rgba(0,0,0,.06); }
+    .form.show { display:block; }
+    .form label { display:block; font-size:13px; color:var(--muted); margin:10px 0 4px; }
+    .form label:first-child { margin-top:0; }
+    .form input, .form textarea { width:100%; border:1px solid var(--sep); border-radius:12px; background:var(--card);
+      padding:12px; font-size:16px; font-family:inherit; color:var(--label); outline:none; }
+    .form input:focus, .form textarea:focus { border-color:var(--md-primary); }
+    .form textarea { min-height:96px; resize:none; }
+    .form input[readonly] { color:var(--muted); background:var(--surface); }
+    .upload { margin-top:8px; border:1px dashed var(--sep); border-radius:12px; padding:14px; text-align:center;
+      font-size:13px; color:var(--muted); }
+    .form .btn-primary { width:100%; margin-top:12px; }
+    .toast { position:absolute; left:24px; right:24px; bottom:36px; z-index:20;
+      background:#323232; color:#fff; font-size:14px; padding:12px 14px; border-radius:8px;
+      opacity:0; transition:opacity .2s; pointer-events:none; text-align:center; }
+    .toast.on { opacity:1; }
+  </style>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  </svg>
+
+  <div class="phone" id="FEEDBACK-DETAIL" data-des-id="DES-MOB-TGYD" data-zone="FEEDBACK-DETAIL" data-phone-frame="430">
+    <div class="status-bar"></div>
+    <div class="top-bar">
+      <button type="button" class="icon-btn" id="btnBack" aria-label="Quay lại">
+        <svg viewBox="0 0 24 24"><use href="#i-chevron-left"/></svg>
+      </button>
+      <div class="nav-title" id="pageTitle">Chi tiết góp ý</div>
+    </div>
+
+    <div class="content">
+      <div class="state" id="detailLoading">Đang tải…</div>
+      <div class="state error" id="detailError">Không tải được góp ý.</div>
+
+      <div id="bodyRoot">
+        <div class="card">
+          <div class="field">
+            <label>Màn hình/tính năng</label>
+            <div class="value" id="screenName">Màn hình Bản đồ tuần</div>
+          </div>
+          <div class="field">
+            <label>Nội dung</label>
+            <div class="value" id="body">GPS lệch khi offline · cần giữ vị trí gần nhất.</div>
+          </div>
+          <div class="field" id="imagesBlock">
+            <label>Hình ảnh đính kèm</label>
+            <div class="shots" id="shots">
+              <div class="shot"><span class="pin" aria-hidden="true"></span></div>
+              <div class="shot"></div>
+            </div>
+            <div class="miss-msg" id="imageMiss">Không tải được ảnh đính kèm.</div>
+          </div>
+          <div class="field">
+            <label>Người gửi</label>
+            <div class="value" id="senderName">Nguyễn Văn A</div>
+          </div>
+          <div class="row-meta">
+            <div class="field" style="margin:0">
+              <label>Thời gian</label>
+              <div class="value" id="submittedAt" style="font-size:14px;color:var(--muted)">19/11/2026 08:12</div>
+            </div>
+            <span class="badge doing" id="statusBadge">Đang thực hiện</span>
+          </div>
+        </div>
+
+        <div class="card" id="ticketBlock">
+          <div class="field">
+            <label>Tên ticket</label>
+            <div class="value" id="ticketName">Sửa lỗi GPS offline</div>
+          </div>
+          <div class="field">
+            <label>Số ticket</label>
+            <div class="value" id="ticketId">TK-118</div>
+          </div>
+          <div class="field">
+            <label>Dự kiến hoàn thành</label>
+            <div class="value" id="ticketDueOn">25/11/2026</div>
+          </div>
+          <div class="field">
+            <label>Ghi chú</label>
+            <div class="value" id="confirmNote">Đã giao đội field</div>
+          </div>
+          <button type="button" class="ghost" id="timelineToggle">Xem timeline</button>
+          <div class="timeline" id="timeline">
+            <div class="tl-item">Chờ xác nhận · 19/11/2026 08:12</div>
+            <div class="tl-item">Đã xác nhận · 19/11/2026 09:01</div>
+            <div class="tl-item">Đang thực hiện · 19/11/2026 10:20</div>
+          </div>
+        </div>
+
+        <div class="card" id="replyBlock">
+          <div class="field">
+            <label>Phản hồi</label>
+            <div class="value" id="replyBody">—</div>
+          </div>
+          <div class="field">
+            <label>Thời gian phản hồi</label>
+            <div class="value" id="replyAt" style="font-size:14px;color:var(--muted)">—</div>
+          </div>
+        </div>
+
+        <div class="admin" id="adminBar">
+          <button type="button" class="btn btn-ghost" id="btnCopy">Copy</button>
+          <button type="button" class="btn btn-ghost" id="btnReject">Loại bỏ</button>
+          <button type="button" class="btn btn-primary" id="btnNext">Hoàn thành</button>
+        </div>
+
+        <div class="form" id="confirmForm">
+          <label for="ticketNameIn">Tên ticket</label>
+          <input id="ticketNameIn" maxlength="128" value="Màn hình Bản đồ tuần" />
+          <label for="nextTicketId">Số ticket</label>
+          <input id="nextTicketId" readonly value="TK-119" />
+          <label for="ticketDue">Dự kiến hoàn thành</label>
+          <input id="ticketDue" type="date" value="2026-11-25" />
+          <label for="confirmNoteIn">Ghi chú</label>
+          <textarea id="confirmNoteIn" maxlength="4000" placeholder="Ghi chú (tuỳ chọn)"></textarea>
+          <button type="button" class="btn btn-primary" id="btnConfirmSubmit">Xác nhận ticket</button>
+        </div>
+
+        <div class="form" id="replyForm">
+          <label for="replyText">Phản hồi</label>
+          <textarea id="replyText" maxlength="4000" placeholder="Mô tả kết quả xử lý…"></textarea>
+          <div class="upload" id="replyImages">Ảnh phản hồi · tuỳ chọn · tối đa 10</div>
+          <button type="button" class="btn btn-primary" id="btnReplySubmit">Gửi phản hồi</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+  </div>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(location.search);
+      var admin = params.get('admin') !== '0';
+      var status = params.get('status') || 'doing';
+      var fail = params.get('fail') === '1' || params.get('offline') === '1';
+      var nomedia = params.get('nomedia') === '1';
+      var busy = false;
+      var timelineOpen = false;
+      var toastTimer;
+
+      var labels = {
+        pending: 'Chờ xác nhận', sent: 'Chờ xác nhận', confirmed: 'Đã xác nhận',
+        doing: 'Đang thực hiện', done: 'Đã thực hiện', rejected: 'Loại bỏ'
+      };
+      var actions = {
+        pending: 'Xác nhận', sent: 'Xác nhận', confirmed: 'Thực hiện',
+        doing: 'Hoàn thành', done: 'Gửi phản hồi'
+      };
+
+      var loading = document.getElementById('detailLoading');
+      var error = document.getElementById('detailError');
+      var bodyRoot = document.getElementById('bodyRoot');
+      var badge = document.getElementById('statusBadge');
+      var adminBar = document.getElementById('adminBar');
+      var confirmForm = document.getElementById('confirmForm');
+      var replyForm = document.getElementById('replyForm');
+      var btnNext = document.getElementById('btnNext');
+      var btnReject = document.getElementById('btnReject');
+      var replyBlock = document.getElementById('replyBlock');
+      var toastEl = document.getElementById('toast');
+
+      function toast(msg) {
+        clearTimeout(toastTimer);
+        toastEl.textContent = msg;
+        toastEl.classList.add('on');
+        toastTimer = setTimeout(function () { toastEl.classList.remove('on'); }, 2400);
+      }
+
+      function setBusy(on) {
+        busy = on;
+        btnNext.disabled = on;
+        btnReject.disabled = on;
+        btnNext.classList.toggle('busy', on);
+      }
+
+      function applyStatus(s) {
+        status = s;
+        badge.className = 'badge ' + (s === 'sent' ? 'pending' : s);
+        badge.textContent = labels[s] || s;
+        var canReject = s !== 'done' && s !== 'rejected';
+        btnReject.style.display = canReject ? '' : 'none';
+        if (s === 'rejected' || s === 'done') {
+          btnNext.style.display = s === 'done' && document.getElementById('replyBody').textContent === '—' ? '' : (s === 'done' ? 'none' : '');
+        } else {
+          btnNext.style.display = '';
+        }
+        btnNext.textContent = actions[s] || 'Cập nhật';
+        confirmForm.classList.remove('show');
+        replyForm.classList.remove('show');
+        if (s === 'done' && document.getElementById('replyBody').textContent !== '—') {
+          replyBlock.style.display = '';
+        } else if (s !== 'done') {
+          replyBlock.style.display = 'none';
+        }
+      }
+
+      loading.classList.add('show');
+      setTimeout(function () {
+        loading.classList.remove('show');
+        if (fail) {
+          error.classList.add('show');
+          bodyRoot.style.display = 'none';
+          return;
+        }
+        if (nomedia) {
+          document.getElementById('imagesBlock').style.display = 'none';
+        }
+        if (params.get('imagemiss') === '1') {
+          document.getElementById('imageMiss').classList.add('show');
+        }
+        applyStatus(status);
+        adminBar.classList.toggle('show', admin && status !== 'rejected');
+        if (!admin) adminBar.classList.remove('show');
+      }, 350);
+
+      document.getElementById('btnBack').onclick = function () {
+        toast('← Góp ý hệ thống');
+      };
+
+      document.getElementById('timelineToggle').onclick = function () {
+        timelineOpen = !timelineOpen;
+        document.getElementById('timeline').classList.toggle('show', timelineOpen);
+        this.textContent = timelineOpen ? 'Ẩn timeline' : 'Xem timeline';
+      };
+
+      document.getElementById('btnCopy').onclick = function () {
+        var text = document.getElementById('screenName').textContent + '\n' + document.getElementById('body').textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { toast('Đã copy'); }, function () { toast('Không copy được'); });
+        } else {
+          toast('Đã copy');
+        }
+      };
+
+      btnReject.onclick = function () {
+        if (busy || !admin) return;
+        setBusy(true);
+        setTimeout(function () {
+          setBusy(false);
+          if (params.get('statusFail') === '1') { toast('Không đổi được trạng thái'); return; }
+          applyStatus('rejected');
+          adminBar.classList.remove('show');
+        }, 400);
+      };
+
+      btnNext.onclick = function () {
+        if (busy || !admin) return;
+        if (status === 'pending' || status === 'sent') {
+          confirmForm.classList.add('show');
+          replyForm.classList.remove('show');
+          return;
+        }
+        if (status === 'confirmed') {
+          setBusy(true);
+          setTimeout(function () {
+            setBusy(false);
+            if (params.get('statusFail') === '1') { toast('Không đổi được trạng thái'); return; }
+            applyStatus('doing');
+            adminBar.classList.add('show');
+          }, 400);
+          return;
+        }
+        if (status === 'doing' || status === 'done') {
+          replyForm.classList.add('show');
+          confirmForm.classList.remove('show');
+        }
+      };
+
+      document.getElementById('btnConfirmSubmit').onclick = function () {
+        var name = document.getElementById('ticketNameIn').value.trim();
+        if (!name) { toast('Nhập tên ticket'); return; }
+        setBusy(true);
+        setTimeout(function () {
+          setBusy(false);
+          if (params.get('statusFail') === '1') { toast('Không đổi được trạng thái'); return; }
+          document.getElementById('ticketName').textContent = name;
+          document.getElementById('ticketId').textContent = document.getElementById('nextTicketId').value;
+          document.getElementById('ticketDueOn').textContent = document.getElementById('ticketDue').value || '—';
+          document.getElementById('confirmNote').textContent = document.getElementById('confirmNoteIn').value.trim() || '—';
+          applyStatus('confirmed');
+          adminBar.classList.add('show');
+        }, 400);
+      };
+
+      document.getElementById('btnReplySubmit').onclick = function () {
+        var text = document.getElementById('replyText').value.trim();
+        if (!text) { toast('Nhập phản hồi'); return; }
+        setBusy(true);
+        setTimeout(function () {
+          setBusy(false);
+          if (params.get('statusFail') === '1') { toast('Không đổi được trạng thái'); return; }
+          document.getElementById('replyBody').textContent = text;
+          document.getElementById('replyAt').textContent = '19/11/2026 14:40';
+          replyBlock.style.display = '';
+          applyStatus('done');
+          adminBar.classList.remove('show');
+        }, 400);
+      };
+    })();
+  </script>
+</body>
+</html>

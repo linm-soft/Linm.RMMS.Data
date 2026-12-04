@@ -1,0 +1,15 @@
+{
+  "feature": "chup-hien-truong",
+  "packKind": "sheet",
+  "role": "review",
+  "taskId": "task_e309997c",
+  "status": "fix_gaps",
+  "review_confirm": "fix_gaps",
+  "autoApprove": true,
+  "staticDual": "PASS",
+  "visual": "BLOCKED",
+  "gaps": ["GAP-QA-E2E-MOB-02", "GAP-MOB-E2E-VIS-01", "F-CHT-01", "F-CHT-02", "F-CHT-03"],
+  "skillVersion": "2026.11.18.1",
+  "contentHash": "sha256:chup-hien-truong-review-sheet-20261120",
+  "writtenAt": "2026-11-20T03:00:00.000Z"
+}

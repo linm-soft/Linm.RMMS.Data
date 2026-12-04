@@ -1,0 +1,20 @@
+{
+  "feature": "phan-anh",
+  "status": "confirmed",
+  "packKind": "sheet",
+  "role": "review",
+  "taskId": "task_9db41400",
+  "review_confirm": "approve",
+  "verdict": "PASS",
+  "must": 0,
+  "skillVersion": "2026.11.18.1",
+  "rulesVersion": "2026.11.15.2",
+  "contentHash": "sha256:phan-anh-review-sheet-20261120",
+  "writtenAt": "2026-11-20T13:35:00.000Z",
+  "residual": [
+    "GAP-QA-E2E-MOB-02",
+    "GAP-MOB-E2E-VIS-01",
+    "DEV-RESOLVED-ONSITE",
+    "DEV-CHK-FALLBACK"
+  ]
+}

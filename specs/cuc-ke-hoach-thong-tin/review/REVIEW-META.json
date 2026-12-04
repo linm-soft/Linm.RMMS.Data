@@ -1,0 +1,19 @@
+{
+  "feature": "cuc-ke-hoach-thong-tin",
+  "status": "blocked",
+  "review_confirm": "fix_gaps",
+  "align_confirm": "blocked",
+  "taskId": "task_8e6e9fbc",
+  "contentHash": "sha256:152871dab7ad0cdf1aa11995fabbe7d42f32dedc0a870dfbcf89fbcf9d9dd8cd",
+  "skillVersion": "2026.11.15.2",
+  "p0Open": 4,
+  "mustAlignOpen": true,
+  "securityP0": 0,
+  "gaps": [
+    "GAP-QA-E2E-MOB-02",
+    "GAP-MOB-E2E-VIS-01",
+    "GAP-QA-STORE-03",
+    "GAP-QA-REAL-01"
+  ],
+  "updatedAt": "2026-11-18T19:30:39.000Z"
+}

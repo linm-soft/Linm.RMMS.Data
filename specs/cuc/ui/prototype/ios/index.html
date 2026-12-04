@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RMMS · Cục · iOS</title>
+  <style>
+    :root {
+      --sky-deep: #0B4F8A; --blue: #0C84C0; --sky: #2A9AD4;
+      --card: #fff; --label: #1C1C1E; --muted: #8E8E93; --lock: #086A9A;
+      --surface: #E8F4FB;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      background: #1c1c1e; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    }
+    .phone {
+      width: 390px; height: 844px; border-radius: 44px; overflow: hidden; position: relative;
+      display: flex; flex-direction: column;
+      background: linear-gradient(165deg, var(--sky-deep) 0%, var(--blue) 42%, var(--sky) 78%, var(--surface) 100%);
+    }
+    .status-chrome {
+      height: 54px; padding: 14px 28px 0; display: flex; justify-content: space-between;
+      color: rgba(255,255,255,.92); font-size: 14px; font-weight: 600; pointer-events: none;
+    }
+    .content { flex: 1; overflow: auto; padding: 8px 20px 100px; }
+    .brand { text-align: center; color: #fff; margin-bottom: 18px; }
+    .logo-ring {
+      width: 64px; height: 64px; margin: 0 auto 12px; border-radius: 50%;
+      background: rgba(255,255,255,.95); display: grid; place-items: center;
+      box-shadow: 0 4px 16px rgba(0,0,0,.18); color: var(--blue); font-weight: 800; font-size: 13px;
+    }
+    .brand-org { font-size: 17px; font-weight: 700; letter-spacing: -0.2px; line-height: 1.25; }
+    .brand-org-en { font-size: 13px; font-weight: 500; opacity: .88; margin-top: 4px; }
+    .flag-line {
+      width: 72px; height: 3px; margin: 12px auto; border-radius: 2px;
+      background: linear-gradient(90deg, #da251d, #ffff00, #da251d);
+    }
+    .home-map {
+      height: 120px; margin: 8px 0 14px; border-radius: 16px;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.18), rgba(255,255,255,.05)),
+        repeating-linear-gradient(90deg, transparent, transparent 18px, rgba(255,255,255,.08) 18px, rgba(255,255,255,.08) 19px),
+        repeating-linear-gradient(0deg, transparent, transparent 18px, rgba(255,255,255,.06) 18px, rgba(255,255,255,.06) 19px);
+      border: 1px solid rgba(255,255,255,.22);
+    }
+    .brand-mark {
+      font-size: 34px; font-weight: 800; letter-spacing: -0.8px; margin: 4px 0 18px;
+      text-shadow: 0 2px 10px rgba(0,0,0,.2);
+    }
+    .doors { display: flex; flex-direction: column; gap: 10px; }
+    .door {
+      width: 100%; border: 0; background: var(--card); border-radius: 16px; padding: 14px 14px;
+      display: flex; align-items: center; gap: 12px; text-align: left; cursor: pointer;
+      font-family: inherit; color: var(--label); min-height: 72px;
+      box-shadow: 0 2px 10px rgba(8,60,110,.12);
+    }
+    .door-ico {
+      width: 40px; height: 40px; border-radius: 12px; background: var(--blue); color: #fff;
+      display: grid; place-items: center; flex-shrink: 0; font-size: 18px;
+    }
+    .door-body { flex: 1; min-width: 0; }
+    .door-title { font-size: 16px; font-weight: 650; letter-spacing: -0.2px; line-height: 1.3; }
+    .door-sub {
+      margin-top: 4px; font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 4px;
+    }
+    .door-lock { color: var(--lock); font-size: 12px; }
+    .chev { color: var(--muted); font-size: 20px; flex-shrink: 0; }
+    .tabbar {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 83px;
+      background: rgba(255,255,255,.92); border-top: 0.5px solid #C7C7CC;
+      display: grid; grid-template-columns: repeat(3, 1fr); padding: 8px 8px 24px;
+      pointer-events: none;
+    }
+    .tab {
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      color: var(--muted); font-size: 13px; font-weight: 500;
+    }
+    .tab.on { color: var(--blue); }
+    .tab .ti { font-size: 18px; }
+    .toast {
+      position: absolute; left: 24px; right: 24px; bottom: 100px; display: none;
+      background: rgba(28,28,30,.92); color: #fff; border-radius: 12px; padding: 12px 14px;
+      font-size: 14px; text-align: center; z-index: 5;
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="phone" id="sc-cuc" data-zone="LAY-M1" data-testid="cuc-public-home">
+    <div class="status-chrome" aria-hidden="true"><span>9:41</span><span>▮▮▮</span></div>
+    <div class="content">
+      <div class="brand">
+        <div class="logo-ring" id="logo-ring">RMMS</div>
+        <div class="brand-org" id="brand-org">Cục Đường bộ Việt Nam</div>
+        <div class="brand-org-en" id="brand-org-en">Vietnam Road Administration</div>
+        <div class="flag-line" aria-hidden="true"></div>
+        <div class="home-map" id="home-map" role="img" aria-label="Bản đồ trang trí"></div>
+        <div class="brand-mark" id="brand-mark">AI-RMMS</div>
+      </div>
+      <div class="doors">
+        <button type="button" class="door" id="door-info" data-route="cuc-thong-tin" data-auth="1">
+          <span class="door-ico" aria-hidden="true">🛤</span>
+          <span class="door-body">
+            <span class="door-title">Thông tin về hệ thống đường bộ</span>
+          </span>
+          <span class="chev">›</span>
+        </button>
+        <button type="button" class="door" id="door-work" data-route="cuc-dbvn" data-auth="1">
+          <span class="door-ico" aria-hidden="true">⚙</span>
+          <span class="door-body">
+            <span class="door-title">Hoạt động quản lý, bảo trì đường bộ</span>
+            <span class="door-sub" id="door-work-sub"><span class="door-lock" aria-hidden="true">🔒</span> Dành cho cán bộ được cấp quyền</span>
+          </span>
+          <span class="chev">›</span>
+        </button>
+        <button type="button" class="door" id="door-hot" data-route="cuc-duong-day-nong" data-auth="0">
+          <span class="door-ico" aria-hidden="true">☎</span>
+          <span class="door-body">
+            <span class="door-title">Đường dây nóng</span>
+          </span>
+          <span class="chev">›</span>
+        </button>
+      </div>
+    </div>
+    <nav class="tabbar" aria-label="Shell tabs">
+      <div class="tab on"><span class="ti">⌂</span>Trang chủ</div>
+      <div class="tab"><span class="ti">☰</span>Danh mục</div>
+      <div class="tab"><span class="ti">👤</span>Tôi</div>
+    </nav>
+    <div class="toast" id="toast" role="status"></div>
+  </div>
+  <script>
+    (function () {
+      var toast = document.getElementById("toast");
+      var timer;
+      function show(msg) {
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(timer);
+        timer = setTimeout(function () { toast.classList.remove("show"); }, 1600);
+      }
+      document.querySelectorAll(".door").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var route = btn.getAttribute("data-route");
+          var auth = btn.getAttribute("data-auth") === "1";
+          var guest = location.hash.indexOf("guest") >= 0;
+          if (auth && guest) {
+            show("Đăng nhập · next=/" + route.replace(/-/g, "/").replace("cuc/", "cuc/"));
+            return;
+          }
+          show("Mở · " + route);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

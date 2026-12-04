@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RMMS · Bớt hoặc sửa tài sản · Android · tai-san-dieu-chinh</title>
+  <style>
+    :root {
+      --blue: #0C84C0; --deep: #086A9A; --danger: #F03C30;
+      --surface: #FFFBFE; --card: #FFFBFE; --muted: #79747E; --label: #1C1B1F; --sep: #E7E0EC;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: Roboto, "Noto Sans", sans-serif;
+      background: #1c1c1e; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    }
+    .phone {
+      width: 412px; height: 915px; background: var(--surface); border-radius: 28px;
+      overflow: hidden; position: relative; display: flex; flex-direction: column;
+      box-shadow: 0 20px 60px rgba(0,0,0,.45);
+    }
+    .status-chrome {
+      height: 36px; padding: 10px 20px 0; display: flex; justify-content: space-between;
+      color: var(--label); font-size: 12px; font-weight: 500; pointer-events: none; background: var(--surface);
+    }
+    .topbar {
+      display: flex; align-items: center; gap: 4px; padding: 8px 4px 12px;
+      background: var(--surface); border-bottom: 1px solid var(--sep);
+    }
+    .back {
+      border: 0; background: transparent; color: var(--label); font-size: 22px;
+      font-family: inherit; cursor: pointer; padding: 8px 12px; min-width: 48px; min-height: 48px;
+    }
+    .nav-title {
+      flex: 1; font-size: 22px; font-weight: 500; color: var(--label);
+      letter-spacing: 0; padding-right: 48px;
+    }
+    .search-wrap { margin: 12px 16px 8px; }
+    .search-field {
+      display: flex; align-items: center; gap: 8px;
+      background: #E7E0EC; border-radius: 28px; padding: 12px 16px; min-height: 48px;
+    }
+    .search-field input {
+      flex: 1; border: 0; background: transparent; font: inherit; font-size: 16px;
+      color: var(--label); outline: none; min-width: 0;
+    }
+    .search-field input::placeholder { color: var(--muted); }
+    .content { flex: 1; overflow: auto; padding: 0 0 12px; }
+    .card {
+      margin: 0 16px 12px; background: var(--card); border-radius: 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,.08); padding: 16px; border: 1px solid var(--sep);
+    }
+    .card-title { font-size: 16px; font-weight: 600; color: var(--label); }
+    .meta { font-size: 13px; color: var(--muted); margin-top: 6px; line-height: 1.4; }
+    .row-actions { display: flex; gap: 8px; margin-top: 12px; }
+    .row-actions button {
+      flex: 1; border: 0; background: transparent; font: inherit; font-size: 14px; font-weight: 600;
+      min-height: 48px; border-radius: 20px; cursor: pointer; text-transform: none;
+    }
+    .btn-edit { color: var(--blue); background: rgba(12,132,192,.10) !important; }
+    .btn-remove { color: var(--danger); background: rgba(240,60,48,.10) !important; }
+    .pager {
+      margin: 8px 16px 20px; display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; font-size: 13px; color: var(--muted);
+    }
+    .pager button {
+      border: 0; background: #E8DEF8; color: var(--deep); font: inherit; font-size: 14px; font-weight: 600;
+      min-width: 48px; min-height: 48px; border-radius: 20px; cursor: pointer;
+    }
+    .pager button:disabled { color: #CAC4D0; background: #F3EDF7; cursor: default; }
+    .state-panel {
+      display: none; margin: 24px 16px; padding: 24px 16px; border-radius: 20px;
+      background: var(--card); text-align: center; border: 1px solid var(--sep);
+    }
+    .state-panel.show { display: block; }
+    .state-msg { font-size: 16px; color: var(--label); line-height: 1.4; }
+    .retry, .primary {
+      margin-top: 16px; border: 0; background: var(--blue); color: #fff; font: inherit;
+      font-size: 16px; font-weight: 600; border-radius: 20px; padding: 12px 20px; min-height: 48px; cursor: pointer;
+    }
+    .loading {
+      display: none; margin: 40px 16px; text-align: center; font-size: 16px; color: var(--muted);
+    }
+    .loading.show { display: block; }
+    .overlay {
+      display: none; position: absolute; inset: 0; background: rgba(0,0,0,.45);
+      z-index: 10; align-items: center; justify-content: center; padding: 24px;
+    }
+    .overlay.show { display: flex; }
+    .dialog {
+      width: 100%; max-width: 340px; background: #EEE8F4; border-radius: 28px; padding: 24px;
+    }
+    .dialog-title { font-size: 22px; font-weight: 500; color: var(--label); margin: 0 0 12px; }
+    .dialog-body { font-size: 14px; color: var(--muted); line-height: 1.45; margin: 0 0 20px; }
+    .dialog-actions { display: flex; gap: 8px; justify-content: flex-end; }
+    .dialog-actions button {
+      border: 0; font: inherit; font-size: 14px; font-weight: 600;
+      min-height: 40px; border-radius: 20px; cursor: pointer; padding: 8px 16px;
+    }
+    #md-cancel { background: transparent; color: var(--blue); }
+    #md-confirm { background: var(--danger); color: #fff; }
+    #md-confirm:disabled, #md-cancel:disabled { opacity: 0.45; cursor: default; }
+    .toast {
+      position: absolute; left: 16px; right: 16px; bottom: 40px; z-index: 20;
+      background: #313033; color: #fff; border-radius: 8px;
+      padding: 14px 16px; font-size: 14px; display: none; text-align: left;
+    }
+    .toast.show { display: block; }
+    .ic { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.75;
+      stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; color: var(--muted); }
+    .hidden { display: none !important; }
+    .stage {
+      position: absolute; top: 6px; left: 50%; transform: translateX(-50%);
+      display: flex; gap: 4px; z-index: 30;
+    }
+    .stage button {
+      border: 0; border-radius: 999px; background: rgba(0,0,0,.55); color: #fff;
+      font-size: 10px; padding: 3px 7px; cursor: pointer;
+    }
+    .stage button.active { background: var(--blue); }
+  </style>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16.5 16.5 21 21"/></symbol>
+  </svg>
+
+  <!-- Design annotate: feature=tai-san-dieu-chinh · route=/tai-san/dieu-chinh · pageSize=50 · soft DELETE · hash skip · Android 412×915 -->
+  <div class="phone" id="sc-tai-san-dieu-chinh" data-des-id="DES-MOB-ASSET-ADJUST" data-testid="tai-san-dieu-chinh" data-route="/tai-san/dieu-chinh" data-page-size="50">
+    <div class="stage" aria-label="Design states">
+      <button type="button" class="active" data-state="default">List</button>
+      <button type="button" data-state="guest">Guest</button>
+      <button type="button" data-state="empty">Empty</button>
+      <button type="button" data-state="error">Error</button>
+      <button type="button" data-state="confirm">Confirm</button>
+    </div>
+    <div class="status-chrome" aria-hidden="true"><span>9:41</span><span>▮▮▮</span></div>
+    <header class="topbar">
+      <button type="button" class="back" id="nav-back" aria-label="Quay lại">←</button>
+      <h1 class="nav-title" id="page-title">Bớt hoặc sửa tài sản</h1>
+    </header>
+
+    <div id="list-chrome">
+      <div class="search-wrap" id="search-wrap" data-des-id="DES-MOB-ASSET-ADJUST-SEARCH" data-zone="AA-03">
+        <div class="search-field">
+          <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+          <input id="search-input" name="search" type="search" placeholder="Tìm mã / loại / tuyến…" autocomplete="off" />
+        </div>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="state-panel" id="guest-panel">
+        <div class="state-msg">Đăng nhập để bớt hoặc sửa tài sản.</div>
+        <button type="button" class="primary" id="guest-login">Đăng nhập</button>
+      </div>
+
+      <div class="loading" id="loading">Đang tải…</div>
+      <div class="state-panel" id="empty-panel" data-zone="AA-05">
+        <div class="state-msg" id="empty-msg">Không có tài sản đang hoạt động</div>
+        <button type="button" class="retry" id="empty-retry">Thử lại</button>
+      </div>
+      <div class="state-panel" id="error-panel" data-zone="AA-05">
+        <div class="state-msg" id="error-msg">Không tải được danh sách</div>
+        <button type="button" class="retry" id="error-retry">Thử lại</button>
+      </div>
+
+      <div id="list" data-zone="AA-04" data-des-id="DES-MOB-ASSET-ADJUST-CARD">
+        <div class="card" data-id="ra-1" data-code="TS-QL1-012">
+          <div class="card-title" data-field="code">TS-QL1-012</div>
+          <div class="meta"><span data-field="type">Cầu</span> · <span data-field="route">QL.1</span></div>
+          <div class="row-actions">
+            <button type="button" class="btn-edit" data-zone="AA-07">Sửa</button>
+            <button type="button" class="btn-remove" data-zone="AA-06">Bớt</button>
+          </div>
+        </div>
+        <div class="card" data-id="ra-2" data-code="TS-QL14-088">
+          <div class="card-title" data-field="code">TS-QL14-088</div>
+          <div class="meta"><span data-field="type">Biển báo</span> · <span data-field="route">QL.14</span></div>
+          <div class="row-actions">
+            <button type="button" class="btn-edit" data-zone="AA-07">Sửa</button>
+            <button type="button" class="btn-remove" data-zone="AA-06">Bớt</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pager" id="pager" data-des-id="DES-MOB-ASSET-ADJUST-PAGER">
+        <button type="button" id="pager-prev" disabled aria-label="Trước">Trước</button>
+        <span id="pager-label">Trang 1 · 50/trang</span>
+        <button type="button" id="pager-next" aria-label="Sau">Sau</button>
+      </div>
+    </div>
+
+    <div class="overlay" id="confirm-modal" data-des-id="DES-MOB-ASSET-ADJUST-CONFIRM" data-zone="AA-08" role="dialog" aria-modal="true">
+      <div class="dialog">
+        <h2 class="dialog-title" id="md-title">Xác nhận bớt tài sản</h2>
+        <p class="dialog-body" id="md-body">Bớt (soft-delete) tài sản TS-QL1-012? Thao tác có thể hoàn tác phía quản trị.</p>
+        <div class="dialog-actions">
+          <button type="button" id="md-cancel">Hủy</button>
+          <button type="button" id="md-confirm">Bớt</button>
+        </div>
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+  </div>
+
+  <script>
+    (function () {
+      var toast = document.getElementById("toast");
+      var list = document.getElementById("list");
+      var pager = document.getElementById("pager");
+      var listChrome = document.getElementById("list-chrome");
+      var emptyPanel = document.getElementById("empty-panel");
+      var errorPanel = document.getElementById("error-panel");
+      var guestPanel = document.getElementById("guest-panel");
+      var loading = document.getElementById("loading");
+      var modal = document.getElementById("confirm-modal");
+      var mdBody = document.getElementById("md-body");
+      var mdCancel = document.getElementById("md-cancel");
+      var mdConfirm = document.getElementById("md-confirm");
+      var pendingId = null;
+      var deleting = false;
+      var toastTimer = null;
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 2000);
+      }
+
+      function hideAll() {
+        guestPanel.classList.remove("show");
+        emptyPanel.classList.remove("show");
+        errorPanel.classList.remove("show");
+        loading.classList.remove("show");
+        list.classList.remove("hidden");
+        pager.classList.remove("hidden");
+        listChrome.classList.remove("hidden");
+        modal.classList.remove("show");
+      }
+
+      function setState(state) {
+        hideAll();
+        document.querySelectorAll(".stage button").forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-state") === state);
+        });
+        if (state === "guest") {
+          guestPanel.classList.add("show");
+          list.classList.add("hidden");
+          pager.classList.add("hidden");
+          listChrome.classList.add("hidden");
+        } else if (state === "empty") {
+          emptyPanel.classList.add("show");
+          list.classList.add("hidden");
+          pager.classList.add("hidden");
+        } else if (state === "error") {
+          errorPanel.classList.add("show");
+          list.classList.add("hidden");
+          pager.classList.add("hidden");
+        } else if (state === "confirm") {
+          pendingId = "ra-1";
+          mdBody.textContent = "Bớt (soft-delete) tài sản TS-QL1-012? Thao tác có thể hoàn tác phía quản trị.";
+          modal.classList.add("show");
+        }
+      }
+
+      document.querySelectorAll(".stage button").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setState(btn.getAttribute("data-state"));
+        });
+      });
+
+      document.getElementById("nav-back").addEventListener("click", function () {
+        showToast("← tai-san");
+      });
+      document.getElementById("guest-login").addEventListener("click", function () {
+        showToast("→ trang-chu");
+      });
+      document.querySelectorAll(".retry").forEach(function (btn) {
+        btn.addEventListener("click", function () { setState("default"); showToast("re-GET"); });
+      });
+
+      list.addEventListener("click", function (e) {
+        var edit = e.target.closest(".btn-edit");
+        var remove = e.target.closest(".btn-remove");
+        var card = e.target.closest(".card");
+        if (!card) return;
+        if (edit) {
+          showToast("→ tai-san-danh-sach?id=" + card.getAttribute("data-id"));
+          return;
+        }
+        if (remove) {
+          pendingId = card.getAttribute("data-id");
+          var code = card.getAttribute("data-code") || "";
+          mdBody.textContent = "Bớt (soft-delete) tài sản " + code + "? Thao tác có thể hoàn tác phía quản trị.";
+          modal.classList.add("show");
+        }
+      });
+
+      mdCancel.addEventListener("click", function () {
+        if (deleting) return;
+        modal.classList.remove("show");
+        pendingId = null;
+      });
+
+      mdConfirm.addEventListener("click", function () {
+        if (deleting || !pendingId) return;
+        deleting = true;
+        mdCancel.disabled = true;
+        mdConfirm.disabled = true;
+        setTimeout(function () {
+          var card = list.querySelector('.card[data-id="' + pendingId + '"]');
+          if (card) card.remove();
+          modal.classList.remove("show");
+          showToast("Đã bớt tài sản");
+          deleting = false;
+          mdCancel.disabled = false;
+          mdConfirm.disabled = false;
+          pendingId = null;
+          if (!list.querySelector(".card")) setState("empty");
+        }, 350);
+      });
+
+      var hash = (location.hash || "").replace(/^#/, "");
+      if (hash === "guest" || hash === "empty" || hash === "error" || hash === "confirm") setState(hash);
+      else setState("default");
+    })();
+  </script>
+</body>
+</html>

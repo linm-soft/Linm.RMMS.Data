@@ -1,0 +1,10 @@
+{
+  "feature": "cuc-thien-tai",
+  "status": "fix_gaps",
+  "review_confirm": "fix_gaps",
+  "taskId": "task_10309676",
+  "priorQaTaskId": "task_007d8bf3",
+  "writtenAt": "2026-11-19T06:10:00.000Z",
+  "autoApprove": true,
+  "gaps": ["GAP-QA-E2E-MOB-01", "GAP-MOB-E2E-VIS-01"]
+}

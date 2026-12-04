@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RMMS · Khu QL · iOS</title>
+  <style>
+    :root {
+      --blue: #0C84C0; --deep: #086A9A;
+      --surface: #F2F2F7; --card: #fff; --muted: #8E8E93; --label: #1C1C1E; --sep: #C7C7CC;
+      --c1: #0C84C0; --c2: #3a6b93; --c3: #4b8962; --c4: #d19d4d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      background: #1c1c1e; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    }
+    .phone {
+      width: 390px; height: 844px; background: var(--surface); border-radius: 44px;
+      overflow: hidden; position: relative; display: flex; flex-direction: column;
+      box-shadow: 0 20px 60px rgba(0,0,0,.45);
+    }
+    .nav-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 54px 8px 10px; background: rgba(255,255,255,.92); border-bottom: 0.5px solid var(--sep);
+      min-height: 96px;
+    }
+    .nav-btn {
+      min-width: 44px; min-height: 44px; border: 0; background: transparent; color: var(--blue);
+      font: inherit; font-size: 28px; font-weight: 400; cursor: pointer; padding: 0 8px; line-height: 1;
+    }
+    .nav-title {
+      font-size: 17px; font-weight: 600; color: var(--label); letter-spacing: -0.2px;
+      flex: 1; text-align: center; padding-right: 44px;
+    }
+    .segment {
+      margin: 10px 16px 0; display: flex; background: #E5E5EA; border-radius: 10px; padding: 2px;
+    }
+    .segment button {
+      flex: 1; min-height: 32px; border: 0; border-radius: 8px; background: transparent;
+      font: inherit; font-size: 13px; font-weight: 600; color: var(--label); cursor: pointer;
+    }
+    .segment button.active { background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+    .state-bar { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; padding: 8px 12px 0; }
+    .state-bar button {
+      border: 0; border-radius: 8px; padding: 6px 10px; font-size: 11px; cursor: pointer;
+      background: rgba(12,132,192,.12); color: var(--deep);
+    }
+    .content { flex: 1; overflow: auto; padding: 0 0 28px; }
+    .as-of { margin: 12px 16px 0; font-size: 13px; color: var(--muted); }
+    .kpi-grid {
+      margin: 10px 16px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    }
+    .hub-tile {
+      background: var(--card); border-radius: 16px; padding: 14px; min-height: 88px;
+      border: 0; text-align: left; cursor: pointer; font: inherit; color: var(--label);
+      box-shadow: 0 1px 3px rgba(0,0,0,.04); display: flex; flex-direction: column; gap: 6px;
+    }
+    .hub-tile .tile-title { font-size: 13px; color: var(--muted); }
+    .hub-tile .tile-count { font-size: 22px; font-weight: 700; letter-spacing: -0.3px; }
+    .ops-tile {
+      margin: 10px 16px 0; background: var(--card); border-radius: 16px; padding: 14px;
+      border: 0; width: calc(100% - 32px); text-align: left; cursor: pointer; font: inherit;
+      box-shadow: 0 1px 3px rgba(0,0,0,.04); color: var(--label);
+    }
+    .ops-title { font-size: 16px; font-weight: 650; margin-bottom: 10px; }
+    .ops-metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .ops-metrics div { text-align: center; }
+    .ops-metrics .v { font-size: 18px; font-weight: 700; }
+    .ops-metrics .l { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .sec { margin: 18px 16px 8px; font-size: 16px; font-weight: 650; color: var(--label); }
+    .donut-host {
+      margin: 0 16px; background: var(--card); border-radius: 16px; padding: 16px;
+      display: flex; gap: 16px; align-items: center; box-shadow: 0 1px 3px rgba(0,0,0,.04);
+    }
+    .donut {
+      width: 96px; height: 96px; border-radius: 50%;
+      background: conic-gradient(var(--c1) 0 45%, var(--c2) 45% 70%, var(--c3) 70% 88%, var(--c4) 88% 100%);
+      position: relative; flex-shrink: 0;
+    }
+    .donut::after {
+      content: ""; position: absolute; inset: 22px; background: var(--card); border-radius: 50%;
+    }
+    .legend { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+    .legend-chip {
+      border: 0; background: transparent; text-align: left; font: inherit; font-size: 13px;
+      color: var(--label); cursor: pointer; padding: 4px 0; display: flex; gap: 8px; align-items: center;
+    }
+    .swatch { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .office-row, .summary-row {
+      margin: 0 16px 8px; background: var(--card); border-radius: 12px; padding: 12px 14px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      border: 0; width: calc(100% - 32px); font: inherit; cursor: pointer; color: var(--label);
+      box-shadow: 0 1px 3px rgba(0,0,0,.04); text-align: left;
+    }
+    .office-row .name, .summary-row .name { font-size: 16px; font-weight: 600; }
+    .office-row .km, .summary-row .km { font-size: 15px; color: var(--muted); }
+    .route-group {
+      margin: 0 16px 10px; background: var(--card); border-radius: 12px; padding: 14px;
+      box-shadow: 0 1px 3px rgba(0,0,0,.04);
+    }
+    .route-name { font-size: 16px; font-weight: 650; }
+    .km-stamp { font-size: 13px; color: var(--muted); margin-top: 4px; }
+    .empty, .error-band, .skel-wrap {
+      margin: 24px 16px; background: var(--card); border-radius: 16px; padding: 28px 16px; text-align: center;
+    }
+    .empty-msg, .error-msg { font-size: 16px; color: var(--label); line-height: 1.4; }
+    .btn-retry {
+      margin-top: 16px; min-height: 44px; padding: 0 20px; border-radius: 10px;
+      border: 1px solid var(--blue); background: #fff; color: var(--blue);
+      font-size: 16px; font-weight: 600; cursor: pointer;
+    }
+    .skel-bar {
+      height: 14px; border-radius: 6px; background: linear-gradient(90deg,#EFEFF4,#E5E5EA,#EFEFF4);
+      background-size: 200% 100%; margin: 10px 0; animation: shimmer 1.2s infinite;
+    }
+    @keyframes shimmer { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
+    [hidden] { display: none !important; }
+    .toast {
+      position: absolute; left: 16px; right: 16px; bottom: 28px; z-index: 20;
+      background: rgba(28,28,30,.92); color: #fff; border-radius: 12px;
+      padding: 12px 14px; font-size: 15px; display: none; text-align: center;
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="phone" id="sc-cuc-khu" data-des-id="DES-MOB-CUC-KHU" data-testid="cuc-khu">
+    <div class="nav-bar" data-des-id="DES-MOB-CUC-KHU-NAV">
+      <button type="button" class="nav-btn" id="nav-back" aria-label="Quay lại" data-field="navBack">‹</button>
+      <div class="nav-title" id="nav-title" data-field="title">Khu QLĐB II</div>
+    </div>
+    <div class="segment" data-des-id="DES-MOB-CUC-KHU-SEG" role="tablist">
+      <button type="button" class="active" id="seg-work" data-field="segWork" role="tab" aria-selected="true">Dashboard</button>
+      <button type="button" id="seg-area" data-field="segArea" role="tab" aria-selected="false">Khu quản lý</button>
+    </div>
+    <div class="state-bar" aria-label="Design states">
+      <button type="button" onclick="showState('work')">Work</button>
+      <button type="button" onclick="showState('area')">Area</button>
+      <button type="button" onclick="showState('loading')">Đang tải</button>
+      <button type="button" onclick="showState('empty')">Empty</button>
+      <button type="button" onclick="showState('emptyInfra')">Hạ tầng trống</button>
+      <button type="button" onclick="showState('error')">Lỗi</button>
+    </div>
+    <div class="content">
+      <div class="skel-wrap" id="panel-loading" hidden data-des-id="DES-MOB-CUC-KHU-LOADING" aria-busy="true">
+        <div class="skel-bar"></div><div class="skel-bar"></div><div class="skel-bar"></div><div class="skel-bar"></div>
+      </div>
+      <div class="empty" id="panel-empty" hidden data-des-id="DES-MOB-CUC-KHU-EMPTY" data-field="emptyAuth">
+        <div class="empty-msg"> </div>
+      </div>
+      <div class="error-band" id="panel-error" hidden data-des-id="DES-MOB-CUC-KHU-ERROR">
+        <div class="error-msg" data-field="errLoad">Không tải được số liệu.</div>
+        <button type="button" class="btn-retry" id="btn-retry" data-field="btnRetry">Thử lại</button>
+      </div>
+      <div id="panel-work" data-des-id="DES-MOB-CUC-KHU-WORK">
+        <div class="as-of" data-field="asOf">Số liệu 26/10/2026</div>
+        <div class="empty" id="panel-empty-infra" hidden data-field="emptyInfra">
+          <div class="empty-msg">Chưa có sổ hạ tầng.</div>
+        </div>
+        <div id="work-body">
+          <div class="kpi-grid" id="kpi-grid">
+            <button type="button" class="hub-tile" data-field="kpiKm" data-nav="tuyen"><span class="tile-title">km đường</span><span class="tile-count">1.245</span></button>
+            <button type="button" class="hub-tile" data-field="kpiBridge" data-nav="cau"><span class="tile-title">Cầu</span><span class="tile-count">48</span></button>
+            <button type="button" class="hub-tile" data-field="kpiTunnel" data-nav="ham"><span class="tile-title">Hầm</span><span class="tile-count">3</span></button>
+            <button type="button" class="hub-tile" data-field="kpiNode" data-nav="nut-giao"><span class="tile-title">Nút giao</span><span class="tile-count">12</span></button>
+            <button type="button" class="hub-tile" data-field="kpiRest" data-nav="tdn"><span class="tile-title">Trạm dừng nghỉ</span><span class="tile-count">6</span></button>
+            <button type="button" class="hub-tile" data-field="kpiTmc" data-nav="tmc"><span class="tile-title">Trạm TMC</span><span class="tile-count">2</span></button>
+            <button type="button" class="hub-tile" data-field="kpiOffice" data-nav="van-phong"><span class="tile-title">Văn phòng</span><span class="tile-count">4</span></button>
+            <button type="button" class="hub-tile" data-field="kpiUnit" data-nav="don-vi"><span class="tile-title">Đơn vị QL, BDTX</span><span class="tile-count">9</span></button>
+          </div>
+          <button type="button" class="ops-tile" id="ops-tile" data-field="opsTile" data-nav="cuc-van-hanh">
+            <div class="ops-title">Vận hành</div>
+            <div class="ops-metrics">
+              <div><div class="v" data-field="metricPatrol">12</div><div class="l">Điểm tuần</div></div>
+              <div><div class="v" data-field="metricPeople">8</div><div class="l">Người</div></div>
+              <div><div class="v" data-field="metricIncident">3</div><div class="l">Sự cố</div></div>
+              <div><div class="v" data-field="metricWork">15</div><div class="l">Việc đã giao</div></div>
+            </div>
+          </button>
+          <div class="sec" data-field="secRoutes">Cơ cấu chiều dài theo tuyến</div>
+          <div class="donut-host" data-field="donutHost">
+            <div class="donut" aria-hidden="true"></div>
+            <div class="legend">
+              <button type="button" class="legend-chip" data-field="legendSlice" data-nav="tuyen"><span class="swatch" style="background:var(--c1)"></span>QL.1A · 620 km</button>
+              <button type="button" class="legend-chip" data-field="legendSlice" data-nav="tuyen"><span class="swatch" style="background:var(--c2)"></span>QL.20 · 310 km</button>
+              <button type="button" class="legend-chip" data-field="legendSlice" data-nav="tuyen"><span class="swatch" style="background:var(--c3)"></span>CT.01 · 210 km</button>
+              <button type="button" class="legend-chip" data-field="legendSlice" data-nav="tuyen"><span class="swatch" style="background:var(--c4)"></span>Khác · 105 km</button>
+            </div>
+          </div>
+          <div class="sec" data-field="secOffice">Văn phòng</div>
+          <button type="button" class="office-row" data-field="officeRow" data-nav="van-phong"><span class="name">VP QLĐB II</span><span class="km">820 km</span></button>
+          <button type="button" class="office-row" data-field="officeRow" data-nav="van-phong"><span class="name">VP Đà Lạt</span><span class="km">425 km</span></button>
+          <button type="button" class="summary-row" data-field="sumNational" data-nav="quoc-lo"><span class="name">Quốc lộ</span><span class="km">930 km</span></button>
+          <button type="button" class="summary-row" data-field="sumExpress" data-nav="cao-toc"><span class="name">Cao tốc CT.01</span><span class="km">210 km</span></button>
+          <button type="button" class="summary-row" data-field="sumSection" data-nav="mat-cat"><span class="name">Quy mô mặt cắt</span><span class="km">4 làn 62%</span></button>
+        </div>
+      </div>
+      <div id="panel-area" hidden data-des-id="DES-MOB-CUC-KHU-AREA">
+        <div class="sec" data-field="routeTitle">Đoạn tuyến</div>
+        <div id="route-list">
+          <div class="route-group">
+            <div class="route-name" data-field="routeName">QL.1A</div>
+            <div class="km-stamp" data-field="segmentKm">Km 0 – 120</div>
+          </div>
+          <div class="route-group">
+            <div class="route-name" data-field="routeName">QL.20</div>
+            <div class="km-stamp" data-field="segmentKm">Cả tuyến</div>
+          </div>
+        </div>
+        <div class="empty" id="panel-route-empty" hidden data-field="routeEmpty">
+          <div class="empty-msg">Chưa có đoạn tuyến.</div>
+        </div>
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+  </div>
+  <script>
+    const toast = (msg) => {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => el.classList.remove('show'), 1400);
+    };
+    const panels = {
+      loading: document.getElementById('panel-loading'),
+      empty: document.getElementById('panel-empty'),
+      error: document.getElementById('panel-error'),
+      work: document.getElementById('panel-work'),
+      area: document.getElementById('panel-area'),
+      emptyInfra: document.getElementById('panel-empty-infra'),
+      workBody: document.getElementById('work-body'),
+      routeEmpty: document.getElementById('panel-route-empty'),
+      routeList: document.getElementById('route-list')
+    };
+    const segWork = document.getElementById('seg-work');
+    const segArea = document.getElementById('seg-area');
+    function setSeg(face) {
+      const isWork = face === 'work';
+      segWork.classList.toggle('active', isWork);
+      segArea.classList.toggle('active', !isWork);
+      segWork.setAttribute('aria-selected', isWork);
+      segArea.setAttribute('aria-selected', !isWork);
+    }
+    function hideAll() {
+      ['loading','empty','error','work','area'].forEach(k => panels[k].hidden = true);
+    }
+    function showState(state) {
+      hideAll();
+      panels.emptyInfra.hidden = true;
+      panels.workBody.hidden = false;
+      panels.routeEmpty.hidden = true;
+      panels.routeList.hidden = false;
+      if (state === 'loading') { panels.loading.hidden = false; return; }
+      if (state === 'empty') { panels.empty.hidden = false; return; }
+      if (state === 'error') { panels.error.hidden = false; return; }
+      if (state === 'emptyInfra') {
+        setSeg('work');
+        panels.work.hidden = false;
+        panels.emptyInfra.hidden = false;
+        panels.workBody.hidden = true;
+        return;
+      }
+      if (state === 'area' || state === 'routeEmpty') {
+        setSeg('area');
+        panels.area.hidden = false;
+        if (state === 'routeEmpty') {
+          panels.routeList.hidden = true;
+          panels.routeEmpty.hidden = false;
+        }
+        return;
+      }
+      setSeg('work');
+      panels.work.hidden = false;
+    }
+    segWork.onclick = () => showState('work');
+    segArea.onclick = () => showState('area');
+    document.getElementById('nav-back').onclick = () => toast('Pop parent');
+    document.getElementById('btn-retry').onclick = () => showState('work');
+    document.getElementById('ops-tile').onclick = () => toast('→ cuc-van-hanh (pending_confirm)');
+    document.querySelectorAll('[data-nav]').forEach(el => {
+      if (el.id === 'ops-tile') return;
+      el.addEventListener('click', () => toast('→ cuc-ha-tang · ' + el.getAttribute('data-nav')));
+    });
+    showState('work');
+  </script>
+</body>
+</html>

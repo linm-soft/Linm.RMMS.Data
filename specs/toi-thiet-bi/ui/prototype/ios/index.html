@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RMMS · Thiết bị đăng nhập · iOS</title>
+  <style>
+    :root {
+      --blue:#0C84C0; --deep:#086A9A; --success:#3CB448; --warn:#FCB43C; --danger:#F03C30;
+      --surface:#F2F2F7; --card:#fff; --label:#1C1C1E; --muted:#8E8E93; --sep:#C6C6C8;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif; background:#1c1c1e; min-height:100vh; display:flex; align-items:center; justify-content:center; }
+    .phone { width:390px; height:844px; background:var(--surface); border-radius:44px; overflow:hidden; position:relative; display:flex; flex-direction:column; box-shadow:0 20px 60px rgba(0,0,0,.45); }
+    .nav { padding:54px 8px 8px; display:flex; align-items:center; gap:4px; background:linear-gradient(180deg,rgba(242,242,247,.96),rgba(242,242,247,.8)); }
+    .back { border:0; background:transparent; color:var(--blue); font-size:17px; display:inline-flex; align-items:center; gap:2px; padding:8px 10px; min-height:44px; cursor:pointer; }
+    .back svg { width:18px; height:18px; stroke:var(--blue); fill:none; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+    .content { flex:1; overflow:auto; padding:0 0 28px; -webkit-overflow-scrolling:touch; }
+    .large { font-size:34px; font-weight:700; letter-spacing:.3px; padding:4px 16px 10px; color:var(--label); }
+    .hint { margin:0 16px 12px; font-size:15px; line-height:1.4; color:var(--muted); }
+    .state { margin:24px 16px; font-size:15px; color:var(--muted); text-align:center; display:none; }
+    .state.show { display:block; }
+    .state.error { color:var(--danger); }
+    .list { display:flex; flex-direction:column; gap:10px; padding:0 16px; }
+    .card { background:var(--card); border-radius:16px; padding:14px 14px 12px; }
+    .card-top { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+    .title { font-size:17px; font-weight:600; color:var(--label); line-height:1.25; }
+    .badge { font-size:12px; font-weight:600; color:var(--blue); background:rgba(12,132,192,.12); border-radius:999px; padding:4px 8px; white-space:nowrap; }
+    .meta { margin-top:10px; display:grid; gap:6px; }
+    .row { display:flex; justify-content:space-between; gap:12px; font-size:14px; }
+    .row .k { color:var(--muted); }
+    .row .v { color:var(--label); text-align:right; }
+    .danger { margin-top:12px; width:100%; border:0; background:transparent; color:var(--danger); font-size:16px; font-weight:600; min-height:44px; padding:10px 0 2px; cursor:pointer; text-align:left; }
+    .danger:disabled { opacity:.45; cursor:default; }
+    .toast { position:absolute; left:16px; right:16px; bottom:36px; background:#1C1C1E; color:#fff; border-radius:12px; padding:12px 14px; font-size:15px; opacity:0; pointer-events:none; transition:opacity .2s; z-index:5; }
+    .toast.show { opacity:1; }
+    .mask { position:absolute; inset:0; background:rgba(0,0,0,.35); display:none; align-items:center; justify-content:center; z-index:6; }
+    .mask.show { display:flex; }
+    .dlg { width:270px; background:rgba(242,242,247,.96); border-radius:14px; overflow:hidden; text-align:center; }
+    .dlg h3 { margin:18px 16px 6px; font-size:17px; color:var(--label); }
+    .dlg p { margin:0 16px 16px; font-size:13px; color:var(--muted); line-height:1.35; }
+    .dlg .acts { display:flex; border-top:0.5px solid var(--sep); }
+    .dlg .acts button { flex:1; border:0; background:transparent; padding:12px; font-size:17px; color:var(--blue); cursor:pointer; }
+    .dlg .acts button.bad { color:var(--danger); font-weight:600; border-left:0.5px solid var(--sep); }
+  </style>
+</head>
+<body>
+  <div class="phone" id="ME-DEVICES" data-des-id="DES-MOB-DEVICES" data-phone-frame="390">
+    <div class="nav">
+      <button class="back" type="button" id="back" aria-label="Quay lại">
+        <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+        Tôi
+      </button>
+    </div>
+    <div class="content">
+      <div class="large" id="pageTitle">Thiết bị đăng nhập</div>
+      <p class="hint" id="devicesHint">Mỗi thiết bị / cài đặt là một phiên đăng nhập. Bạn có thể đăng xuất phiên trên thiết bị khác.</p>
+      <div class="state" id="devicesLoading">Đang tải…</div>
+      <div class="state error" id="devicesError">Không tải được danh sách thiết bị.</div>
+      <div class="state" id="devicesEmpty">Chưa có thiết bị. Đăng nhập lại để phiên hiện tại được ghi nhận.</div>
+      <div class="list" id="devicesList" data-field="device">
+        <article class="card" data-device-id="dev-current" data-current="true">
+          <div class="card-top">
+            <div class="title">iPhone 15 Pro</div>
+            <span class="badge">Thiết bị này</span>
+          </div>
+          <div class="meta">
+            <div class="row"><span class="k">Đăng nhập</span><span class="v">19/11/2026 07:05</span></div>
+            <div class="row"><span class="k">Dùng gần nhất</span><span class="v">19/11/2026 07:32</span></div>
+          </div>
+          <button class="danger" type="button" data-revoke>Đăng xuất thiết bị</button>
+        </article>
+        <article class="card" data-device-id="dev-other" data-current="false">
+          <div class="card-top">
+            <div class="title">iPad Air</div>
+          </div>
+          <div class="meta">
+            <div class="row"><span class="k">Đăng nhập</span><span class="v">12/11/2026 18:40</span></div>
+            <div class="row"><span class="k">Dùng gần nhất</span><span class="v">18/11/2026 21:10</span></div>
+          </div>
+          <button class="danger" type="button" data-revoke>Đăng xuất thiết bị</button>
+        </article>
+      </div>
+    </div>
+    <div class="toast" id="toastOk">Đã đăng xuất thiết bị</div>
+    <div class="mask" id="confirmRevoke" role="dialog" aria-modal="true">
+      <div class="dlg">
+        <h3>Đăng xuất thiết bị này?</h3>
+        <p id="confirmLabel">iPad Air</p>
+        <div class="acts">
+          <button type="button" id="confirmCancel">Huỷ</button>
+          <button type="button" class="bad" id="confirmOk">Đăng xuất</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var pending = null;
+      var mask = document.getElementById('confirmRevoke');
+      var toast = document.getElementById('toastOk');
+      var confirmLabel = document.getElementById('confirmLabel');
+      var list = document.getElementById('devicesList');
+      function showToast() {
+        toast.classList.add('show');
+        setTimeout(function () { toast.classList.remove('show'); }, 2200);
+      }
+      list.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-revoke]');
+        if (!btn || btn.disabled) return;
+        var card = btn.closest('.card');
+        pending = { btn: btn, card: card, current: card.getAttribute('data-current') === 'true' };
+        confirmLabel.textContent = card.querySelector('.title').textContent;
+        mask.classList.add('show');
+      });
+      document.getElementById('confirmCancel').onclick = function () {
+        pending = null;
+        mask.classList.remove('show');
+      };
+      document.getElementById('confirmOk').onclick = function () {
+        if (!pending) return;
+        pending.btn.disabled = true;
+        mask.classList.remove('show');
+        showToast();
+        if (!pending.current) {
+          pending.card.remove();
+          if (!list.querySelector('.card')) {
+            document.getElementById('devicesEmpty').classList.add('show');
+          }
+        }
+        pending = null;
+      };
+      document.getElementById('back').onclick = function () {
+        document.title = 'RMMS · back → toi';
+      };
+    })();
+  </script>
+</body>
+</html>

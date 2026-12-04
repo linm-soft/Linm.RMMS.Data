@@ -2,65 +2,57 @@
 
 schemaVersion: 1
 feature: web-rmms-role-gate
-packKind: list
+packKind: shell
 role: qa
-status: done
-skillVersion: 2026.09.05.03
-writtenAt: 2026-09-30T17:10:00.000Z
-taskId: task_e509788f
-contentHash: sha256:cc33bfbc2361d40d732e6b018e209ccce2e8778cce33f39c7766119237ba4216
+status: blocked
+skillVersion: 2026.11.15.2
+writtenAt: 2026-11-18T13:52:44.000Z
+contentHash: sha256:b91063493cef4341a85c8f87155a86b1630a387773ebc55aa3e298a3eb54a798
+taskId: task_a2d342bb
 changeScope: edit_page
-formPattern: Mobile full ≤430 · profile RO + visibility
-formType: phone-gate
+route_confirm: keep
 autoApprove: ON
 e2eQa: ON
+verdict: FAIL
 
 ## Decisions
-- changeScope: edit_page
-- mfe: D:/AI-QLBD/MFE-Source/Linm.Web.RMMS.Mobile · mfeStdRoute=/web-rmms-role-gate
-- runtimeUrl: `http://localhost:9301/web-rmms-role-gate` · existing start:std · **cấm** kill worker
-- be docker: D:/AI-QLBD/Linm.RMMS.WebService · api/bff/mobile-bff healthy
-- T-QA-RG-01 PASS · S0/S1/QA-20 PNG distinct · yarn build PASS
-- compile fix: roleGate searchJobTitles querystring (apiClient.get 1-arg) · cleared WDS overlay
-- AutoCode: phoneGate testid `rmms-role-gate-page` · S1 home · QA-20 hub peer
-- DES-GRID/filter Kind B: WAIVE phone
+- changeScope: edit_page · packKind shell · dual native
+- e2eQa: ON · yarn e2e-qa-mobile · **FAIL** (A10 PASS · A11/A9/A3/P6/P6-2 FAIL)
+- iosPhase: phase1_iphone · A4-IPAD DEFER
+- stack: API:5101 · BFF:5202 host dotnet · PG/Redis docker (compose NuGet 401 → --skip-start)
+- bundle/package: com.drvn.rmms.store (override CLI default org.linmsoft.rmms)
+- VERIFY GATE: iOS xcodegen+build · Android assembleDebug · BFF dotnet **PASS**
+- root: **GAP-DEV-MOB-CRASH-01** LinmCopy 6 duplicate keys → iOS cold-start crash
+- Android: auto-gen flow miss guest→login order · yaml rewritten guest→Tôi
+- visual align: **BLOCKED** thiếu A3/P6 CORE PNG · cấm PASS visual
+- next: qa_fail_rollback → Dev remove LinmCopy dups · re-QA · **cấm** start review
 - open questions: none
 
 ## Inventory (slim)
-| id | label | controlHint | notes |
-|----|-------|-------------|-------|
-| profile.* | hồ sơ | Chip RO | S0 · enrich soft `…` |
-| roleCaps.* | caps | Flag RO | chips S0 |
-| seed.packageHint | seed | Dropdown | HAT→QL_HAT |
-| home tiles | Trang chủ | gated | S1 |
-| hub.quick | Hub | gated | QA-20 |
-| incident.btnAssign | Giao việc | Button | peer cite |
+| id | controlHint | notes |
+|----|-------------|-------|
+| profile.jobTitle*/package* | Chip RO | blocked e2e |
+| roleCaps.* | Flag RO | blocked e2e |
+| incident.btnAssign | gated | blocked e2e |
+| home/hub tiles | gated | crash before staff home |
 
 ## Screens / zones (ids only)
-- RG-00 · RG-01 · RG-02 · RG-03a · RG-03b
-- screens: specs/web-rmms-role-gate/qa/screens/{S0,S1,QA-20}.png · manifest ok=true
-- runtimeUrl=`http://localhost:9301/web-rmms-role-gate`
-- reviewUrl= file:///D:/AI-QLBD/Linm.RMMS.Data/specs/web-rmms-role-gate/ui/prototype/index.html
+- RG-00 · RG-01 · RG-03a..d · FAIL harvest CORE
+- PNG: qa/screens/A11-LAUNCH.png · A9-LOGIN.png · A11-LAUNCH-ios-crash-springboard.png · P6-CORE-fail-login.png
+- store: qa/store/web-rmms-role-gate/
+- e2e: qa/e2e/ios.yaml · android.yaml (guest→login→Tôi)
 
 ## API / tasks (ids only)
-- T-QA-RG-01 PASS · e2e runtime not static-only
-- debt soft: profile chips `…` at S0 · Hub empty when no caps
+- T-QA-RG-01: **FAIL**
+- FormMode↔API: A10 BFF PASS · profile enrich not exercised live
+- debt: Dev fix LinmCopy dups · re-run e2e-qa-mobile
 
 ## UNCLEAR
 - none
 
 ## Full paths (Read only if needed)
-- scenarios: D:/AI-QLBD/Linm.RMMS.Data/specs/web-rmms-role-gate/qa/scenarios.md
-- implement: D:/AI-QLBD/Linm.RMMS.Data/specs/web-rmms-role-gate/implement/web-rmms-role-gate.md
-- STATUS: D:/AI-QLBD/Linm.RMMS.Data/specs/web-rmms-role-gate/STATUS.md
-- prior compact: D:/AI-QLBD/Linm.RMMS.Data/specs/web-rmms-role-gate/handoff/dev-compact.md
-
-## Handoff next
-| Role | Do |
-|------|----|
-| review | findings · REVIEW-META · compact · **cấm** start từ task QA |
-
-## Cấm
-- ERP.* · phase=done · taskkill node/yarn rộng · start role khác · static-only PASS
-
-<!-- compact schemaVersion=1 role=qa feature=web-rmms-role-gate taskId=task_e509788f -->
+- scenarios: /Users/mac/LINM-ORG/AI-QLBD/Linm.RMMS.Data/specs/web-rmms-role-gate/qa/scenarios.md
+- CAPTURE: /Users/mac/LINM-ORG/AI-QLBD/Linm.RMMS.Data/specs/web-rmms-role-gate/qa/store/web-rmms-role-gate/CAPTURE.md
+- manifest: /Users/mac/LINM-ORG/AI-QLBD/Linm.RMMS.Data/specs/web-rmms-role-gate/qa/store/web-rmms-role-gate/manifest.json
+- STATUS: /Users/mac/LINM-ORG/AI-QLBD/Linm.RMMS.Data/specs/web-rmms-role-gate/STATUS.md
+- LinmCopy: /Users/mac/LINM-ORG/AI-QLBD/Linm.RMMS.Mobile.iOS/Presentation/Shared/LinmCopy.swift

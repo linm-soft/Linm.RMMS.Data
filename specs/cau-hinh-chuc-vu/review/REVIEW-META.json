@@ -1,0 +1,12 @@
+{
+  "feature": "cau-hinh-chuc-vu",
+  "status": "fix_gaps",
+  "review_confirm": "fix_gaps",
+  "taskId": "task_60c1458e",
+  "analyHash": "sha256:chuc-vu-analy-20261119a",
+  "bffContentHash": "sha256:chuc-vu-bff-20261119a",
+  "ship": false,
+  "skillVersion": "2026.11.18.1",
+  "writtenAt": "2026-11-20T01:51:00.000Z",
+  "autoApprove": true
+}

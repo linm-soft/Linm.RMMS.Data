@@ -1,0 +1,10 @@
+{
+  "feature": "giam-sat-ban-do-camera",
+  "status": "confirmed",
+  "review_confirm": "fix_gaps",
+  "taskId": "task_ef1da5a8",
+  "writtenAt": "2026-11-19T00:50:00.000Z",
+  "autoApprove": true,
+  "gaps": ["GAP-QA-E2E-MOB-01", "GAP-QA-CAPTURE-01"],
+  "phaseDone": false
+}

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RMMS · Tuần kiểm · iOS · tuan-kiem</title>
+  <style>
+    :root {
+      --blue: #0C84C0; --green: #34C759; --orange: #FF9500; --red: #FF3B30;
+      --indigo: #5856D6; --teal: #30B0C7; --gray: #8E8E93;
+      --surface: #F2F2F7; --card: #fff; --label: #1C1C1E; --muted: #8E8E93;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      background: #1c1c1e; color: var(--label);
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    }
+    .phone {
+      width: 390px; height: 844px; background: var(--surface);
+      border-radius: 44px; overflow: hidden; position: relative;
+      box-shadow: 0 20px 60px rgba(0,0,0,.45);
+      display: flex; flex-direction: column;
+    }
+    .status-bar {
+      height: 54px; padding: 14px 28px 0; display: flex; justify-content: space-between;
+      font-size: 15px; font-weight: 600; color: var(--label);
+    }
+    .nav-bar {
+      display: flex; align-items: center; min-height: 44px;
+      padding: 0 8px 4px; background: transparent;
+    }
+    .nav-btn {
+      border: 0; background: transparent; color: var(--blue);
+      width: 44px; height: 44px; border-radius: 22px; cursor: pointer;
+      display: grid; place-items: center;
+    }
+    .nav-title { flex: 1; }
+    .large-title {
+      font-size: 34px; font-weight: 700; letter-spacing: -0.5px;
+      padding: 0 16px 8px;
+    }
+    .content { flex: 1; overflow: auto; padding: 0 0 96px; }
+    .hero-card {
+      margin: 0 16px 12px; padding: 16px; border-radius: 16px;
+      background: linear-gradient(165deg, #086A9A 0%, #0C84C0 55%, #2A9AD4 100%);
+      color: #fff; cursor: pointer;
+    }
+    .hero-card.idle {
+      background: var(--card); color: var(--label);
+      border: 1px dashed rgba(60,60,67,.28);
+    }
+    .hero-eyebrow { font-size: 13px; font-weight: 600; opacity: .95; }
+    .hero-card.idle .hero-eyebrow { color: var(--muted); opacity: 1; }
+    .hero-title { font-size: 22px; font-weight: 700; margin: 8px 0 6px; letter-spacing: -0.3px; }
+    .hero-meta { font-size: 13px; line-height: 1.45; opacity: .92; }
+    .hero-card.idle .hero-meta { color: var(--muted); opacity: 1; }
+    .hero-badge {
+      display: inline-block; margin-top: 10px; font-size: 12px; font-weight: 600;
+      padding: 3px 8px; border-radius: 999px; background: rgba(255,255,255,.22);
+    }
+    .btn {
+      border: 0; border-radius: 12px; padding: 14px; font-size: 16px; font-weight: 600;
+      cursor: pointer; font-family: inherit;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn-primary {
+      margin: 0 16px 12px; width: calc(100% - 32px);
+      background: var(--blue); color: #fff;
+    }
+    .section-label {
+      font-size: 13px; font-weight: 600; color: var(--muted);
+      margin: 4px 16px 8px; text-transform: uppercase; letter-spacing: .02em;
+    }
+    .card-group {
+      margin: 0 16px 16px; background: var(--card); border-radius: 12px; overflow: hidden;
+    }
+    .row {
+      display: flex; align-items: center; gap: 12px; padding: 12px;
+      border-bottom: 0.5px solid rgba(60,60,67,.12); cursor: pointer;
+      min-height: 56px;
+    }
+    .row:last-child { border-bottom: 0; }
+    .row-icon {
+      width: 36px; height: 36px; border-radius: 10px; color: #fff;
+      display: grid; place-items: center; flex-shrink: 0; font-size: 16px;
+    }
+    .row-body { flex: 1; min-width: 0; }
+    .row-title { font-size: 16px; font-weight: 600; }
+    .row-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .badge {
+      font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 999px;
+    }
+    .badge.green { background: rgba(52,199,89,.15); color: #1f8f3a; }
+    .badge.blue { background: rgba(12,132,192,.15); color: var(--blue); }
+    .chev { color: var(--muted); }
+    .work-grid {
+      margin: 0 16px 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    }
+    .tile {
+      background: var(--card); border-radius: 14px; padding: 14px 12px;
+      min-height: 88px; cursor: pointer; border: 0; text-align: left;
+      font-family: inherit; color: var(--label);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .tile .ico {
+      width: 36px; height: 36px; border-radius: 10px; color: #fff;
+      display: grid; place-items: center; font-size: 15px;
+    }
+    .tile .lbl { font-size: 15px; font-weight: 600; line-height: 1.25; }
+    .empty {
+      margin: 0 16px 16px; padding: 20px; text-align: center;
+      color: var(--muted); font-size: 14px; background: var(--card); border-radius: 12px;
+    }
+    .toast {
+      position: absolute; left: 24px; right: 24px; bottom: 110px;
+      background: rgba(28,28,30,.92); color: #fff; border-radius: 12px;
+      padding: 12px 14px; font-size: 14px; display: none; z-index: 5;
+    }
+    .toast.on { display: block; }
+    .tab {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 84px;
+      background: rgba(255,255,255,.94); backdrop-filter: blur(12px);
+      border-top: 0.5px solid rgba(60,60,67,.18);
+      display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 0 20px;
+    }
+    .tab button {
+      border: 0; background: transparent; color: var(--muted);
+      font-size: 10px; display: flex; flex-direction: column; align-items: center; gap: 2px;
+      cursor: pointer; font-family: inherit;
+    }
+    .tab button.on { color: var(--blue); }
+    .tab .ico { font-size: 20px; }
+    .board {
+      position: absolute; top: 12px; right: -220px; width: 200px;
+      background: #2c2c2e; color: #fff; border-radius: 12px; padding: 12px; font-size: 12px;
+    }
+    .board h4 { margin: 0 0 8px; font-size: 13px; }
+    .board a { color: #64d2ff; display: block; margin: 4px 0; }
+  </style>
+</head>
+<body>
+  <div class="phone" id="sc-tuan-kiem" data-des="DES-MOB-TK-HUB" data-feature="tuan-kiem">
+    <div class="status-bar"><span>9:41</span><span>●●● Wi‑Fi</span></div>
+    <div class="nav-bar">
+      <button class="nav-btn" type="button" aria-label="Back">‹</button>
+      <div class="nav-title"></div>
+      <button class="nav-btn" type="button" aria-label="More">···</button>
+    </div>
+    <div class="large-title" id="pageTitle">Tuần kiểm</div>
+    <div class="content">
+      <!-- inspect-hero · live state (prototype) · ẩn checkInCount GAP-TK-CTX-05 -->
+      <div class="hero-card" id="inspect-hero" data-zone="inspect-hero" data-state="live" role="button" tabindex="0">
+        <div class="hero-eyebrow">Ca đang kiểm</div>
+        <div class="hero-title" id="hero-route">QL.1</div>
+        <div class="hero-meta">
+          <div id="hero-chainage">Km 12+000 – 18+500</div>
+          <div id="hero-person">NV.TK01 · Trần Văn B</div>
+          <div id="hero-code">TK-2026-1120-01</div>
+        </div>
+        <span class="hero-badge" id="hero-status">Đang tuần</span>
+      </div>
+
+      <button class="btn btn-primary" id="btn-open-inspect" type="button" data-zone="btn-open-inspect">Thêm ca</button>
+
+      <div class="section-label">Tuyến được giao</div>
+      <div class="card-group" id="inspect-assigned-routes" data-zone="inspect-assigned-routes">
+        <div class="row" data-nav="tuan-kiem-mo-dot">
+          <div class="row-icon" style="background:var(--teal)">↗</div>
+          <div class="row-body">
+            <div class="row-title">QL.1 · Đoạn A</div>
+            <div class="row-sub">Km 12+000 – 18+500 · sẵn sàng mở</div>
+          </div>
+          <span class="chev">›</span>
+        </div>
+        <div class="row" data-nav="tuan-kiem-mo-dot">
+          <div class="row-icon" style="background:var(--indigo)">↗</div>
+          <div class="row-body">
+            <div class="row-title">ĐT.12 · Đoạn B</div>
+            <div class="row-sub">Km 0+000 – 5+200</div>
+          </div>
+          <span class="chev">›</span>
+        </div>
+      </div>
+
+      <div class="section-label">Việc tuần kiểm</div>
+      <div class="work-grid" id="inspect-work" data-zone="inspect-work">
+        <button class="tile" id="work-bao-ve" type="button" data-nav="tuan-kiem-nhom" data-group="bao-ve">
+          <span class="ico" style="background:var(--blue)">🛡</span>
+          <span class="lbl">Bảo vệ kết cấu</span>
+        </button>
+        <button class="tile" id="work-hu-hong" type="button" data-nav="tuan-kiem-nhom" data-group="hu-hong">
+          <span class="ico" style="background:var(--orange)">⚠</span>
+          <span class="lbl">Hư hỏng</span>
+        </button>
+        <button class="tile" id="work-atgt" type="button" data-nav="tuan-kiem-nhom" data-group="atgt">
+          <span class="ico" style="background:var(--red)">⏹</span>
+          <span class="lbl">An toàn giao thông</span>
+        </button>
+        <button class="tile" id="work-nhat-ky" type="button" data-nav="tuan-kiem-so">
+          <span class="ico" style="background:var(--indigo)">📒</span>
+          <span class="lbl">Nhật ký</span>
+        </button>
+        <button class="tile" id="work-tan-suat" type="button" data-nav="tan-suat">
+          <span class="ico" style="background:var(--teal)">◷</span>
+          <span class="lbl">Tần suất</span>
+        </button>
+        <button class="tile" id="work-tam-dung" type="button" data-nav="tuan-kiem-ket-ca" data-action="tam-dung">
+          <span class="ico" style="background:var(--gray)">❚❚</span>
+          <span class="lbl">Tạm dừng</span>
+        </button>
+      </div>
+
+      <div class="section-label">Đợt đang kiểm</div>
+      <div class="card-group" id="inspect-active" data-zone="inspect-active">
+        <div class="row" data-nav="tuan-kiem-detail">
+          <div class="row-icon" style="background:var(--blue)">TK</div>
+          <div class="row-body">
+            <div class="row-title">TK-2026-1120-01</div>
+            <div class="row-sub">QL.1 · Km 12+000 – 18+500</div>
+          </div>
+          <span class="badge blue">Đang tuần</span>
+          <span class="chev">›</span>
+        </div>
+      </div>
+
+      <div class="section-label">Đã kết thúc hôm nay</div>
+      <div class="card-group" id="inspect-ended" data-zone="inspect-ended">
+        <div class="row" data-nav="tuan-kiem-detail">
+          <div class="row-icon" style="background:var(--green)">✓</div>
+          <div class="row-body">
+            <div class="row-title">TK-2026-1119-03</div>
+            <div class="row-sub">ĐT.12 · Km 0+000 – 5+200</div>
+          </div>
+          <span class="badge green">Xong</span>
+          <span class="chev">›</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" data-zone="toast"></div>
+
+    <nav class="tab" aria-label="Tab bar">
+      <button type="button"><span class="ico">⌂</span>Trang chủ</button>
+      <button type="button" class="on"><span class="ico">◎</span>Tuần kiểm</button>
+      <button type="button"><span class="ico">＋</span>Thêm</button>
+      <button type="button"><span class="ico">☰</span>Việc</button>
+      <button type="button"><span class="ico">☺</span>Tôi</button>
+    </nav>
+  </div>
+
+  <aside class="board">
+    <h4>Board · tuan-kiem</h4>
+    <div>DES-MOB-TK-HUB · #sc-tuan-kiem</div>
+    <a href="./index.html#sc-tuan-kiem">iOS prototype</a>
+    <a href="../android/index.html#sc-tuan-kiem">Android prototype</a>
+    <div style="margin-top:8px;opacity:.8">GAP-TK-CTX-05 · ẩn check-in KPI<br/>cấm POST hub · cấm mfeStdUrl</div>
+  </aside>
+
+  <script>
+    (function () {
+      var toast = document.getElementById('toast');
+      function show(msg) {
+        toast.textContent = msg;
+        toast.classList.add('on');
+        clearTimeout(show._t);
+        show._t = setTimeout(function () { toast.classList.remove('on'); }, 2200);
+      }
+      document.getElementById('btn-open-inspect').addEventListener('click', function () {
+        show('→ tuan-kiem-mo-dot (Thêm ca)');
+      });
+      document.getElementById('inspect-hero').addEventListener('click', function () {
+        show('→ tuan-kiem-detail');
+      });
+      document.querySelectorAll('[data-nav]').forEach(function (el) {
+        el.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var nav = el.getAttribute('data-nav');
+          var group = el.getAttribute('data-group');
+          var action = el.getAttribute('data-action');
+          var msg = '→ ' + nav;
+          if (group) msg += ' group=' + group;
+          if (action) msg += '?action=' + action;
+          if (nav !== 'tan-suat' && el.closest('#inspect-work')) {
+            /* session chosen in live prototype */
+          }
+          show(msg);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

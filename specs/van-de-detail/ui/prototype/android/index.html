@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RMMS · Chi tiết sự cố · van-de-detail · Android</title>
+  <style>
+    :root {
+      --blue: #0C84C0; --deep: #086A9A; --success: #34C759; --warn: #FF9500; --danger: #FF3B30;
+      --surface: #F2F2F7; --card: #fff; --muted: #8E8E93; --label: #1C1C1E;
+      --sep: rgba(60,60,67,.29);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      font-family: "Roboto", "Noto Sans", system-ui, sans-serif;
+      background: #1c1c1e; color: var(--label);
+    }
+    .phone {
+      width: 412px; height: 915px; background: var(--surface); border-radius: 28px;
+      overflow: hidden; position: relative; display: flex; flex-direction: column;
+      box-shadow: 0 20px 60px rgba(0,0,0,.45);
+    }
+    .status-bar { height: 28px; flex-shrink: 0; background: var(--card); }
+    .top-app-bar {
+      display: flex; align-items: center; gap: 4px; min-height: 56px;
+      background: var(--card); box-shadow: 0 1px 0 var(--sep); flex-shrink: 0;
+    }
+    .icon-btn {
+      width: 48px; height: 48px; border: 0; background: none; color: var(--label);
+      display: grid; place-items: center; cursor: pointer; border-radius: 24px;
+    }
+    .icon-btn svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .top-title { flex: 1; font-size: 20px; font-weight: 500; padding-right: 12px; }
+    .content { flex: 1; overflow: auto; padding-bottom: 88px; }
+    .banner {
+      margin: 12px 16px 0; padding: 12px 14px; border-radius: 8px;
+      background: #FFE5E5; color: #C41E1E; font-size: 13px; display: none;
+      align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .banner.show { display: flex; }
+    .banner button {
+      border: 0; background: #C41E1E; color: #fff; border-radius: 4px;
+      padding: 8px 12px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .loading { text-align: center; padding: 48px 16px; color: var(--muted); font-size: 13px; display: none; }
+    .loading.show { display: block; }
+    .hero { padding: 16px 20px 8px; }
+    .code-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+    .code-value { font-size: 28px; font-weight: 700; margin-top: 2px; }
+    .badge {
+      display: inline-block; margin-top: 8px; padding: 4px 10px; border-radius: 4px;
+      font-size: 13px; font-weight: 600; background: #FFF6E5; color: #B86B00;
+    }
+    .badge.open { background: #E5F6FF; color: #086A9A; }
+    .badge.closed { background: #E5E5EA; color: #636366; }
+    .card-group {
+      margin: 8px 16px; background: var(--card); border-radius: 12px; overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,.08);
+    }
+    .row { padding: 14px 16px; border-bottom: 1px solid var(--sep); }
+    .row:last-child { border-bottom: 0; }
+    .row.tap { cursor: pointer; }
+    .row-sub { font-size: 12px; color: var(--muted); }
+    .row-title { font-size: 16px; font-weight: 500; margin-top: 2px; word-break: break-word; }
+    .row-title.muted { color: var(--muted); }
+    .chip {
+      display: inline-block; margin-top: 4px; padding: 2px 8px; border-radius: 4px;
+      font-size: 12px; font-weight: 600; background: #E5F6FF; color: var(--deep);
+    }
+    .chip.off { background: #E5E5EA; color: #636366; }
+    .photos { display: flex; gap: 10px; padding: 12px 16px; overflow-x: auto; }
+    .photo {
+      width: 96px; height: 96px; flex-shrink: 0; border-radius: 8px;
+      background: linear-gradient(135deg, #5ac8fa, #007aff); color: #fff;
+      display: grid; place-items: center; font-size: 12px; font-weight: 600;
+    }
+    .peer {
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin: 8px 16px;
+    }
+    .peer button {
+      border: 0; background: var(--card); border-radius: 8px; min-height: 80px;
+      padding: 10px 6px; font: inherit; font-size: 12px; font-weight: 600;
+      color: var(--label); cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.08);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+    }
+    .peer button:disabled { opacity: .4; cursor: default; }
+    .peer svg { width: 22px; height: 22px; stroke: var(--blue); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .close-box { margin: 8px 16px 16px; }
+    .close-box label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    .close-box textarea {
+      width: 100%; min-height: 80px; border: 1px solid var(--sep); border-radius: 4px;
+      padding: 12px 14px; font: inherit; font-size: 16px; background: var(--card); resize: vertical;
+    }
+    .btn-primary {
+      width: 100%; min-height: 48px; margin-top: 12px; border: 0; border-radius: 8px;
+      background: var(--blue); color: #fff; font: inherit; font-size: 16px; font-weight: 600;
+      cursor: pointer; text-transform: none; letter-spacing: .01em;
+    }
+    .btn-primary:disabled { opacity: .45; cursor: default; }
+    .empty {
+      text-align: center; padding: 64px 24px; color: var(--muted); font-size: 15px; display: none;
+    }
+    .empty.show { display: block; }
+    .nav-bar-bottom {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 72px;
+      background: #F9F9F9; border-top: 1px solid var(--sep);
+      display: flex; padding: 6px 0 12px;
+    }
+    .nav-bar-bottom b {
+      flex: 1; text-align: center; font-size: 11px; font-weight: 500; color: var(--muted);
+    }
+    .nav-bar-bottom b.on { color: var(--blue); }
+    .snackbar {
+      position: absolute; left: 16px; right: 16px; bottom: 88px; z-index: 20;
+      background: #323232; color: #fff; border-radius: 4px;
+      padding: 14px 16px; font-size: 14px; display: none;
+    }
+    .snackbar.show { display: block; }
+    .main.hidden { display: none; }
+  </style>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/></symbol>
+    <symbol id="i-calc" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h2M12 12h2M16 12h0M8 16h2M12 16h2M16 16h0"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/></symbol>
+  </svg>
+
+  <div class="phone" id="INC-D" data-des-id="DES-MOB-INC-DETAIL" data-feature="van-de-detail" data-tab="incident">
+    <div class="status-bar"></div>
+    <div class="top-app-bar" id="pageTitle">
+      <button type="button" class="icon-btn" aria-label="Back" onclick="toast('→ van-de')">
+        <svg viewBox="0 0 24 24"><use href="#i-chevron-left"/></svg>
+      </button>
+      <div class="top-title">Chi tiết sự cố</div>
+    </div>
+
+    <div class="banner" id="loadError">
+      <span>Không tải chi tiết. Thử lại.</span>
+      <button type="button" onclick="retryLoad()">Thử lại</button>
+    </div>
+    <div class="loading" id="loading">Đang tải…</div>
+    <div class="empty" id="empty404">Không tìm thấy sự cố.</div>
+
+    <div class="content main" id="main">
+      <div class="hero" id="hero">
+        <div class="code-label">Mã</div>
+        <div class="code-value" id="code">SC-2401</div>
+        <div><span class="badge open" id="statusBadge">Đang mở</span></div>
+      </div>
+
+      <div class="card-group" id="rows">
+        <div class="row" id="rowType"><div class="row-sub">Loại</div><div class="row-title">Nứt mặt đường</div></div>
+        <div class="row" id="rowRoute"><div class="row-sub">Tuyến</div><div class="row-title">QL.1</div></div>
+        <div class="row" id="rowKm"><div class="row-sub">Km</div><div class="row-title">Km 1556+080</div></div>
+        <div class="row" id="rowSeverity"><div class="row-sub">Mức</div><div class="row-title">Trung bình</div></div>
+        <div class="row tap" id="rowGps" onclick="toast('→ van-de?view=map&focus=')">
+          <div class="row-sub">Định vị</div>
+          <div class="row-title" id="gpsText">10.9620, 106.8518</div>
+          <span class="chip" id="gpsChip">Có định vị</span>
+        </div>
+        <div class="row" id="rowDiscoverer"><div class="row-sub">Người phát hiện sự cố</div><div class="row-title">Nguyễn Văn A</div></div>
+        <div class="row tap" id="rowPhone" onclick="toast('tel:0901234567')">
+          <div class="row-sub">Số điện thoại</div>
+          <div class="row-title" style="color:var(--blue)">0901234567</div>
+        </div>
+        <div class="row" id="rowWhen"><div class="row-sub">Thời gian</div><div class="row-title">20/11/2026 08:42</div></div>
+        <div class="row" id="rowChecks"><div class="row-sub">Hạng mục kiểm tra</div><div class="row-title">Nứt ngang · Ổ gà</div></div>
+        <div class="row" id="rowDesc"><div class="row-sub">Mô tả</div><div class="row-title">Vết nứt dài ~2 m, cần theo dõi.</div></div>
+        <div class="row" id="rowResult" style="display:none"><div class="row-sub">Kết quả</div><div class="row-title muted">—</div></div>
+      </div>
+
+      <div class="card-group" id="detail.photos">
+        <div class="row"><div class="row-sub">Ảnh</div></div>
+        <div class="photos" id="photos">
+          <div class="photo">Ảnh 1</div>
+          <div class="photo">Ảnh 2</div>
+        </div>
+      </div>
+
+      <div class="peer" id="peerActions">
+        <button type="button" id="entry.chatIcon" onclick="toast('→ van-de-trao-doi')">
+          <svg viewBox="0 0 24 24"><use href="#i-chat"/></svg>Trao đổi
+        </button>
+        <button type="button" id="peer.estimate" onclick="toast('→ uoc-luong')">
+          <svg viewBox="0 0 24 24"><use href="#i-calc"/></svg>Ước lượng
+        </button>
+        <button type="button" id="assignCta" onclick="toast('→ cong-viec?mode=assign')">
+          <svg viewBox="0 0 24 24"><use href="#i-briefcase"/></svg>Giao việc xử lý
+        </button>
+      </div>
+
+      <div class="close-box" id="closeBlock">
+        <label for="close.note">Ghi chú đóng (tuỳ chọn)</label>
+        <textarea id="close.note" placeholder="Ghi chú…"></textarea>
+        <button type="button" class="btn-primary" id="detail.close" onclick="closeIncident()">Đóng sự cố</button>
+      </div>
+    </div>
+
+    <div class="nav-bar-bottom" data-des-id="DES-MOB-TABBAR">
+      <b>Trang Chủ</b><b>Tuần đường</b><b class="on">Vấn đề</b><b>Công việc</b><b>Tôi</b>
+    </div>
+    <div class="snackbar" id="toast"></div>
+  </div>
+
+  <script>
+    var q = new URLSearchParams(location.search);
+    var closed = q.get('closed') === '1';
+    var fail = q.get('fail') === '1';
+    var nogps = q.get('nogps') === '1';
+    var nocaps = q.get('nocaps') === '1';
+    var notfound = q.get('404') === '1';
+
+    function toast(msg) {
+      var el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window.__t);
+      window.__t = setTimeout(function () { el.classList.remove('show'); }, 1800);
+    }
+
+    function applyClosed() {
+      closed = true;
+      document.getElementById('statusBadge').textContent = 'Đã đóng';
+      document.getElementById('statusBadge').className = 'badge closed';
+      document.getElementById('detail.close').disabled = true;
+      document.getElementById('close.note').disabled = true;
+    }
+
+    function closeIncident() {
+      var btn = document.getElementById('detail.close');
+      if (btn.disabled) { toast('Đã đóng'); return; }
+      btn.textContent = 'Đang đóng…';
+      btn.disabled = true;
+      setTimeout(function () {
+        toast('Đã đóng sự cố');
+        btn.textContent = 'Đóng sự cố';
+        applyClosed();
+      }, 400);
+    }
+
+    function retryLoad() {
+      fail = false;
+      document.getElementById('loadError').classList.remove('show');
+      document.getElementById('loading').classList.add('show');
+      setTimeout(function () {
+        document.getElementById('loading').classList.remove('show');
+        document.getElementById('main').classList.remove('hidden');
+      }, 500);
+    }
+
+    (function init() {
+      if (notfound) {
+        document.getElementById('main').classList.add('hidden');
+        document.getElementById('empty404').classList.add('show');
+        return;
+      }
+      if (fail) {
+        document.getElementById('main').classList.add('hidden');
+        document.getElementById('loadError').classList.add('show');
+        return;
+      }
+      if (nogps) {
+        document.getElementById('gpsText').textContent = '—';
+        document.getElementById('gpsText').className = 'row-title muted';
+        var chip = document.getElementById('gpsChip');
+        chip.textContent = 'Chưa có định vị';
+        chip.className = 'chip off';
+      }
+      if (nocaps) {
+        document.getElementById('assignCta').disabled = true;
+      }
+      if (closed) applyClosed();
+    })();
+  </script>
+</body>
+</html>

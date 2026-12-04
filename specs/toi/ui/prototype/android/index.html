@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RMMS · Tôi · Android</title>
+  <style>
+    :root {
+      --blue:#0C84C0; --deep:#086A9A; --success:#3CB448; --warn:#FCB43C; --danger:#F03C30;
+      --surface:#F2F2F7; --card:#fff; --label:#1C1C1E; --muted:#8E8E93; --sep:#E5E5EA;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Roboto,system-ui,sans-serif; background:#121212; min-height:100vh; display:flex; align-items:center; justify-content:center; }
+    .sprites { position:absolute; width:0; height:0; overflow:hidden; }
+    .phone { width:412px; height:915px; background:var(--surface); border-radius:28px; overflow:hidden; position:relative; display:flex; flex-direction:column; box-shadow:0 20px 60px rgba(0,0,0,.5); }
+    .status { height:28px; padding:6px 16px 0; font-size:12px; color:var(--muted); display:flex; justify-content:space-between; }
+    .content { flex:1; overflow:auto; padding:8px 0 88px; }
+    .large { font-size:28px; font-weight:700; padding:8px 16px 12px; color:var(--label); }
+    .hero { margin:0 16px 12px; background:var(--card); border-radius:16px; padding:14px; elevation:1; box-shadow:0 1px 2px rgba(0,0,0,.06); }
+    .pill { display:inline-flex; align-items:center; gap:6px; font-size:13px; color:var(--muted); background:#F2F2F7; border-radius:999px; padding:4px 10px; margin-bottom:8px; }
+    .name { font-size:20px; font-weight:700; color:var(--label); }
+    .view { font-size:14px; color:var(--muted); margin-top:4px; }
+    .sig { display:inline-flex; align-items:flex-end; gap:2px; height:12px; margin-left:4px; }
+    .sig i { display:block; width:3px; border-radius:1px; background:var(--success); }
+    .sig i:nth-child(1){height:4px} .sig i:nth-child(2){height:7px} .sig i:nth-child(3){height:10px} .sig i:nth-child(4){height:12px}
+    .section { font-size:13px; color:var(--muted); padding:14px 16px 6px; letter-spacing:.02em; }
+    .group { background:var(--card); margin:0 16px 8px; border-radius:12px; overflow:hidden; box-shadow:0 1px 2px rgba(0,0,0,.05); }
+    .row { display:flex; align-items:center; gap:12px; min-height:56px; padding:10px 14px; border-bottom:1px solid var(--sep); cursor:pointer; }
+    .row:last-child { border-bottom:0; }
+    .ico { width:30px; height:30px; border-radius:15px; display:grid; place-items:center; flex:0 0 30px; color:#fff; }
+    .ico svg { width:18px; height:18px; stroke:#fff; fill:none; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round; }
+    .body { flex:1; min-width:0; }
+    .t { font-size:16px; color:var(--label); }
+    .s { font-size:13px; color:var(--muted); margin-top:1px; }
+    .badge { font-size:12px; font-weight:700; color:#fff; background:var(--danger); border-radius:999px; min-width:20px; height:20px; padding:0 6px; display:grid; place-items:center; }
+    .badge.warn { background:var(--warn); color:#1C1C1E; }
+    .chev { color:#C7C7CC; }
+    .chev svg { width:14px; height:14px; stroke:#C7C7CC; fill:none; stroke-width:2; }
+    .danger .t { color:var(--danger); }
+    .tiles { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:0 16px 8px; }
+    .tile { background:var(--card); border-radius:12px; padding:12px; font-size:14px; color:var(--label); border:1.5px solid transparent; box-shadow:0 1px 2px rgba(0,0,0,.05); }
+    .tile.on { border-color:var(--blue); color:var(--blue); font-weight:600; }
+    .tab { position:absolute; left:0; right:0; bottom:0; height:72px; background:#fff; border-top:1px solid var(--sep); display:flex; padding:8px 2px 12px; }
+    .tab button { flex:1; border:0; background:transparent; display:flex; flex-direction:column; align-items:center; gap:2px; color:var(--muted); padding:0; }
+    .tab button.on { color:var(--blue); }
+    .tab svg { width:22px; height:22px; stroke:currentColor; fill:none; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round; }
+    .tab span { font-size:13px; line-height:16px; font-weight:500; }
+    .toast { position:absolute; left:16px; right:16px; bottom:88px; background:#323232; color:#fff; border-radius:8px; padding:12px 14px; font-size:14px; opacity:0; pointer-events:none; transition:opacity .2s; z-index:5; }
+    .toast.show { opacity:1; }
+    .mask { position:absolute; inset:0; background:rgba(0,0,0,.4); display:none; align-items:center; justify-content:center; z-index:6; }
+    .mask.show { display:flex; }
+    .dlg { width:300px; background:#fff; border-radius:12px; overflow:hidden; padding:20px 20px 12px; }
+    .dlg h3 { margin:0 0 8px; font-size:18px; }
+    .dlg p { margin:0 0 16px; font-size:14px; color:var(--muted); line-height:1.4; }
+    .dlg .acts { display:flex; justify-content:flex-end; gap:8px; }
+    .dlg .acts button { border:0; background:transparent; padding:10px 12px; font-size:14px; font-weight:600; color:var(--blue); border-radius:8px; }
+    .dlg .acts button.bad { color:var(--danger); }
+  </style>
+</head>
+<body>
+  <svg class="sprites" aria-hidden="true">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11.5 12 4l8 7.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-8.5z"/></symbol>
+    <symbol id="i-mappin" viewBox="0 0 24 24"><path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.2"/></symbol>
+    <symbol id="i-warning" viewBox="0 0 24 24"><path d="M12 3.5 22 20H2L12 3.5z"/><path d="M12 10v5"/><path d="M12 17.5h.01"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0-5.6 5.6L3 18v3h3l5.9-5.9a4 4 0 0 0 5.6-5.6l-2.5 2.5-2.5-2.5 2.5-2.5z"/></symbol>
+    <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 19.5c1.8-3.2 4.2-4.5 7-4.5s5.2 1.3 7 4.5"/></symbol>
+    <symbol id="i-sync" viewBox="0 0 24 24"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15.5-6.4L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15.5 6.4L3 16"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17h12l-1.2-1.2A6.5 6.5 0 0 1 15 11V9a3 3 0 1 0-6 0v2a6.5 6.5 0 0 1-1.8 4.8L6 17z"/><path d="M10 17a2 2 0 0 0 4 0"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 10v6"/><path d="M12 7.5h.01"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 7h12M8 12h12M8 17h12"/><path d="M4 7h.01M4 12h.01M4 17h.01"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.2M12 18.8V21M4.9 6.5l1.6 1.6M17.5 17.9l1.6 1.6M3 12h2.2M18.8 12H21M4.9 17.5l1.6-1.6M17.5 6.1l1.6-1.6"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 7V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2v-2"/><path d="M15 12H3"/><path d="M6 9l-3 3 3 3"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  </svg>
+
+  <div class="phone" id="meRoot" data-des-id="DES-MOB-ME">
+    <div class="status"><span>9:41</span><span>LTE</span></div>
+    <div class="content">
+      <div class="large">Tôi</div>
+
+      <div class="hero" id="meProfile">
+        <div class="pill" id="orgSignal">
+          IV.1
+          <span class="sig" data-net-signal title="Tốt"><i></i><i></i><i></i><i></i></span>
+          Tốt
+        </div>
+        <div class="name" id="displayName">Nguyễn Văn A</div>
+        <div class="view" id="activeView">Tuần đường</div>
+      </div>
+
+      <div class="tiles" data-field="views">
+        <div class="tile on">Tuần đường</div>
+        <div class="tile">Văn phòng</div>
+        <div class="tile">Giám sát</div>
+        <div class="tile">Quản trị</div>
+      </div>
+
+      <div class="section">Đồng bộ &amp; thông báo</div>
+      <div class="group">
+        <div class="row" id="meOffline" data-nav="luu-tru">
+          <div class="ico" style="background:#E65100"><svg viewBox="0 0 24 24"><use href="#i-sync"/></svg></div>
+          <div class="body"><div class="t">Hàng đợi mất sóng</div><div class="s">2 chờ</div></div>
+          <span class="badge warn">2</span>
+          <span class="chev"><svg viewBox="0 0 24 24"><use href="#i-chevron-right"/></svg></span>
+        </div>
+        <div class="row" id="meNotify" data-nav="thong-bao">
+          <div class="ico" style="background:var(--blue)"><svg viewBox="0 0 24 24"><use href="#i-bell"/></svg></div>
+          <div class="body"><div class="t">Thông báo</div></div>
+          <span class="badge">3</span>
+          <span class="chev"><svg viewBox="0 0 24 24"><use href="#i-chevron-right"/></svg></span>
+        </div>
+      </div>
+
+      <div class="section">Tài khoản</div>
+      <div class="group">
+        <div class="row" id="meFeedback" data-nav="toi-gop-y">
+          <div class="ico" style="background:#30B0C7"><svg viewBox="0 0 24 24"><use href="#i-info"/></svg></div>
+          <div class="body"><div class="t">Góp ý hệ thống</div></div>
+          <span class="chev"><svg viewBox="0 0 24 24"><use href="#i-chevron-right"/></svg></span>
+        </div>
+        <div class="row" id="meChainage" data-nav="toi-ly-trinh">
+          <div class="ico" style="background:#34C759"><svg viewBox="0 0 24 24"><use href="#i-mappin"/></svg></div>
+          <div class="body"><div class="t">Xem lý trình của tôi</div></div>
+          <span class="chev"><svg viewBox="0 0 24 24"><use href="#i-chevron-right"/></svg></span>
+        </div>
+        <div class="row" id="meDevices" data-nav="toi-thiet-bi">
+          <div class="ico" style="background:#5856D6"><svg viewBox="0 0 24 24"><use href="#i-list"/></svg></div>
+          <div class="body"><div class="t">Thiết bị đăng nhập</div></div>
+          <span class="chev"><svg viewBox="0 0 24 24"><use href="#i-chevron-right"/></svg></span>
+        </div>
+        <div class="row" id="mePassword" data-nav="toi-doi-mat-khau">
+          <div class="ico" style="background:#8E8E93"><svg viewBox="0 0 24 24"><use href="#i-gear"/></svg></div>
+          <div class="body"><div class="t">Đổi mật khẩu</div></div>
+          <span class="chev"><svg viewBox="0 0 24 24"><use href="#i-chevron-right"/></svg></span>
+        </div>
+        <div class="row" id="meInfo" data-nav="toi-cap-nhat">
+          <div class="ico" style="background:var(--blue)"><svg viewBox="0 0 24 24"><use href="#i-person"/></svg></div>
+          <div class="body"><div class="t">Cập nhật thông tin</div></div>
+          <span class="chev"><svg viewBox="0 0 24 24"><use href="#i-chevron-right"/></svg></span>
+        </div>
+        <div class="row danger" id="meLogout">
+          <div class="ico" style="background:var(--danger)"><svg viewBox="0 0 24 24"><use href="#i-logout"/></svg></div>
+          <div class="body"><div class="t">Đăng xuất</div></div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="tab" data-des-id="DES-MOB-TABBAR" aria-label="shell-tabs">
+      <button type="button"><svg viewBox="0 0 24 24"><use href="#i-home"/></svg><span>Trang Chủ</span></button>
+      <button type="button"><svg viewBox="0 0 24 24"><use href="#i-mappin"/></svg><span>Tuần đường</span></button>
+      <button type="button"><svg viewBox="0 0 24 24"><use href="#i-warning"/></svg><span>Vấn đề</span></button>
+      <button type="button"><svg viewBox="0 0 24 24"><use href="#i-wrench"/></svg><span>Công việc</span></button>
+      <button type="button" class="on"><svg viewBox="0 0 24 24"><use href="#i-person"/></svg><span>Tôi</span></button>
+    </nav>
+
+    <div class="toast" id="toast"></div>
+    <div class="mask" id="mask">
+      <div class="dlg" role="dialog" aria-labelledby="dlgTitle">
+        <h3 id="dlgTitle">Đăng xuất?</h3>
+        <p>Bạn sẽ cần đăng nhập lại để dùng tuần đường và nghiệp vụ.</p>
+        <div class="acts">
+          <button type="button" onclick="hideConfirm()">Huỷ</button>
+          <button type="button" class="bad" onclick="doLogout()">Đăng xuất</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toast(msg) {
+      var el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window.__t);
+      window.__t = setTimeout(function () { el.classList.remove('show'); }, 2200);
+    }
+    function hideConfirm() { document.getElementById('mask').classList.remove('show'); }
+    function doLogout() { hideConfirm(); toast('Đã đăng xuất'); }
+    document.getElementById('meLogout').addEventListener('click', function () {
+      document.getElementById('mask').classList.add('show');
+    });
+    document.querySelectorAll('[data-nav]').forEach(function (row) {
+      row.addEventListener('click', function () { toast('Mở · ' + row.getAttribute('data-nav')); });
+    });
+    document.querySelectorAll('.tile').forEach(function (tile) {
+      tile.addEventListener('click', function () {
+        document.querySelectorAll('.tile').forEach(function (t) { t.classList.remove('on'); });
+        tile.classList.add('on');
+        document.getElementById('activeView').textContent = tile.textContent;
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+{
+  "feature": "toi",
+  "capturedAt": "2026-11-15T04:05:00.000Z",
+  "iosDevice": "iPhone 17 Pro Max",
+  "method": "e2e-qa-mobile",
+  "iosPhase": "phase1_iphone",
+  "visualAlign": "Aligned",
+  "ok": true,
+  "steps": [
+    {
+      "id": "A10-BFF",
+      "result": "PASS",
+      "store": ["A10", "P11"],
+      "scenario": "App gọi BFF khi mở toi",
+      "expect": "BFF listen; dữ liệu thật — không mock in-app",
+      "actual": ":5202 listen · login+GET auth/profile live"
+    },
+    {
+      "id": "A11-LAUNCH",
+      "result": "PASS",
+      "screenshot": "A11-LAUNCH.png",
+      "store": ["A11"],
+      "scenario": "Cán bộ mở app trên iPhone",
+      "expect": "Thấy màn khách/home, title đọc được, không màn đen",
+      "actual": "Khách · CTA Đăng nhập · 1320×2868"
+    },
+    {
+      "id": "A9-LOGIN",
+      "result": "PASS",
+      "screenshot": "A9-LOGIN.png",
+      "store": ["A9", "P10"],
+      "scenario": "Cán bộ đăng nhập",
+      "expect": "Form tiếng Việt, vào được Trang chủ",
+      "actual": "Form filled linm-soft · Đăng nhập → sc-home"
+    },
+    {
+      "id": "A3-CORE",
+      "result": "PASS",
+      "screenshot": "A3-CORE.png",
+      "store": ["A3", "A11"],
+      "scenario": "Cán bộ vào màn toi trên iPhone",
+      "expect": "Title và việc chính khớp prototype",
+      "actual": "Tôi · Linm Soft Admin · RMMS+Tốt · views · rows · tab Tôi · Aligned DES-MOB-ME"
+    },
+    {
+      "id": "P6-CORE",
+      "result": "PASS",
+      "screenshot": "P6-CORE.png",
+      "store": ["P6", "P11"],
+      "scenario": "Cán bộ vào màn toi trên Android",
+      "expect": "Title và việc chính khớp prototype",
+      "actual": "Fold Me · rows · 1080×1920 · Aligned"
+    },
+    {
+      "id": "P6-CORE-2",
+      "result": "PASS",
+      "screenshot": "P6-CORE-2.png",
+      "store": ["P6"],
+      "scenario": "Cán bộ xem phần còn lại của màn toi trên Android",
+      "expect": "Fold tiếp theo cùng việc, không màn đen",
+      "actual": "Đăng xuất + tabs · hash ≠ P6-CORE"
+    }
+  ]
+}

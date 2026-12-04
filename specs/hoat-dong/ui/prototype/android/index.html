@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RMMS · Hoạt động · Android</title>
+  <style>
+    :root {
+      --blue: #0C84C0; --sky-deep: #0B4F8A; --sky: #2A9AD4;
+      --card: #fff; --label: #1C1C1E; --muted: #79747E; --surface: #FFFBFE;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: Roboto, "Google Sans", system-ui, sans-serif;
+      background: #121212; min-height: 100vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 10px; padding: 16px;
+    }
+    .board { color: #aaa; font: 600 12px/1.2 ui-monospace, monospace; letter-spacing: .04em; }
+    .phone {
+      width: 412px; height: 915px; border-radius: 28px; overflow: hidden; position: relative;
+      display: flex; flex-direction: column; background: var(--surface);
+      box-shadow: 0 12px 40px rgba(0,0,0,.45);
+    }
+    .status-chrome {
+      height: 28px; padding: 6px 18px 0; display: flex; justify-content: space-between;
+      color: #1C1C1E; font-size: 12px; font-weight: 600; pointer-events: none;
+      background: #fff;
+    }
+    .topbar {
+      background: #fff; padding: 8px 12px 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,.12);
+      display: grid; grid-template-columns: 40px 1fr; gap: 8px; align-items: start;
+    }
+    .nav-back {
+      width: 40px; height: 40px; border: 0; border-radius: 20px; background: transparent;
+      color: var(--label); font-size: 22px; line-height: 1; cursor: pointer; font-family: inherit;
+    }
+    .titles { min-width: 0; padding-top: 6px; }
+    #page-title-l1, #page-title-l2 {
+      font-size: 18px; font-weight: 600; color: var(--label); letter-spacing: 0; line-height: 1.25;
+    }
+    .content { flex: 1; overflow: auto; padding: 14px 16px 32px; }
+    .hero {
+      height: 148px; border-radius: 16px; margin-bottom: 14px; overflow: hidden;
+      background:
+        linear-gradient(135deg, rgba(11,79,138,.55), rgba(12,132,192,.35)),
+        linear-gradient(165deg, var(--sky-deep), var(--blue) 55%, var(--sky));
+      position: relative;
+    }
+    .hero::after {
+      content: ""; position: absolute; inset: 0;
+      background:
+        repeating-linear-gradient(90deg, transparent, transparent 22px, rgba(255,255,255,.07) 22px, rgba(255,255,255,.07) 23px),
+        repeating-linear-gradient(0deg, transparent, transparent 22px, rgba(255,255,255,.05) 22px, rgba(255,255,255,.05) 23px);
+    }
+    .rows { display: flex; flex-direction: column; gap: 10px; }
+    .hub-row {
+      width: 100%; border: 0; background: var(--card); border-radius: 12px; padding: 14px 12px;
+      display: flex; align-items: center; gap: 12px; text-align: left; cursor: pointer;
+      font-family: inherit; color: var(--label); min-height: 76px;
+      box-shadow: 0 1px 3px rgba(0,0,0,.12), 0 1px 2px rgba(0,0,0,.08);
+    }
+    .row-ico {
+      width: 40px; height: 40px; border-radius: 12px; background: var(--blue); color: #fff;
+      display: grid; place-items: center; flex-shrink: 0; font-size: 16px; font-weight: 700;
+    }
+    .row-body { flex: 1; min-width: 0; }
+    .row-title { font-size: 16px; font-weight: 600; line-height: 1.3; }
+    .row-sub { margin-top: 4px; font-size: 13px; color: var(--muted); line-height: 1.35; }
+    .chev { color: var(--muted); font-size: 22px; flex-shrink: 0; }
+    .toast {
+      position: absolute; left: 24px; right: 24px; bottom: 36px; display: none;
+      background: #313033; color: #fff; border-radius: 8px; padding: 12px 14px;
+      font-size: 14px; text-align: center; z-index: 5;
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="board">android/ · #sc-hoat-dong · LAY-HUB</div>
+  <div class="phone" id="sc-hoat-dong" data-zone="LAY-HUB" data-testid="activity-home">
+    <div class="status-chrome" aria-hidden="true"><span>9:41</span><span>▮▮▮ 100%</span></div>
+    <header class="topbar">
+      <button type="button" class="nav-back" id="nav-back" aria-label="Quay lại">←</button>
+      <div class="titles">
+        <div id="page-title-l1">Hoạt động quản lý,</div>
+        <div id="page-title-l2">bảo trì đường bộ</div>
+      </div>
+    </header>
+    <div class="content">
+      <div class="hero" id="hero-photo" role="img" aria-label="Ảnh hero trang trí"></div>
+      <div class="rows">
+        <button type="button" class="hub-row" id="row-plan" data-route="hoat-dong-ke-hoach">
+          <span class="row-ico" aria-hidden="true">📅</span>
+          <span class="row-body">
+            <span class="row-title">Kế hoạch bảo trì</span>
+            <span class="row-sub" id="row-plan-sub">Lập, phê duyệt và theo dõi kế hoạch</span>
+          </span>
+          <span class="chev">›</span>
+        </button>
+        <button type="button" class="hub-row" id="row-patrol" data-route="hoat-dong-tuan">
+          <span class="row-ico" aria-hidden="true">🔧</span>
+          <span class="row-body">
+            <span class="row-title">Hoạt động Tuần đường và Tuần kiểm đường bộ</span>
+            <span class="row-sub" id="row-patrol-sub">Kiểm tra, phát hiện, xử lý, theo dõi hiện trạng</span>
+          </span>
+          <span class="chev">›</span>
+        </button>
+        <button type="button" class="hub-row" id="row-accept" data-route="hoat-dong-nghiem-thu">
+          <span class="row-ico" aria-hidden="true">✅</span>
+          <span class="row-body">
+            <span class="row-title">Nghiệm thu, thanh toán</span>
+            <span class="row-sub" id="row-accept-sub">Nghiệm thu khối lượng, hồ sơ, thanh toán</span>
+          </span>
+          <span class="chev">›</span>
+        </button>
+        <button type="button" class="hub-row" id="row-storm" data-route="hoat-dong-thien-tai">
+          <span class="row-ico" aria-hidden="true">☁</span>
+          <span class="row-body">
+            <span class="row-title">Phòng chống thiên tai</span>
+            <span class="row-sub" id="row-storm-sub">Theo dõi, cảnh báo, chỉ đạo ứng phó</span>
+          </span>
+          <span class="chev">›</span>
+        </button>
+        <button type="button" class="hub-row" id="row-safety" data-route="hoat-dong-atgt">
+          <span class="row-ico" aria-hidden="true">🛡</span>
+          <span class="row-body">
+            <span class="row-title">An toàn giao thông</span>
+            <span class="row-sub" id="row-safety-sub">Quản lý ATGT, khắc phục điểm đen, điểm tiềm ẩn tai nạn</span>
+          </span>
+          <span class="chev">›</span>
+        </button>
+        <button type="button" class="hub-row" id="row-report" data-route="hoat-dong-bao-cao">
+          <span class="row-ico" aria-hidden="true">📊</span>
+          <span class="row-body">
+            <span class="row-title">Báo cáo, thống kê</span>
+            <span class="row-sub" id="row-report-sub">Tổng hợp, phân tích, báo cáo định kỳ</span>
+          </span>
+          <span class="chev">›</span>
+        </button>
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+  </div>
+  <script>
+    (function () {
+      var toast = document.getElementById("toast");
+      var timer;
+      function show(msg) {
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(timer);
+        timer = setTimeout(function () { toast.classList.remove("show"); }, 1600);
+      }
+      if (location.hash.indexOf("guest") >= 0) {
+        show("Đăng nhập · next=/cuc/dbvn");
+      }
+      document.getElementById("nav-back").addEventListener("click", function () {
+        show("← trang-chu");
+      });
+      document.querySelectorAll(".hub-row").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          show("→ " + btn.getAttribute("data-route") + " (pending_confirm)");
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

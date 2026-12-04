@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ios/ · trang-chu · RMMS</title>
+  <style>
+    :root {
+      --blue: #0C84C0; --deep: #086A9A; --sky: #2A9AD4;
+      --success: #3CB448; --warn: #FCB43C; --danger: #F03C30;
+      --surface: #F2F2F7; --card: #fff; --muted: #8E8E93; --label: #1C1C1E;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      background: #1c1c1e; min-height: 100vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 12px; padding: 16px;
+    }
+    .board { color: #aaa; font: 600 12px/1.2 ui-monospace, monospace; letter-spacing: .04em; }
+    .mode { display: flex; gap: 8px; }
+    .mode button {
+      border: 0; border-radius: 999px; padding: 8px 14px; cursor: pointer;
+      font: 600 13px inherit; background: #333; color: #eee;
+    }
+    .mode button.on { background: var(--blue); color: #fff; }
+    .phone {
+      width: 390px; height: 844px; background: var(--surface); border-radius: 44px;
+      overflow: hidden; position: relative; display: flex; flex-direction: column;
+    }
+    .content { flex: 1; overflow: auto; display: flex; flex-direction: column; }
+    .vn-hero {
+      margin: 0 0 12px; padding: 54px 16px 16px;
+      background: linear-gradient(165deg, #086A9A 0%, #0C84C0 55%, #2A9AD4 100%);
+      color: #fff; border-radius: 0 0 22px 22px;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600;
+      background: rgba(0,0,0,.18); border-radius: 999px; padding: 4px 10px;
+    }
+    .bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+    .bars i { display: block; width: 3px; background: #fff; border-radius: 1px; }
+    .bars i:nth-child(1) { height: 4px; } .bars i:nth-child(2) { height: 7px; }
+    .bars i:nth-child(3) { height: 10px; } .bars i:nth-child(4) { height: 12px; }
+    .bars.weak i:nth-child(3), .bars.weak i:nth-child(4) { opacity: .25; }
+    .bars.off i { opacity: .2; }
+    .who { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; margin: 10px 0 8px; }
+    .view-chip {
+      display: inline-flex; align-items: center; gap: 6px; border: 0; cursor: pointer;
+      background: rgba(255,255,255,.2); color: #fff; border-radius: 999px;
+      padding: 6px 12px; font: 600 13px inherit;
+    }
+    .vn-quick { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 16px 12px; }
+    .vn-quick button {
+      border: 0; border-radius: 14px; padding: 14px 12px; text-align: left; cursor: pointer;
+      background: linear-gradient(180deg, #fff8e8, #fff); color: #086A9A;
+      font: 700 14px inherit; box-shadow: 0 4px 12px rgba(0,0,0,.12);
+    }
+    .vn-quick .s { display: block; font-size: 13px; font-weight: 500; color: #5a6a80; margin-top: 4px; }
+    .sup { margin: 0 16px 12px; display: grid; gap: 8px; }
+    .sup button {
+      border: 0; border-radius: 16px; padding: 14px; text-align: left; cursor: pointer;
+      background: var(--card); box-shadow: 0 1px 4px rgba(0,0,0,.05); font: 650 15px inherit; color: var(--label);
+    }
+    .sup .s { display: block; font-size: 13px; font-weight: 500; color: var(--muted); margin-top: 2px; }
+    .section-label { font-size: 13px; font-weight: 600; color: var(--muted); margin: 4px 16px 10px; }
+    .home-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin: 0 16px 12px; }
+    .home-tile {
+      border: 0; background: var(--card); border-radius: 16px; min-height: 96px;
+      padding: 12px 6px; font-family: inherit; cursor: pointer; color: var(--label);
+      box-shadow: 0 1px 4px rgba(0,0,0,.05); display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+    .home-tile .hi {
+      width: 44px; height: 44px; border-radius: 12px; color: #fff;
+      display: grid; place-items: center; font-size: 16px; font-weight: 700;
+    }
+    .home-tile .t { font-size: 13px; font-weight: 650; text-align: center; line-height: 1.2; }
+    .wallet-card {
+      margin: 0 16px 16px; border-radius: 18px; padding: 16px;
+      background: linear-gradient(135deg, #086A9A, #0C84C0); color: #fff; cursor: pointer;
+    }
+    .wallet-card .k { font-size: 12px; opacity: .85; font-weight: 700; letter-spacing: .04em; }
+    .wallet-card .t { font-size: 20px; font-weight: 800; margin: 6px 0 4px; }
+    .wallet-card .m { font-size: 13px; opacity: .92; }
+    .guest-mid { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 96px; }
+    .home-brand {
+      width: 96px; height: 96px; border-radius: 16px; background: #fff;
+      display: grid; place-items: center; font: 800 18px/1 inherit; color: #086A9A;
+      box-shadow: 0 1px 8px rgba(0,0,0,.06);
+    }
+    .guest-row {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+      margin: 0 16px 10px; padding: 14px; border: 0; width: calc(100% - 32px);
+      background: var(--card); border-radius: 16px; text-align: left; cursor: pointer;
+      font-family: inherit; color: var(--label); box-shadow: 0 1px 4px rgba(0,0,0,.05);
+    }
+    .guest-row .t { font-size: 15px; font-weight: 650; }
+    .guest-row .s { display: block; font-size: 13px; font-weight: 500; color: var(--muted); margin-top: 2px; }
+    .guest-dock { margin-top: auto; padding: 8px 16px 28px; }
+    .btn-home-login {
+      display: block; width: 100%; border: 0; border-radius: 14px; padding: 12px 14px;
+      text-align: left; cursor: pointer; background: #fff; color: #086A9A;
+      font: 700 15px/1.25 inherit; box-shadow: 0 4px 12px rgba(0,0,0,.12);
+    }
+    .btn-home-login .s { display: block; font-size: 13px; font-weight: 500; color: #5a6a80; margin-top: 4px; }
+    .privacy-link {
+      display: block; width: 100%; border: 0; background: none; cursor: pointer;
+      color: var(--blue); font: 500 13px inherit; text-decoration: underline; padding: 8px 0 12px;
+    }
+    .tabbar {
+      height: 64px; background: rgba(255,255,255,.92); border-top: 1px solid #e5e5ea;
+      display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; padding-bottom: 8px;
+    }
+    .tabbar button {
+      border: 0; background: none; font: 500 13px inherit; color: var(--muted); cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+    }
+    .tabbar button.on { color: var(--blue); font-weight: 650; }
+    .tabbar .g { font-size: 18px; line-height: 1; }
+    .toast {
+      position: absolute; left: 50%; bottom: 84px; transform: translateX(-50%);
+      background: rgba(28,28,30,.92); color: #fff; padding: 10px 16px; border-radius: 12px;
+      font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .2s; white-space: nowrap; z-index: 9;
+    }
+    .toast.on { opacity: 1; }
+    .toast.guest { bottom: 24px; }
+    .overlay {
+      position: absolute; inset: 0; background: var(--surface); z-index: 8;
+      display: none; flex-direction: column;
+    }
+    .overlay.on { display: flex; }
+    .ov-bar { display: flex; align-items: center; padding: 16px 16px 8px; }
+    .ov-bar button { border: 0; background: none; color: var(--blue); font: 500 13px inherit; cursor: pointer; }
+    .ov-bar h1 { flex: 1; text-align: center; font-size: 15px; margin: 0; }
+    .chips { display: flex; gap: 8px; overflow-x: auto; padding: 0 16px 12px; }
+    .chips button {
+      border: 0; border-radius: 999px; padding: 8px 14px; cursor: pointer;
+      background: var(--card); color: var(--label); font: 600 13px inherit; white-space: nowrap;
+    }
+    .chips button.on { background: var(--blue); color: #fff; }
+    .faq-search {
+      margin: 0 16px 8px; height: 44px; border-radius: 999px; background: var(--card);
+      display: flex; align-items: center; padding: 0 14px;
+    }
+    .faq-search input { flex: 1; border: 0; outline: none; font: 16px inherit; background: transparent; }
+    .faq-list { flex: 1; overflow: auto; background: var(--card); }
+    .faq-row { width: 100%; border: 0; border-bottom: 1px solid var(--surface); background: none; text-align: left; padding: 14px 16px; cursor: pointer; font-family: inherit; }
+    .faq-row .q { font-size: 15px; font-weight: 650; }
+    .faq-row .a { display: none; font-size: 13px; color: var(--muted); margin-top: 8px; }
+    .faq-row.open .a { display: block; }
+    .privacy-body { padding: 16px; font-size: 15px; line-height: 1.45; color: var(--label); overflow: auto; white-space: pre-wrap; }
+    .staff-only { display: none; }
+    .guest-only { display: none; }
+    body[data-mode="staff"] .staff-only { display: block; }
+    body[data-mode="staff"] .staff-flex { display: flex; }
+    body[data-mode="staff"] .staff-grid { display: grid; }
+    body[data-mode="guest"] .guest-only { display: block; }
+    body[data-mode="guest"] .guest-flex { display: flex; }
+    body[data-mode="staff"] .guest-only,
+    body[data-mode="staff"] .guest-flex { display: none !important; }
+    body[data-mode="guest"] .staff-only,
+    body[data-mode="guest"] .staff-flex,
+    body[data-mode="guest"] .staff-grid { display: none !important; }
+  </style>
+</head>
+<body data-mode="staff">
+  <div class="board">ios/ · trang-chu · HM-00…HM-06 · LAY-SUP</div>
+  <div class="mode">
+    <button type="button" class="on" id="mode-staff" onclick="setMode('staff')">Staff</button>
+    <button type="button" id="mode-guest" onclick="setMode('guest')">Guest</button>
+  </div>
+  <div class="phone" id="sc-home" data-des-id="DES-MOB-TC" data-tab="home">
+    <div class="content">
+      <div class="vn-hero" data-zone="HM-00">
+        <span class="pill" id="org-signal" title="Tín hiệu">
+          <span id="org-id">Cty-QLBD</span>
+          <span class="bars" id="sig-bars" aria-label="Tín hiệu Tốt"><i></i><i></i><i></i><i></i></span>
+          <span id="sig-label">Tốt</span>
+        </span>
+        <div class="who" id="home-who">Nguyễn Văn A</div>
+        <button class="view-chip staff-only" type="button" data-zone="HM-01" id="active-view" onclick="toast('Chọn vai trò')">View · Quản lý ▾</button>
+      </div>
+
+      <div class="vn-quick staff-grid" data-zone="HM-02">
+        <button type="button" id="qa-patrol" onclick="toast('Tuần đường')">Điểm tuần<span class="s">Ghim định vị · lý trình</span></button>
+        <button type="button" id="qa-incident" onclick="toast('Ghi sự cố')">Ghi sự cố<span class="s">Chọn tài sản · mẫu sự cố</span></button>
+      </div>
+
+      <div class="sup staff-grid" data-zone="LAY-SUP">
+        <button type="button" id="sup-road" onclick="toast('Giám sát tuần đường')">Giám sát tuần đường<span class="s">Theo dõi tuyến đang tuần</span></button>
+        <button type="button" id="sup-inspect" onclick="toast('Giám sát tuần kiểm')">Giám sát tuần kiểm<span class="s">Phiếu và sổ nhật ký</span></button>
+      </div>
+
+      <div class="section-label staff-only" data-zone="HM-03">Nghiệp vụ thường dùng</div>
+      <div class="home-grid staff-grid" data-zone="HM-04">
+        <button class="home-tile" type="button" onclick="toast('Bản đồ camera')"><span class="hi" style="background:#0C84C0">📷</span><span class="t">Bản đồ camera</span></button>
+        <button class="home-tile" type="button" onclick="toast('Thông tin tài sản')"><span class="hi" style="background:#086A9A">▦</span><span class="t">Thông tin tài sản</span></button>
+        <button class="home-tile" type="button" onclick="toast('Tuần đường')"><span class="hi" style="background:#F03C30">📍</span><span class="t">Tuần đường</span></button>
+        <button class="home-tile" type="button" onclick="toast('Tuần kiểm')"><span class="hi" style="background:#FCB43C">☰</span><span class="t">Tuần kiểm</span></button>
+        <button class="home-tile" type="button" onclick="toast('Tuần kiểm')"><span class="hi" style="background:#FCB43C">⚠</span><span class="t">Phiếu phát hiện</span></button>
+        <button class="home-tile" type="button" onclick="toast('Tuần kiểm')"><span class="hi" style="background:#FCB43C">▤</span><span class="t">Sổ nhật ký</span></button>
+        <button class="home-tile" type="button" onclick="toast('Công việc')"><span class="hi" style="background:#3CB448">🔧</span><span class="t">Công việc</span></button>
+        <button class="home-tile" type="button" onclick="toast('Vấn đề')"><span class="hi" style="background:#FCB43C">⚠</span><span class="t">Vấn đề</span></button>
+        <button class="home-tile" type="button" onclick="toast('Tài sản')"><span class="hi" style="background:#0C84C0">▣</span><span class="t">Tài sản</span></button>
+        <button class="home-tile" type="button" onclick="toast('Lưu trữ')"><span class="hi" style="background:#086A9A">↻</span><span class="t">Lưu trữ</span></button>
+        <button class="home-tile" type="button" onclick="toast('Nghiệm thu')"><span class="hi" style="background:#3CB448">✓</span><span class="t">Công tác nghiệm thu</span></button>
+        <button class="home-tile" type="button" onclick="toast('Vấn đề')"><span class="hi" style="background:#FCB43C">＋</span><span class="t">Giao việc</span></button>
+      </div>
+
+      <div class="wallet-card staff-only" data-zone="HM-05" id="wallet-asset" onclick="toast('Tài sản')">
+        <div class="k">HỒ SƠ TÀI SẢN</div>
+        <div class="t" id="wallet-title">QL.1 · Km 12+350</div>
+        <div class="m" id="wallet-sub">32 loại KCHT</div>
+      </div>
+
+      <div class="section-label guest-only" data-zone="HM-06">Hỗ trợ người dân</div>
+      <button class="guest-row guest-only" id="btn-home-faq" type="button" onclick="openOv('sc-faq')">
+        <span><span class="t">Câu hỏi thường gặp</span><span class="s">Tài liệu · thủ tục · cấp phép</span></span>
+        <span>›</span>
+      </button>
+      <div class="guest-mid guest-flex" data-zone="HM-06"><span class="home-brand">RMMS</span></div>
+      <div class="guest-dock guest-only" data-zone="HM-06">
+        <button class="btn-home-login" id="btn-home-login" type="button" onclick="toast('Đăng nhập')">
+          Đăng nhập<span class="s">Đã có tài khoản</span>
+        </button>
+        <button class="privacy-link" id="btn-home-privacy" type="button" onclick="openOv('sc-privacy')">Chính sách quyền riêng tư</button>
+      </div>
+    </div>
+
+    <div class="tabbar staff-grid" data-des-id="DES-MOB-TABBAR" aria-label="Tab 5">
+      <button type="button" class="on"><span class="g">⌂</span>Trang Chủ</button>
+      <button type="button" onclick="toast('Tuần đường')"><span class="g">📍</span>Tuần đường</button>
+      <button type="button" onclick="toast('Vấn đề')"><span class="g">⚠</span>Vấn đề</button>
+      <button type="button" onclick="toast('Công việc')"><span class="g">🔧</span>Công việc</button>
+      <button type="button" onclick="toast('Tôi')"><span class="g">👤</span>Tôi</button>
+    </div>
+
+    <div class="overlay" id="sc-faq">
+      <div class="ov-bar">
+        <button type="button" onclick="closeOv()">Về Trang Chủ</button>
+        <h1>Câu hỏi thường gặp</h1>
+      </div>
+      <div class="chips">
+        <button type="button" class="on">Tài liệu</button>
+        <button type="button">Thủ tục</button>
+        <button type="button">Cấp phép</button>
+        <button type="button">Ứng dụng</button>
+      </div>
+      <div class="faq-search"><input id="f-faq-search" placeholder="Tìm kiếm câu hỏi" /></div>
+      <div class="faq-list">
+        <button class="faq-row" type="button" onclick="this.classList.toggle('open')"><div class="q">Open data Bộ GTVT là gì?</div><div class="a">Bộ tài liệu công khai về cấp phép và thủ tục hành chính đường bộ. Người dân xem miễn phí, không cần đăng nhập.</div></button>
+        <button class="faq-row" type="button" onclick="this.classList.toggle('open')"><div class="q">Tài liệu thủ tục có mất phí không?</div><div class="a">Không. Tài liệu open data trong danh mục này dùng miễn phí.</div></button>
+      </div>
+    </div>
+    <div class="overlay" id="sc-privacy">
+      <div class="ov-bar">
+        <button type="button" onclick="closeOv()">Về Trang Chủ</button>
+        <h1>Chính sách quyền riêng tư</h1>
+      </div>
+      <div class="privacy-body">RMMS — Quản lý bảo trì đường bộ. Ứng dụng do Công ty Cổ phần Công nghệ và Thương mại Miền Trung phát hành.
+
+Khi bạn là Khách
+Bạn không cần tài khoản. App chỉ hiện thông tin công khai: câu hỏi thường gặp và thông báo chung. Không lấy vị trí hay camera lúc mở app.
+
+Khi cán bộ đăng nhập
+Cán bộ đăng nhập bằng tài khoản đơn vị cấp. App lưu phiên trên máy để dùng nghiệp vụ bảo trì đường bộ.
+
+Quyền trên máy
+Vị trí và camera chỉ khi bạn cho phép, khi đang dùng tính năng hiện trường. Thông báo hệ thống nếu bạn bật.
+
+Liên hệ
+CÔNG TY CỔ PHẦN CÔNG NGHỆ VÀ THƯƠNG MẠI MIỀN TRUNG
+Điện thoại: 0238 358 8668</div>
+    </div>
+    <div class="toast" id="toast"></div>
+  </div>
+  <script>
+    let t;
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.toggle('guest', document.body.dataset.mode === 'guest');
+      el.classList.add('on');
+      clearTimeout(t);
+      t = setTimeout(() => el.classList.remove('on'), 1400);
+    }
+    function openOv(id) { document.getElementById(id).classList.add('on'); }
+    function closeOv() {
+      document.getElementById('sc-faq').classList.remove('on');
+      document.getElementById('sc-privacy').classList.remove('on');
+    }
+    function setMode(mode) {
+      document.body.dataset.mode = mode;
+      document.getElementById('mode-staff').classList.toggle('on', mode === 'staff');
+      document.getElementById('mode-guest').classList.toggle('on', mode === 'guest');
+      document.getElementById('home-who').textContent = mode === 'guest' ? 'Khách' : 'Nguyễn Văn A';
+      document.getElementById('org-id').textContent = mode === 'guest' ? '—' : 'Cty-QLBD';
+      closeOv();
+    }
+  </script>
+</body>
+</html>

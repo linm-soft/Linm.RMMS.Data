@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RMMS · Sổ nhật ký · iOS · nhat-ky</title>
+  <style>
+    :root {
+      --blue: #0C84C0; --green: #34C759; --orange: #FF9500; --red: #FF3B30;
+      --surface: #F2F2F7; --card: #fff; --label: #1C1C1E; --muted: #8E8E93;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      background: #1c1c1e; color: var(--label);
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    }
+    .phone {
+      width: 390px; height: 844px; background: var(--surface);
+      border-radius: 44px; overflow: hidden; position: relative;
+      box-shadow: 0 20px 60px rgba(0,0,0,.45);
+      display: flex; flex-direction: column;
+    }
+    .nav-bar {
+      display: flex; align-items: center; min-height: 44px;
+      padding: 54px 8px 4px; background: transparent;
+    }
+    .nav-btn {
+      border: 0; background: transparent; color: var(--blue);
+      width: 44px; height: 44px; border-radius: 22px; cursor: pointer;
+      display: grid; place-items: center;
+    }
+    .nav-title { flex: 1; }
+    .large-title {
+      font-size: 34px; font-weight: 700; letter-spacing: -0.5px;
+      padding: 0 16px 12px;
+    }
+    .content {
+      flex: 1; display: flex; flex-direction: column;
+      padding: 0 16px 24px; overflow: auto;
+    }
+    .state { display: none; flex: 1; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 12px; }
+    .state.on { display: flex; }
+    .spinner {
+      width: 28px; height: 28px; border: 3px solid rgba(12,132,192,.2);
+      border-top-color: var(--blue); border-radius: 50%;
+      animation: spin .8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .empty-icon {
+      width: 64px; height: 64px; border-radius: 16px;
+      background: rgba(12,132,192,.12); color: var(--blue);
+      display: grid; place-items: center; margin-bottom: 4px;
+    }
+    .empty-title { font-size: 20px; font-weight: 700; }
+    .empty-body { font-size: 15px; color: var(--muted); line-height: 1.4; max-width: 280px; }
+    .btn-primary {
+      border: 0; border-radius: 12px; padding: 14px 20px; min-width: 220px;
+      background: var(--blue); color: #fff; font-size: 16px; font-weight: 600;
+      cursor: pointer; font-family: inherit; margin-top: 8px;
+    }
+    .btn-secondary {
+      border: 0; border-radius: 12px; padding: 12px 18px;
+      background: rgba(118,118,128,.12); color: var(--label);
+      font-size: 15px; font-weight: 600; cursor: pointer; font-family: inherit;
+    }
+    .error-banner {
+      width: 100%; background: rgba(255,59,48,.12); color: #C41E16;
+      border-radius: 12px; padding: 14px; font-size: 15px; text-align: left;
+      margin-bottom: 8px;
+    }
+    .toast {
+      position: absolute; left: 16px; right: 16px; bottom: 40px; z-index: 20;
+      background: rgba(28,28,30,.92); color: #fff; border-radius: 12px;
+      padding: 12px 14px; font-size: 14px; text-align: center;
+      opacity: 0; pointer-events: none; transition: opacity .2s;
+    }
+    .toast.on { opacity: 1; }
+    .note {
+      position: absolute; top: 10px; left: 0; right: 0; text-align: center;
+      color: #888; font-size: 11px; pointer-events: none;
+    }
+    .board {
+      position: absolute; bottom: 12px; left: 12px; right: 12px;
+      display: flex; gap: 6px; justify-content: center; flex-wrap: wrap;
+    }
+    .board button {
+      border: 0; border-radius: 8px; padding: 6px 10px; font-size: 11px;
+      background: rgba(255,255,255,.12); color: #ddd; cursor: pointer;
+      font-family: inherit;
+    }
+    .board button.on { background: var(--blue); color: #fff; }
+    .hit-note {
+      font-size: 13px; color: var(--muted); max-width: 260px; line-height: 1.4;
+    }
+    .ic { width: 22px; height: 22px; }
+  </style>
+</head>
+<body>
+  <p class="note">prototype · iOS · nhat-ky · hub resolver · TD-04</p>
+  <div class="phone" id="sc-nhat-ky" data-des-id="TD-04">
+    <div class="nav-bar">
+      <button class="nav-btn" type="button" aria-label="Back" id="i-back">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <div class="nav-title"></div>
+    </div>
+    <div class="large-title" id="pageTitle">Sổ nhật ký</div>
+    <div class="content">
+      <div class="state" id="state-loading" data-des="DES-MOB-NK-LOADING">
+        <div class="spinner" aria-hidden="true"></div>
+        <div id="loading">Đang tải…</div>
+      </div>
+      <div class="state on" id="state-empty" data-des="DES-MOB-NK-EMPTY">
+        <div class="empty-icon" id="i-book" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+        </div>
+        <div class="empty-title" id="empty-title">Chưa có ca</div>
+        <div class="empty-body" id="empty-body">Mở ca tuần đường trước khi ghi nhật ký.</div>
+        <button class="btn-primary" type="button" id="btn-back-patrol">Về tuần đường</button>
+      </div>
+      <div class="state" id="state-error" data-des="DES-MOB-NK-ERROR">
+        <div class="error-banner" id="loadError">Không tải được ca</div>
+        <button class="btn-secondary" type="button" id="btn-retry">Thử lại</button>
+      </div>
+      <div class="state" id="state-hit" data-des="DES-MOB-NK-HIT">
+        <div class="hit-note">Có ca tuần đường → replace <code>nhat-ky-session</code> (silent · không list trên hub)</div>
+      </div>
+    </div>
+    <div class="toast" id="toast"></div>
+  </div>
+  <div class="board" aria-label="state board">
+    <button type="button" data-state="loading">loading</button>
+    <button type="button" class="on" data-state="empty">empty</button>
+    <button type="button" data-state="error">error</button>
+    <button type="button" data-state="hit">hit→session</button>
+  </div>
+  <script>
+    const states = ["loading", "empty", "error", "hit"];
+    const toast = document.getElementById("toast");
+    function show(name) {
+      states.forEach((s) => {
+        document.getElementById("state-" + s).classList.toggle("on", s === name);
+      });
+      document.querySelectorAll(".board button").forEach((b) => {
+        b.classList.toggle("on", b.dataset.state === name);
+      });
+      if (name === "hit") {
+        toast.textContent = "Nav replace → nhat-ky-session";
+        toast.classList.add("on");
+        setTimeout(() => toast.classList.remove("on"), 1600);
+      }
+    }
+    document.querySelectorAll(".board button").forEach((b) => {
+      b.addEventListener("click", () => show(b.dataset.state));
+    });
+    document.getElementById("btn-back-patrol").addEventListener("click", () => {
+      toast.textContent = "→ tuan-duong";
+      toast.classList.add("on");
+      setTimeout(() => toast.classList.remove("on"), 1400);
+    });
+    document.getElementById("btn-retry").addEventListener("click", () => show("loading"));
+  </script>
+</body>
+</html>

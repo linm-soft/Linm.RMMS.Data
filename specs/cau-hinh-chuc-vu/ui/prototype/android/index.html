@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RMMS · Cấu hình chức vụ · Android</title>
+  <style>
+    :root {
+      --blue:#0C84C0; --deep:#086A9A; --success:#3CB448; --danger:#F03C30;
+      --surface:#F2F2F7; --card:#fff; --label:#1C1C1E; --muted:#8E8E93; --sep:#E5E5EA;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Roboto,system-ui,sans-serif; background:#121212; min-height:100vh; display:flex; align-items:center; justify-content:center; }
+    .phone { width:412px; height:915px; background:var(--surface); border-radius:28px; overflow:hidden; position:relative; display:flex; flex-direction:column; box-shadow:0 20px 60px rgba(0,0,0,.5); }
+    .status { height:28px; padding:6px 16px 0; font-size:12px; color:var(--muted); display:flex; justify-content:space-between; }
+    .top { height:56px; display:flex; align-items:center; gap:4px; padding:0 4px; background:#fff; border-bottom:1px solid var(--sep); }
+    .back { border:0; background:transparent; width:44px; height:44px; display:grid; place-items:center; cursor:pointer; color:var(--label); }
+    .back svg { width:22px; height:22px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+    .top-title { font-size:18px; font-weight:600; color:var(--label); flex:1; }
+    .content { flex:1; overflow:auto; padding:12px 0 28px; }
+    .search { margin:0 16px 10px; background:var(--card); border-radius:12px; padding:0 12px; display:flex; align-items:center; min-height:48px; box-shadow:0 1px 2px rgba(0,0,0,.06); }
+    .search input { flex:1; border:0; outline:0; font-size:16px; font-family:inherit; background:transparent; padding:12px 0; color:var(--label); }
+    .search input::placeholder { color:var(--muted); }
+    .actions-row { margin:0 16px 12px; display:flex; justify-content:flex-end; }
+    .btn { border:0; background:var(--blue); color:#fff; border-radius:12px; min-height:44px; padding:0 16px; font-size:15px; font-weight:700; cursor:pointer; }
+    .btn:disabled { opacity:.45; cursor:default; }
+    .btn.ghost { background:transparent; color:var(--blue); }
+    .btn.block { width:100%; min-height:48px; font-size:16px; }
+    .state { margin:16px; font-size:14px; color:var(--muted); text-align:center; }
+    .error { margin:0 16px 10px; font-size:14px; color:var(--danger); display:none; }
+    .error.show { display:block; }
+    .list { margin:0 16px; display:grid; gap:8px; }
+    .row { background:var(--card); border-radius:12px; padding:12px 14px; cursor:pointer; text-align:left; border:0; width:100%; font-family:inherit; box-shadow:0 1px 2px rgba(0,0,0,.06); }
+    .row .code { font-size:12px; color:var(--muted); font-weight:700; }
+    .row .name { font-size:16px; color:var(--label); font-weight:600; margin:2px 0 4px; }
+    .row .cap { font-size:13px; color:var(--muted); line-height:1.35; }
+    .badge { display:inline-block; margin-left:6px; font-size:12px; color:var(--danger); font-weight:700; }
+    .section { margin:0 16px 12px; background:var(--card); border-radius:12px; padding:8px 0; box-shadow:0 1px 2px rgba(0,0,0,.06); }
+    .section h3 { margin:8px 14px; font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.4px; }
+    .check, .radio { display:flex; align-items:center; gap:12px; padding:10px 14px; min-height:48px; }
+    .check input, .radio input { width:20px; height:20px; accent-color:var(--blue); }
+    .check label, .radio label { font-size:16px; color:var(--label); flex:1; }
+    .field { margin:0 16px 10px; background:var(--card); border-radius:12px; padding:0 14px; min-height:52px; display:flex; align-items:center; box-shadow:0 1px 2px rgba(0,0,0,.06); }
+    .field input, .field select { flex:1; border:0; outline:0; font-size:16px; font-family:inherit; background:transparent; padding:14px 0; color:var(--label); }
+    .field input:disabled { color:var(--muted); }
+    .field input::placeholder { color:var(--muted); }
+    .form-actions { margin:8px 16px 0; display:grid; gap:8px; }
+    .pane { display:none; }
+    .pane.show { display:block; }
+    .toast { position:absolute; left:16px; right:16px; bottom:28px; background:#323232; color:#fff; border-radius:8px; padding:12px 14px; font-size:14px; opacity:0; pointer-events:none; transition:opacity .2s; z-index:5; }
+    .toast.show { opacity:1; }
+  </style>
+</head>
+<body>
+  <div class="phone" id="chucVuPage" data-des-id="DES-MOB-CHUC-VU" data-feature="web-rmms-role-gate" data-testid="rmms-chuc-vu-page" data-zone="RG-02" data-phone-frame="412">
+    <div class="status"><span>9:41</span><span>LTE</span></div>
+    <div class="top">
+      <button class="back" type="button" id="btnBack" aria-label="Quay lại">
+        <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="top-title" id="pageTitle">Cấu hình chức vụ</div>
+    </div>
+    <div class="content">
+      <div class="pane show" id="listPane">
+        <div class="search">
+          <input id="search" type="search" placeholder="Mã hoặc tên" aria-label="Tìm chức vụ" data-testid="search" />
+        </div>
+        <div class="actions-row">
+          <button class="btn" type="button" id="btnAdd" data-testid="btnAdd">Thêm chức vụ</button>
+        </div>
+        <div class="error" id="listError" role="alert"></div>
+        <div class="state" id="listLoading" style="display:none">Đang tải…</div>
+        <div class="state" id="listEmpty" style="display:none">Chưa có chức vụ</div>
+        <div class="list" id="list" role="list"></div>
+      </div>
+
+      <div class="pane" id="formPane">
+        <div class="section" id="viewMatrix">
+          <h3>Views</h3>
+          <div id="viewRows"></div>
+        </div>
+        <div class="section">
+          <div class="check">
+            <input type="checkbox" id="requireRouteConfirm" data-testid="requireRouteConfirm" />
+            <label for="requireRouteConfirm">Bắt buộc xác nhận đoạn tuyến</label>
+          </div>
+          <div class="check">
+            <input type="checkbox" id="allowUserDataAccess" data-testid="allowUserDataAccess" />
+            <label for="allowUserDataAccess">Cho phép truy cập dữ liệu nhân sự</label>
+          </div>
+          <div class="check">
+            <input type="checkbox" id="isActive" checked data-testid="isActive" />
+            <label for="isActive">Hoạt động</label>
+          </div>
+        </div>
+        <div class="field">
+          <select id="userDataAccess" aria-label="Loại truy cập" data-testid="userDataAccess" disabled>
+            <option value="None">None</option>
+            <option value="PhongBan">PhongBan</option>
+            <option value="VanPhong">VanPhong</option>
+            <option value="Khu">Khu</option>
+            <option value="Org">Org</option>
+            <option value="System">System</option>
+          </select>
+        </div>
+        <div class="field">
+          <input id="code" type="text" placeholder="Mã" aria-label="Mã" data-testid="code" />
+        </div>
+        <div class="field">
+          <input id="name" type="text" placeholder="Tên" aria-label="Tên" data-testid="name" />
+        </div>
+        <div class="error" id="formError" role="alert"></div>
+        <div class="form-actions">
+          <button class="btn block" type="button" id="save" data-testid="save">Lưu</button>
+          <button class="btn block ghost" type="button" id="cancel" data-testid="cancel">Huỷ</button>
+        </div>
+      </div>
+    </div>
+    <div class="toast" id="toastOk">Đã lưu chức vụ</div>
+  </div>
+  <script>
+    (function () {
+      var VIEWS = [
+        { code: 'quan-ly', label: 'Quản lý' },
+        { code: 'thi-cong', label: 'Thi công' },
+        { code: 'giam-sat', label: 'Giám sát' }
+      ];
+      var items = [
+        { id: '1', code: 'QL', name: 'Quản lý', enabledViewCodes: ['quan-ly'], viewCode: 'quan-ly', requireRouteConfirm: true, allowUserDataAccess: true, userDataAccess: 'Org', isActive: true, titleGroup: 'A', packageHint: 'rmms' },
+        { id: '2', code: 'TC', name: 'Thi công', enabledViewCodes: ['thi-cong'], viewCode: 'thi-cong', requireRouteConfirm: false, allowUserDataAccess: false, userDataAccess: 'None', isActive: true, titleGroup: 'B', packageHint: 'rmms' },
+        { id: '3', code: 'GS', name: 'Giám sát (ẩn)', enabledViewCodes: ['giam-sat'], viewCode: 'giam-sat', requireRouteConfirm: true, allowUserDataAccess: false, userDataAccess: 'None', isActive: false, titleGroup: 'C', packageHint: 'rmms' }
+      ];
+      var mode = 'list';
+      var editing = null;
+      var carry = { titleGroup: null, packageHint: null };
+      var saving = false;
+      var query = '';
+
+      var listEl = document.getElementById('list');
+      var listPane = document.getElementById('listPane');
+      var formPane = document.getElementById('formPane');
+      var formError = document.getElementById('formError');
+      var listEmpty = document.getElementById('listEmpty');
+      var toast = document.getElementById('toastOk');
+      var codeEl = document.getElementById('code');
+      var nameEl = document.getElementById('name');
+      var accessEl = document.getElementById('userDataAccess');
+      var allowEl = document.getElementById('allowUserDataAccess');
+      var routeEl = document.getElementById('requireRouteConfirm');
+      var activeEl = document.getElementById('isActive');
+      var saveBtn = document.getElementById('save');
+
+      function showToast(msg) {
+        toast.textContent = msg || 'Đã lưu chức vụ';
+        toast.classList.add('show');
+        setTimeout(function () { toast.classList.remove('show'); }, 1600);
+      }
+      function setError(el, msg) {
+        if (!msg) { el.classList.remove('show'); el.textContent = ''; return; }
+        el.textContent = msg;
+        el.classList.add('show');
+      }
+      function viewLabel(code) {
+        var v = VIEWS.find(function (x) { return x.code === code; });
+        return v ? v.label : code;
+      }
+      function summary(it) {
+        var parts = [(viewLabel(it.viewCode) || '') + ' · Default'];
+        if (it.requireRouteConfirm) parts.push('route');
+        if (it.allowUserDataAccess) parts.push(it.userDataAccess || 'access');
+        return parts.join(' · ');
+      }
+      function filtered() {
+        var q = query.trim().toLowerCase();
+        if (!q) return items.slice();
+        return items.filter(function (it) {
+          return (it.code || '').toLowerCase().indexOf(q) >= 0 || (it.name || '').toLowerCase().indexOf(q) >= 0;
+        });
+      }
+      function renderList() {
+        var rows = filtered();
+        listEl.innerHTML = '';
+        listEmpty.style.display = rows.length ? 'none' : 'block';
+        rows.forEach(function (it) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'row';
+          btn.setAttribute('role', 'listitem');
+          btn.dataset.id = it.id;
+          btn.innerHTML = '<div class="code">' + it.code + (it.isActive ? '' : '<span class="badge">Đã ẩn</span>') + '</div>' +
+            '<div class="name">' + it.name + '</div>' +
+            '<div class="cap">' + summary(it) + '</div>';
+          btn.addEventListener('click', function () { openEdit(it.id); });
+          listEl.appendChild(btn);
+        });
+      }
+      function renderViews(enabled, def) {
+        var wrap = document.getElementById('viewRows');
+        wrap.innerHTML = '';
+        VIEWS.forEach(function (v) {
+          var on = enabled.indexOf(v.code) >= 0;
+          var row = document.createElement('div');
+          row.className = 'check';
+          row.innerHTML = '<input type="checkbox" id="enable-' + v.code + '" data-view="' + v.code + '"' + (on ? ' checked' : '') + ' />' +
+            '<label for="enable-' + v.code + '">Enable · ' + v.label + '</label>';
+          wrap.appendChild(row);
+          var rad = document.createElement('div');
+          rad.className = 'radio';
+          rad.innerHTML = '<input type="radio" name="viewDefault" id="default-' + v.code + '" value="' + v.code + '"' + (def === v.code ? ' checked' : '') + (on ? '' : ' disabled') + ' />' +
+            '<label for="default-' + v.code + '">Default · ' + v.label + '</label>';
+          wrap.appendChild(rad);
+        });
+        wrap.querySelectorAll('input[type=checkbox]').forEach(function (cb) {
+          cb.addEventListener('change', syncDefaultEnable);
+        });
+      }
+      function syncDefaultEnable() {
+        VIEWS.forEach(function (v) {
+          var en = document.getElementById('enable-' + v.code);
+          var def = document.getElementById('default-' + v.code);
+          def.disabled = !en.checked;
+          if (!en.checked && def.checked) def.checked = false;
+        });
+        var any = VIEWS.some(function (v) { return document.getElementById('enable-' + v.code).checked; });
+        if (any && !VIEWS.some(function (v) { return document.getElementById('default-' + v.code).checked; })) {
+          var first = VIEWS.find(function (v) { return document.getElementById('enable-' + v.code).checked; });
+          if (first) document.getElementById('default-' + first.code).checked = true;
+        }
+      }
+      function showPane(which) {
+        mode = which;
+        listPane.classList.toggle('show', which === 'list');
+        formPane.classList.toggle('show', which === 'form');
+        document.getElementById('pageTitle').textContent = which === 'form'
+          ? (editing ? 'Sửa chức vụ' : 'Thêm chức vụ')
+          : 'Cấu hình chức vụ';
+      }
+      function emptyForm() {
+        editing = null;
+        carry = { titleGroup: null, packageHint: null };
+        renderViews([], null);
+        routeEl.checked = false;
+        allowEl.checked = false;
+        accessEl.value = 'None';
+        accessEl.disabled = true;
+        activeEl.checked = true;
+        codeEl.value = '';
+        codeEl.disabled = false;
+        nameEl.value = '';
+        setError(formError, '');
+        showPane('form');
+      }
+      function openEdit(id) {
+        var it = items.find(function (x) { return x.id === id; });
+        if (!it) return;
+        editing = it;
+        carry = { titleGroup: it.titleGroup, packageHint: it.packageHint };
+        renderViews(it.enabledViewCodes.slice(), it.viewCode);
+        routeEl.checked = !!it.requireRouteConfirm;
+        allowEl.checked = !!it.allowUserDataAccess;
+        accessEl.value = it.userDataAccess || 'None';
+        accessEl.disabled = !allowEl.checked;
+        activeEl.checked = !!it.isActive;
+        codeEl.value = it.code;
+        codeEl.disabled = true;
+        nameEl.value = it.name;
+        setError(formError, '');
+        showPane('form');
+      }
+      function enabledCodes() {
+        return VIEWS.filter(function (v) { return document.getElementById('enable-' + v.code).checked; }).map(function (v) { return v.code; });
+      }
+      function defaultCode() {
+        var el = document.querySelector('input[name=viewDefault]:checked');
+        return el ? el.value : null;
+      }
+      function validate() {
+        if (!nameEl.value.trim()) return 'Nhập tên chức vụ.';
+        if (!editing && !codeEl.value.trim()) return 'Nhập mã chức vụ.';
+        var en = enabledCodes();
+        if (en.length && !defaultCode()) return 'Chọn view mặc định.';
+        if (en.length && en.indexOf(defaultCode()) < 0) return 'Chọn view mặc định.';
+        if (allowEl.checked && (!accessEl.value || accessEl.value === 'None')) return 'Chọn loại truy cập dữ liệu.';
+        return '';
+      }
+      function toList() {
+        editing = null;
+        setError(formError, '');
+        showPane('list');
+        renderList();
+      }
+
+      document.getElementById('search').addEventListener('input', function (e) {
+        query = e.target.value;
+        renderList();
+      });
+      document.getElementById('btnAdd').addEventListener('click', emptyForm);
+      document.getElementById('cancel').addEventListener('click', toList);
+      document.getElementById('btnBack').addEventListener('click', function () {
+        if (mode === 'form') toList();
+        else showToast('→ toi');
+      });
+      allowEl.addEventListener('change', function () {
+        accessEl.disabled = !allowEl.checked;
+        if (!allowEl.checked) accessEl.value = 'None';
+      });
+      saveBtn.addEventListener('click', function () {
+        if (saving) return;
+        var msg = validate();
+        if (msg) { setError(formError, msg); return; }
+        saving = true;
+        saveBtn.disabled = true;
+        saveBtn.textContent = 'Đang lưu…';
+        setTimeout(function () {
+          var body = {
+            code: codeEl.value.trim(),
+            name: nameEl.value.trim(),
+            enabledViewCodes: enabledCodes(),
+            viewCode: defaultCode(),
+            requireRouteConfirm: routeEl.checked,
+            allowUserDataAccess: allowEl.checked,
+            userDataAccess: allowEl.checked ? accessEl.value : 'None',
+            isActive: activeEl.checked,
+            titleGroup: carry.titleGroup,
+            packageHint: carry.packageHint
+          };
+          if (editing) {
+            Object.assign(editing, body);
+          } else {
+            body.id = String(Date.now());
+            items.unshift(body);
+          }
+          saving = false;
+          saveBtn.disabled = false;
+          saveBtn.textContent = 'Lưu';
+          showToast('Đã lưu chức vụ');
+          toList();
+        }, 350);
+      });
+
+      renderList();
+    })();
+  </script>
+</body>
+</html>

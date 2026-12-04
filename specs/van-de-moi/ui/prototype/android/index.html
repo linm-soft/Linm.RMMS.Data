@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RMMS · Ghi sự cố · van-de-moi · Android</title>
+  <style>
+    :root {
+      --blue: #0C84C0; --green: #34C759; --orange: #FF9500; --danger: #FF3B30;
+      --surface: #F2F2F7; --card: #fff; --label: #1C1C1E; --muted: #8E8E93;
+      --sep: rgba(60,60,67,.29); --tab: #F9F9F9; --gray3: #C7C7CC;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      font-family: "Roboto", "Noto Sans", system-ui, sans-serif;
+      background: #1c1c1e; color: var(--label);
+    }
+    .phone {
+      width: 412px; height: 915px; background: var(--surface); border-radius: 28px;
+      overflow: hidden; position: relative; box-shadow: 0 20px 60px rgba(0,0,0,.45);
+      display: flex; flex-direction: column;
+    }
+    .status-bar { height: 28px; flex-shrink: 0; }
+    .top-app-bar {
+      display: flex; align-items: center; gap: 4px; min-height: 56px; padding: 0 4px 0 4px;
+      background: var(--card); box-shadow: 0 1px 0 var(--sep);
+    }
+    .icon-btn {
+      width: 48px; height: 48px; border: 0; background: none; color: var(--label);
+      display: grid; place-items: center; cursor: pointer; border-radius: 24px;
+    }
+    .icon-btn svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .top-title { flex: 1; font-size: 20px; font-weight: 500; padding-right: 12px; }
+    .content { flex: 1; overflow: auto; padding-bottom: 88px; }
+    .section-label {
+      font-size: 13px; color: var(--muted); text-transform: uppercase;
+      letter-spacing: .04em; padding: 12px 16px 6px;
+    }
+    .radio-row { display: flex; gap: 8px; margin: 0 16px 12px; }
+    .radio-row button {
+      flex: 1; border: 0; border-radius: 8px; padding: 12px 8px; font: inherit;
+      font-weight: 600; font-size: 14px; background: var(--card); color: var(--label); cursor: pointer;
+      box-shadow: 0 1px 2px rgba(0,0,0,.08);
+    }
+    .radio-row button.on { background: var(--blue); color: #fff; }
+    .search {
+      margin: 0 16px 12px; display: flex; align-items: center; gap: 8px;
+      background: var(--card); border-radius: 8px; padding: 12px 14px;
+      box-shadow: 0 1px 2px rgba(0,0,0,.06);
+    }
+    .search svg { width: 20px; height: 20px; stroke: var(--muted); fill: none; stroke-width: 2; }
+    .search input {
+      border: 0; outline: 0; flex: 1; font: inherit; font-size: 16px; background: transparent;
+    }
+    .asset-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 16px 16px;
+    }
+    .asset-card {
+      background: var(--card); border-radius: 12px; padding: 14px 12px; text-align: left;
+      border: 0; cursor: pointer; font: inherit; box-shadow: 0 1px 3px rgba(0,0,0,.08);
+    }
+    .asset-card .code { font-size: 12px; color: var(--blue); font-weight: 700; }
+    .asset-card .name { font-size: 15px; font-weight: 600; margin-top: 4px; }
+    .kind-pills { display: flex; gap: 8px; margin: 0 16px 12px; flex-wrap: wrap; }
+    .kind-pills button {
+      border: 0; border-radius: 20px; padding: 10px 14px; font: inherit;
+      font-weight: 600; font-size: 13px; cursor: pointer; background: var(--card); color: var(--label);
+      box-shadow: 0 1px 2px rgba(0,0,0,.06);
+    }
+    .kind-pills button.on { background: var(--blue); color: #fff; }
+    .photo-row { display: flex; gap: 10px; margin: 0 16px 12px; overflow-x: auto; }
+    .photo-slot {
+      width: 88px; height: 88px; flex-shrink: 0; border-radius: 12px; background: var(--card);
+      border: 1.5px dashed var(--gray3); display: grid; place-items: center; color: var(--blue);
+      font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .photo-slot.filled {
+      border: 0; background: linear-gradient(135deg, #5ac8fa, #007aff); color: #fff;
+    }
+    .photo-slot svg { width: 28px; height: 28px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .card-group {
+      margin: 0 16px 8px; background: var(--card); border-radius: 12px; overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,.06);
+    }
+    .row {
+      padding: 14px 16px; border-bottom: 1px solid var(--sep);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .row:last-child { border-bottom: 0; }
+    .row-body { flex: 1; min-width: 0; }
+    .row-sub { font-size: 13px; color: var(--muted); }
+    .row-title { font-size: 16px; font-weight: 500; margin-top: 2px; }
+    .link { border: 0; background: none; color: var(--blue); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .chk-row {
+      display: flex; align-items: center; gap: 12px;
+      padding: 14px 16px; background: var(--card); font-size: 15px; cursor: pointer;
+    }
+    .chk-row + .chk-row { border-top: 1px solid var(--sep); }
+    .chk-box {
+      width: 22px; height: 22px; border-radius: 4px; border: 2px solid var(--gray3);
+      display: grid; place-items: center; flex-shrink: 0; font-size: 12px;
+    }
+    .chk-row.on .chk-box { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .chk-t { flex: 1; font-size: 16px; }
+    .textarea {
+      margin: 0 16px 12px; width: calc(100% - 32px); min-height: 88px; border: 0;
+      border-radius: 12px; padding: 12px; font: inherit; font-size: 16px; resize: vertical;
+      background: var(--card); box-shadow: 0 1px 2px rgba(0,0,0,.06);
+    }
+    .banner {
+      margin: 8px 16px; padding: 12px; border-radius: 8px;
+      background: rgba(255,149,0,.14); color: #c93400; font-size: 13px;
+    }
+    .banner.hidden { display: none; }
+    .cta-col { padding: 8px 16px 24px; display: flex; flex-direction: column; gap: 8px; }
+    .btn {
+      width: 100%; border: 0; border-radius: 8px; padding: 14px 16px;
+      font-size: 16px; font-weight: 600; cursor: pointer; letter-spacing: .02em;
+    }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-primary:disabled { opacity: .45; cursor: not-allowed; }
+    .btn-secondary { background: var(--card); color: var(--label); }
+    .toast {
+      position: absolute; left: 16px; right: 16px; bottom: 96px; z-index: 40;
+      background: #323232; color: #fff; font-size: 14px;
+      padding: 14px 16px; border-radius: 4px; opacity: 0; transition: opacity .2s;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; }
+    .backdrop {
+      position: absolute; inset: 0; background: rgba(0,0,0,.45); display: none;
+      align-items: center; justify-content: center; padding: 24px; z-index: 30;
+    }
+    .backdrop.open { display: flex; }
+    .modal {
+      background: var(--card); border-radius: 8px; padding: 20px 16px 12px; width: 100%;
+      max-width: 340px; box-shadow: 0 8px 24px rgba(0,0,0,.25);
+    }
+    .modal h3 { font-size: 18px; margin: 0 0 8px; font-weight: 500; }
+    .modal p { font-size: 14px; color: var(--muted); margin: 0 0 16px; line-height: 1.4; }
+    .modal .btn { margin: 0 0 8px; }
+    .nav-bar-bottom {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 80px;
+      background: var(--card); border-top: 1px solid var(--sep);
+      display: flex; padding: 8px 0 12px; z-index: 10;
+    }
+    .tab {
+      flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px;
+      font-size: 11px; color: var(--muted); background: none; border: 0; cursor: pointer;
+    }
+    .tab.on { color: var(--blue); }
+    .tab svg { width: 24px; height: 24px; fill: currentColor; stroke: none; }
+    .hidden { display: none !important; }
+    .screen { display: none; flex-direction: column; flex: 1; min-height: 0; }
+    .screen.active { display: flex; }
+  </style>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-2h6l2 2h3v11H4z"/><circle cx="12" cy="13.5" r="3.5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16.5 16.5L21 21"/></symbol>
+    <symbol id="i-mappin" viewBox="0 0 24 24"><path d="M12 21s-6-5.2-6-10a6 6 0 1112 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5L12 4l8 6.5V20H4z"/></symbol>
+    <symbol id="i-warning" viewBox="0 0 24 24"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v5M12 17.5h.01"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 00-5.6 5.6L4 17v3h3l4.9-4.9a4 4 0 002.6-8.6z"/></symbol>
+    <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5"/></symbol>
+  </svg>
+
+  <div class="phone" id="INC-N" data-des-id="DES-MOB-INC-FORM" data-feature="van-de-moi" data-tab="incident" data-zone="INC-N">
+    <div class="status-bar" aria-hidden="true"></div>
+
+    <div class="screen" id="sc-pick">
+      <div class="top-app-bar">
+        <button type="button" class="icon-btn" onclick="onBack()" aria-label="Back">
+          <svg viewBox="0 0 24 24"><use href="#i-chevron-left"/></svg>
+        </button>
+        <div class="top-title">Chọn loại tài sản</div>
+      </div>
+      <div class="content">
+        <div class="section-label">Xác định tài sản</div>
+        <div class="radio-row" id="identify">
+          <button type="button" class="on" id="identifyKnown" data-id="known">Đã xác định</button>
+          <button type="button" id="identifyUnknown" data-id="unknown">Chưa xác định</button>
+        </div>
+        <div id="knownBlock">
+          <div class="search">
+            <svg viewBox="0 0 24 24"><use href="#i-search"/></svg>
+            <input id="assetSearch" type="search" placeholder="Tìm loại tài sản…" autocomplete="off" />
+          </div>
+          <div class="asset-grid" id="assetGrid" aria-label="AssetTypeGrid">
+            <button type="button" class="asset-card" data-code="PAVEMENT" data-name="Mặt đường"><div class="code">PAVEMENT</div><div class="name">Mặt đường</div></button>
+            <button type="button" class="asset-card" data-code="SIGN" data-name="Biển báo"><div class="code">SIGN</div><div class="name">Biển báo</div></button>
+            <button type="button" class="asset-card" data-code="GUARDRAIL" data-name="Hộ lan"><div class="code">GUARDRAIL</div><div class="name">Hộ lan</div></button>
+            <button type="button" class="asset-card" data-code="DRAIN" data-name="Thoát nước"><div class="code">DRAIN</div><div class="name">Thoát nước</div></button>
+          </div>
+        </div>
+        <div class="cta-col hidden" id="unkCta">
+          <button type="button" class="btn btn-primary" id="btnContinueUnk">Tiếp tục</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen" id="sc-form">
+      <div class="top-app-bar">
+        <button type="button" class="icon-btn" onclick="onBack()" aria-label="Back">
+          <svg viewBox="0 0 24 24"><use href="#i-chevron-left"/></svg>
+        </button>
+        <div class="top-title">Ghi sự cố</div>
+      </div>
+      <div class="content">
+        <div class="banner hidden" id="validationBanner" role="alert">Vui lòng bổ sung thông tin bắt buộc</div>
+        <div class="banner hidden" id="banner-empty" role="status">Không có ca đang tuần</div>
+        <div class="card-group" id="assetCard">
+          <div class="row">
+            <div class="row-body">
+              <div class="row-sub">TÀI SẢN ĐÃ CHỌN</div>
+              <div class="row-title" id="assetCardTitle">Mặt đường</div>
+            </div>
+            <button type="button" class="link" id="btnChangeAsset">Đổi</button>
+          </div>
+        </div>
+        <div class="section-label">Loại ghi nhận</div>
+        <div class="kind-pills" id="kindPills" data-des-id="DES-MOB-INC-KIND">
+          <button type="button" class="on" data-kind="hu">Hư/Hỏng</button>
+          <button type="button" data-kind="mat">Mất</button>
+          <button type="button" data-kind="hong">Hỏng</button>
+        </div>
+        <div class="section-label" id="chkLabel">Hạng mục kiểm tra</div>
+        <div class="card-group" id="checklist">
+          <div class="chk-row on" data-chk="og"><span class="chk-box">✓</span><span class="chk-t">Ổ gà</span></div>
+          <div class="chk-row" data-chk="nut"><span class="chk-box"></span><span class="chk-t">Nứt dọc / ngang</span></div>
+          <div class="chk-row" data-chk="lun"><span class="chk-box"></span><span class="chk-t">Lún · sóng</span></div>
+        </div>
+        <div class="section-label">Ảnh hiện trường</div>
+        <div class="photo-row" id="photos">
+          <div class="photo-slot" id="addPhoto" role="button" aria-label="Thêm">
+            <svg viewBox="0 0 24 24"><use href="#i-camera"/></svg>
+            Thêm
+          </div>
+        </div>
+        <div class="card-group">
+          <div class="row" id="chainage">
+            <div class="row-body">
+              <div class="row-sub">Tuyến / Km</div>
+              <div class="row-title" id="chainageVal">QL.1 · Km 1556+040</div>
+            </div>
+            <svg width="18" height="18" viewBox="0 0 24 24" stroke="var(--muted)" fill="none" stroke-width="2"><use href="#i-mappin"/></svg>
+          </div>
+          <div class="row" id="sessionStamp">
+            <div class="row-body">
+              <div class="row-sub">Ca / tuyến</div>
+              <div class="row-title" id="sessionVal">QL.1 · Tuần đường</div>
+            </div>
+          </div>
+          <div class="row" id="assignee">
+            <div class="row-body">
+              <div class="row-sub">Nhân viên</div>
+              <div class="row-title">Nguyễn Văn A</div>
+            </div>
+          </div>
+          <div class="row" id="gpsLock">
+            <div class="row-body">
+              <div class="row-sub">Định vị</div>
+              <div class="row-title" id="gpsVal">Đã chốt · ±4 m</div>
+            </div>
+            <button type="button" class="link" id="btnGpsRetry">Retry</button>
+          </div>
+          <div class="row" id="severity">
+            <div class="row-body">
+              <div class="row-sub">Mức độ</div>
+              <div class="row-title">Trung bình</div>
+            </div>
+          </div>
+        </div>
+        <div class="section-label">Mô tả</div>
+        <textarea class="textarea" id="description" placeholder="Mô tả hiện trường…"></textarea>
+        <div class="card-group">
+          <div class="chk-row" id="resolvedOnSite"><span class="chk-box"></span><span class="chk-t">Đã giải quyết / xử lý tại chỗ</span></div>
+        </div>
+        <textarea class="textarea hidden" id="onSiteResult" placeholder="Kết quả xử lý tại chỗ…"></textarea>
+        <div class="cta-col">
+          <button type="button" class="btn btn-primary" id="btnCreate">Tạo vấn đề</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-bar-bottom" aria-label="Navigation">
+      <button type="button" class="tab"><svg viewBox="0 0 24 24"><use href="#i-home"/></svg>Trang chủ</button>
+      <button type="button" class="tab"><svg viewBox="0 0 24 24"><use href="#i-wrench"/></svg>Tuần đường</button>
+      <button type="button" class="tab on"><svg viewBox="0 0 24 24"><use href="#i-warning"/></svg>Vấn đề</button>
+      <button type="button" class="tab"><svg viewBox="0 0 24 24"><use href="#i-mappin"/></svg>Bản đồ</button>
+      <button type="button" class="tab"><svg viewBox="0 0 24 24"><use href="#i-person"/></svg>Tôi</button>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <div class="backdrop" id="gpsDeny" data-des-id="DES-MOB-GPS-DENY">
+      <div class="modal">
+        <h3>Chưa bật định vị</h3>
+        <p>Cần GPS để chốt vị trí sự cố. Bật quyền định vị rồi thử lại. Không dùng tọa độ giả.</p>
+        <button type="button" class="btn btn-primary" id="btnGpsSettings">Mở cài đặt</button>
+        <button type="button" class="btn btn-secondary" id="btnGpsClose">Đóng</button>
+      </div>
+    </div>
+
+    
+    <div class="backdrop" id="INC-CAP" data-des-id="INC-CAP" data-zone="INC-CAP">
+      <div class="modal">
+        <h3>Chụp + pin</h3>
+        <p>Mở capture · gắn pin đối tượng · Hủy / Lưu. Peer anh-vi-tri shared_action.</p>
+        <button type="button" class="btn btn-primary" id="btnCapSave">Lưu</button>
+        <button type="button" class="btn btn-secondary" id="btnCapCancel">Hủy</button>
+      </div>
+    </div>
+
+    <div class="backdrop" id="leaveConfirm">
+      <div class="modal">
+        <h3>Rời form?</h3>
+        <p>Thay đổi chưa lưu sẽ mất. Bạn có muốn rời khỏi?</p>
+        <button type="button" class="btn btn-primary" id="btnLeaveYes">Rời khỏi</button>
+        <button type="button" class="btn btn-secondary" id="btnLeaveNo">Ở lại</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var q = new URLSearchParams(location.search);
+      var screen = q.get("screen") || "pick";
+      var deny = q.get("deny") === "1";
+      var empty = q.get("empty") === "1";
+      var fail = q.get("fail") === "1";
+      var dirty = false;
+      var gpsOk = !deny;
+      var photoCount = 0;
+
+      var scPick = document.getElementById("sc-pick");
+      var scForm = document.getElementById("sc-form");
+      var toastEl = document.getElementById("toast");
+      var btnCreate = document.getElementById("btnCreate");
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        setTimeout(function () { toastEl.classList.remove("show"); }, 2200);
+      }
+
+      function showScreen(name) {
+        scPick.classList.toggle("active", name === "pick");
+        scForm.classList.toggle("active", name === "form");
+        screen = name;
+      }
+
+      function applySessionState() {
+        var sessionVal = document.getElementById("sessionVal");
+        var banner = document.getElementById("banner-empty");
+        if (empty) {
+          sessionVal.textContent = "—";
+          banner.classList.remove("hidden");
+          setTimeout(function () { showToast("Không có ca đang tuần"); }, 200);
+        } else if (fail) {
+          sessionVal.textContent = "—";
+          banner.classList.add("hidden");
+          setTimeout(function () { showToast("Không tải được ca tuần"); }, 200);
+        } else {
+          sessionVal.textContent = "QL.1 · Tuần đường";
+          banner.classList.add("hidden");
+        }
+      }
+
+      function applyGps() {
+        var gpsVal = document.getElementById("gpsVal");
+        if (deny) {
+          gpsVal.textContent = "Chưa chốt";
+          gpsOk = false;
+          btnCreate.disabled = true;
+          document.getElementById("gpsDeny").classList.add("open");
+        } else {
+          gpsVal.textContent = "Đã chốt · ±4 m";
+          gpsOk = true;
+          btnCreate.disabled = false;
+        }
+      }
+
+      function setIdentify(mode) {
+        document.getElementById("identifyKnown").classList.toggle("on", mode === "known");
+        document.getElementById("identifyUnknown").classList.toggle("on", mode === "unknown");
+        document.getElementById("knownBlock").classList.toggle("hidden", mode !== "known");
+        document.getElementById("unkCta").classList.toggle("hidden", mode !== "unknown");
+      }
+
+      document.getElementById("identifyKnown").onclick = function () { setIdentify("known"); };
+      document.getElementById("identifyUnknown").onclick = function () { setIdentify("unknown"); };
+
+      document.getElementById("btnContinueUnk").onclick = function () {
+        document.getElementById("assetCardTitle").textContent = "Chưa xác định";
+        dirty = true;
+        showScreen("form");
+        applySessionState();
+        applyGps();
+      };
+
+      Array.prototype.forEach.call(document.querySelectorAll(".asset-card"), function (el) {
+        el.onclick = function () {
+          document.getElementById("assetCardTitle").textContent = el.getAttribute("data-name");
+          dirty = true;
+          showScreen("form");
+          applySessionState();
+          applyGps();
+        };
+      });
+
+      document.getElementById("btnChangeAsset").onclick = function () { showScreen("pick"); };
+
+      Array.prototype.forEach.call(document.querySelectorAll("#kindPills button"), function (btn) {
+        btn.onclick = function () {
+          Array.prototype.forEach.call(document.querySelectorAll("#kindPills button"), function (b) { b.classList.remove("on"); });
+          btn.classList.add("on");
+          dirty = true;
+        };
+      });
+
+      Array.prototype.forEach.call(document.querySelectorAll("#checklist .chk-row"), function (row) {
+        row.onclick = function () {
+          row.classList.toggle("on");
+          row.querySelector(".chk-box").textContent = row.classList.contains("on") ? "✓" : "";
+          dirty = true;
+        };
+      });
+
+      document.getElementById("addPhoto").onclick = function () {
+        if (photoCount >= 10) return;
+        document.getElementById("INC-CAP").classList.add("open");
+      };
+      document.getElementById("btnCapCancel").onclick = function () {
+        document.getElementById("INC-CAP").classList.remove("open");
+      };
+      document.getElementById("btnCapSave").onclick = function () {
+        document.getElementById("INC-CAP").classList.remove("open");
+        if (photoCount >= 10) return;
+        photoCount += 1;
+        var slot = document.createElement("div");
+        slot.className = "photo-slot filled";
+        slot.textContent = "Ảnh";
+        document.getElementById("photos").insertBefore(slot, document.getElementById("addPhoto"));
+        dirty = true;
+        showToast("Đã gắn ảnh");
+      };
+
+      document.getElementById("resolvedOnSite").onclick = function () {
+        var row = document.getElementById("resolvedOnSite");
+        row.classList.toggle("on");
+        row.querySelector(".chk-box").textContent = row.classList.contains("on") ? "✓" : "";
+        document.getElementById("onSiteResult").classList.toggle("hidden", !row.classList.contains("on"));
+        dirty = true;
+      };
+
+      document.getElementById("description").oninput = function () { dirty = true; };
+
+      btnCreate.onclick = function () {
+        if (!gpsOk) {
+          document.getElementById("gpsDeny").classList.add("open");
+          return;
+        }
+        if (photoCount < 1) {
+          document.getElementById("validationBanner").classList.remove("hidden");
+          document.getElementById("validationBanner").textContent = "Cần ít nhất 1 ảnh hiện trường";
+          return;
+        }
+        document.getElementById("validationBanner").classList.add("hidden");
+        dirty = false;
+        showToast("Đã tạo vấn đề");
+      };
+
+      document.getElementById("btnGpsClose").onclick = function () {
+        document.getElementById("gpsDeny").classList.remove("open");
+      };
+      document.getElementById("btnGpsSettings").onclick = function () {
+        document.getElementById("gpsDeny").classList.remove("open");
+        showToast("Mở cài đặt GPS (sim)");
+      };
+      document.getElementById("btnGpsRetry").onclick = function () {
+        if (deny) {
+          document.getElementById("gpsDeny").classList.add("open");
+          return;
+        }
+        showToast("Đã chốt lại GPS");
+      };
+
+      document.getElementById("btnLeaveNo").onclick = function () {
+        document.getElementById("leaveConfirm").classList.remove("open");
+      };
+      document.getElementById("btnLeaveYes").onclick = function () {
+        document.getElementById("leaveConfirm").classList.remove("open");
+        dirty = false;
+        showToast("Đã rời form (sim)");
+      };
+
+      window.onBack = function () {
+        if (screen === "form" && dirty) {
+          document.getElementById("leaveConfirm").classList.add("open");
+          return;
+        }
+        if (screen === "form") {
+          showScreen("pick");
+          return;
+        }
+        showToast("Về Vấn đề (sim)");
+      };
+
+      if (screen === "form") {
+        showScreen("form");
+        applySessionState();
+        applyGps();
+      } else {
+        showScreen("pick");
+        setIdentify("known");
+      }
+    })();
+  </script>
+</body>
+</html>

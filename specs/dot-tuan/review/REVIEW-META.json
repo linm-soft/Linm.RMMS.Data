@@ -1,0 +1,11 @@
+{
+  "feature": "dot-tuan",
+  "status": "confirmed",
+  "review_confirm": "approve",
+  "taskId": "task_b77ed998",
+  "skillVersion": "2026.11.18.1",
+  "updatedAt": "2026-11-20T03:23:00.000Z",
+  "path": "review-code",
+  "visualAlign": "BLOCKED",
+  "autoApprove": true
+}

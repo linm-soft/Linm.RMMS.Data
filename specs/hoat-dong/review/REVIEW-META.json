@@ -1,0 +1,11 @@
+{
+  "feature": "hoat-dong",
+  "status": "fix_gaps",
+  "review_confirm": "fix_gaps",
+  "taskId": "task_7549bfee",
+  "writtenAt": "2026-11-20T12:10:00.000Z",
+  "contentHash": "sha256:a4970ae4d3e6bf252fdf58e67895e098c046e3d826f4c67eb6079f1b93dfdf6d",
+  "skillVersion": "2026.11.18.1",
+  "autoApprove": true,
+  "blocking": ["GAP-QA-E2E-MOB-02", "GAP-MOB-E2E-VIS-01"]
+}

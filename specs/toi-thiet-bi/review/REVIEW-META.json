@@ -1,0 +1,12 @@
+{
+  "feature": "toi-thiet-bi",
+  "status": "done",
+  "review_confirm": "fix_gaps",
+  "ship": false,
+  "autoApprove": true,
+  "taskId": "task_380d5672",
+  "analyHash": "sha256:be97e9dd115552c9d337cdd9d2b0265a21417469eb69143f95f7b705a3cd345a",
+  "writtenAt": "2026-11-19T07:40:00.000Z",
+  "visual": "blocked",
+  "gaps": ["GAP-QA-E2E-MOB-02", "GAP-MOB-E2E-VIS-01"]
+}

@@ -1,0 +1,55 @@
+{
+  "feature": "thong-bao",
+  "ok": false,
+  "capturedAt": "2026-11-19T10:34:42.437Z",
+  "iosDevice": "iPhone 17 Pro Max",
+  "androidDevice": "Pixel_2",
+  "method": "e2e-qa-mobile",
+  "iosPhase": "phase1_iphone",
+  "taskId": "task_9ff85d5c",
+  "bundleId": "com.drvn.rmms.store",
+  "packageName": "com.drvn.rmms.store",
+  "error": "GAP-QA-STORE-01; GAP-QA-STORE-03; GAP-MOB-E2E-VIS-01",
+  "gaps": ["GAP-QA-STORE-01", "GAP-QA-STORE-03", "GAP-MOB-E2E-VIS-01"],
+  "steps": [
+    {
+      "id": "A10-BFF",
+      "result": "PASS",
+      "store": ["A10", "P11"]
+    },
+    {
+      "id": "A11-LAUNCH",
+      "result": "PASS",
+      "screenshot": "A11-LAUNCH.png",
+      "store": ["A11"]
+    },
+    {
+      "id": "A9-LOGIN",
+      "result": "PASS",
+      "screenshot": "A9-LOGIN.png",
+      "store": ["A9", "P10"],
+      "note": "px harvest only · post-login sc-home assert FAIL"
+    },
+    {
+      "id": "A3-CORE",
+      "result": "FAIL",
+      "store": ["A3", "A11"],
+      "gap": "GAP-QA-STORE-01"
+    },
+    {
+      "id": "P6-CORE",
+      "result": "FAIL",
+      "store": ["P6", "P11"],
+      "gap": "GAP-QA-STORE-03"
+    },
+    {
+      "id": "P6-CORE-2",
+      "result": "FAIL",
+      "store": ["P6"],
+      "gap": "GAP-QA-STORE-03"
+    }
+  ],
+  "screens": ["A11-LAUNCH.png", "A9-LOGIN.png"],
+  "storeCapture": "skip",
+  "rollbackHint": "qa_fail_rollback · Pending capture — fix iOS login→sc-home (password commit) + Android System UI ANR rồi re-QA; cấm re-run in this task"
+}

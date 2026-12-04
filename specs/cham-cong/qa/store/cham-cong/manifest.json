@@ -1,0 +1,30 @@
+{
+  "feature": "cham-cong",
+  "packKind": "hub",
+  "taskId": "task_e7eef4e3",
+  "method": "e2e runtime · yarn e2e-qa-mobile",
+  "writtenAt": "2026-11-19T17:18:39.000Z",
+  "ok": false,
+  "verdict": "FAIL",
+  "cliOnce": true,
+  "store_capture": "skip",
+  "iosPhase": "phase1_iphone",
+  "dest": "iPhone 17 Pro Max",
+  "bundleIdAttempted": "org.linmsoft.rmms",
+  "bundleIdInstalled": "com.drvn.rmms.store",
+  "cases": [
+    { "id": "A11-LAUNCH", "result": "FAIL", "evidence": null },
+    { "id": "A10-BFF", "result": "PASS", "evidence": null },
+    { "id": "A9-LOGIN", "result": "FAIL", "evidence": null },
+    { "id": "A3-CORE", "result": "FAIL", "evidence": null },
+    { "id": "P6-CORE", "result": "FAIL", "evidence": null },
+    { "id": "P6-CORE-2", "result": "FAIL", "evidence": null }
+  ],
+  "gaps": [
+    "GAP-QA-E2E-MOB-02",
+    "GAP-QA-STORE-01",
+    "GAP-MOB-E2E-VIS-01"
+  ],
+  "error": "simctl launch FAIL: org.linmsoft.rmms FBSOpenApplicationServiceErrorDomain code=4",
+  "next": "qa_fail_rollback"
+}

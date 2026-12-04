@@ -1,0 +1,22 @@
+{
+  "feature": "cuc-phien",
+  "status": "blocked",
+  "review_confirm": "fix_gaps",
+  "align_confirm": "blocked",
+  "skillVersion": "2026.11.15.2",
+  "rulesVersion": "2026.11.15.2",
+  "schemaVersion": 1,
+  "contentHash": "sha256:6f13c8deafc11123c01447d6044691a047ff80f43017214035f81344fb284bfb",
+  "taskId": "task_dd12f3ca",
+  "writtenAt": "2026-11-18T16:21:30.000Z",
+  "p0Open": 4,
+  "mustAlignOpen": true,
+  "securityP0": 0,
+  "gaps": [
+    "GAP-QA-E2E-02",
+    "GAP-MOB-E2E-VIS-01",
+    "GAP-QA-STORE-03",
+    "GAP-QA-REAL-01"
+  ],
+  "next": "qa_fail_rollback → re-QA with com.drvn.rmms.store → re-review"
+}

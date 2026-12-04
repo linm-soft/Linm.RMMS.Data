@@ -1,0 +1,12 @@
+{
+  "feature": "toi-gop-y",
+  "status": "confirmed",
+  "review_confirm": "approve",
+  "autoApprove": true,
+  "verdict": "PASS_artifact_code",
+  "residual": ["GAP-QA-E2E-MOB-02"],
+  "visual": "SKIP",
+  "taskId": "task_b12c6e82",
+  "writtenAt": "2026-11-19T08:45:00.000Z",
+  "analyHash": "sha256:65b2344970ef0e0e8c86d7622807c51740ff0a07675f02348468001c4e31d461"
+}

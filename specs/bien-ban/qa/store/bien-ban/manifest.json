@@ -1,0 +1,25 @@
+{
+  "feature": "bien-ban",
+  "role": "qa",
+  "method": "e2e runtime · yarn e2e-qa-mobile",
+  "iosPhase": "phase1_iphone",
+  "verdict": "FAIL",
+  "ok": false,
+  "writtenAt": "2026-11-19T19:55:11.000Z",
+  "taskId": "task_39ffefd1",
+  "bundleIdAttempted": "org.linmsoft.rmms",
+  "bundleIdInstalled": "com.drvn.rmms.store",
+  "cases": [
+    { "id": "A10-BFF", "result": "PASS", "store": ["A10", "P11"], "evidence": null },
+    { "id": "A11-LAUNCH", "result": "FAIL", "store": ["A11"], "evidence": null },
+    { "id": "A9-LOGIN", "result": "FAIL", "store": ["A9"], "evidence": null },
+    { "id": "A3-CORE", "result": "FAIL", "store": ["A3"], "evidence": null },
+    { "id": "P6-CORE", "result": "FAIL", "store": ["P6"], "evidence": null },
+    { "id": "P6-CORE-2", "result": "FAIL", "store": ["P6"], "evidence": null }
+  ],
+  "error": "simctl launch FAIL: FBSOpenApplicationServiceErrorDomain code=4 — Simulator failed to launch org.linmsoft.rmms (installed com.drvn.rmms.store)",
+  "pngDir": "/Users/mac/LINM-ORG/AI-QLBD/Linm.RMMS.Data/specs/bien-ban/qa/screens",
+  "storeDir": "/Users/mac/LINM-ORG/AI-QLBD/Linm.RMMS.Data/specs/bien-ban/qa/store/bien-ban",
+  "gaps": ["GAP-QA-E2E-MOB-01", "GAP-MOB-E2E-VIS-01"],
+  "rerun": "cấm trong task · Pending capture sau queue · --bundle-id=com.drvn.rmms.store --package-name=com.drvn.rmms.store"
+}

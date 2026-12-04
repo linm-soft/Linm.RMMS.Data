@@ -1,0 +1,20 @@
+{
+  "feature": "cuc-tai-san-tra-cuu",
+  "status": "blocked",
+  "review_confirm": "fix_gaps",
+  "align_confirm": "blocked",
+  "taskId": "task_822193dc",
+  "contentHash": "sha256:0548409edf2767c9+529c037188fd1696+c2abec08b995d1aa+6f0abd42f30610d0",
+  "skillVersion": "2026.11.15.2",
+  "p0Open": 4,
+  "mustAlignOpen": true,
+  "securityP0": 0,
+  "gaps": [
+    "GAP-QA-STORE-01",
+    "GAP-QA-STORE-03",
+    "GAP-MOB-E2E-VIS-01",
+    "GAP-QA-REAL-01"
+  ],
+  "updatedAt": "2026-11-19T05:05:00.000Z",
+  "autoCreated": false
+}

@@ -1,0 +1,11 @@
+{
+  "feature": "tai-san",
+  "status": "confirmed",
+  "review_confirm": "fix_gaps",
+  "taskId": "task_369bba02",
+  "skillVersion": "2026.11.18.1",
+  "rulesVersion": "2026.11.15.2",
+  "writtenAt": "2026-11-19T21:00:00.000+07:00",
+  "autoApprove": true,
+  "next": "qa_fail_rollback → /agent-qa-mobile"
+}

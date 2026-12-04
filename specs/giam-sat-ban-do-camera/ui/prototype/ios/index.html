@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>RMMS Bản đồ camera — iPhone · giam-sat-ban-do-camera</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <style>
+    :root {
+      --rmms-blue: #0C84C0; --online: #34C759; --offline: #8E8E93; --me: #0A84FF; --red: #F03C30;
+      --ios-gray: #8E8E93; --ios-gray3: #C7C7CC; --ios-gray5: #E5E5EA; --ios-gray6: #F2F2F7;
+      --ios-label: #000; --ios-secondary: rgba(60,60,67,.6);
+      --safe-top: 47px; --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { min-height: 100%; font-family: var(--font); background: #121214; color: var(--ios-label); -webkit-font-smoothing: antialiased; }
+    .stage { min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 24px 16px 40px; gap: 16px;
+      background: radial-gradient(ellipse at 20% 0%, #2c2c2e 0%, transparent 50%), #121214; }
+    .stage-meta { color: #ebebf5; text-align: center; max-width: 420px; }
+    .stage-meta h1 { font-size: 17px; font-weight: 600; }
+    .stage-meta p { margin-top: 6px; font-size: 13px; color: rgba(235,235,245,.55); line-height: 1.4; }
+    .phone { width: 390px; height: 844px; border-radius: 47px; background: #000; padding: 11px;
+      box-shadow: 0 0 0 2px #3a3a3c, 0 40px 80px rgba(0,0,0,.55); position: relative; flex-shrink: 0; }
+    .phone-screen { width: 100%; height: 100%; border-radius: 38px; overflow: hidden; background: var(--ios-gray6); position: relative; display: flex; flex-direction: column; }
+    .notch { position: absolute; top: 11px; left: 50%; transform: translateX(-50%); width: 126px; height: 37px; background: #000; border-radius: 0 0 20px 20px; z-index: 50; pointer-events: none; }
+    .status-bar { height: var(--safe-top); padding: 14px 28px 0; display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; position: relative; z-index: 40; background: rgba(255,255,255,.92); }
+    .nav-bar { display: flex; align-items: center; justify-content: space-between; padding: 4px 8px 8px; background: rgba(255,255,255,.92); border-bottom: 0.5px solid var(--ios-gray5); z-index: 30; position: relative; }
+    .nav-btn { border: 0; background: transparent; color: var(--rmms-blue); font-size: 17px; font-weight: 400; display: flex; align-items: center; gap: 2px; padding: 8px; cursor: pointer; min-height: 44px; }
+    .nav-title { font-size: 17px; font-weight: 600; position: absolute; left: 50%; transform: translateX(-50%); max-width: 200px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .map-wrap { flex: 1; min-height: 0; position: relative; }
+    #map-gscam-host { width: 100%; height: 100%; }
+    .map-bar { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; flex-wrap: wrap; gap: 6px; z-index: 500; }
+    .mb { border: 0; background: rgba(255,255,255,.92); color: var(--ios-label); font-size: 13px; font-weight: 600; padding: 8px 12px; border-radius: 18px; box-shadow: 0 1px 4px rgba(0,0,0,.15); cursor: pointer; min-height: 36px; }
+    .mb.on { background: var(--rmms-blue); color: #fff; }
+    .mb.hidden { display: none; }
+    .sheet { position: absolute; left: 0; right: 0; bottom: 0; height: 38%; max-height: 52%; background: #fff; border-radius: 16px 16px 0 0; box-shadow: 0 -4px 24px rgba(0,0,0,.12); z-index: 600; display: flex; flex-direction: column; transition: height .2s ease; }
+    .sheet.collapsed { height: 72px; }
+    .sheet.hidden { display: none; }
+    .sheet-handle { width: 36px; height: 5px; border-radius: 100px; background: var(--ios-gray3); margin: 8px auto 4px; }
+    .sheet-head { display: flex; align-items: center; justify-content: space-between; padding: 0 12px 8px; }
+    .count { font-size: 13px; font-weight: 600; color: var(--ios-secondary); }
+    .sheet-toggle { border: 0; background: transparent; color: var(--rmms-blue); font-size: 13px; font-weight: 600; cursor: pointer; padding: 8px; min-height: 44px; }
+    .search { margin: 0 12px 8px; display: flex; align-items: center; gap: 8px; background: var(--ios-gray6); border-radius: 10px; padding: 10px 12px; font-size: 15px; color: var(--ios-secondary); }
+    .search input { border: 0; background: transparent; flex: 1; font-size: 15px; outline: none; color: var(--ios-label); }
+    .sheet-body { flex: 1; min-height: 0; overflow-y: auto; padding: 0 0 16px; -webkit-overflow-scrolling: touch; }
+    .cam-row { padding: 12px 16px; border-bottom: 0.5px solid var(--ios-gray5); cursor: pointer; display: flex; gap: 12px; align-items: flex-start; }
+    .cam-row.on { background: rgba(12,132,192,.08); }
+    .cam-dot { width: 10px; height: 10px; border-radius: 50%; margin-top: 4px; flex-shrink: 0; }
+    .cam-dot.on { background: var(--online); }
+    .cam-dot.off { background: var(--offline); }
+    .cam-row .t { font-size: 15px; font-weight: 600; }
+    .cam-row .s { font-size: 13px; color: var(--ios-secondary); margin-top: 2px; }
+    .btn-more { display: block; width: calc(100% - 32px); margin: 12px 16px; border: 0; background: var(--ios-gray6); color: var(--rmms-blue); font-size: 15px; font-weight: 600; padding: 12px; border-radius: 10px; cursor: pointer; min-height: 44px; }
+    .empty-sheet { padding: 24px 16px; text-align: center; font-size: 15px; color: var(--ios-secondary); display: none; }
+    .empty-sheet.show { display: block; }
+    .live-slide { position: absolute; left: 0; right: 0; bottom: 0; top: 28%; background: #fff; border-radius: 16px 16px 0 0; box-shadow: 0 -4px 24px rgba(0,0,0,.18); z-index: 700; display: none; flex-direction: column; }
+    .live-slide.show { display: flex; }
+    .live-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 12px 8px; border-bottom: 0.5px solid var(--ios-gray5); }
+    .live-title { font-size: 17px; font-weight: 600; max-width: 240px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .btn-close { border: 0; background: transparent; color: var(--rmms-blue); font-size: 13px; font-weight: 600; cursor: pointer; padding: 8px; min-height: 44px; }
+    .live-pane { margin: 12px 16px 0; aspect-ratio: 16/9; background: #1c1c1e; border-radius: 12px; display: grid; place-items: center; color: rgba(235,235,245,.7); font-size: 15px; position: relative; overflow: hidden; }
+    .live-pane::after { content: "LIVE"; position: absolute; top: 8px; left: 8px; background: var(--red); color: #fff; font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 4px; }
+    .live-detail { flex: 1; overflow-y: auto; padding: 8px 16px 24px; }
+    .live-detail .lab { font-size: 13px; color: var(--ios-secondary); margin-top: 10px; }
+    .live-detail .val { font-size: 15px; font-weight: 500; margin-top: 2px; }
+    .gate { position: absolute; inset: 0; z-index: 900; background: var(--ios-gray6); display: none; flex-direction: column; align-items: center; justify-content: center; padding: 32px; text-align: center; gap: 16px; }
+    .gate.show { display: flex; }
+    .gate p { font-size: 15px; color: var(--ios-secondary); line-height: 1.4; max-width: 260px; }
+    .gate button { border: 0; background: var(--rmms-blue); color: #fff; font-size: 15px; font-weight: 600; padding: 12px 24px; border-radius: 12px; cursor: pointer; min-height: 44px; }
+    .home-ind { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); width: 134px; height: 5px; border-radius: 100px; background: #000; z-index: 70; }
+    .toast { position: absolute; left: 24px; right: 24px; bottom: 96px; z-index: 800; background: rgba(28,28,30,.92); color: #fff; font-size: 14px; padding: 12px 14px; border-radius: 12px; text-align: center; opacity: 0; pointer-events: none; transition: opacity .2s; }
+    .toast.show { opacity: 1; }
+    .pin-cam { width: 28px; height: 28px; border-radius: 14px; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.3); display: grid; place-items: center; }
+    .pin-cam.on { background: var(--online); }
+    .pin-cam.off { background: var(--offline); }
+    .pin-cam svg { width: 14px; height: 14px; stroke: #fff; fill: none; stroke-width: 2; }
+    svg.ic { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+    <symbol id="i-cam" viewBox="0 0 24 24"><path d="M3 8h4l2-2h6l2 2h4v12H3z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  </svg>
+  <div class="stage">
+    <div class="stage-meta">
+      <h1>giam-sat-ban-do-camera · iOS board</h1>
+      <p>DES-MOB-GSCAM · GSCAM-01..09 · Leaflet stand-in · native = MapLibre clip + HLS · RO · cấm wall/patrol/CRUD</p>
+    </div>
+    <div class="phone">
+      <div class="phone-screen" id="app">
+        <div class="notch"></div>
+        <div class="screen" id="sc-giam-sat-ban-do-camera" data-des-id="DES-MOB-GSCAM" data-zone="GSCAM-00">
+          <div class="status-bar"><span>9:41</span><span>LTE</span></div>
+          <div class="nav-bar" data-zone="GSCAM-01">
+            <button type="button" class="nav-btn" id="btn-gscam-back" aria-label="Quay lại" onclick="onBack()">
+              <svg class="ic" viewBox="0 0 24 24"><use href="#i-chevron-left"/></svg>
+            </button>
+            <div class="nav-title">Bản đồ camera</div>
+            <div style="width:44px"></div>
+          </div>
+          <div class="map-wrap" data-des-id="DES-MOB-OMS-GSCAM" data-zone="GSCAM-03">
+            <div id="map-gscam-host" role="application" aria-label="Bản đồ camera"></div>
+            <div class="map-bar" data-zone="GSCAM-04">
+              <button type="button" class="mb on" id="mb-clip" onclick="setBase('clip')">Tiêu chuẩn</button>
+              <button type="button" class="mb" id="mb-sat" onclick="setBase('sat')">Vệ tinh</button>
+              <button type="button" class="mb" id="mb-locate" data-zone="GSCAM-05" onclick="locateMe()">Vị trí của tôi</button>
+            </div>
+            <div class="sheet" id="gscam-sheet" data-des-id="DES-MOB-GSCAM-SHEET" data-zone="GSCAM-07">
+              <div class="sheet-handle"></div>
+              <div class="sheet-head">
+                <span class="count" id="count-label">3 camera</span>
+                <button type="button" class="sheet-toggle" id="sheet-toggle" onclick="toggleSheet()">Thu gọn</button>
+              </div>
+              <div class="search">
+                <svg class="ic" viewBox="0 0 24 24"><use href="#i-search"/></svg>
+                <input id="gscam-search" type="search" placeholder="Tìm camera, tuyến, lý trình" aria-label="Tìm camera, tuyến, lý trình" />
+              </div>
+              <div class="sheet-body">
+                <div id="empty-sheet" class="empty-sheet" data-zone="GSCAM-09">Chưa có camera</div>
+                <div id="cam-list">
+                  <div class="cam-row on" id="cam-row-1" onclick="selectCam(1)">
+                    <span class="cam-dot on"></span>
+                    <div><div class="t">Camera QL.1 Km 1556</div><div class="s">CAM-QL1-1556 · QL.1 · 1556+000 · Trực tuyến</div></div>
+                  </div>
+                  <div class="cam-row" id="cam-row-2" onclick="selectCam(2)">
+                    <span class="cam-dot off"></span>
+                    <div><div class="t">Camera HCM Km 12</div><div class="s">CAM-HCM-0012 · HCM · 12+200 · Mất kết nối</div></div>
+                  </div>
+                  <div class="cam-row" id="cam-row-3" onclick="selectCam(3)">
+                    <span class="cam-dot on"></span>
+                    <div><div class="t">Camera chưa GPS</div><div class="s">CAM-NOGPS-01 · QL.20 · — · Trực tuyến</div></div>
+                  </div>
+                </div>
+                <button type="button" class="btn-more" id="btn-more" onclick="toast('Xem thêm · append ?page=')">Xem thêm</button>
+              </div>
+            </div>
+            <div class="live-slide" id="live-slide" data-des-id="DES-MOB-GSCAM-LIVE" data-zone="GSCAM-08">
+              <div class="live-head">
+                <div class="live-title" id="slide-title">Camera QL.1 Km 1556</div>
+                <button type="button" class="btn-close" id="btn-close-slide" onclick="closeSlide()">Đóng</button>
+              </div>
+              <div class="live-pane" id="live-pane" aria-label="Live">HLS stand-in · native player</div>
+              <div class="live-detail">
+                <div class="lab">Mã</div><div class="val" id="hit-code">CAM-QL1-1556</div>
+                <div class="lab">Tuyến</div><div class="val" id="hit-route">QL.1</div>
+                <div class="lab">Km</div><div class="val" id="hit-km">1556+000</div>
+                <div class="lab">GPS</div><div class="val" id="hit-gps">10.78910 · 106.70150</div>
+                <div class="lab">Trạng thái</div><div class="val" id="hit-status">Trực tuyến</div>
+              </div>
+            </div>
+          </div>
+          <div class="gate" id="gate-gscam" data-des-id="DES-MOB-GSCAM-GATE" data-zone="GSCAM-02">
+            <p id="guest-msg">Đăng nhập để xem bản đồ camera</p>
+            <button type="button" id="btn-gscam-login" onclick="toast('→ /dang-nhap')">Đăng nhập</button>
+          </div>
+          <div class="home-ind"></div>
+          <div class="toast" id="toast"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script>
+    /* Prototype SSOT only · native MapLibre + BFF cameras · cấm ship hardcode pins */
+    const CAMS = {
+      1: { name: 'Camera QL.1 Km 1556', code: 'CAM-QL1-1556', route: 'QL.1', km: '1556+000', status: 'Trực tuyến', online: true, lat: 10.7891, lng: 106.7015 },
+      2: { name: 'Camera HCM Km 12', code: 'CAM-HCM-0012', route: 'HCM', km: '12+200', status: 'Mất kết nối', online: false, lat: 10.7840, lng: 106.6960 },
+      3: { name: 'Camera chưa GPS', code: 'CAM-NOGPS-01', route: 'QL.20', km: '—', status: 'Trực tuyến', online: true, lat: null, lng: null }
+    };
+    let map, pinLayer, meMarker, baseMode = 'clip', selected = null, sheetOpen = true, slideOpen = false;
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg; el.classList.add('show');
+      clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove('show'), 1800);
+    }
+    function setBase(mode) {
+      baseMode = mode;
+      document.getElementById('mb-clip').classList.toggle('on', mode === 'clip');
+      document.getElementById('mb-sat').classList.toggle('on', mode === 'sat');
+      map.getContainer().style.filter = mode === 'sat' ? 'saturate(1.35) contrast(1.05)' : '';
+      toast(mode === 'sat' ? 'Basemap · Vệ tinh (clip)' : 'Basemap · Tiêu chuẩn (clip)');
+    }
+    function locateMe() {
+      if (!navigator.geolocation) { toast('Không lấy được vị trí'); return; }
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const { latitude: lat, longitude: lng } = pos.coords;
+          if (meMarker) map.removeLayer(meMarker);
+          meMarker = L.circleMarker([lat, lng], { radius: 7, color: '#fff', weight: 2, fillColor: '#0A84FF', fillOpacity: 1 }).addTo(map);
+          map.setView([lat, lng], 15);
+          toast('Vị trí của tôi');
+        },
+        () => toast('Không lấy được vị trí'),
+        { timeout: 5000 }
+      );
+    }
+    function toggleSheet() {
+      sheetOpen = !sheetOpen;
+      document.getElementById('gscam-sheet').classList.toggle('collapsed', !sheetOpen);
+      document.getElementById('sheet-toggle').textContent = sheetOpen ? 'Thu gọn' : 'Mở rộng';
+    }
+    function setLocateVisible(v) {
+      document.getElementById('mb-locate').classList.toggle('hidden', !v);
+    }
+    function pinHtml(online) {
+      return `<div class="pin-cam ${online ? 'on' : 'off'}"><svg viewBox="0 0 24 24"><use href="#i-cam"/></svg></div>`;
+    }
+    function renderPins() {
+      if (pinLayer) map.removeLayer(pinLayer);
+      pinLayer = L.layerGroup();
+      Object.keys(CAMS).forEach((id) => {
+        const c = CAMS[id];
+        if (c.lat == null) return;
+        const m = L.marker([c.lat, c.lng], {
+          icon: L.divIcon({ className: '', html: pinHtml(c.online), iconSize: [28, 28], iconAnchor: [14, 14] })
+        });
+        m.on('click', () => selectCam(+id));
+        pinLayer.addLayer(m);
+      });
+      pinLayer.addTo(map);
+      const bounds = [];
+      Object.values(CAMS).forEach((c) => { if (c.lat != null) bounds.push([c.lat, c.lng]); });
+      if (bounds.length) map.fitBounds(bounds, { padding: [40, 40] });
+    }
+    function selectCam(id) {
+      selected = id;
+      const c = CAMS[id];
+      document.querySelectorAll('.cam-row').forEach((el) => el.classList.remove('on'));
+      const row = document.getElementById('cam-row-' + id);
+      if (row) row.classList.add('on');
+      document.getElementById('slide-title').textContent = c.name;
+      document.getElementById('hit-code').textContent = c.code;
+      document.getElementById('hit-route').textContent = c.route;
+      document.getElementById('hit-km').textContent = c.km;
+      document.getElementById('hit-gps').textContent = c.lat != null ? `${c.lat.toFixed(5)} · ${c.lng.toFixed(5)}` : 'Chưa có tọa độ';
+      document.getElementById('hit-status').textContent = c.status;
+      document.getElementById('live-pane').textContent = c.online ? 'HLS stand-in · native player' : 'Mất kết nối · không live';
+      if (c.lat != null) map.flyTo([c.lat, c.lng], 15);
+      document.getElementById('gscam-sheet').classList.add('hidden');
+      document.getElementById('live-slide').classList.add('show');
+      slideOpen = true;
+      setLocateVisible(false);
+      toast(c.online ? 'Live · start lease' : 'Offline · detail RO');
+    }
+    function closeSlide() {
+      slideOpen = false;
+      selected = null;
+      document.getElementById('live-slide').classList.remove('show');
+      document.getElementById('gscam-sheet').classList.remove('hidden');
+      document.querySelectorAll('.cam-row').forEach((el) => el.classList.remove('on'));
+      setLocateVisible(true);
+      toast('Đóng · stop lease');
+    }
+    function onBack() {
+      if (slideOpen) { closeSlide(); return; }
+      toast('← pop trang-chu');
+    }
+    function initMap() {
+      map = L.map('map-gscam-host', { zoomControl: false, attributionControl: false }).setView([10.786, 106.699], 13);
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', { maxZoom: 19 }).addTo(map);
+      /* Board stand-in only · native R2 = BFF clip MVT · cấm OSM.org chip */
+      setTimeout(() => { map.invalidateSize(); renderPins(); }, 80);
+    }
+    let searchT;
+    document.getElementById('gscam-search').addEventListener('input', () => {
+      clearTimeout(searchT);
+      searchT = setTimeout(() => toast('Search · rebind ?search='), 350);
+    });
+    initMap();
+    if (location.hash !== '#sc-giam-sat-ban-do-camera') location.hash = 'sc-giam-sat-ban-do-camera';
+  </script>
+</body>
+</html>

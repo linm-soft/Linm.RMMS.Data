@@ -1,0 +1,21 @@
+{
+  "feature": "cuc-van-hanh",
+  "status": "done",
+  "review_confirm": "fix_gaps",
+  "ship": false,
+  "taskId": "task_fdcd58e7",
+  "priorQaTaskId": "task_bbb5a91e",
+  "packKind": "hub",
+  "skillVersion": "2026.11.18.1",
+  "rulesVersion": "2026.11.15.2",
+  "contentHash": "sha256:a87f41892f2da561dca6107986f66c09043e01dd290a3c808acf78740ba8f9ea",
+  "analyHash": "sha256:a87f41892f2da561dca6107986f66c09043e01dd290a3c808acf78740ba8f9ea",
+  "writtenAt": "2026-11-19T16:49:00.000+07:00",
+  "autoApprove": true,
+  "e2eQa": "queued_re_qa",
+  "openGaps": [
+    "GAP-QA-E2E-MOB-02",
+    "GAP-MOB-E2E-VIS-01"
+  ],
+  "next": "re-qa-after-pixel2-adb-stable"
+}

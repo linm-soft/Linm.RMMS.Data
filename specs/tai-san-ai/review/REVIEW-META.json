@@ -1,0 +1,16 @@
+{
+  "feature": "tai-san-ai",
+  "status": "confirmed",
+  "review_confirm": "fix_gaps",
+  "taskId": "task_30f14733",
+  "skillVersion": "2026.11.18.1",
+  "schemaVersion": 1,
+  "contentHash": "sha256:tsai-review-fixgaps-20261120a",
+  "contentHashPrior": "sha256:tsai-qa-fail-20261119a",
+  "writtenAt": "2026-11-20T05:50:00.000Z",
+  "autoApprove": true,
+  "verdict": "fix_gaps",
+  "priorQa": "FAIL",
+  "priorDev": "PASS",
+  "next": "qa_fail_rollback / Pending capture"
+}

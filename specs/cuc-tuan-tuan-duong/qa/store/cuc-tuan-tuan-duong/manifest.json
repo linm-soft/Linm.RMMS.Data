@@ -1,0 +1,60 @@
+{
+  "feature": "cuc-tuan-tuan-duong",
+  "ok": false,
+  "capturedAt": "2026-11-19T00:05:18.000Z",
+  "iosDevice": "iPhone 17 Pro Max",
+  "androidDevice": null,
+  "method": "e2e-qa-mobile",
+  "iosPhase": "phase1_iphone",
+  "taskId": "task_fe40e2eb",
+  "bundleId": "com.drvn.rmms.store",
+  "packageName": "com.drvn.rmms.store",
+  "error": "Không có emulator adb · GAP-QA-E2E-MOB-02",
+  "gaps": [
+    "GAP-QA-E2E-MOB-02",
+    "GAP-MOB-E2E-VIS-01"
+  ],
+  "steps": [
+    {
+      "id": "A10-BFF",
+      "result": "PASS",
+      "store": ["A10", "P11"]
+    },
+    {
+      "id": "A11-LAUNCH",
+      "result": "FAIL",
+      "store": ["A11"],
+      "error": "early-stop · blocked by adb empty",
+      "gap": "GAP-QA-E2E-MOB-02"
+    },
+    {
+      "id": "A9-LOGIN",
+      "result": "FAIL",
+      "store": ["A9", "P10"],
+      "gap": "GAP-QA-E2E-MOB-02"
+    },
+    {
+      "id": "A3-CORE",
+      "result": "FAIL",
+      "store": ["A3", "A11"],
+      "gap": "GAP-MOB-E2E-VIS-01"
+    },
+    {
+      "id": "P6-CORE",
+      "result": "FAIL",
+      "store": ["P6", "P11"],
+      "error": "Không có emulator adb · GAP-QA-E2E-MOB-02",
+      "gap": "GAP-QA-E2E-MOB-02"
+    },
+    {
+      "id": "P6-CORE-2",
+      "result": "FAIL",
+      "store": ["P6"],
+      "gap": "GAP-QA-E2E-MOB-02"
+    }
+  ],
+  "screens": [],
+  "captureSkipped": true,
+  "rerunPolicy": "Pending capture after queue",
+  "rollbackHint": "re-QA với --bundle-id=com.drvn.rmms.store --package-name=com.drvn.rmms.store · boot Pixel_2 adb (boot_completed=1 · đủ RAM) · Pending capture khi queue xong · cấm re-run trong task này"
+}

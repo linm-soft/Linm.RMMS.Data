@@ -1,0 +1,10 @@
+{
+  "feature": "xac-nhan-tuyen",
+  "status": "fix_gaps",
+  "review_confirm": "fix_gaps",
+  "taskId": "task_8c09b8ec",
+  "skillVersion": "2026.11.18.1",
+  "writtenAt": "2026-11-19T16:56:19.000Z",
+  "ship": false,
+  "autoApprove": true
+}

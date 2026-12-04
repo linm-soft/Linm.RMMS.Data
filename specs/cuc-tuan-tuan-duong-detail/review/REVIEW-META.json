@@ -1,0 +1,11 @@
+{
+  "feature": "cuc-tuan-tuan-duong-detail",
+  "status": "fix_gaps",
+  "review_confirm": "fix_gaps",
+  "taskId": "task_26d55c8e",
+  "skillVersion": "2026.11.18.1",
+  "rulesVersion": "2026.11.15.2",
+  "contentHash": "sha256:a3daad73+cttd-detail-review-fixgaps-20261119",
+  "generatedAt": "2026-11-19T01:29:51.000Z",
+  "autoCreated": false
+}

@@ -1,0 +1,47 @@
+{
+  "feature": "tuan-duong-lich-su",
+  "capturedAt": "2026-11-20T11:05:43.000Z",
+  "iosDevice": "iPhone 17 Pro Max",
+  "method": "e2e-qa-mobile",
+  "ok": false,
+  "error": "simctl launch FAIL: FBSOpenApplicationServiceErrorDomain code=4 — Simulator failed to launch org.linmsoft.rmms",
+  "gap": "GAP-QA-E2E-LAUNCH-01",
+  "store_qa": "skip",
+  "steps": [
+    {
+      "id": "A10-BFF",
+      "result": "PASS",
+      "store": ["A10", "P11"]
+    },
+    {
+      "id": "A11-LAUNCH",
+      "result": "FAIL",
+      "store": ["A11"],
+      "error": "blocked by simctl launch"
+    },
+    {
+      "id": "A9-LOGIN",
+      "result": "FAIL",
+      "store": ["A9", "P10"],
+      "error": "blocked by simctl launch"
+    },
+    {
+      "id": "A3-CORE",
+      "result": "FAIL",
+      "store": ["A3", "A11"],
+      "error": "blocked by simctl launch"
+    },
+    {
+      "id": "P6-CORE",
+      "result": "FAIL",
+      "store": ["P6", "P11"],
+      "error": "blocked by simctl launch"
+    },
+    {
+      "id": "P6-CORE-2",
+      "result": "FAIL",
+      "store": ["P6"],
+      "error": "blocked by simctl launch"
+    }
+  ]
+}

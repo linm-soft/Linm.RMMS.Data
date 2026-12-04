@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RMMS · Quản lý vấn đề · iOS</title>
+  <style>
+    :root {
+      --blue:#0C84C0; --deep:#086A9A; --success:#3CB448; --warn:#FCB43C; --danger:#F03C30;
+      --surface:#F2F2F7; --card:#fff; --muted:#8E8E93; --label:#1C1C1E; --sep:#C7C7CC;
+      --warn-bg:#FFF6E5; --ok-bg:#E8F8EC; --err-bg:#FFECEA;
+    }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;
+      background:#1c1c1e; min-height:100vh; display:flex; align-items:center; justify-content:center;
+    }
+    .phone {
+      width:390px; height:844px; background:var(--surface); border-radius:44px;
+      overflow:hidden; position:relative; display:flex; flex-direction:column;
+      box-shadow:0 20px 60px rgba(0,0,0,.45);
+    }
+    .stage {
+      position:absolute; top:10px; left:50%; transform:translateX(-50%);
+      display:flex; gap:4px; z-index:30; flex-wrap:wrap; justify-content:center; max-width:360px;
+    }
+    .stage button {
+      border:0; border-radius:999px; background:rgba(0,0,0,.55); color:#fff;
+      font-size:10px; padding:3px 7px; cursor:pointer;
+    }
+    .stage button.active { background:var(--blue); }
+    .nav {
+      display:flex; align-items:center; justify-content:space-between;
+      padding:54px 6px 8px; background:rgba(255,255,255,.92);
+      border-bottom:0.5px solid var(--sep); min-height:96px;
+    }
+    .nav-btn {
+      min-width:44px; min-height:44px; border:0; background:transparent; color:var(--blue);
+      font:inherit; font-size:15px; font-weight:500; cursor:pointer; padding:0 8px;
+      display:inline-flex; align-items:center; gap:2px;
+    }
+    .nav-title { font-size:17px; font-weight:600; color:var(--label); }
+    .nav-trail { display:flex; align-items:center; gap:0; }
+    .seg {
+      display:flex; margin:10px 16px 0; padding:3px; background:#E5E5EA; border-radius:9px; gap:2px;
+    }
+    .seg button {
+      flex:1; border:0; border-radius:7px; padding:7px 8px; font:inherit; font-size:13px;
+      font-weight:600; background:transparent; color:var(--label); cursor:pointer;
+    }
+    .seg button.on { background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.08); }
+    .org-band {
+      margin:10px 16px 0; padding:10px 12px; background:var(--card); border-radius:12px;
+      font-size:13px; color:var(--muted); display:flex; justify-content:space-between; gap:8px;
+    }
+    .org-band strong { color:var(--label); font-weight:600; }
+    .chips {
+      display:flex; flex-wrap:wrap; gap:8px; margin:10px 16px 0;
+    }
+    .chip {
+      border:0; border-radius:999px; padding:6px 12px; font:inherit; font-size:13px;
+      font-weight:600; background:#E5E5EA; color:var(--label); cursor:pointer;
+    }
+    .chip.on { background:rgba(12,132,192,.18); color:var(--deep); }
+    .chip.sev.on { background:rgba(252,180,60,.25); color:#B86B00; }
+    .content { flex:1; overflow:auto; padding:10px 0 110px; -webkit-overflow-scrolling:touch; }
+    .pane-map {
+      display:none; margin:0 16px; height:420px; border-radius:14px; background:#DDE8F0;
+      align-items:center; justify-content:center; flex-direction:column; gap:8px; color:var(--muted); font-size:15px;
+    }
+    .pane-map.show { display:flex; }
+    .vn-banner {
+      margin:0 16px 10px; width:calc(100% - 32px); display:flex; align-items:center; gap:12px;
+      padding:12px 14px; border:0; border-radius:12px; background:var(--card); cursor:pointer;
+      text-align:left; font:inherit; color:inherit; box-shadow:0 1px 3px rgba(0,0,0,.04);
+    }
+    .vb-icon {
+      width:40px; height:40px; border-radius:10px; background:var(--blue); color:#fff;
+      display:grid; place-items:center; flex:0 0 40px;
+    }
+    .vb-t { font-size:16px; font-weight:600; color:var(--label); }
+    .vb-s { font-size:13px; color:var(--muted); margin-top:2px; }
+    .chev { margin-left:auto; color:var(--sep); }
+    .state {
+      margin:24px 16px; font-size:15px; color:var(--muted); text-align:center; display:none;
+    }
+    .state.show { display:block; }
+    .state.error { color:var(--danger); }
+    .banner-err {
+      margin:0 16px 10px; padding:10px 12px; border-radius:10px; background:var(--err-bg);
+      color:var(--danger); font-size:13px; font-weight:600; display:none;
+    }
+    .banner-err.show { display:block; }
+    .rich-card {
+      margin:0 16px 10px; background:var(--card); border-radius:14px; overflow:hidden;
+      box-shadow:0 1px 3px rgba(0,0,0,.04); cursor:pointer;
+    }
+    .rc-main { display:flex; gap:10px; padding:14px 14px 10px; }
+    .rc-body { flex:1; min-width:0; }
+    .rc-title { font-size:17px; font-weight:700; color:var(--label); letter-spacing:-0.3px; }
+    .rc-line {
+      font-size:13px; color:var(--muted); margin-top:4px; line-height:1.35;
+      display:flex; align-items:flex-start; gap:6px;
+    }
+    .rc-phone { color:var(--blue); text-decoration:none; font-weight:500; }
+    .rc-time { font-size:13px; color:var(--muted); margin-top:6px; }
+    .gps {
+      display:inline-block; margin-top:6px; font-size:12px; font-weight:600;
+      padding:3px 8px; border-radius:999px; background:rgba(12,132,192,.12); color:var(--deep);
+    }
+    .gps.off { background:#E5E5EA; color:var(--muted); }
+    .rc-thumb {
+      width:64px; height:64px; border-radius:10px; background:#E5E5EA; flex:0 0 64px;
+    }
+    .rc-status {
+      font-size:13px; font-weight:600; padding:8px 14px; border-top:0.5px solid #EFEFF4;
+    }
+    .rc-status.warn { color:#B86B00; background:var(--warn-bg); }
+    .rc-status.ok { color:#1B7A2E; background:var(--ok-bg); }
+    .rc-actions {
+      display:flex; gap:8px; padding:6px 8px 10px; border-top:0.5px solid #EFEFF4;
+    }
+    .rc-actions button {
+      flex:1; height:44px; border:0; border-radius:10px; background:transparent;
+      color:var(--blue); cursor:pointer; display:grid; place-items:center;
+    }
+    .fab {
+      position:absolute; right:20px; bottom:28px; width:56px; height:56px; border:0;
+      border-radius:28px; background:var(--blue); color:#fff; cursor:pointer;
+      display:grid; place-items:center; box-shadow:0 4px 12px rgba(12,132,192,.35); z-index:5;
+    }
+    .fab.hide { display:none; }
+    .ic { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.75;
+      stroke-linecap:round; stroke-linejoin:round; }
+    .ic-sm { width:18px; height:18px; }
+    .ic-lg { width:26px; height:26px; }
+    .toast {
+      position:absolute; left:16px; right:16px; bottom:96px; z-index:25;
+      background:rgba(28,28,30,.92); color:#fff; border-radius:12px;
+      padding:12px 14px; font-size:15px; display:none;
+    }
+    .toast.show { display:block; }
+    .sheet-mask {
+      position:absolute; inset:0; background:rgba(0,0,0,.4); z-index:40; display:none;
+    }
+    .sheet-mask.show { display:block; }
+    .sheet {
+      position:absolute; left:0; right:0; bottom:0; z-index:41; background:var(--card);
+      border-radius:16px 16px 0 0; padding:12px 16px 28px; display:none; max-height:78%;
+      overflow:auto;
+    }
+    .sheet.show { display:block; }
+    .sheet-handle {
+      width:36px; height:5px; border-radius:3px; background:#D1D1D6; margin:0 auto 12px;
+    }
+    .sheet h2 { margin:0 0 12px; font-size:17px; font-weight:700; }
+    .field { margin-bottom:12px; }
+    .field label { display:block; font-size:13px; color:var(--muted); margin-bottom:4px; }
+    .field input, .field select {
+      width:100%; border:0; background:var(--surface); border-radius:10px;
+      padding:12px; font:inherit; font-size:16px; color:var(--label);
+    }
+    .sheet-actions { display:flex; gap:10px; margin-top:8px; }
+    .sheet-actions button {
+      flex:1; min-height:48px; border:0; border-radius:12px; font:inherit;
+      font-size:17px; font-weight:600; cursor:pointer;
+    }
+    .btn-sec { background:var(--surface); color:var(--blue); }
+    .btn-pri { background:var(--blue); color:#fff; }
+  </style>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-2h6l2 2h3v11H4V8z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+    <symbol id="i-warning" viewBox="0 0 24 24"><path d="M12 3.5 22 20H2L12 3.5z"/><path d="M12 10v5"/><path d="M12 17.5h.01"/></symbol>
+    <symbol id="i-mappin" viewBox="0 0 24 24"><path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.2"/></symbol>
+    <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 19.5c1.8-3.2 4.2-4.5 7-4.5s5.2 1.3 7 4.5"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 6h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-4 3v-3H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M8 8V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 7h12M8 12h12M8 17h12"/><path d="M4 7h.01M4 12h.01M4 17h.01"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M7 3h4l1 4-2.5 1.5a12 12 0 0 0 6 6L17 12l4 1v4a2 2 0 0 1-2 2A16 16 0 0 1 5 5a2 2 0 0 1 2-2z"/></symbol>
+  </svg>
+
+  <div class="phone" id="INC-L" data-des-id="DES-MOB-VD-LIST" data-zone="INC-L" data-phone-frame="390">
+    <div class="stage" aria-label="Design states">
+      <button type="button" class="active" data-state="ready">List</button>
+      <button type="button" data-state="loading">Load</button>
+      <button type="button" data-state="empty">Empty</button>
+      <button type="button" data-state="error">Error</button>
+      <button type="button" data-state="offline">Offline</button>
+      <button type="button" data-state="nowrite">No-write</button>
+    </div>
+
+    <div class="nav">
+      <button type="button" class="nav-btn" id="back" aria-label="Quay lại">
+        <svg class="ic ic-sm" viewBox="0 0 24 24"><use href="#i-chevron-left"/></svg>
+      </button>
+      <div class="nav-title" id="pageTitle">Quản lý vấn đề</div>
+      <div class="nav-trail">
+        <button type="button" class="nav-btn" id="btnChecklist">Mẫu kiểm tra</button>
+        <button type="button" class="nav-btn" id="btnFilter">Lọc</button>
+      </div>
+    </div>
+
+    <div class="seg" id="segment" data-zone="segment">
+      <button type="button" class="on" id="segList">Danh sách</button>
+      <button type="button" id="segMap">Bản đồ sự cố</button>
+    </div>
+
+    <div class="org-band" id="orgBand" data-zone="orgBand">
+      <span>Tổng: <strong>2</strong> · Mới: <strong>1</strong></span>
+      <span>Nhóm: Tất cả ▾</span>
+    </div>
+
+    <div class="chips" id="chips" data-zone="chips">
+      <button type="button" class="chip on" data-chip="status" data-val="">Tất cả TT</button>
+      <button type="button" class="chip" data-chip="status" data-val="open">Mới</button>
+      <button type="button" class="chip sev" data-chip="severity" data-val="high">Cao</button>
+      <button type="button" class="chip sev" data-chip="severity" data-val="medium">Trung bình</button>
+    </div>
+
+    <div class="content" id="listPane">
+      <div class="banner-err" id="listErrorBanner">Không tải danh sách. Thử lại.</div>
+      <div class="state" id="listLoading">Đang tải…</div>
+      <div class="state" id="listEmpty">Chưa có vấn đề</div>
+      <div class="state" id="listFilterEmpty">Không có vấn đề khớp bộ lọc.</div>
+      <div class="state error" id="listOffline">Mất sóng — không giả dữ liệu.</div>
+
+      <button type="button" class="vn-banner" id="bannerVis" data-zone="banner.vis">
+        <div class="vb-icon"><svg class="ic" viewBox="0 0 24 24"><use href="#i-camera"/></svg></div>
+        <div>
+          <div class="vb-t">Nhận diện sự cố</div>
+          <div class="vb-s">Chụp + định vị → gắn vấn đề mới</div>
+        </div>
+        <span class="chev"><svg class="ic ic-sm" viewBox="0 0 24 24"><use href="#i-chevron-right"/></svg></span>
+      </button>
+
+      <div id="cardList" data-list-surface="INC-L">
+        <div class="rich-card" data-zone="card" data-id="sc-2401" onclick="toast('→ van-de-detail')">
+          <div class="rc-main">
+            <div class="rc-body">
+              <div class="rc-title">Nứt mặt đường</div>
+              <div class="rc-line"><svg class="ic ic-sm" viewBox="0 0 24 24"><use href="#i-warning"/></svg> Hư/Hỏng · SC-2401</div>
+              <div class="rc-line">Khu I · VP-IV.1 · Phòng TT</div>
+              <div class="rc-line"><svg class="ic ic-sm" viewBox="0 0 24 24"><use href="#i-mappin"/></svg> QL.1 · Km 1556+080</div>
+              <div class="rc-line"><svg class="ic ic-sm" viewBox="0 0 24 24"><use href="#i-person"/></svg> Nguyễn Văn A</div>
+              <div class="rc-line"><svg class="ic ic-sm" viewBox="0 0 24 24"><use href="#i-phone"/></svg>
+                <a class="rc-phone" href="tel:0901234567" onclick="event.stopPropagation();toast('tel:0901234567')">0901234567</a>
+              </div>
+              <div class="rc-time">20/11/2026 08:12</div>
+              <span class="gps">Có định vị</span>
+            </div>
+            <div class="rc-thumb" style="background:linear-gradient(145deg,#a8d5ef,#0C84C0)"></div>
+          </div>
+          <div class="rc-status warn">Trạng thái: Mới</div>
+          <div class="rc-actions">
+            <button type="button" title="Trao đổi" onclick="event.stopPropagation();toast('→ van-de-trao-doi')"><svg class="ic" viewBox="0 0 24 24"><use href="#i-chat"/></svg></button>
+            <button type="button" title="Giao việc" onclick="event.stopPropagation();toast('→ cong-viec?mode=assign')"><svg class="ic" viewBox="0 0 24 24"><use href="#i-briefcase"/></svg></button>
+            <button type="button" title="Chi tiết" onclick="event.stopPropagation();toast('→ van-de-detail')"><svg class="ic" viewBox="0 0 24 24"><use href="#i-list"/></svg></button>
+            <button type="button" title="Bản đồ" onclick="event.stopPropagation();toast('→ ban-do embed')"><svg class="ic" viewBox="0 0 24 24"><use href="#i-mappin"/></svg></button>
+          </div>
+        </div>
+        <div class="rich-card" data-zone="card" data-id="sc-2398" onclick="toast('→ van-de-detail')">
+          <div class="rc-main">
+            <div class="rc-body">
+              <div class="rc-title">Cống tắc</div>
+              <div class="rc-line"><svg class="ic ic-sm" viewBox="0 0 24 24"><use href="#i-warning"/></svg> Mất · SC-2398</div>
+              <div class="rc-line">Khu II · Chi cục II.2</div>
+              <div class="rc-line"><svg class="ic ic-sm" viewBox="0 0 24 24"><use href="#i-mappin"/></svg> HCM · Km 12+400</div>
+              <div class="rc-line"><svg class="ic ic-sm" viewBox="0 0 24 24"><use href="#i-person"/></svg> Trần Khánh</div>
+              <div class="rc-line"><svg class="ic ic-sm" viewBox="0 0 24 24"><use href="#i-phone"/></svg>
+                <a class="rc-phone" href="tel:0912345678" onclick="event.stopPropagation();toast('tel:0912345678')">0912345678</a>
+              </div>
+              <div class="rc-time">19/11/2026 14:40</div>
+              <span class="gps off">Chưa định vị</span>
+            </div>
+            <div class="rc-thumb"></div>
+          </div>
+          <div class="rc-status ok">Trạng thái: Đang xử lý</div>
+          <div class="rc-actions">
+            <button type="button" title="Trao đổi" onclick="event.stopPropagation();toast('→ van-de-trao-doi')"><svg class="ic" viewBox="0 0 24 24"><use href="#i-chat"/></svg></button>
+            <button type="button" title="Giao việc" onclick="event.stopPropagation();toast('→ cong-viec?mode=assign')"><svg class="ic" viewBox="0 0 24 24"><use href="#i-briefcase"/></svg></button>
+            <button type="button" title="Chi tiết" onclick="event.stopPropagation();toast('→ van-de-detail')"><svg class="ic" viewBox="0 0 24 24"><use href="#i-list"/></svg></button>
+            <button type="button" title="Bản đồ" onclick="event.stopPropagation();toast('→ ban-do embed')"><svg class="ic" viewBox="0 0 24 24"><use href="#i-mappin"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pane-map" id="incidentMap" data-zone="incident.map">
+      <svg class="ic ic-lg" viewBox="0 0 24 24" style="color:var(--blue)"><use href="#i-mappin"/></svg>
+      <div>Bản đồ sự cố (peer ban-do · Gis embed)</div>
+      <div style="font-size:13px">Filter props từ applied · không invent GeoJSON</div>
+    </div>
+
+    <button class="fab" id="fabCreate" data-zone="fabCreate" title="Tạo" aria-label="Tạo">
+      <svg class="ic ic-lg" viewBox="0 0 24 24"><use href="#i-plus"/></svg>
+    </button>
+
+    <div class="sheet-mask" id="sheetMask"></div>
+    <div class="sheet" id="filterSheet" data-zone="filter.sheet" data-des-id="DES-MOB-VD-FILTER">
+      <div class="sheet-handle"></div>
+      <h2>Lọc</h2>
+      <div class="field">
+        <label>Tìm kiếm</label>
+        <input id="fSearch" type="search" placeholder="Tìm kiếm vấn đề…" />
+      </div>
+      <div class="field">
+        <label>Tuyến</label>
+        <select id="fRoute"><option value="">Tất cả tuyến</option><option>QL.1</option><option>HCM</option></select>
+      </div>
+      <div class="field">
+        <label>Loại</label>
+        <select id="fKind"><option value="">Tất cả</option><option value="Damage">Hư/Hỏng</option><option value="Lost">Mất</option></select>
+      </div>
+      <div class="field">
+        <label>Trạng thái</label>
+        <select id="fStatus"><option value="">Tất cả</option><option value="open">Mới</option><option value="in_progress">Đang xử lý</option><option value="closed">Đóng</option></select>
+      </div>
+      <div class="field">
+        <label>Từ ngày</label>
+        <input id="fFrom" type="date" value="2026-11-20" />
+      </div>
+      <div class="field">
+        <label>Đến ngày</label>
+        <input id="fTo" type="date" value="2026-11-20" />
+      </div>
+      <div class="sheet-actions">
+        <button type="button" class="btn-sec" id="fToday">Hôm nay</button>
+        <button type="button" class="btn-pri" id="fApply">Áp dụng</button>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status"></div>
+  </div>
+
+  <script>
+    (function () {
+      var t;
+      var write = true;
+      var listPane = document.getElementById('listPane');
+      var mapPane = document.getElementById('incidentMap');
+      var cardList = document.getElementById('cardList');
+      var banner = document.getElementById('bannerVis');
+      var fab = document.getElementById('fabCreate');
+      var checklist = document.getElementById('btnChecklist');
+      var orgBand = document.getElementById('orgBand');
+      var chips = document.getElementById('chips');
+      var errBanner = document.getElementById('listErrorBanner');
+      var loading = document.getElementById('listLoading');
+      var empty = document.getElementById('listEmpty');
+      var filterEmpty = document.getElementById('listFilterEmpty');
+      var offline = document.getElementById('listOffline');
+      var sheet = document.getElementById('filterSheet');
+      var mask = document.getElementById('sheetMask');
+      var stageBtns = document.querySelectorAll('.stage button');
+
+      window.toast = function (msg) {
+        var el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(t);
+        t = setTimeout(function () { el.classList.remove('show'); }, 1600);
+      };
+
+      function setWrite(on) {
+        write = on;
+        fab.classList.toggle('hide', !on);
+        banner.style.display = on ? '' : 'none';
+        checklist.style.display = on ? '' : 'none';
+      }
+
+      function setState(name) {
+        var isMap = name === 'map';
+        listPane.style.display = isMap ? 'none' : '';
+        mapPane.classList.toggle('show', isMap);
+        if (isMap) {
+          document.getElementById('segList').classList.remove('on');
+          document.getElementById('segMap').classList.add('on');
+          fab.classList.add('hide');
+          return;
+        }
+        document.getElementById('segList').classList.add('on');
+        document.getElementById('segMap').classList.remove('on');
+        setWrite(name !== 'nowrite' && write !== false || name === 'ready');
+        if (name === 'nowrite') setWrite(false);
+        else if (name === 'ready' || name === 'loading' || name === 'empty' || name === 'error' || name === 'offline') setWrite(true);
+
+        loading.classList.toggle('show', name === 'loading');
+        empty.classList.toggle('show', name === 'empty');
+        filterEmpty.classList.toggle('show', name === 'filter-empty');
+        offline.classList.toggle('show', name === 'offline');
+        errBanner.classList.toggle('show', name === 'error');
+        var showCards = name === 'ready' || name === 'nowrite' || name === 'error';
+        cardList.style.display = showCards ? '' : 'none';
+        banner.style.display = (showCards && write && name !== 'offline' && name !== 'empty' && name !== 'loading') ? '' : (name === 'nowrite' ? 'none' : banner.style.display);
+        if (name === 'loading' || name === 'empty' || name === 'offline' || name === 'filter-empty') {
+          banner.style.display = 'none';
+          cardList.style.display = 'none';
+        }
+        if (name === 'ready') {
+          banner.style.display = write ? '' : 'none';
+          cardList.style.display = '';
+        }
+        if (name === 'nowrite') {
+          banner.style.display = 'none';
+          cardList.style.display = '';
+          fab.classList.add('hide');
+          checklist.style.display = 'none';
+        }
+        if (name === 'error') {
+          cardList.style.display = 'none';
+          banner.style.display = 'none';
+        }
+        orgBand.style.display = (name === 'map') ? 'none' : '';
+        chips.style.display = (name === 'map') ? 'none' : '';
+        stageBtns.forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-state') === name || (name === 'filter-empty' && b.getAttribute('data-state') === 'empty'));
+        });
+      }
+
+      stageBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setState(btn.getAttribute('data-state'));
+        });
+      });
+
+      document.getElementById('back').onclick = function () { toast('← trang-chu'); };
+      document.getElementById('btnFilter').onclick = function () {
+        sheet.classList.add('show');
+        mask.classList.add('show');
+      };
+      checklist.onclick = function () { toast('→ van-de-checklist'); };
+      banner.onclick = function () { toast('→ van-de-moi'); };
+      fab.onclick = function () { toast('→ van-de-moi'); };
+      document.getElementById('segList').onclick = function () { setState('ready'); };
+      document.getElementById('segMap').onclick = function () { setState('map'); };
+      mask.onclick = function () {
+        sheet.classList.remove('show');
+        mask.classList.remove('show');
+      };
+      document.getElementById('fToday').onclick = function () {
+        document.getElementById('fFrom').value = '2026-11-20';
+        document.getElementById('fTo').value = '2026-11-20';
+        toast('from/to = today ICT');
+      };
+      document.getElementById('fApply').onclick = function () {
+        sheet.classList.remove('show');
+        mask.classList.remove('show');
+        toast('Apply · sessionStorage · refetch GET');
+        setState('ready');
+      };
+
+      document.querySelectorAll('.chip[data-chip="status"]').forEach(function (c) {
+        c.addEventListener('click', function () {
+          document.querySelectorAll('.chip[data-chip="status"]').forEach(function (x) { x.classList.remove('on'); });
+          c.classList.add('on');
+          toast('status=' + (c.getAttribute('data-val') || 'all') + ' · refetch');
+        });
+      });
+      document.querySelectorAll('.chip[data-chip="severity"]').forEach(function (c) {
+        c.addEventListener('click', function () {
+          c.classList.toggle('on');
+          toast('severity toggle · refetch');
+        });
+      });
+
+      setWrite(true);
+      setState('ready');
+    })();
+  </script>
+</body>
+</html>
