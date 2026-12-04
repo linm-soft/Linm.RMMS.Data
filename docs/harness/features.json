@@ -135,7 +135,9 @@
     "routes": [
       "/toi"
     ],
-    "mfe": "Linm.Web.RMMS.Mobile"
+    "mfe": "Linm.Web.RMMS.Mobile",
+    "slug": "me",
+    "specsDir": "specs/me"
   },
   {
     "alias": "trang-chu",
@@ -167,6 +169,7 @@
       "/tuan-kiem"
     ],
     "mfe": "Linm.Web.RMMS.Mobile",
+    "slug": "tuan-kiem-context",
     "hangMucCode": "04"
   },
   {

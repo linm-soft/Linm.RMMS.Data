@@ -1,0 +1,189 @@
+{
+  "schemaVersion": "2",
+  "skillId": "gen-feature-harness",
+  "alias": "toi",
+  "slug": "me",
+  "title": "Tôi (hồ sơ · tài khoản)",
+  "lane": "web",
+  "formType": "hub",
+  "domain": "account",
+  "layers": {
+    "L1_context": {
+      "exist": true,
+      "path": "docs/context/features/me.md"
+    },
+    "L2_demo": {
+      "exist": false,
+      "path": null
+    },
+    "L3_specs": {
+      "exist": true,
+      "path": "specs/me",
+      "status": "done (STATUS.md — pack native dual #sc-me; web mobile /toi không nằm trong specs)",
+      "prototype": "specs/me/ui/prototype"
+    },
+    "L4_app": {
+      "exist": true,
+      "mfe": "Linm.Web.RMMS.Mobile",
+      "pages": [
+        "src/pages/WebRmmsShell/MeTabPage.tsx",
+        "src/pages/WebRmmsMe/MyChainagePage.tsx",
+        "src/pages/WebRmmsMe/ChangePasswordPage.tsx",
+        "src/pages/WebRmmsMe/RegisterSignaturePage.tsx",
+        "src/pages/WebRmmsMe/MyDevicesPage.tsx",
+        "src/pages/WebRmmsMe/UpdateInfoPage.tsx",
+        "src/pages/WebRmmsOrgConfirm/OrgConfirmViewPage.tsx",
+        "src/pages/WebRmmsOrgConfirm/OrgConfirmFormPage.tsx"
+      ],
+      "services": [
+        "src/services/auth/account.ts",
+        "src/services/auth/sessions.ts",
+        "src/services/orgConfirm/endpoint.ts",
+        "src/services/patrol/signBook.ts",
+        "src/services/auth/orgConfirmGate.ts"
+      ]
+    },
+    "L5_state": {
+      "exist": true,
+      "statusMd": "specs/me/STATUS.md",
+      "store": "không có store riêng: hồ sơ vai qua useRoleGateProfile / publishRoleGateProfile; cổng xác nhận tổ chức giữ trong bộ nhớ (orgConfirmGate.ts)"
+    },
+    "L6_api": {
+      "exist": true,
+      "backend": "Linm.RMMS.WebService",
+      "prefix": "api/v1/"
+    }
+  },
+  "urls": {
+    "mfeStdUrl": null,
+    "reviewUrl": null,
+    "mfeStdRoute": "/toi"
+  },
+  "integrate": [
+    { "uiCallSite": "src/services/auth/account.ts:37", "apiRoute": "api/v1/auth/profile", "method": "GET" },
+    { "uiCallSite": "src/services/auth/account.ts:60", "apiRoute": "api/v1/auth/profile", "method": "PUT" },
+    { "uiCallSite": "src/services/auth/account.ts:71", "apiRoute": "api/v1/integration/users/me/profile", "method": "PUT" },
+    { "uiCallSite": "src/services/auth/account.ts:50", "apiRoute": "api/v1/auth/change-password", "method": "POST" },
+    { "uiCallSite": "src/services/auth/sessions.ts:57", "apiRoute": "api/v1/auth/sessions", "method": "GET" },
+    { "uiCallSite": "src/services/auth/sessions.ts:64", "apiRoute": "api/v1/auth/sessions/{deviceId}/revoke", "method": "POST" },
+    { "uiCallSite": "src/services/patrol/signBook.ts:85", "apiRoute": "api/v1/patrol/sign-book/signature", "method": "GET" },
+    { "uiCallSite": "src/services/patrol/signBook.ts:91", "apiRoute": "api/v1/patrol/sign-book/signature/history", "method": "GET" },
+    { "uiCallSite": "src/services/patrol/signBook.ts:97", "apiRoute": "api/v1/patrol/sign-book/signature/verify", "method": "POST" },
+    { "uiCallSite": "src/services/patrol/signBook.ts:107", "apiRoute": "api/v1/patrol/sign-book/signature", "method": "PUT" },
+    { "uiCallSite": "src/services/orgConfirm/endpoint.ts:93", "apiRoute": "api/v1/integration/users/me/org-confirm", "method": "GET" },
+    { "uiCallSite": "src/services/orgConfirm/endpoint.ts:103", "apiRoute": "api/v1/integration/users/me/org-confirm", "method": "POST" },
+    { "uiCallSite": "src/services/orgConfirm/endpoint.ts:124", "apiRoute": "api/v1/integration/users/me/org-confirm/staff", "method": "GET" },
+    { "uiCallSite": "src/services/orgConfirm/endpoint.ts:138", "apiRoute": "api/v1/integration/org-units", "method": "GET" },
+    { "uiCallSite": "src/services/orgConfirm/endpoint.ts:157", "apiRoute": "api/v1/integration/departments", "method": "GET" },
+    { "uiCallSite": "src/services/orgConfirm/endpoint.ts:172", "apiRoute": "api/v1/integration/users", "method": "GET" }
+  ],
+  "card": {
+    "summary": "Tab 5 «Tôi» /toi của web mobile RMMS: hero tên + chức vụ + tổ chức/tín hiệu, ô Views (admin thử vai), các hàng điều hướng (Hàng đợi mất sóng · Tín hiệu · Thông báo · Góp ý · Lý trình · Thiết bị · Chữ ký · Mật khẩu · Thông tin · Tổ chức) và Đăng xuất có cảnh báo bản ghi chưa đồng bộ. 7 màn con: /toi/ly-trinh, /toi/doi-mat-khau, /toi/chu-ky, /toi/thiet-bi, /toi/cap-nhat, /toi/to-chuc, /toi/to-chuc/xac-nhan. /toi/gop-y có card riêng (gop-y).",
+    "routes": [
+      { "route": "/toi", "page": "src/pages/WebRmmsShell/MeTabPage.tsx:142", "children": ["src/pages/WebRmmsShell/MeTabPage.tsx:104", "src/pages/WebRmmsShell/MeTabPage.tsx:395"] },
+      { "route": "/toi/ly-trinh", "page": "src/pages/WebRmmsMe/MyChainagePage.tsx:39", "children": [] },
+      { "route": "/toi/doi-mat-khau", "page": "src/pages/WebRmmsMe/ChangePasswordPage.tsx:31", "children": ["src/pages/WebRmmsMe/ChangePasswordPage.tsx:158"] },
+      { "route": "/toi/chu-ky", "page": "src/pages/WebRmmsMe/RegisterSignaturePage.tsx:28", "children": ["src/pages/WebRmmsMe/RegisterSignaturePage.tsx:205", "src/pages/WebRmmsMe/RegisterSignaturePage.tsx:207", "src/pages/WebRmmsMe/RegisterSignaturePage.tsx:264"] },
+      { "route": "/toi/thiet-bi", "page": "src/pages/WebRmmsMe/MyDevicesPage.tsx:34", "children": ["src/pages/WebRmmsMe/MyDevicesPage.tsx:122"] },
+      { "route": "/toi/cap-nhat", "page": "src/pages/WebRmmsMe/UpdateInfoPage.tsx:14", "children": [] },
+      { "route": "/toi/to-chuc", "page": "src/pages/WebRmmsOrgConfirm/OrgConfirmViewPage.tsx:25", "children": ["src/pages/WebRmmsOrgConfirm/OrgConfirmViewPage.tsx:123"] },
+      { "route": "/toi/to-chuc/xac-nhan", "page": "src/pages/WebRmmsOrgConfirm/OrgConfirmFormPage.tsx:46", "children": ["src/pages/WebRmmsOrgConfirm/OrgConfirmFormPage.tsx:255", "src/pages/WebRmmsOrgConfirm/OrgConfirmFormPage.tsx:356"] }
+    ],
+    "dataFlow": [
+      { "step": 1, "trigger": "mở /toi: hồ sơ vai từ useRoleGateProfile (không gọi API riêng trong MeTabPage; nguồn fallback users/me)", "apiRoute": "api/v1/integration/users/me", "method": "GET", "evidence": "src/services/auth/roleGate.ts:324" },
+      { "step": 2, "trigger": "Đăng xuất → xác nhận → signOutSession, markGuest, về trang chủ", "apiRoute": null, "method": null, "evidence": "src/pages/WebRmmsShell/MeTabPage.tsx:204" },
+      { "step": 3, "trigger": "/toi/cap-nhat mở: điền sẵn họ tên/điện thoại/email", "apiRoute": "api/v1/auth/profile", "method": "GET", "evidence": "src/services/auth/account.ts:37" },
+      { "step": 4, "trigger": "/toi/cap-nhat Lưu: PUT Auth profile rồi PUT hồ sơ RMMS (404 bỏ qua), làm mới hồ sơ vai", "apiRoute": "api/v1/integration/users/me/profile", "method": "PUT", "evidence": "src/services/auth/account.ts:71" },
+      { "step": 5, "trigger": "/toi/doi-mat-khau Đổi mật khẩu", "apiRoute": "api/v1/auth/change-password", "method": "POST", "evidence": "src/services/auth/account.ts:50" },
+      { "step": 6, "trigger": "/toi/thiet-bi mở: danh sách phiên trình duyệt", "apiRoute": "api/v1/auth/sessions", "method": "GET", "evidence": "src/services/auth/sessions.ts:57" },
+      { "step": 7, "trigger": "/toi/thiet-bi Đăng xuất thiết bị (thiết bị này → xoá token cục bộ, về trang chủ)", "apiRoute": "api/v1/auth/sessions/{deviceId}/revoke", "method": "POST", "evidence": "src/services/auth/sessions.ts:64" },
+      { "step": 8, "trigger": "/toi/chu-ky mở: chữ ký hiện tại + độ dài mã ký, rồi lịch sử", "apiRoute": "api/v1/patrol/sign-book/signature", "method": "GET", "evidence": "src/pages/WebRmmsMe/RegisterSignaturePage.tsx:49" },
+      { "step": 9, "trigger": "/toi/chu-ky Kiểm tra mã ký hiện tại (khi đã có chữ ký)", "apiRoute": "api/v1/patrol/sign-book/signature/verify", "method": "POST", "evidence": "src/pages/WebRmmsMe/RegisterSignaturePage.tsx:71" },
+      { "step": 10, "trigger": "/toi/chu-ky Lưu chữ ký (ảnh PNG + mã ký mới + mã cũ khi thay)", "apiRoute": "api/v1/patrol/sign-book/signature", "method": "PUT", "evidence": "src/pages/WebRmmsMe/RegisterSignaturePage.tsx:113" },
+      { "step": 11, "trigger": "/toi/to-chuc mở: bản xác nhận mới nhất hoặc hồ sơ chính thức; quản lý → đếm nhân sự", "apiRoute": "api/v1/integration/users/me/org-confirm", "method": "GET", "evidence": "src/pages/WebRmmsOrgConfirm/OrgConfirmViewPage.tsx:38" },
+      { "step": 12, "trigger": "/toi/to-chuc/xac-nhan mở: song song state + org-units (phân trang 500) + phòng ban", "apiRoute": "api/v1/integration/org-units", "method": "GET", "evidence": "src/pages/WebRmmsOrgConfirm/OrgConfirmFormPage.tsx:69" },
+      { "step": 13, "trigger": "/toi/to-chuc/xac-nhan tìm quản lý trực tiếp (trừ chính mình)", "apiRoute": "api/v1/integration/users", "method": "GET", "evidence": "src/pages/WebRmmsOrgConfirm/OrgConfirmFormPage.tsx:154" },
+      { "step": 14, "trigger": "/toi/to-chuc/xac-nhan đủ khu/văn phòng/phòng ban và là quản lý → đếm nhân sự (countOnly)", "apiRoute": "api/v1/integration/users/me/org-confirm/staff", "method": "GET", "evidence": "src/pages/WebRmmsOrgConfirm/OrgConfirmFormPage.tsx:105" },
+      { "step": 15, "trigger": "/toi/to-chuc/xac-nhan Lưu → needsOrgConfirm=false, về /toi/to-chuc", "apiRoute": "api/v1/integration/users/me/org-confirm", "method": "POST", "evidence": "src/pages/WebRmmsOrgConfirm/OrgConfirmFormPage.tsx:193" }
+    ],
+    "rules": [
+      { "kind": "permission", "text": "Khách (chưa đăng nhập): chỉ hero «Khách» + nút Đăng nhập + Hàng đợi/Tín hiệu/Thông báo; mọi hàng tài khoản và Đăng xuất chỉ khi staff", "evidence": "src/pages/WebRmmsShell/MeTabPage.tsx:323" },
+      { "kind": "permission", "text": "Ô Views chỉ khi canPickRole và > 1 lựa chọn; chỉ tuan-duong/tuan-kiem/quan-ly (ADMIN_TEST_VIEWS)", "evidence": "src/pages/WebRmmsShell/MeTabPage.tsx:184" },
+      { "kind": "permission", "text": "Cấu hình chức vụ chỉ khi isLinmSoftSession; Mimic user chỉ khi isMimicHost", "evidence": "src/pages/WebRmmsShell/MeTabPage.tsx:281" },
+      { "kind": "state", "text": "Đăng xuất: còn bản ghi chưa đồng bộ (pending + failed) → cảnh báo + nút «Đồng bộ trước» → /luu-tru, nút xác nhận đổi «Vẫn đăng xuất»", "evidence": "src/pages/WebRmmsShell/MeTabPage.tsx:403" },
+      { "kind": "validation", "text": "Mật khẩu mới ≥ 6 ký tự và có ≥ 1 chữ số; nhập lại phải khớp", "evidence": "src/pages/WebRmmsMe/ChangePasswordPage.tsx:13" },
+      { "kind": "required", "text": "Cập nhật thông tin: họ tên bắt buộc; email nếu có phải chứa @", "evidence": "src/pages/WebRmmsMe/UpdateInfoPage.tsx:43" },
+      { "kind": "validation", "text": "Chữ ký: ảnh PNG data URL ≤ 1.500.000 ký tự, mã ký đủ pinLength (mặc định 4); đã có chữ ký → phải kiểm tra mã cũ đúng trước khi lưu", "evidence": "src/pages/WebRmmsMe/RegisterSignaturePage.tsx:92" },
+      { "kind": "required", "text": "Xác nhận tổ chức: không phải quản lý → bắt buộc quản lý trực tiếp; luôn bắt buộc khu, văn phòng, phòng ban; cấp dữ liệu lấy theo chức vụ, chỉ đọc", "evidence": "src/pages/WebRmmsOrgConfirm/orgConfirmForm.ts:84" },
+      { "kind": "state", "text": "needsOrgConfirm → shell ép vào /toi/to-chuc/xac-nhan; rời màn được, ép lại sau khi tải lại trang", "evidence": "src/services/auth/orgConfirmGate.ts:19" },
+      { "kind": "permission", "text": "BE: tìm user cần rmms-integration:users:read | rmms-mobile:account:read; org-units / departments cần quyền đọc master hoặc rmms-mobile:account:read; me/* dựa claim employee_id", "evidence": "Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/Integration/Controllers/AppUsersController.cs:299" }
+    ],
+    "native": {
+      "screens": [
+        { "screen": "MeTabPage", "blocks": ["Hero (pill tổ chức·tín hiệu, tên, badge chức vụ, CTA đăng nhập)", "ViewsCard grid", "MeRow list", "Version text", "Confirm sheet danger"], "mapRef": "docs/html-to-native-map.md" },
+        { "screen": "MyChainagePage", "blocks": ["Card lý trình hiện tại", "Card lịch sử xác nhận", "ActionBar Cập nhật lý trình"], "mapRef": "docs/html-to-native-map.md" },
+        { "screen": "ChangePasswordPage", "blocks": ["SecureField ×3 + toggle", "Rule list", "ActionBar"], "mapRef": "docs/html-to-native-map.md" },
+        { "screen": "RegisterSignaturePage", "blocks": ["Card chữ ký hiện tại", "Timeline lịch sử", "Segment Ký tay/Chọn ảnh", "Canvas / Image crop", "PIN pad", "ActionBar"], "mapRef": "docs/html-to-native-map.md" },
+        { "screen": "MyDevicesPage", "blocks": ["Hint", "Card thiết bị + nút danger", "Confirm sheet"], "mapRef": "docs/html-to-native-map.md" },
+        { "screen": "UpdateInfoPage", "blocks": ["TextField ×3", "ActionBar"], "mapRef": "docs/html-to-native-map.md" },
+        { "screen": "OrgConfirmViewPage", "blocks": ["Card dòng label/value", "Card quản lý trực tiếp", "StaffTotal", "Button"], "mapRef": "docs/html-to-native-map.md" },
+        { "screen": "OrgConfirmFormPage", "blocks": ["Error banner", "Checkbox quản lý", "Hint note", "SearchInput ×4 + readonly tổ chức", "StaffTotal", "ActionBar"], "mapRef": "docs/html-to-native-map.md" }
+      ],
+      "nativeOnly": ["network-status", "photo-picker", "secure-storage"]
+    }
+  },
+  "sources": [
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsShell/MeTabPage.tsx", "sha1": "5702aaa229c65f6ba68180210e1aef36aa727128" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsMe/MyChainagePage.tsx", "sha1": "6c344ecc333def85a0f2f83375e1a722cecf6432" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsMe/ChangePasswordPage.tsx", "sha1": "cdad9e9aa654712a4c41de6376be1584c9dc29c5" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsMe/MyDevicesPage.tsx", "sha1": "cb5f9ec667ff8f60a37d8e5f86450c4ed15372c1" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsMe/UpdateInfoPage.tsx", "sha1": "3ef570a99f4bc14571d15d28587cc094363c2b1c" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsMe/RegisterSignaturePage.tsx", "sha1": "e2ebfaec277dd0f10e33091a73e43dc5be8d272a" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsMe/lookupStatic.ts", "sha1": "7fe04dbb1b1b9a0facdd547c6cdae904c8446ce7" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsOrgConfirm/OrgConfirmViewPage.tsx", "sha1": "7ec75c0fd848602b10456faf603e7438805a28ce" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsOrgConfirm/OrgConfirmFormPage.tsx", "sha1": "60d9b3fb4d557f0e16ae709903176c5910c15084" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsOrgConfirm/orgConfirmForm.ts", "sha1": "97add45c34e44dd51d4d6f2a32bd2fe84e3bc519" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsOrgConfirm/orgConfirmLookups.ts", "sha1": "8d0ffcff67ff8fd749aad4c122a3b82cfe45b72a" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsOrgConfirm/accessLock.ts", "sha1": "e333ba2c9d13cf9f30908113353f1ccf86d47da3" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/orgConfirm/endpoint.ts", "sha1": "3f4fffb795966f761857fc6510a18e9674ccd676" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/auth/account.ts", "sha1": "647c1618e1e1a8addfaeb0a1d518c1c4075e2348" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/auth/sessions.ts", "sha1": "3d60ec5f9961532901420958790f1c7d7ba048e9" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/auth/orgConfirmGate.ts", "sha1": "6f4c122dd66e9327f7bd256c0178ac2b07254b64" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/index.tsx", "sha1": "797c9be9957df86743f4a7990aba8138b8e1afa5", "anchors": ["path=\"toi\"", "path=\"toi/ly-trinh\"", "path=\"toi/doi-mat-khau\"", "path=\"toi/chu-ky\"", "path=\"toi/thiet-bi\"", "path=\"toi/cap-nhat\"", "path=\"toi/to-chuc\"", "path=\"toi/to-chuc/xac-nhan\"", "'./pages/WebRmmsShell/MeTabPage'"], "span": 1 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/patrol/signBook.ts", "sha1": "35b4c6989fbaf57b1f2fdedc395fe90e43395772", "anchors": ["export async function mySignature(", "export async function signatureHistory(", "export async function verifySignaturePin(", "export async function saveSignature("], "span": 6 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsShell/WebRmmsShellLayout.tsx", "sha1": "1dafbfed10ea4e1a9f0f3cdfbed1332f18aa25c1", "anchors": ["const orgStep = orgConfirmStep(", "const onMeChrome = location.pathname.startsWith(paths.me);"], "span": 6 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsShell/styles.module.css", "sha1": "bb91baa8ba3306cf2f225458d001a0d8585ee5a1", "anchors": [".bodyMe {"], "span": 3 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsShell/shellBack.ts", "sha1": "e05153522273f25702a93228bd2257d1a9b60458", "anchors": ["export function defaultShellBack("], "span": 16 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/router/appBack.ts", "sha1": "f1597283239e78ef5357ec508379720a2c39f78f", "anchors": ["['/toi', ROLE_HOME],", "'/toi/to-chuc/xac-nhan',"], "span": 8 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsShell/tabBarRules.ts", "sha1": "e76ac81eb7e7891fb8c0cf7552acf08d1ba8ed99", "anchors": ["['/toi/ly-trinh', 'MyChainagePage · actionBar'],"], "span": 1 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/auth/viewRoleRules.ts", "sha1": "51350ae2a0969cf7187796b6c9106228deff4dbb", "anchors": ["export const ADMIN_TEST_VIEWS"], "span": 1 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/auth/mimicUser.ts", "sha1": "ae9611dd8ae2c5655fce322ca0e74e720d1133f0", "anchors": ["export function isMimicHost(", "export function isLinmSoftSession("], "span": 1 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/shell/lookupStatic.ts", "sha1": "c0de565289df88d1d606da77c3ec560851b532b9", "anchors": ["export const ME_LOOKUP_STATIC", "{ value: 'orgInfo', label:"], "span": 1 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/auth/roleGate.ts", "sha1": "dddaf372aa9150d787e8b0ba6e9f4abe59bd9ab5", "anchors": ["export async function fetchRoleGateFromUsersMe("], "span": 10 },
+    { "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/Integration/Controllers/AppUsersController.cs", "sha1": "6478ca18b795c17dd4b49edc5c0b919f31424330", "anchors": ["[Route(\"api/v1/integration/users\")]", "[HttpPut(\"me/profile\")]", "[HttpPost(\"me/org-confirm\")]", "[HttpGet(\"me/org-confirm\")]", "[HttpGet(\"me/org-confirm/staff\")]", "[RequirePermission(\"rmms-integration:users:read\", \"rmms-mobile:account:read\""], "span": 2 },
+    { "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/Patrol/Controllers/PatrolSignBookController.cs", "sha1": "7b4468f7967c28ee5bf8fc818dc83930573dd3bb", "anchors": ["[Route(\"api/v1/patrol/sign-book\")]", "[HttpGet(\"signature\")]", "[HttpGet(\"signature/history\")]", "[HttpPost(\"signature/verify\")]", "[HttpPut(\"signature\")]"], "span": 1 },
+    { "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/Integration/Controllers/OrgUnitsController.cs", "sha1": "1869b42b1c0fdd851359388cb0f2187739958a36", "anchors": ["[Route(\"api/v1/integration/org-units\")]"], "span": 2 },
+    { "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/Integration/Controllers/DepartmentsController.cs", "sha1": "e2ec55139a5e07b22b938199dafc9fc4cd178464", "anchors": ["[Route(\"api/v1/integration/departments\")]", "[RequirePermission(\"rmms-integration:departments:read\""], "span": 2 }
+  ],
+  "watchDirs": [
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsMe",
+      "files": ["ChangePasswordPage.tsx", "MyChainagePage.tsx", "MyDevicesPage.tsx", "RegisterSignaturePage.tsx", "SignPinPad.tsx", "SignatureCropFrame.tsx", "SignatureImagePick.tsx", "UpdateInfoPage.tsx", "chainageLayout.test.ts", "lookupStatic.ts", "signPin.module.css", "signatureImage.test.ts", "signatureImage.ts", "styles.module.css"]
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsOrgConfirm",
+      "files": ["OrgConfirmFormPage.tsx", "OrgConfirmViewPage.tsx", "StaffList.tsx", "StaffTotal.tsx", "accessLock.test.ts", "accessLock.ts", "lookupStatic.ts", "orgConfirmForm.test.ts", "orgConfirmForm.ts", "orgConfirmLookups.test.ts", "orgConfirmLookups.ts", "styles.module.css"]
+    }
+  ],
+  "sourceCommit": {
+    "Linm.Web.RMMS.Mobile": "58dffb67a448b1455b5e0085affc7dd6f14a7258",
+    "Linm.RMMS.WebService": "24cb72e5c44588252d42d1f2496558ca3ae24efa"
+  },
+  "fresh": true,
+  "skillVersion": "2026.12.02.1",
+  "updatedAt": "2026-12-04T16:42:03Z"
+}

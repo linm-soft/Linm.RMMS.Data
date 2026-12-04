@@ -1,0 +1,169 @@
+{
+  "schemaVersion": "2",
+  "skillId": "gen-feature-harness",
+  "alias": "tuan-duong",
+  "slug": "web-rmms-field",
+  "hangMucCode": "04",
+  "title": "Tuần đường (hub hiện trường)",
+  "lane": "web",
+  "formType": "hub",
+  "domain": "patrol",
+  "layers": {
+    "L1_context": {
+      "exist": true,
+      "path": "docs/context/features/web-rmms-field.md"
+    },
+    "L2_demo": {
+      "exist": false,
+      "path": null
+    },
+    "L3_specs": {
+      "exist": true,
+      "path": "specs/web-rmms-field",
+      "status": "done (STATUS.md phase done · mfeStdRoute cũ /web-rmms-field)",
+      "prototype": "specs/web-rmms-field/ui"
+    },
+    "L4_app": {
+      "exist": true,
+      "mfe": "Linm.Web.RMMS.Mobile",
+      "pages": [
+        "src/pages/WebRmmsMobileA/PatrolHubPage.tsx",
+        "src/pages/WebRmmsMobileA/OpenPatrolPage.tsx",
+        "src/pages/WebRmmsMobileA/CheckInSheet.tsx",
+        "src/pages/WebRmmsMobileA/PatrolDetailPage.tsx",
+        "src/pages/WebRmmsMobileD/CloseSessionPage.tsx",
+        "src/pages/WebRmmsRoadIncidents/RoadIncidentsPage.tsx",
+        "src/pages/WebRmmsRoadJournal/RoadJournalPage.tsx",
+        "src/pages/WebRmmsRoadMap/RoadMapPage.tsx"
+      ],
+      "services": [
+        "src/services/patrol/endpoint.ts",
+        "src/services/patrol/ensureRoadSession.ts",
+        "src/services/gis/endpoint.ts",
+        "src/pages/shared/shift/useSessionShiftActions.ts"
+      ]
+    },
+    "L5_state": {
+      "exist": true,
+      "statusMd": "specs/web-rmms-field/STATUS.md",
+      "store": "không có store — location.state {add} sang /tuan-duong/mo-ca · {handoff GPS | resend} sang diem-tuan · offline seed (rememberAssignedRoutes / withActiveSession) + hàng đợi offlineQueue · bộ lọc Nhật ký lưu session"
+    },
+    "L6_api": {
+      "exist": true,
+      "backend": "Linm.RMMS.WebService",
+      "prefix": "api/v1/"
+    }
+  },
+  "urls": {
+    "mfeStdUrl": null,
+    "reviewUrl": null,
+    "mfeStdRoute": "/tuan-duong"
+  },
+  "integrate": [
+    { "uiCallSite": "src/pages/WebRmmsMobileA/PatrolHubPage.tsx:153", "apiRoute": "api/v1/patrol/sessions", "method": "GET" },
+    { "uiCallSite": "src/pages/WebRmmsMobileA/PatrolHubPage.tsx:231", "apiRoute": "api/v1/patrol/sessions/start-options", "method": "GET" },
+    { "uiCallSite": "src/pages/WebRmmsMobileA/PatrolHubPage.tsx:282", "apiRoute": "api/v1/patrol/sessions", "method": "POST" },
+    { "uiCallSite": "src/pages/WebRmmsMobileA/PatrolDetailPage.tsx:314", "apiRoute": "api/v1/patrol/sessions/{id}", "method": "GET" },
+    { "uiCallSite": "src/pages/WebRmmsMobileA/PatrolDetailPage.tsx:315", "apiRoute": "api/v1/patrol/sessions/{id}/check-ins", "method": "GET" },
+    { "uiCallSite": "src/pages/shared/shift/useSessionShiftActions.ts:42", "apiRoute": "api/v1/patrol/sessions/{id}", "method": "PUT" },
+    { "uiCallSite": "src/pages/WebRmmsMobileA/CheckInSheet.tsx:841", "apiRoute": "api/v1/patrol/check-in-policy", "method": "GET" },
+    { "uiCallSite": "src/pages/WebRmmsMobileA/CheckInSheet.tsx:866", "apiRoute": "api/v1/patrol/sessions/{id}/plan-points", "method": "GET" },
+    { "uiCallSite": "src/pages/WebRmmsMobileA/CheckInSheet.tsx:640", "apiRoute": "api/v1/gis/map/km-resolve", "method": "GET" },
+    { "uiCallSite": "src/pages/WebRmmsMobileA/CheckInSheet.tsx:1401", "apiRoute": "api/v1/patrol/sessions/{id}/check-ins", "method": "POST" },
+    { "uiCallSite": "src/pages/WebRmmsMobileD/CloseSessionPage.tsx:104", "apiRoute": "api/v1/patrol/sessions/{id}/journal-lines", "method": "GET" },
+    { "uiCallSite": "src/pages/WebRmmsRoadJournal/RoadJournalPage.tsx:76", "apiRoute": "api/v1/patrol/check-ins", "method": "GET" },
+    { "uiCallSite": "src/pages/WebRmmsRoadJournal/RoadJournalPage.tsx:99", "apiRoute": "api/v1/incident/incidents", "method": "GET" }
+  ],
+  "card": {
+    "summary": "Hub Tuần đường /tuan-duong của web mobile RMMS: nhân viên tuần đường mở ca (tuyến + lý trình + chiều + ca) hoặc «Bắt đầu ca» từ tuyến được giao, ghi điểm tuần (GPS + cột KM + thời tiết + sự cố + ảnh, offline được — Lưu tự mở ca theo tuyến), vào «Ca đang tuần» (Thao tác · Chi tiết ca), kết ca / bàn giao / tạm dừng; báo cáo Danh sách sự cố · Nhật ký tuần đường (Mẫu 2, in sổ) · Bản đồ ca. Vai Cục mở /tuan-duong bị chuyển sang /cuc/bao-cao/tuan-duong.",
+    "routes": [
+      { "route": "/tuan-duong", "page": "src/pages/WebRmmsMobileA/PatrolHubPage.tsx:83", "children": ["src/index.tsx:1419", "src/pages/WebRmmsCuc/CucReportRedirect.tsx:22", "src/pages/WebRmmsMobileA/StaffSessionsPanel.tsx", "src/pages/WebRmmsMobileA/HubManagerBooks.tsx:36"] },
+      { "route": "/tuan-duong/mo-ca", "page": "src/pages/WebRmmsMobileA/OpenPatrolPage.tsx:58", "children": ["src/index.tsx:1422"] },
+      { "route": "/tuan-duong/diem-tuan · /tuan-duong/:sessionId/diem-tuan", "page": "src/pages/WebRmmsMobileA/CheckInSheet.tsx:446", "children": ["src/index.tsx:1423", "src/index.tsx:1434"] },
+      { "route": "/tuan-duong/:sessionId", "page": "src/pages/WebRmmsMobileA/PatrolDetailPage.tsx:237", "children": ["src/index.tsx:1433", "src/pages/WebRmmsMobileA/PatrolDetailPage.tsx:777"] },
+      { "route": "/tuan-duong/:sessionId/ket-ca", "page": "src/pages/WebRmmsMobileD/CloseSessionPage.tsx:43", "children": ["src/index.tsx:1435"] },
+      { "route": "/tuan-duong/su-co", "page": "src/pages/WebRmmsRoadIncidents/RoadIncidentsPage.tsx:25", "children": ["src/index.tsx:1420", "src/pages/WebRmmsIncident/IncidentListPage.tsx"] },
+      { "route": "/tuan-duong/nhat-ky-tuan", "page": "src/pages/WebRmmsRoadJournal/RoadJournalPage.tsx:735", "children": ["src/index.tsx:1421"] },
+      { "route": "/tuan-duong/ban-do", "page": "src/pages/WebRmmsRoadMap/RoadMapPage.tsx:232", "children": ["src/index.tsx:1413"] },
+      { "route": "/tuan-duong/lich-su · /tuan-duong/ghi-nhan (redirect)", "page": "src/router/retiredRoutes.tsx:28", "children": ["src/index.tsx:1424", "src/index.tsx:1428", "src/router/retiredRoutes.tsx:21"] }
+    ],
+    "dataFlow": [
+      { "step": 1, "trigger": "mở hub", "apiRoute": "api/v1/patrol/sessions?audience=self&pageSize=50", "method": "GET", "evidence": "src/pages/WebRmmsMobileA/PatrolHubPage.tsx:153" },
+      { "step": 2, "trigger": "sau khi tải ca", "apiRoute": "api/v1/patrol/sessions/start-options", "method": "GET", "evidence": "src/pages/WebRmmsMobileA/PatrolHubPage.tsx:231" },
+      { "step": 3, "trigger": "Bắt đầu ca (tuyến được giao) · Mở ca (form)", "apiRoute": "api/v1/patrol/sessions", "method": "POST", "evidence": "src/pages/WebRmmsMobileA/OpenPatrolPage.tsx:241" },
+      { "step": 4, "trigger": "Ghi điểm tuần: nạp sheet", "apiRoute": "api/v1/patrol/check-in-policy · sessions/{id} · sessions/{id}/plan-points · sessions/{id}/check-ins (hoặc start-options khi chưa có ca)", "method": "GET", "evidence": "src/pages/WebRmmsMobileA/CheckInSheet.tsx:841" },
+      { "step": 5, "trigger": "có GPS fix", "apiRoute": "api/v1/gis/map/km-resolve?lat=&lng=&sessionId=", "method": "GET", "evidence": "src/pages/WebRmmsMobileA/CheckInSheet.tsx:640" },
+      { "step": 6, "trigger": "Lưu điểm tuần (chưa có ca → mở ca theo tuyến trước)", "apiRoute": "api/v1/patrol/sessions/{id}/check-ins", "method": "POST", "evidence": "src/pages/WebRmmsMobileA/CheckInSheet.tsx:1401" },
+      { "step": 7, "trigger": "Chi tiết ca", "apiRoute": "api/v1/patrol/sessions/{id} + {id}/check-ins", "method": "GET", "evidence": "src/pages/WebRmmsMobileA/PatrolDetailPage.tsx:313" },
+      { "step": 8, "trigger": "Kết ca (thẻ hub / chi tiết) · Giữ ca mở", "apiRoute": "api/v1/patrol/sessions/{id}", "method": "PUT", "evidence": "src/pages/shared/shift/useSessionShiftActions.ts:42" },
+      { "step": 9, "trigger": "Màn ket-ca: kết ca / bàn giao / tạm dừng", "apiRoute": "api/v1/patrol/sessions/{id}/journal-lines?open=true → PUT sessions/{id}", "method": "PUT", "evidence": "src/pages/WebRmmsMobileD/CloseSessionPage.tsx:197" },
+      { "step": 10, "trigger": "Nhật ký tuần đường", "apiRoute": "api/v1/patrol/check-ins?patrolType=Tuần đường (≤20 trang × 500) + api/v1/incident/incidents", "method": "GET", "evidence": "src/pages/WebRmmsRoadJournal/RoadJournalPage.tsx:398" },
+      { "step": 11, "trigger": "Bản đồ ca", "apiRoute": "api/v1/patrol/sessions/{id} | sessions?status&audience=self · {id}/check-ins · sessions?fromDate=toDate=hôm nay · check-ins (giám sát)", "method": "GET", "evidence": "src/pages/WebRmmsRoadMap/RoadMapPage.tsx:268" }
+    ],
+    "rules": [
+      { "kind": "permission", "text": "Vai Cục (v1 mode cuc / v2 role cuc, hồ sơ đã biết) → Navigate /cuc/bao-cao/tuan-duong; chỉ bọc route hub, không bọc route con", "evidence": "src/pages/WebRmmsCuc/CucReportRedirect.tsx:25" },
+      { "kind": "permission", "text": "Hub chỉ xem (readOnly): v1 pathname /cuc/…, v2 thiếu rmms-mobile:patrol:open — chỉ dùng để hiện hàng Giám sát; nút Mở ca / Ghi điểm tuần không bị khoá theo readOnly", "evidence": "src/pages/WebRmmsMobileA/PatrolHubPage.tsx:96" },
+      { "kind": "permission", "text": "Tab Ca của tôi / Nhân sự quản lý khi seesStaff (supervise:read · quản lý · phạm vi xem) và không ở role-tab; vai quan-ly mặc định tab Nhân sự", "evidence": "src/pages/WebRmmsMobileA/PatrolHubPage.tsx:129" },
+      { "kind": "permission", "text": "Chi tiết ca & sheet điểm tuần: camCheckInAccess → write (UI_PERMISSION_OFF hoặc patrol:check-in) · view (patrol:read / supervise:read) · block; sheet offline / mất mạng không bị chặn khi có token", "evidence": "src/pages/WebRmmsMobileA/camCheckInAccess.ts:9" },
+      { "kind": "state", "text": "Ghi điểm / Kết ca chỉ hiện khi ghi được và ca chưa kết; Giao việc xử lý khi UI_PERMISSION_OFF hoặc incident:assign", "evidence": "src/pages/WebRmmsMobileA/PatrolDetailPage.tsx:491" },
+      { "kind": "validation", "text": "Mở ca: bắt buộc tuyến, người, cột KM từ + đến, giờ ca hợp lệ; trùng ca cùng người + tuyến → chuyển vào ca đang tuần (cả khi BE 409)", "evidence": "src/pages/WebRmmsMobileA/OpenPatrolPage.tsx:173" },
+      { "kind": "required", "text": "Điểm tuần: tuyến, cột KM, thời tiết, sự cố; có sự cố (co) → ≥1 ảnh; xử lý tại chỗ → kết quả; ảnh đang tải chặn Lưu; policy requirePlanPointMatch chặn khi không khớp điểm KH", "evidence": "src/pages/WebRmmsMobileA/CheckInSheet.tsx:132" },
+      { "kind": "state", "text": "Lưu điểm tuần ở tuyến khác tuyến ca đang tuần → hỏi «Thêm ca»; chưa có ca / thêm ca → ensureRoadPatrolSession mở ca (dùng lại ca cùng người + tuyến)", "evidence": "src/pages/WebRmmsMobileA/CheckInSheet.tsx:1136" },
+      { "kind": "validation", "text": "Màn ket-ca: bàn giao bắt buộc người nhận + nội dung; tạm dừng bắt buộc lý do", "evidence": "src/pages/WebRmmsMobileD/CloseSessionPage.tsx:130" },
+      { "kind": "permission", "text": "BE: đọc ca / check-ins / plan-points cần patrol-sessions:read | patrol:read | supervise:read; tạo / sửa ca và POST check-in cần patrol-sessions:write | patrol:open | patrol:check-in; start-options và check-in-policy chưa thấy RequirePermission", "evidence": "api/src/RMMS.Service.Api/Domains/Patrol/Controllers/PatrolSessionsController.cs:105" }
+    ],
+    "native": {
+      "screens": [
+        { "screen": "PatrolHubPage", "blocks": ["SectionLabel", "ActionPair (Mở ca · Ghi điểm tuần)", "SegmentTabs (Ca của tôi · Nhân sự)", "HeroCard ca đang tuần (badge ca · độ phủ · progress · Kết ca/Giữ ca · Vào ca) / Skeleton / EmptyCard + danh sách tuyến được giao (Bắt đầu ca)", "Button Ghi nhận hư hỏng", "Sổ quản lý (tab Nhân sự)", "ListRow Báo cáo · Bản đồ · Khác"], "mapRef": "docs/html-to-native-map.md" },
+        { "screen": "OpenPatrolPage", "blocks": ["RouteChainageField span", "Select Chiều", "ReadOnly Người", "DatePicker Ngày", "ShiftPicker (tự kết thúc)", "ReadOnly Loại/trạng thái", "FormDock Hủy · Mở ca/Thêm ca", "LeaveConfirm"], "mapRef": "docs/html-to-native-map.md" },
+        { "screen": "CheckInSheet", "blocks": ["GPS state + km-resolve", "Route / cột KM", "Thời tiết", "Sự cố có/không + xử lý tại chỗ", "Photo capture (pin vật thể · cột Km trong ảnh)", "Kết ca sau khi lưu", "FormDock Lưu", "Saved view"], "mapRef": "docs/html-to-native-map.md" },
+        { "screen": "PatrolDetailPage (ca tuần đường)", "blocks": ["Ca head (mã · tuyến · lý trình · badge)", "SegmentTabs Thao tác · Chi tiết ca", "Hero Ghi điểm tuần + 2 tile (Ghi nhận sự cố · Camera)", "Group Trong ca này", "Điểm tuần gần nhất", "Summary + độ phủ + stats + info grid + timeline", "Foot Kết ca · Giữ ca mở"], "mapRef": "docs/html-to-native-map.md" },
+        { "screen": "CloseSessionPage", "blocks": ["Radio Kết ca · Bàn giao · Tạm dừng", "SearchInput người nhận", "TextArea bàn giao", "Checklist dòng mở", "Select lý do tạm dừng", "Banner lỗi", "FormDock"], "mapRef": "docs/html-to-native-map.md" },
+        { "screen": "RoadJournalPage", "blocks": ["Header Lọc · In", "JournalStatTiles", "Day group → ca row + CheckInRail · incident row", "Filter sheet (Nguồn · Trạng thái · Nhân sự · Từ/Đến)", "Official print modal"], "mapRef": "docs/html-to-native-map.md" },
+        { "screen": "RoadMapPage", "blocks": ["Segment Ca này · Mọi ca hôm nay", "Map (hành trình · điểm tuần · ca khác)", "RideReplayBar", "Legend", "Bottom sheet + CTA về ca"], "mapRef": "docs/html-to-native-map.md" }
+      ],
+      "nativeOnly": ["gps", "camera", "offline-queue", "network-signal", "print", "map"]
+    }
+  },
+  "sources": [
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsMobileA/PatrolHubPage.tsx", "sha1": "c4d61db41d883e7cdaa18778d6bbcb6e26531180" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsMobileA/OpenPatrolPage.tsx", "sha1": "60bcd8b9c546a28c396c87e59d0a97ed34ae9db4" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsRoadIncidents/RoadIncidentsPage.tsx", "sha1": "17c82282aaa400707a756d88abf5a2b1c15d3aeb" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsRoadJournal/RoadJournalPage.tsx", "sha1": "dd5dcc61ea7cd7d3149923d3910f32a01299e6e9" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/patrol/ensureRoadSession.ts", "sha1": "dd9cca74999e29857cef7b4bc82e02a5ccf12682" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/index.tsx", "sha1": "c12efe6dd6db343bf9e19d3d31fc6f87e4087c73", "anchors": ["<Route path=\"tuan-duong\" element={<CucReportRedirect mod=\"road\"><PatrolHubPage />", "<Route path=\"tuan-duong/ban-do\" element={<RoadMapPage />} />"], "span": 18 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsMobileA/paths.ts", "sha1": "221c312be85209fc351fd11c283b772241951192", "anchors": ["export const FIELD_MENU = '/tuan-duong';"], "span": 22 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/router/retiredRoutes.tsx", "sha1": "3205a6beceed991902c7c94c1612a595ba9d2554", "anchors": ["roadHistory: '/tuan-duong/nhat-ky-tuan',"], "span": 2 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsMobileA/PatrolDetailPage.tsx", "sha1": "b09dd8eb76f86f544d8ac21a3b18ad65357b277f", "anchors": ["const access = inspectRoute ? inspectDetailAccess(profile.roleCaps) : camCheckInAccess(profile.roleCaps);", "const onEnd = async () => {", "const showEnd = canWrite && detail ? !sessionAlreadyEnded(detail) : false;", "patrolSessionsEndpoint.getById(key),", "<div role=\"tabpanel\" data-testid=\"ca-panel-act\">"], "span": 22 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsMobileA/CheckInSheet.tsx", "sha1": "e2f0fa3f5f6ed40a66d2882911bd9a1a944bac34", "anchors": ["function submitErrorsFor(", "const access = checkInEntryAccess({", "const nextPolicy = await loadReq(patrolSessionsEndpoint.getCheckInPolicy());", "const openShiftForRoute = async", "if (routeChanged && !addingShift && !inspectRoute) {", "if (!inspectRoute && (!live || addingShift)) {", "const created = await saveReq(patrolSessionsEndpoint.createCheckIn(", "void gisEndpoint.resolveKm("], "span": 16 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsMobileA/checkInFields.ts", "sha1": "93befd845fdecc0d2e715fcfcf802bdccd834b6f", "anchors": ["export function checkInPhotosRequired", "export function checkInMissingFields("], "span": 11 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsMobileA/camCheckInAccess.ts", "sha1": "9e14fe7573482655d05fed18e8c79d93355df078", "anchors": ["export function camCheckInAccess("], "span": 6 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/shared/shift/useSessionShiftActions.ts", "sha1": "c5f2768d5f71acb2bb64605cda1c5ed8201ff552", "anchors": ["const endShift = async"], "span": 27 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsMobileD/CloseSessionPage.tsx", "sha1": "ce3789483c04111b26ac23e013d64d6854a430f6", "anchors": ["if (actionKind === 'ket-ca') {", "const pauseOk = actionKind", "navigate(inspectClose ? '/tuan-kiem' : PEER_A_HUB, { replace: true });"], "span": 31 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsRoadMap/RoadMapPage.tsx", "sha1": "7869c899cb663821364099a815c5505f2d801e63", "anchors": ["const load = useCallback(async () => {", "const inspect = pathname.startsWith('/tuan-kiem');"], "span": 58 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/patrol/endpoint.ts", "sha1": "907a5544038c99adc6b40695ae30f86647ad63bb", "anchors": ["const BASE = '/patrol/sessions';", "getList: async (query: SessionListQuery", "getStartOptions: async", "create: async (body: CreatePatrolSessionRequest)", "update: async (id: string, body: UpdatePatrolSessionRequest)", "searchCheckIns: async", "getCheckIns: async (sessionId: string)", "getPlanPoints: async", "getCheckInPolicy: async", "createCheckIn: async", "getJournalLines: async ("], "span": 16 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/gis/endpoint.ts", "sha1": "20f4226581ad20ed49f11d18abaca1af4af5157b", "anchors": ["const BASE = '/gis';", "resolveKm: async ("], "span": 14 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsCuc/CucReportRedirect.tsx", "sha1": "d0bbc774415f3c42c0ed0bdb6d7fbfe3e639fd89", "anchors": ["export function CucReportRedirect"], "span": 13 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsCuc/moduleMenu.ts", "sha1": "a82319a1e9bfdf7e70a60be19abf12d318e0bf4c", "anchors": ["road: ['/tuan-duong', '/cuc/tuan/tuan-duong'],", "export function cucReportView"], "span": 4 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/auth/v2Access.ts", "sha1": "dce779d26ab627b5df940c33e440d78a1e8f0657", "anchors": ["export function hubSuperviseOnly("], "span": 9 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/auth/rmmsMobilePerm.ts", "sha1": "18b63ac697e26054440dafabaae99b633029bf82", "anchors": ["patrolOpen: 'rmms-mobile:patrol:open',", "patrolCheckIn: 'rmms-mobile:patrol:check-in',", "superviseRead: 'rmms-mobile:supervise:read',", "incidentAssign: 'rmms-mobile:incident:assign',"], "span": 1 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsCongTac/roleTabs.ts", "sha1": "16259e49acc5a9e70c9a41b2e229418705b8612e", "anchors": ["export function seesStaff("], "span": 19 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsMobileA/hubWorkTab.ts", "sha1": "ca24f42ab47c24ff7324ab22923650e486402a22", "anchors": ["export function defaultWorkTab"], "span": 3 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsMobileA/HubManagerBooks.tsx", "sha1": "315702fcd777cb356f19af498b07a9f0549713ef", "anchors": ["const items: Item[] = kind === 'road'"], "span": 11 },
+    { "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/Patrol/Controllers/PatrolSessionsController.cs", "sha1": "96b5326fd10639b7965d29f99a328b925e8283c3", "anchors": ["[Route(\"api/v1/patrol/sessions\")]", "[HttpGet(\"start-options\")]", "[HttpPut(\"{id:guid}\")]", "[HttpGet(\"{id:guid}/plan-points\")]", "[HttpGet(\"/api/v1/patrol/check-in-policy\")]", "[HttpPost(\"{id:guid}/check-ins\")]", "[RequirePermission(\"rmms-field:patrol-sessions:write\", \"rmms-mobile:patrol:open\", \"rmms-mobile:patrol:check-in\", MatchMode = PermissionMatchMode.Any)]", "[RequirePermission(\"rmms-field:patrol-sessions:read\", \"rmms-mobile:patrol:read\", \"rmms-mobile:supervise:read\", MatchMode = PermissionMatchMode.Any)]"], "span": 2 },
+    { "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/Patrol/Controllers/PatrolCheckInsController.cs", "sha1": "3894c6960034bf9d3faa3e761221c558690ae888", "anchors": ["[Route(\"api/v1/patrol/check-ins\")]", "[RequirePermission(\"rmms-field:patrol-sessions:read\", \"rmms-mobile:patrol:read\", \"rmms-mobile:supervise:read\", MatchMode = PermissionMatchMode.Any)]"], "span": 2 },
+    { "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/Gis/Controllers/GisMapController.cs", "sha1": "47a7721fde11a1ddddd494f864d1fb81df0ecfbe", "anchors": ["[Route(\"api/v1/gis\")]", "[HttpGet(\"map/km-resolve\")]"], "span": 1 },
+    { "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/Incident/Controllers/IncidentsController.cs", "sha1": "1f788ccc4e5f1b55999a50554f93b79a1c990e6a", "anchors": ["[Route(\"api/v1/incident/incidents\")]", "[RequirePermission(\"rmms-field:incidents:read\", \"rmms-mobile:incident:read\", MatchMode = PermissionMatchMode.Any)]"], "span": 1 }
+  ],
+  "watchDirs": [
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsRoadJournal", "files": ["RoadJournalPage.tsx", "lookupStatic.ts", "styles.module.css"] },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsRoadIncidents", "files": ["RoadIncidentsPage.tsx", "lookupStatic.ts"] }
+  ],
+  "sourceCommit": {
+    "Linm.Web.RMMS.Mobile": "3bf605cb8341fb6b71b5d8d8b0d631d0fd23e2bc",
+    "Linm.RMMS.WebService": "24cb72e5c44588252d42d1f2496558ca3ae24efa"
+  },
+  "fresh": true,
+  "skillVersion": "2026.12.02.1",
+  "updatedAt": "2026-12-04T16:51:42Z"
+}
