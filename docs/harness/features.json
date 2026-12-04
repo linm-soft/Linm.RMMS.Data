@@ -101,6 +101,16 @@
     "specsDir": "specs/web-rmms-offline"
   },
   {
+    "alias": "mang-luoi",
+    "title": "Mạng lưới đường bộ",
+    "routes": [
+      "/cuc/mang-luoi",
+      "/cuc/mang-luoi/:id"
+    ],
+    "mfe": "Linm.Web.RMMS.Mobile",
+    "slug": "web-rmms-ph-net"
+  },
+  {
     "alias": "nghiem-thu",
     "title": "nghiemThu",
     "routes": [

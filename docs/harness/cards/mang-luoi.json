@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "2",
+  "skillId": "gen-feature-harness",
+  "alias": "mang-luoi",
+  "slug": "web-rmms-ph-net",
+  "title": "Mạng lưới đường bộ",
+  "lane": "web",
+  "formType": "list",
+  "domain": "cuc",
+  "layers": {
+    "L1_context": { "exist": true, "path": "docs/context/features/web-rmms-ph-net.md" },
+    "L2_demo": { "exist": false, "path": null },
+    "L3_specs": { "exist": true, "path": "specs/web-rmms-ph-net", "status": "done", "prototype": "specs/web-rmms-ph-net/ui/prototype/index.html" },
+    "L4_app": {
+      "exist": true,
+      "mfe": "Linm.Web.RMMS.Mobile",
+      "pages": [
+        "src/pages/WebRmmsCucPublic/NetListPage.tsx",
+        "src/pages/WebRmmsCucPublic/NetDetailPage.tsx",
+        "src/pages/WebRmmsGis/GisMapPage.tsx"
+      ],
+      "services": [
+        "src/services/phNet/endpoint.ts",
+        "src/services/gis/endpoint.ts",
+        "src/pages/WebRmmsGis/netSearchModel.ts"
+      ]
+    },
+    "L5_state": { "exist": true, "statusMd": "specs/web-rmms-ph-net/STATUS.md", "store": null },
+    "L6_api": { "exist": true, "backend": "Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/Integration/Controllers/RoadRoutesController.cs · Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/Gis/Controllers", "prefix": "api/v1/" }
+  },
+  "urls": { "mfeStdUrl": null, "reviewUrl": null, "mfeStdRoute": "/web-rmms-ph-net" },
+  "integrate": [
+    { "uiCallSite": "src/pages/WebRmmsCucPublic/NetListPage.tsx:140", "apiRoute": "api/v1/integration/road-routes", "method": "GET" },
+    { "uiCallSite": "src/pages/WebRmmsCucPublic/NetListPage.tsx:54", "apiRoute": "api/v1/integration/road-routes", "method": "GET" },
+    { "uiCallSite": "src/pages/WebRmmsCucPublic/NetDetailPage.tsx:55", "apiRoute": "api/v1/integration/road-routes/{id}", "method": "GET" },
+    { "uiCallSite": "src/pages/WebRmmsGis/GisMapPage.tsx:911", "apiRoute": "api/v1/gis/search-suggest", "method": "GET" },
+    { "uiCallSite": "src/pages/WebRmmsGis/GisMapPage.tsx:1101", "apiRoute": "api/v1/gis/route-segments", "method": "GET" },
+    { "uiCallSite": "src/pages/WebRmmsGis/GisMapPage.tsx:1137", "apiRoute": "api/v1/gis/geojson/{layer}", "method": "GET" },
+    { "uiCallSite": "src/pages/WebRmmsGis/GisMapPage.tsx:1890", "apiRoute": "api/v1/gis/route-point", "method": "GET" },
+    { "uiCallSite": "src/pages/WebRmmsGis/GisMapPage.tsx:1933", "apiRoute": "api/v1/gis/route-segments/{code}", "method": "GET" }
+  ],
+  "card": {
+    "summary": "Tra cứu mạng lưới tuyến đường bộ (chỉ đọc) cho cán bộ đã đăng nhập, mở từ Cục › Thông tin: mặc định bản đồ tuyến (GisMapPage variant net — tìm tuyến / lý trình / đoạn tuyến, chạm tuyến xem điểm, thẻ tuyến), chuyển «Danh sách» để xem danh mục road-routes có tìm + phân trang, bấm dòng mở chi tiết tuyến.",
+    "routes": [
+      { "route": "/cuc/mang-luoi", "page": "src/pages/WebRmmsCucPublic/NetListPage.tsx:32", "children": ["src/pages/WebRmmsCucPublic/NetListPage.tsx:89", "src/pages/WebRmmsGis/GisMapPage.tsx:573", "src/pages/WebRmmsCucPublic/NetListPage.tsx:123"] },
+      { "route": "/cuc/mang-luoi/:id", "page": "src/pages/WebRmmsCucPublic/NetDetailPage.tsx:32", "children": ["src/pages/WebRmmsCucPublic/NetDetailPage.tsx:22"] },
+      { "route": "/web-rmms-ph-net", "page": "src/index.tsx:976", "children": [] }
+    ],
+    "dataFlow": [
+      { "step": 1, "trigger": "open list view / search / page", "apiRoute": "api/v1/integration/road-routes?search&page&pageSize=20", "method": "GET", "evidence": "src/pages/WebRmmsCucPublic/NetListPage.tsx:140" },
+      { "step": 2, "trigger": "tap list row", "apiRoute": "navigate /cuc/mang-luoi/{id}", "method": "NAV", "evidence": "src/pages/WebRmmsCucPublic/NetListPage.tsx:240" },
+      { "step": 3, "trigger": "open detail", "apiRoute": "api/v1/integration/road-routes/{id}", "method": "GET", "evidence": "src/pages/WebRmmsCucPublic/NetDetailPage.tsx:55" },
+      { "step": 4, "trigger": "open map view (route lines)", "apiRoute": "api/v1/gis/route-segments + api/v1/gis/geojson/tuyen-duong?lod=corridor&take=500", "method": "GET", "evidence": "src/pages/WebRmmsGis/GisMapPage.tsx:1101" },
+      { "step": 5, "trigger": "type >= 2 chars in map search", "apiRoute": "api/v1/gis/search-suggest?q&scope=net (fallback without scope when no route/km/segment)", "method": "GET", "evidence": "src/pages/WebRmmsGis/GisMapPage.tsx:911" },
+      { "step": 6, "trigger": "tap route line / pick Lý trình", "apiRoute": "api/v1/gis/route-point?lat&lng&route&segment", "method": "GET", "evidence": "src/pages/WebRmmsGis/GisMapPage.tsx:1890" },
+      { "step": 7, "trigger": "open segment (Đoạn tuyến pick / route card row / Xem đoạn tuyến)", "apiRoute": "api/v1/gis/route-segments/{code}", "method": "GET", "evidence": "src/pages/WebRmmsGis/GisMapPage.tsx:1933" },
+      { "step": 8, "trigger": "route card «Xem chi tiết tuyến»", "apiRoute": "api/v1/integration/road-routes?search={code} -> exact code -> /cuc/mang-luoi/{id}", "method": "GET", "evidence": "src/pages/WebRmmsCucPublic/NetListPage.tsx:51" }
+    ],
+    "rules": [
+      { "kind": "permission", "text": "Chưa có token -> Navigate /dang-nhap?next=/cuc/mang-luoi (list + detail)", "evidence": "src/pages/WebRmmsCucPublic/NetListPage.tsx:77" },
+      { "kind": "permission", "text": "road-routes list + detail cần master.road-routes.read | rmms-master:road-routes:read | rmms-mobile:account:read (Any)", "evidence": "api/src/RMMS.Service.Api/Domains/Integration/Controllers/RoadRoutesController.cs:23" },
+      { "kind": "permission", "text": "api/v1/gis/*: không có attribute quyền trên GisRouteSegmentController (TODO); JWT theo FallbackPolicy toàn cục (ghi chú GisMapController)", "evidence": "api/src/RMMS.Service.Api/Domains/Gis/Controllers/GisRouteSegmentController.cs:8" },
+      { "kind": "state", "text": "Chế độ xem giữ trong ?view=list (khác -> bản đồ), đổi bằng replace", "evidence": "src/pages/WebRmmsGis/netSearchModel.ts:16" },
+      { "kind": "state", "text": "Bản đồ net ẩn tab Bản đồ số/Cao tốc, chip Lớp/Danh sách, legend Tài sản; chỉ còn tìm + basemap + vị trí của tôi", "evidence": "src/pages/WebRmmsGis/GisMapPage.tsx:2586" },
+      { "kind": "validation", "text": "Gợi ý chỉ khi >= 2 ký tự; Enter trên bản đồ net = chọn gợi ý đầu tiên (không tìm pin)", "evidence": "src/pages/WebRmmsGis/GisMapPage.tsx:2284" },
+      { "kind": "validation", "text": "Gợi ý net chỉ hiện nhóm route / chainage / segment", "evidence": "src/pages/WebRmmsGis/netSearchModel.ts:63" },
+      { "kind": "validation", "text": "pageSize FE chỉ 10/20/50/100 (khác -> 20); dòng thiếu id hoặc code bị bỏ", "evidence": "src/services/phNet/endpoint.ts:16" },
+      { "kind": "validation", "text": "Chi tiết: BE route {id:guid} — id không phải Guid không khớp route; FE hiện «Không tìm thấy tuyến» + Thử lại", "evidence": "api/src/RMMS.Service.Api/Domains/Integration/Controllers/RoadRoutesController.cs:67" }
+    ],
+    "native": {
+      "screens": [
+        { "screen": "NetListPage (map)", "blocks": ["Segment Bản đồ|Danh sách", "SearchBar + SuggestList (Tuyến · Lý trình · Đoạn tuyến)", "MapView (route lines)", "RoutePointCard", "NetRouteCard (rows + segment list + Xem chi tiết tuyến)", "SegmentSheet", "Chip row (Tiêu chuẩn · Vệ tinh · Vị trí của tôi)"], "mapRef": "docs/html-to-native-map.md" },
+        { "screen": "NetListPage (list)", "blocks": ["Segment Bản đồ|Danh sách", "SearchBar + nút Tìm", "List card (mã · tên · chip loại/cấp)", "Pager ‹ n/N ›", "EmptyState + Thử lại"], "mapRef": "docs/html-to-native-map.md" },
+        { "screen": "NetDetailPage", "blocks": ["Card label/value (Mã · Tên · Loại tuyến · Cấp đường · Tuyến cha · Ghi chú)", "EmptyState + Thử lại"], "mapRef": "docs/html-to-native-map.md" }
+      ],
+      "nativeOnly": ["map SDK (route lines, fitBounds, flyTo)", "gps (Vị trí của tôi)", "open external Google Maps", "secure token + login redirect with next"]
+    }
+  },
+  "sources": [
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsCucPublic/NetListPage.tsx", "sha1": "1f4390379a271c471854c4c317e5f4605e745ad1" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsCucPublic/NetDetailPage.tsx", "sha1": "30ea91af4a114d2aee1d63b410341e6760bd55aa" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/phNet/endpoint.ts", "sha1": "f7342c2e7cd9e3522bf84fa2bfa67895793eac03" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsGis/netSearchModel.ts", "sha1": "9c6ee0f9feb96b6ee01f7e1dcdf3ccfc3b91dfec" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/index.tsx", "sha1": "de0e69ac59ef3c482eeea31f07deabd6335a29f2", "anchors": ["const CucNetListPage = React.lazy(", "const CucNetDetailPage = React.lazy(", "<Route path=\"cuc/mang-luoi/:id\" element={<CucNetDetailPage />} />", "<Route path=\"cuc/mang-luoi\" element={<CucNetListPage />} />", "<Route path=\"web-rmms-ph-net\" element={<Navigate to=\"/cuc/mang-luoi\" replace />} />"], "span": 1 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsCucPublic/paths.ts", "sha1": "a4b62852c92887393192c36add8277b930ae5a5f", "anchors": ["net: '/cuc/mang-luoi',", "netDetail: (id: string) =>", "netLogin: '/dang-nhap?next=/cuc/mang-luoi',"], "span": 1 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/router/appBack.ts", "sha1": "3454c66823571de5d286546b0cc5bc8217728533", "anchors": ["['/cuc/mang-luoi', entry('/cuc/thong-tin')],", "['/cuc/mang-luoi/:id', '/cuc/mang-luoi'],"], "span": 1 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/router/viewV2Paths.ts", "sha1": "9115f458a89a22061f12865fb78c0bd8676e6a39", "anchors": ["export const CUC_STRIP = ["], "span": 14 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/gis/endpoint.ts", "sha1": "42697d00e66d1def7d9e50f08142b0f7924375c1", "anchors": ["const BASE = '/gis';", "getRouteSegments: async (route?: string, bbox?: string)", "getRouteSegment: async (code: string)", "getRoutePoint: async (", "searchSuggest: async (q: string, scope?", "getGeoJson: async ("], "span": 22 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsGis/searchSuggestModel.ts", "sha1": "9a01d7fb29f2f0fc1e88d6c93806539c0f8cbf6e", "anchors": ["export const SUGGEST_MIN_CHARS =", "export function canCommitSearch("], "span": 1 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsGis/GisMapPage.tsx", "sha1": "704d33a3d3338bafbb16321f2fb4d009986fc945", "anchors": ["const net = phonePublic && variant === 'net';", "const corridorSearch = phonePublic ? '' : debouncedSearch;", "/** Phone map base layer: all corridor routes once", "/** Phone map: typing (debounced, 2+ chars) -> grouped `search-suggest`; stale replies dropped. */", "* Route tap -> `gis/route-point` with GPS + ids", "/** GET route-segments/{code}; errors -> toast + empty sheet. */", "/** Net map route card (picked «Tuyến» suggestion). */", "const commitSearch = () => {", "const pickNetSuggest = (item: GisSuggestItemDto) => {", "{net ? null : phonePublic ? (", "{net && netCard && pickedRoute && !segmentTap && !segmentTarget ? ("], "span": 60 },
+    { "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/Integration/Controllers/RoadRoutesController.cs", "sha1": "4e72f25bde3676849b481c0e2c32dbc32c77e086", "anchors": ["[Route(\"api/v1/integration/road-routes\")]", "[RequirePermission(\"master.road-routes.read\", \"rmms-master:road-routes:read\", \"rmms-mobile:account:read\""], "span": 2 },
+    { "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/Gis/Controllers/GisRouteSegmentController.cs", "sha1": "d1e990137b7f686744babaa5df437a46cd8890ba", "anchors": ["// TODO: JWT [Authorize]", "[HttpGet(\"route-segments\")]", "[HttpGet(\"route-point\", Order = -1)]", "/// <c>scope=net</c>", "[HttpGet(\"route-segments/{code}\")]"], "span": 10 },
+    { "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/Gis/Controllers/GisMapController.cs", "sha1": "5760a6982b437b6139e3d0ed27c2c2110164633d", "anchors": ["// Auth: JWT required by the global FallbackPolicy", "[HttpGet(\"geojson/{layer}\")]"], "span": 1 }
+  ],
+  "watchDirs": [
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/phNet", "files": ["endpoint.ts", "index.ts", "types.ts"] }
+  ],
+  "sourceCommit": {
+    "Linm.Web.RMMS.Mobile": "3bf605cb8341fb6b71b5d8d8b0d631d0fd23e2bc",
+    "Linm.RMMS.WebService": "24cb72e5c44588252d42d1f2496558ca3ae24efa"
+  },
+  "fresh": true,
+  "skillVersion": "R1",
+  "updatedAt": "2026-12-04T17:08:17Z"
+}
