@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "2",
+  "skillId": "gen-feature-harness",
+  "alias": "thong-bao",
+  "slug": "web-rmms-ops",
+  "hangMucCode": "09",
+  "title": "Thông báo (hộp thư · đánh dấu đã đọc · badge chuông shell)",
+  "lane": "web",
+  "formType": "list",
+  "domain": "notification",
+  "layers": {
+    "L1_context": { "exist": true, "path": "docs/context/features/web-rmms-ops.md" },
+    "L2_demo": { "exist": false, "path": null },
+    "L3_specs": { "exist": true, "path": "specs/web-rmms-ops", "status": "done", "prototype": "specs/web-rmms-ops/ui/prototype/index.html" },
+    "L4_app": {
+      "exist": true,
+      "mfe": "Linm.Web.RMMS.Mobile",
+      "pages": [
+        "src/pages/WebRmmsOps/WebRmmsOpsLayout.tsx",
+        "src/pages/WebRmmsOps/OpsInboxPage.tsx"
+      ],
+      "services": [
+        "src/services/notification/endpoint.ts",
+        "src/services/notification/types.ts",
+        "src/services/shell/chrome.ts"
+      ]
+    },
+    "L5_state": { "exist": true, "statusMd": "specs/web-rmms-ops/STATUS.md", "store": "component state OpsInboxPage (items · loading · error · markingId) + notifyUnread trong ShellChromeContext (từ GET notification/overview)" },
+    "L6_api": { "exist": true, "backend": "Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/Notification/Controllers/NotificationInboxController.cs", "prefix": "api/v1/" }
+  },
+  "urls": { "mfeStdUrl": null, "reviewUrl": null, "mfeStdRoute": "/thong-bao" },
+  "integrate": [
+    { "uiCallSite": "src/pages/WebRmmsOps/OpsInboxPage.tsx:47", "apiRoute": "api/v1/notification/inbox?page=1&pageSize=50", "method": "GET" },
+    { "uiCallSite": "src/pages/WebRmmsOps/OpsInboxPage.tsx:80", "apiRoute": "api/v1/notification/inbox/{id}/mark-read", "method": "POST" },
+    { "uiCallSite": "src/pages/WebRmmsShell/WebRmmsShellLayout.tsx:289", "apiRoute": "api/v1/notification/overview", "method": "GET" }
+  ],
+  "card": {
+    "summary": "Màn «Thông báo» /thong-bao (alias cũ /ops): hộp thư của web mobile. Đã đăng nhập → tải 50 thông báo mới nhất (GET api/v1/notification/inbox), mỗi dòng có tiêu đề, chấm «Chưa đọc», chip mức ưu tiên / loại, giờ gửi (ICT). Bấm dòng chưa đọc → POST mark-read. Nút «Làm mới» trên header shell. Khách → «Đăng nhập để xem thông báo.» + nút về /trang-chu. Chuông shell + hàng «Thông báo» ở tab Tôi hiện số chưa đọc từ GET api/v1/notification/overview; khi root bật __LINM_ENABLE_NOTIFICATION__ thì chuông thay bằng parcel @linm/notification (inboxPath /thong-bao).",
+    "routes": [
+      { "route": "/thong-bao", "page": "src/pages/WebRmmsOps/OpsInboxPage.tsx:26", "children": ["src/pages/WebRmmsOps/WebRmmsOpsLayout.tsx:8"] },
+      { "route": "/ops", "page": "src/index.tsx:1399", "children": [] }
+    ],
+    "dataFlow": [
+      { "step": 1, "trigger": "shell refresh chrome (đã đăng nhập, phiên hợp lệ): số chưa đọc cho chuông + hàng Thông báo tab Tôi", "apiRoute": "api/v1/notification/overview", "method": "GET", "evidence": "src/pages/WebRmmsShell/WebRmmsShellLayout.tsx:289" },
+      { "step": 2, "trigger": "mở /thong-bao có access token (không token → khối khách, không gọi API)", "apiRoute": "api/v1/notification/inbox?page=1&pageSize=50", "method": "GET", "evidence": "src/pages/WebRmmsOps/OpsInboxPage.tsx:37" },
+      { "step": 3, "trigger": "bấm «Làm mới» (header shell) hoặc nút Làm mới khi lỗi → tải lại danh sách", "apiRoute": "api/v1/notification/inbox?page=1&pageSize=50", "method": "GET", "evidence": "src/pages/WebRmmsOps/OpsInboxPage.tsx:102" },
+      { "step": 4, "trigger": "bấm dòng chưa đọc → đánh dấu đã đọc, cập nhật isUnread tại chỗ (không mở chi tiết, không làm mới badge chuông)", "apiRoute": "api/v1/notification/inbox/{id}/mark-read", "method": "POST", "evidence": "src/pages/WebRmmsOps/OpsInboxPage.tsx:76" }
+    ],
+    "rules": [
+      { "kind": "permission", "text": "FE: không có access token → khối «Đăng nhập để xem thông báo.» + nút «Đăng nhập» điều hướng /trang-chu; không kiểm permission code", "evidence": "src/pages/WebRmmsOps/OpsInboxPage.tsx:116" },
+      { "kind": "permission", "text": "BE: GET inbox và GET overview [AllowAnonymous]; mark-read và các endpoint còn lại không có attribute quyền; NotificationEntity là TenantEntity (lọc theo công ty)", "evidence": "api/src/RMMS.Service.Api/Domains/Notification/Controllers/NotificationInboxController.cs:25" },
+      { "kind": "state", "text": "BE: danh sách và overview không lọc theo người nhận — trả mọi thông báo IsActive trong công ty; IsUnread là cờ trên bản ghi nên mark-read đổi trạng thái cho mọi người xem", "evidence": "api/src/RMMS.Service.Api/Domains/Notification/Services/NotificationInboxService.cs:49" },
+      { "kind": "state", "text": "Dòng đã đọc bị disabled; dòng đang đánh dấu cũng disabled; chỉ xử lý 1 mark-read một lúc", "evidence": "src/pages/WebRmmsOps/OpsInboxPage.tsx:77" },
+      { "kind": "state", "text": "Chế độ chọn vai (menuMode pick, không mimic): /thong-bao được miễn chuyển về /web-rmms-role-gate; tab Tôi sáng khi ở /thong-bao", "evidence": "src/pages/WebRmmsShell/WebRmmsShellLayout.tsx:374" },
+      { "kind": "validation", "text": "BE pageSize chỉ nhận 50/100/200/500, khác → 50; sắp xếp theo SentAt ?? CreatedAt giảm dần", "evidence": "api/src/RMMS.Service.Api/Domains/Notification/Services/NotificationInboxService.cs:47" }
+    ],
+    "native": {
+      "screens": [
+        { "screen": "OpsInboxPage", "blocks": ["Header shell «Thông báo» + nút Làm mới", "Khối khách: text + nút Đăng nhập", "Status Đang tải…", "Status lỗi + Làm mới", "Empty «Không có thông báo»", "List dòng thông báo (tiêu đề + chấm chưa đọc · chip ưu tiên · chip loại · giờ gửi)"], "mapRef": "docs/html-to-native-map.md" },
+        { "screen": "Shell bell / tab Tôi", "blocks": ["Icon chuông + badge số chưa đọc (99+)", "MeRow «Thông báo» + meta số chưa đọc"], "mapRef": "docs/html-to-native-map.md" }
+      ],
+      "nativeOnly": ["push notification OS (chưa thấy trong code web)", "mở đích từ thông báo nền tảng: phoneNotifyTarget đổi /su-co/{id} → /van-de/{id} hoặc /van-de/trao-doi?id="]
+    }
+  },
+  "sources": [
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsOps/OpsInboxPage.tsx", "sha1": "e9a01c202e622844d0bf4980f5dc8b4c09ad4e3e" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsOps/WebRmmsOpsLayout.tsx", "sha1": "8e49b4376b779bbce42d4b7748b3359b9bf66848" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsOps/lookupStatic.ts", "sha1": "a8a57cab7e2e611786a55069289f742e39f81394" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsOps/paths.ts", "sha1": "a1d715560332fc29dea997073df5c01b18bebccf" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/notification/endpoint.ts", "sha1": "7fab4fb0dc8c15307a284b6ba2ecfe9c6f6b1c27" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/notification/types.ts", "sha1": "02542494c9ab35fbf42c3e99a1274499238fdb74" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsShell/NotifyBell.tsx", "sha1": "89e2618eb82dd70bf0caf621b8e1be7b6e6c943d" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsShell/notificationParcelConfig.ts", "sha1": "59a077100fe1a84520dc378c848791bd0680dd15" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsShell/notifyTarget.ts", "sha1": "f55e8dccc546e3ce4705a785cff98b352401f238" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/index.tsx", "sha1": "ce0495ffba1480a075386f5311edce0547ad3d60", "anchors": ["<Route path=\"thong-bao\" element={<WebRmmsOpsLayout />}>", "<Route path=\"ops\" element={<Navigate to=\"/thong-bao\" replace />} />", "/* webpackChunkName: \"thong-bao\" */ './pages/WebRmmsOps/WebRmmsOpsLayout'", "() => import(/* webpackChunkName: \"thong-bao\" */ './pages/WebRmmsOps/OpsInboxPage'),"], "span": 3 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsShell/paths.ts", "sha1": "ac2595a29285aba422f889ed50e510fa13e06baa", "anchors": ["ops: '/thong-bao',"], "span": 1 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsShell/ShellHeader.tsx", "sha1": "26fe69eccd86d7b164949f0961d46f016bcd400d", "anchors": ["if (kind === 'me') return <ShellNotifyButton key=\"bell\" unread={notifyUnread} />;"], "span": 16 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsShell/MeTabPage.tsx", "sha1": "e3534e25e84a5e348f1a3bd8a2e5c9f695efa58c", "anchors": ["id=\"meNotify\""], "span": 6 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsShell/WebRmmsShellLayout.tsx", "sha1": "7bf1b5bf64ad68e0809f6ad511c9ca19d6a481d4", "anchors": ["return under(pathname, paths.me) || under(pathname, paths.ops);", "const overview = await fetchNotificationOverview();", "under(path, paths.ops)"], "span": 8 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/shell/chrome.ts", "sha1": "48460833a5ced2c3e701eaeb289cce2c920ac509", "anchors": ["const OVERVIEW = '/notification/overview';", "async function requestNotificationOverview(): Promise<NotificationOverview> {"], "span": 19 },
+    { "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/Notification/Controllers/NotificationInboxController.cs", "sha1": "c660f5747af56000978be686cd4e0e05d1f2014b" },
+    { "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/Notification/Controllers/NotificationOverviewController.cs", "sha1": "fe5f8cddd811f5e648764218d4886a24975fee0a" },
+    { "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/Notification/Services/NotificationInboxService.cs", "sha1": "8037b331415d90f0981dd3d37fa4123d6780cab8", "anchors": ["public async Task<NotificationPagedResult> GetListAsync(", "public async Task<NotificationDto?> MarkReadAsync(Guid id, CancellationToken ct = default)", "public async Task<NotificationOverviewDto> GetOverviewAsync(CancellationToken ct = default)"], "span": 79 },
+    { "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/shared/RMMS.Service.Persistence/Entities/NotificationEntity.cs", "sha1": "479f9e04756732e547eeb9f160308387b52558e6", "anchors": ["public sealed class NotificationEntity : TenantEntity"], "span": 1 }
+  ],
+  "watchDirs": [
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsOps", "files": ["OpsInboxPage.tsx", "WebRmmsOpsLayout.tsx", "index.ts", "lookupStatic.ts", "paths.ts", "styles.module.css"] }
+  ],
+  "sourceCommit": {
+    "Linm.Web.RMMS.Mobile": "c21b08dd88c07fbd3cfc634aba22fa4468b8b262",
+    "Linm.RMMS.WebService": "24cb72e5c44588252d42d1f2496558ca3ae24efa"
+  },
+  "fresh": true,
+  "skillVersion": "R1",
+  "updatedAt": "2026-12-05T01:53:14Z"
+}
