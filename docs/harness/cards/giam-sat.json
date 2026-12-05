@@ -1,0 +1,713 @@
+{
+  "schemaVersion": "2",
+  "skillId": "gen-feature-harness",
+  "alias": "giam-sat",
+  "slug": "web-rmms-supervise",
+  "hangMucCode": "04",
+  "title": "Giám sát (điểm tuần · bản đồ · camera · tài sản · ký nhật ký tuần đường)",
+  "lane": "web",
+  "formType": "list",
+  "domain": "patrol",
+  "layers": {
+    "L1_context": {
+      "exist": true,
+      "path": "docs/context/features/web-rmms-supervise.md"
+    },
+    "L2_demo": {
+      "exist": false,
+      "path": null
+    },
+    "L3_specs": {
+      "exist": true,
+      "path": "specs/web-rmms-supervise",
+      "status": "done (STATUS.md phase done · mfeStdRoute cũ /web-rmms-supervise, router không còn route này)",
+      "prototype": "specs/web-rmms-supervise/ui/prototype/index.html"
+    },
+    "L4_app": {
+      "exist": true,
+      "mfe": "Linm.Web.RMMS.Mobile",
+      "pages": [
+        "src/pages/WebRmmsSupervise/SuperviseListPage.tsx",
+        "src/pages/WebRmmsSupervise/SuperviseDetailPage.tsx",
+        "src/pages/WebRmmsSupervise/SuperviseMapPage.tsx",
+        "src/pages/WebRmmsSupervise/SuperviseCameraMapPage.tsx",
+        "src/pages/WebRmmsSupervise/SuperviseAssetDashPage.tsx",
+        "src/pages/WebRmmsSupervise/SignedBookListPage.tsx",
+        "src/pages/WebRmmsSupervise/SuperviseRoadJournalPage.tsx",
+        "src/pages/WebRmmsSupervise/SuperviseRoadDetailPage.tsx",
+        "src/pages/WebRmmsActivity/SuperviseSplitPage.tsx"
+      ],
+      "services": [
+        "src/pages/WebRmmsSupervise/superviseCheckIns.ts",
+        "src/pages/WebRmmsSupervise/supervisePhotos.tsx",
+        "src/services/patrol/endpoint.ts",
+        "src/services/patrol/signBook.ts",
+        "src/services/patrol/checkInSign.ts",
+        "src/services/camera/endpoint.ts",
+        "src/services/gis/endpoint.ts",
+        "src/services/attendance/endpoint.ts"
+      ]
+    },
+    "L5_state": {
+      "exist": true,
+      "statusMd": "specs/web-rmms-supervise/STATUS.md",
+      "store": "không có store — bộ lọc lưu sessionStorage theo scope (supervise · supervise-road · supervise-inspect) qua phoneListFilterSession · card seed qua location.state {card} sang /giam-sat/:id · query ?sessionId / ?from&to&grouped&session&remove"
+    },
+    "L6_api": {
+      "exist": true,
+      "backend": "Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/Patrol/Controllers/PatrolCheckInsController.cs · Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/Patrol/Controllers/PatrolSignBookController.cs · Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/Patrol/Services/PatrolSignBookService.cs · Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/Patrol/Services/PatrolSessionService.cs · Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/Camera/Controllers/CamerasController.cs · Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/Gis/Controllers/GisMapController.cs",
+      "prefix": "api/v1/"
+    }
+  },
+  "urls": {
+    "mfeStdUrl": null,
+    "reviewUrl": null,
+    "mfeStdRoute": "/giam-sat"
+  },
+  "integrate": [
+    {
+      "uiCallSite": "src/pages/WebRmmsSupervise/SuperviseListPage.tsx:158",
+      "apiRoute": "api/v1/patrol/check-ins",
+      "method": "GET"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsSupervise/superviseCheckIns.ts:515",
+      "apiRoute": "api/v1/patrol/sessions/{id}",
+      "method": "GET"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsSupervise/superviseCheckIns.ts:516",
+      "apiRoute": "api/v1/patrol/sessions/{id}/check-ins",
+      "method": "GET"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsSupervise/SuperviseDetailPage.tsx:101",
+      "apiRoute": "api/v1/patrol/attendance-logs/{id}",
+      "method": "GET"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsSupervise/supervisePhotos.tsx:121",
+      "apiRoute": "api/v1/files/{id}/object",
+      "method": "GET"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsSupervise/SuperviseMapPage.tsx:441",
+      "apiRoute": "api/v1/gis/map/km-marks",
+      "method": "GET"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsSupervise/SuperviseCameraMapPage.tsx:112",
+      "apiRoute": "api/v1/cameras",
+      "method": "GET"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsSupervise/CameraLivePane.tsx:34",
+      "apiRoute": "api/v1/cameras/{id}/live/start",
+      "method": "POST"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsSupervise/CameraLivePane.tsx:59",
+      "apiRoute": "api/v1/cameras/{id}/live/heartbeat",
+      "method": "POST"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsSupervise/CameraLivePane.tsx:77",
+      "apiRoute": "api/v1/cameras/{id}/live/stop",
+      "method": "POST"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsSupervise/SuperviseAssetDashPage.tsx:49",
+      "apiRoute": "api/v1/gis/summary-by-type",
+      "method": "GET"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsSupervise/SignedBookListPage.tsx:30",
+      "apiRoute": "api/v1/patrol/sign-book",
+      "method": "GET"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsSupervise/SignedBookListPage.tsx:51",
+      "apiRoute": "api/v1/patrol/sign-book/{id}/revoke",
+      "method": "POST"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsSupervise/SuperviseSignSheet.tsx:143",
+      "apiRoute": "api/v1/patrol/sign-book/preview",
+      "method": "GET"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsSupervise/SuperviseSignSheet.tsx:211",
+      "apiRoute": "api/v1/patrol/sign-book",
+      "method": "POST"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsSupervise/SuperviseSignSheet.tsx:49",
+      "apiRoute": "api/v1/patrol/sign-book/points/{id}/note",
+      "method": "PUT"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsSupervise/SuperviseRoadJournalPage.tsx:196",
+      "apiRoute": "api/v1/patrol/check-ins/receiver-sign/clear",
+      "method": "POST"
+    }
+  ],
+  "card": {
+    "summary": "Màn giám sát cho quản lý / người có quyền xem: danh sách điểm tuần (check-in) của nhân sự trong phạm vi theo khoảng ngày (tổng theo Khu · Văn phòng · Phòng, lọc từ khoá / tuyến / đơn vị), chi tiết một điểm (ảnh + ghim), bản đồ tuyến đã đi theo người / ca, bản đồ camera xem live HLS, bảng số lượng tài sản theo loại, và sổ ký nhật ký tuần đường (Mẫu 2): xem lần ghi, ghi nhận xét từng điểm, ký cả ca bằng chữ ký đã đăng ký + mã PIN, danh sách sổ đã ký và hủy ký. /giam-sat/tuan-duong · /tuan-kiem là cùng màn danh sách lọc theo loại ca.",
+    "routes": [
+      {
+        "route": "/giam-sat",
+        "page": "src/pages/WebRmmsSupervise/SuperviseListPage.tsx:61",
+        "children": [
+          "src/pages/WebRmmsSupervise/SuperviseListPage.tsx:343",
+          "src/pages/WebRmmsSupervise/SuperviseListPage.tsx:370",
+          "src/pages/WebRmmsSupervise/SuperviseListPage.tsx:469",
+          "src/pages/WebRmmsSupervise/supervisePhotos.tsx:161",
+          "src/pages/WebRmmsSupervise/SuperviseListPage.tsx:569"
+        ]
+      },
+      {
+        "route": "/giam-sat/tuan-duong · /giam-sat/tuan-kiem",
+        "page": "src/pages/WebRmmsActivity/SuperviseSplitPage.tsx:28",
+        "children": [
+          "src/pages/WebRmmsSupervise/SuperviseListPage.tsx:61"
+        ]
+      },
+      {
+        "route": "/giam-sat/:id",
+        "page": "src/pages/WebRmmsSupervise/SuperviseDetailPage.tsx:71",
+        "children": [
+          "src/pages/WebRmmsSupervise/SuperviseDetailPage.tsx:164",
+          "src/pages/WebRmmsSupervise/SuperviseDetailPage.tsx:170",
+          "src/pages/WebRmmsSupervise/supervisePhotos.tsx:217",
+          "src/pages/WebRmmsSupervise/SuperviseDetailPage.tsx:229"
+        ]
+      },
+      {
+        "route": "/giam-sat/ban-do",
+        "page": "src/pages/WebRmmsSupervise/SuperviseMapPage.tsx:172",
+        "children": [
+          "src/pages/WebRmmsSupervise/SuperviseMapPage.tsx:547",
+          "src/pages/WebRmmsSupervise/SuperviseMapPage.tsx:573",
+          "src/pages/WebRmmsSupervise/SuperviseMapPage.tsx:581",
+          "src/pages/WebRmmsSupervise/SuperviseMapPage.tsx:614",
+          "src/pages/WebRmmsSupervise/SuperviseMapPage.tsx:739"
+        ]
+      },
+      {
+        "route": "/giam-sat/ban-do-camera",
+        "page": "src/pages/WebRmmsSupervise/SuperviseCameraMapPage.tsx:65",
+        "children": [
+          "src/pages/WebRmmsSupervise/SuperviseCameraMapPage.tsx:232",
+          "src/pages/WebRmmsSupervise/SuperviseCameraMapPage.tsx:259",
+          "src/pages/WebRmmsSupervise/SuperviseCameraMapPage.tsx:321",
+          "src/pages/WebRmmsSupervise/CameraLivePane.tsx:10"
+        ]
+      },
+      {
+        "route": "/giam-sat/tai-san",
+        "page": "src/pages/WebRmmsSupervise/SuperviseAssetDashPage.tsx:23",
+        "children": [
+          "src/pages/WebRmmsSupervise/SuperviseAssetDashPage.tsx:87",
+          "src/pages/WebRmmsSupervise/SuperviseAssetDashPage.tsx:118",
+          "src/pages/WebRmmsSupervise/SuperviseAssetDashPage.tsx:128"
+        ]
+      },
+      {
+        "route": "/giam-sat/so-da-ky",
+        "page": "src/pages/WebRmmsSupervise/SignedBookListPage.tsx:15",
+        "children": [
+          "src/pages/WebRmmsSupervise/SignedBookListPage.tsx:64",
+          "src/pages/WebRmmsSupervise/SignedBookListPage.tsx:91",
+          "src/pages/WebRmmsSupervise/SignedBookListPage.tsx:114"
+        ]
+      },
+      {
+        "route": "/tuan-duong/so-sach/ky-tuan-duong · /cuc/tuan/tuan-duong/so-sach/ky-tuan-duong",
+        "page": "src/pages/WebRmmsSupervise/SuperviseRoadJournalPage.tsx:162",
+        "children": [
+          "src/pages/WebRmmsSupervise/SuperviseRoadJournalPage.tsx:315",
+          "src/pages/WebRmmsSupervise/SuperviseRoadJournalPage.tsx:56",
+          "src/pages/WebRmmsSupervise/RoadCheckInFacts.tsx:16",
+          "src/pages/WebRmmsSupervise/RoadCheckInFacts.tsx:55",
+          "src/pages/WebRmmsSupervise/SuperviseRoadJournalPage.tsx:441",
+          "src/pages/WebRmmsSupervise/SuperviseSignSheet.tsx:100"
+        ]
+      },
+      {
+        "route": "/tuan-duong/so-sach/ky-tuan-duong/:lineId · /cuc/tuan/tuan-duong/so-sach/ky-tuan-duong/:lineId",
+        "page": "src/pages/WebRmmsSupervise/SuperviseRoadDetailPage.tsx:20",
+        "children": [
+          "src/pages/WebRmmsSupervise/SuperviseRoadDetailPage.tsx:99",
+          "src/pages/WebRmmsSupervise/SuperviseSignSheet.tsx:100"
+        ]
+      },
+      {
+        "route": "/giam-sat/tk-gs-td{,/:id} · /supervise{,/:id} · /field/supervise{,/:id}",
+        "page": "src/index.tsx:1349",
+        "children": [
+          "src/pages/WebRmmsSupervise/aliasRedirects.tsx:11"
+        ]
+      }
+    ],
+    "dataFlow": [
+      {
+        "step": 1,
+        "trigger": "mở /giam-sat (hoặc /giam-sat/tuan-duong|tuan-kiem) · đổi bộ lọc · bấm ô đơn vị · «Xem thêm»",
+        "apiRoute": "api/v1/patrol/check-ins?search&route&from&to|day&group&patrolType&page&pageSize=20",
+        "method": "GET",
+        "evidence": "src/pages/WebRmmsSupervise/superviseCheckIns.ts:445"
+      },
+      {
+        "step": 2,
+        "trigger": "bấm thẻ → /giam-sat/{checkInId}?sessionId={sessionId} (có sẵn card qua location.state)",
+        "apiRoute": "api/v1/patrol/sessions/{sessionId}",
+        "method": "GET",
+        "evidence": "src/pages/WebRmmsSupervise/superviseCheckIns.ts:515"
+      },
+      {
+        "step": 3,
+        "trigger": "cùng lúc bước 2",
+        "apiRoute": "api/v1/patrol/sessions/{sessionId}/check-ins",
+        "method": "GET",
+        "evidence": "src/pages/WebRmmsSupervise/superviseCheckIns.ts:516"
+      },
+      {
+        "step": 4,
+        "trigger": "/giam-sat/:id không có ?sessionId (fallback chấm công)",
+        "apiRoute": "api/v1/patrol/attendance-logs/{id}",
+        "method": "GET",
+        "evidence": "src/pages/WebRmmsSupervise/SuperviseDetailPage.tsx:101"
+      },
+      {
+        "step": 5,
+        "trigger": "thẻ / chi tiết / bản đồ có ảnh",
+        "apiRoute": "api/v1/files/{id}/object",
+        "method": "GET",
+        "evidence": "src/pages/WebRmmsSupervise/supervisePhotos.tsx:121"
+      },
+      {
+        "step": 6,
+        "trigger": "tab Bản đồ → /giam-sat/ban-do (snapshot 500 điểm)",
+        "apiRoute": "api/v1/patrol/check-ins?search&from&to|day&page=1&pageSize=500",
+        "method": "GET",
+        "evidence": "src/pages/WebRmmsSupervise/superviseCheckIns.ts:277"
+      },
+      {
+        "step": 7,
+        "trigger": "bản đồ sẵn sàng · pan/zoom khi scope all hoặc truncated",
+        "apiRoute": "api/v1/gis/map/km-marks?bbox&take",
+        "method": "GET",
+        "evidence": "src/pages/WebRmmsSupervise/SuperviseMapPage.tsx:441"
+      },
+      {
+        "step": 8,
+        "trigger": "mở /giam-sat/ban-do-camera · gõ tìm (debounce 300ms) · «Xem thêm»",
+        "apiRoute": "api/v1/cameras?search&page&pageSize=200",
+        "method": "GET",
+        "evidence": "src/pages/WebRmmsSupervise/SuperviseCameraMapPage.tsx:112"
+      },
+      {
+        "step": 9,
+        "trigger": "chọn camera online",
+        "apiRoute": "api/v1/cameras/{id}/live/start",
+        "method": "POST",
+        "evidence": "src/pages/WebRmmsSupervise/CameraLivePane.tsx:34"
+      },
+      {
+        "step": 10,
+        "trigger": "đang xem live (mỗi heartbeatSeconds, mặc định 12s)",
+        "apiRoute": "api/v1/cameras/{id}/live/heartbeat",
+        "method": "POST",
+        "evidence": "src/pages/WebRmmsSupervise/CameraLivePane.tsx:59"
+      },
+      {
+        "step": 11,
+        "trigger": "đóng camera / rời màn",
+        "apiRoute": "api/v1/cameras/{id}/live/stop",
+        "method": "POST",
+        "evidence": "src/pages/WebRmmsSupervise/CameraLivePane.tsx:77"
+      },
+      {
+        "step": 12,
+        "trigger": "mở /giam-sat/tai-san",
+        "apiRoute": "api/v1/gis/summary-by-type",
+        "method": "GET",
+        "evidence": "src/pages/WebRmmsSupervise/SuperviseAssetDashPage.tsx:49"
+      },
+      {
+        "step": 13,
+        "trigger": "mở /tuan-duong/so-sach/ky-tuan-duong · đổi khoảng ngày / đơn vị (tối đa 3 trang × 500, sort asc, patrolType tuần đường)",
+        "apiRoute": "api/v1/patrol/check-ins?from&to&group&patrolType&sort=asc&page&pageSize=500",
+        "method": "GET",
+        "evidence": "src/pages/WebRmmsSupervise/superviseCheckIns.ts:356"
+      },
+      {
+        "step": 14,
+        "trigger": "bấm «Nhận xét» (chưa ký) → sheet ký · đổi ô «Ký mọi ca chưa ký của người này trong khoảng ngày»",
+        "apiRoute": "api/v1/patrol/sign-book/preview?sessionId&signAll&from&to",
+        "method": "GET",
+        "evidence": "src/pages/WebRmmsSupervise/SuperviseSignSheet.tsx:143"
+      },
+      {
+        "step": 15,
+        "trigger": "sheet ký — Lưu nhận xét một điểm",
+        "apiRoute": "api/v1/patrol/sign-book/points/{checkInId}/note",
+        "method": "PUT",
+        "evidence": "src/pages/WebRmmsSupervise/SuperviseSignSheet.tsx:49"
+      },
+      {
+        "step": 16,
+        "trigger": "sheet ký — bấm Lưu (đã tích rà soát + PIN đúng)",
+        "apiRoute": "api/v1/patrol/sign-book",
+        "method": "POST",
+        "evidence": "src/pages/WebRmmsSupervise/SuperviseSignSheet.tsx:211"
+      },
+      {
+        "step": 17,
+        "trigger": "admin bật «Hiện nút xóa ký» → «Xóa chữ ký» một điểm",
+        "apiRoute": "api/v1/patrol/check-ins/receiver-sign/clear",
+        "method": "POST",
+        "evidence": "src/pages/WebRmmsSupervise/SuperviseRoadJournalPage.tsx:196"
+      },
+      {
+        "step": 18,
+        "trigger": "header «Sổ đã ký» → /giam-sat/so-da-ky · bấm Áp dụng",
+        "apiRoute": "api/v1/patrol/sign-book?from&to&q",
+        "method": "GET",
+        "evidence": "src/pages/WebRmmsSupervise/SignedBookListPage.tsx:30"
+      },
+      {
+        "step": 19,
+        "trigger": "bấm «Hủy ký» (không hỏi xác nhận)",
+        "apiRoute": "api/v1/patrol/sign-book/{id}/revoke",
+        "method": "POST",
+        "evidence": "src/pages/WebRmmsSupervise/SignedBookListPage.tsx:51"
+      }
+    ],
+    "rules": [
+      {
+        "kind": "permission",
+        "text": "FE: các màn /giam-sat* không kiểm tra quyền; chỉ kiểm có access token (không token → danh sách rỗng / bản đồ hiện gợi ý / camera + tài sản hiện cổng «Đăng nhập»). Sổ đã ký không kiểm token.",
+        "evidence": "src/pages/WebRmmsSupervise/SuperviseListPage.tsx:117"
+      },
+      {
+        "kind": "permission",
+        "text": "Lối vào: dòng «Giám sát» ở hub Tuần đường hiện khi readOnly hoặc có rmms-mobile:supervise:read; ô Giám sát ở FieldHub qua requireAuth",
+        "evidence": "src/pages/WebRmmsMobileA/PatrolHubPage.tsx:115"
+      },
+      {
+        "kind": "permission",
+        "text": "BE GET patrol/check-ins cần rmms-field:patrol-sessions:read | rmms-mobile:patrol:read | rmms-mobile:supervise:read (Any); phạm vi access.ToFilter khi không SegmentScoped, rồi ApplyAudience",
+        "evidence": "api/src/RMMS.Service.Api/Domains/Patrol/Controllers/PatrolCheckInsController.cs:23"
+      },
+      {
+        "kind": "permission",
+        "text": "BE patrol/sign-book không có RequirePermission; service chặn: cần đăng nhập; ký / xem trước / nhận xét / hủy ký chỉ khi CanTouch (RouteLimited: người trong grant + CreatedAt ca trong thời gian quản lý; SegmentScoped: chỉ ca của mình; còn lại: mọi ca) → 403",
+        "evidence": "api/src/RMMS.Service.Api/Domains/Patrol/Services/PatrolSignBookService.cs:452"
+      },
+      {
+        "kind": "permission",
+        "text": "BE danh sách sổ đã ký: RouteLimited → sổ mình ký hoặc ca mình thấy; SegmentScoped → sổ mình ký hoặc của mình; còn lại không lọc; tối đa 200 dòng",
+        "evidence": "api/src/RMMS.Service.Api/Domains/Patrol/Services/PatrolSignBookService.cs:431"
+      },
+      {
+        "kind": "permission",
+        "text": "Xoá chữ ký điểm (receiver-sign/clear): FE chỉ hiện khi token có role admin (canClearReceiverSign) và bật «Hiện nút xóa ký»; BE chỉ admin (403), ≤ 200 điểm, chỉ điểm tuần đường",
+        "evidence": "api/src/RMMS.Service.Api/Domains/Patrol/Services/PatrolSessionService.cs:1921"
+      },
+      {
+        "kind": "permission",
+        "text": "BE GET cameras cần rmms-camera:devices:read; live start/stop/heartbeat không có attribute quyền; GisMapController (summary-by-type, map/km-marks) chỉ cần JWT (FallbackPolicy)",
+        "evidence": "api/src/RMMS.Service.Api/Domains/Camera/Controllers/CamerasController.cs:36"
+      },
+      {
+        "kind": "state",
+        "text": "Bộ lọc lưu sessionStorage theo scope; mất phiên lọc thì về mặc định (hôm nay); URL ?group&from&to ghi đè lúc mở; khoảng ngày tối đa 62 ngày (lỗi «Khoảng tối đa 62 ngày»)",
+        "evidence": "src/pages/WebRmmsSupervise/SuperviseListPage.tsx:87"
+      },
+      {
+        "kind": "state",
+        "text": "Sổ ký: điểm đã có ảnh ký → nút «Đã nhận xét» mở sheet chỉ xem các điểm cùng ca; chưa ký → form ký. Chưa đăng ký chữ ký → nút Lưu chuyển /toi/chu-ky",
+        "evidence": "src/pages/WebRmmsSupervise/SuperviseSignSheet.tsx:192"
+      },
+      {
+        "kind": "required",
+        "text": "Ký: bắt buộc tích đã rà soát + PIN đủ pinLength (≥4) và verify đúng + có ≥1 điểm; lỗi → banner + toast + cuộn tới lỗi",
+        "evidence": "src/pages/WebRmmsSupervise/SuperviseSignSheet.tsx:198"
+      },
+      {
+        "kind": "validation",
+        "text": "BE ký: Reviewed bắt buộc; Note ≤ 2000; PIN qua verifier; payloadHash phải khớp bản xem trước («Dữ liệu đã đổi»); ca đã có sổ Signed → «Có ca đã ký»; chỉ ca tuần đường cùng công ty",
+        "evidence": "api/src/RMMS.Service.Api/Domains/Patrol/Services/PatrolSignBookService.cs:234"
+      },
+      {
+        "kind": "validation",
+        "text": "BE nhận xét điểm: ≤ 2000 ký tự; điểm đã ký → «Điểm đã ký»",
+        "evidence": "api/src/RMMS.Service.Api/Domains/Patrol/Services/PatrolSignBookService.cs:177"
+      },
+      {
+        "kind": "validation",
+        "text": "BE search check-ins: pageSize chỉ 20/50/500 (khác → 20); from+to sai → rỗng; patrolType «Tuần đường» gồm cả PatrolType rỗng; search theo từ trên mã ca / user / mã NV / tuyến / mốc / nội dung",
+        "evidence": "api/src/RMMS.Service.Api/Domains/Patrol/Services/PatrolSessionService.cs:1009"
+      }
+    ],
+    "native": {
+      "screens": [
+        {
+          "screen": "SuperviseListPage",
+          "blocks": ["SegmentedTabs(Danh sách điểm tuần|Bản đồ)", "FilterChip", "SummaryGrid(Khu|Văn phòng|Phòng)+ExpandList", "List(RichCard+Thumb)", "EmptyState", "LoadMore", "BottomSheet(filter: Search·Select tuyến·DateRange)", "HeaderAction(filter)"],
+          "mapRef": "docs/html-to-native-map.md"
+        },
+        {
+          "screen": "SuperviseDetailPage",
+          "blocks": ["Hero(name·code)", "KeyValueRows", "PhotoGallery(pin toggle)+ImageViewer", "FooterCTA(Xem trên bản đồ)"],
+          "mapRef": "docs/html-to-native-map.md"
+        },
+        {
+          "screen": "SuperviseMapPage",
+          "blocks": ["SegmentedTabs", "MapView(polyline+numbered pins)", "LocateButton", "ChipBar(basemap·km marks)", "DraggableSheet(tabs Danh sách|Chi tiết)", "SearchInput", "DateRange", "UserGroupList", "PointTimeline", "KeyValueRows", "PhotoGallery"],
+          "mapRef": "docs/html-to-native-map.md"
+        },
+        {
+          "screen": "SuperviseCameraMapPage",
+          "blocks": ["LoginGate", "MapView(camera pins)", "LocateButton", "ChipBar(basemap)", "Sheet(SearchInput·List·LoadMore)", "SlidePanel(LiveVideo·KeyValueRows)"],
+          "mapRef": "docs/html-to-native-map.md"
+        },
+        {
+          "screen": "SuperviseAssetDashPage",
+          "blocks": ["LoginGate", "SegmentedTabs(Danh sách|Bản đồ)", "TotalTile", "List(IconRow+count)"],
+          "mapRef": "docs/html-to-native-map.md"
+        },
+        {
+          "screen": "SignedBookListPage",
+          "blocks": ["FilterBar(DateRange·TextInput·Apply)", "List(Card+SignatureImage+DangerButton)"],
+          "mapRef": "docs/html-to-native-map.md"
+        },
+        {
+          "screen": "SuperviseRoadJournalPage",
+          "blocks": ["HeaderActions(Sổ đã ký·filter)", "SegmentedTabs(Dòng thời gian|Danh sách)", "Checkbox(Group theo nhân sự)", "ChipRow", "SummaryGrid", "ThreadList(bubbles+timeline+Nhận xét)", "BottomSheet(DateRange·admin toggle)", "SignSheet"],
+          "mapRef": "docs/html-to-native-map.md"
+        },
+        {
+          "screen": "SuperviseSignSheet",
+          "blocks": ["FullSheet", "ValidationBanner", "Timeline(point slips·note editor)", "Checkbox(ký mọi ca chưa ký của người này)", "DigitalSignBlock(rà soát·PIN pad·chữ ký)", "BottomDock(Hủy·Lưu)"],
+          "mapRef": "docs/html-to-native-map.md"
+        },
+        {
+          "screen": "SuperviseRoadDetailPage",
+          "blocks": ["HeaderAction(Ký|Đã nhận xét)", "FactList", "ReceiverCard(+admin remove)", "SignSheet"],
+          "mapRef": "docs/html-to-native-map.md"
+        }
+      ],
+      "nativeOnly": ["map-sdk", "hls-video-player", "os-permission-location (nút định vị bản đồ)", "secure-pin-entry"]
+    }
+  },
+  "sources": [
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsSupervise/SuperviseListPage.tsx", "sha1": "f353db8bd268a089ddcb4959a761266866da2332" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsSupervise/SuperviseDetailPage.tsx", "sha1": "abb7a29b6644bfee2b043aa67c129a955e149ba6" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsSupervise/SuperviseMapPage.tsx", "sha1": "29ea7e12ad88951eef91549bec7e62c032ed879b" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsSupervise/SuperviseCameraMapPage.tsx", "sha1": "95653027ef3600349f74fab6460f6df122e65665" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsSupervise/CameraLivePane.tsx", "sha1": "0e495fd7173ce72ca4e48a83a0e9324589c94321" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsSupervise/SuperviseAssetDashPage.tsx", "sha1": "481bf8e76854028fd688e23b75fe2e8d49fe054c" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsSupervise/SignedBookListPage.tsx", "sha1": "bc08148d9ffdf4e6f6e11f4193fe1efb4eb8d3ed" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsSupervise/SuperviseRoadJournalPage.tsx", "sha1": "e3b0f2e4a56f7ea009e0dddfed1d5539961c8be2" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsSupervise/SuperviseRoadDetailPage.tsx", "sha1": "a97e59cfe18187159d57737c6f583e21bc14b30a" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsSupervise/SuperviseSignSheet.tsx", "sha1": "8b58f1138c2d3e5136d54f1120833d6dcb517b6b" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsSupervise/RoadCheckInFacts.tsx", "sha1": "bdc3bc8922ac73bf2f803e9400e33b7c8d5ba884" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsSupervise/superviseCheckIns.ts", "sha1": "9af57d598df24926a03a7ba4a72bcf9d54251a54" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsSupervise/supervisePhotos.tsx", "sha1": "3725378445d76f8a3d1f156a6227e2cb7fdde321" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsSupervise/superviseJournal.ts", "sha1": "fbbba5d8f0b86b20d7ee9fc78bd23d29a461d812" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsSupervise/paths.ts", "sha1": "e047d5ff33110bd2d6d2db92f01a7b2c74f3cc36" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsSupervise/WebRmmsSuperviseLayout.tsx", "sha1": "a763ec93414a34bf2decd3f896d36fc234aeb7dc" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsSupervise/aliasRedirects.tsx", "sha1": "67b91ab647b420a901f7c6eef96e9850b9fb1ffd" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsSupervise/lookupStatic.ts", "sha1": "571e30709651b6a3e40eaf89b01c74b278236165" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsActivity/SuperviseSplitPage.tsx", "sha1": "90234e8d1ae1d1150704fd61bf400ea9fdc6638a" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsHome/SuperviseHomeCard.tsx", "sha1": "61478b3b598bc0464e9d19d49c0c938dcff0de49" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/patrol/checkInSign.ts", "sha1": "db24e6109c5d696d7ad54fd5d6b9b25f8af6ef17" },
+    {
+      "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/index.tsx", "sha1": "d49291edced8aa39086f223f2dc37b93528c0f64",
+      "anchors": [
+        "<Route path=\"giam-sat\" element={<WebRmmsSuperviseLayout />}>",
+        "<Route path=\"tuan-duong/so-sach/ky-tuan-duong\" element={<SuperviseRoadJournalPage />} />",
+        "<Route path=\"cuc/tuan/tuan-duong/so-sach/ky-tuan-duong\" element={<SuperviseRoadJournalPage />} />",
+        "<Route path=\"supervise/:id\" element={<SuperviseDetailAliasRedirect />} />",
+        "<Route path=\"field/supervise\" element={<FieldSuperviseAliasRedirect />} />"
+      ],
+      "span": 13
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/patrol/endpoint.ts", "sha1": "7652d019b45dd5f26428624e0fc27ce514d12c41",
+      "anchors": [
+        "searchCheckIns: async (query: CheckInSearchQuery = {}) => {",
+        "getCheckIns: async (sessionId: string) => {",
+        "const res = await apiClient.get<BffResponse<PatrolSessionDto>>(`${BASE}/${id}`);"
+      ],
+      "span": 22
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/patrol/signBook.ts", "sha1": "a69f1a35a774f0b07527589ad83dc57038dfb44d",
+      "anchors": ["export async function previewSignBook(query: {"],
+      "span": 60
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/camera/endpoint.ts", "sha1": "f7c66392a08e1dd564dbe1a79c16abcdedbf4d24",
+      "anchors": ["list: async (query: {", "liveStart: async (id: string): Promise<CameraLiveStart> => {"],
+      "span": 30
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/gis/endpoint.ts", "sha1": "dea8e6d658b4489a681916d7c29703760b2416e8",
+      "anchors": [
+        "getSummaryByType: async (zoneOrgCode?: string): Promise<GisTypeSummaryResult> => {",
+        "getKmMarks: async (query: GisKmMarksQuery = {}): Promise<GisKmMarksDto> => {"
+      ],
+      "span": 12
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/listFilter/phoneListFilterSession.ts", "sha1": "275a7876a77c996935e03b21889030fee01fa010",
+      "anchors": ["export const PHONE_LIST_RANGE_MAX_DAYS = 62;", "export const SUPERVISE_FILTER_SCOPE = 'supervise';"],
+      "span": 1
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/attendance/endpoint.ts", "sha1": "c8e9d374e85089446fc4fb639cc9d0687ab52837",
+      "anchors": ["getById: async (id: string) => {"],
+      "span": 4
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/router/appBack.ts", "sha1": "0640ff5a4af8decd85d1c4f49adc7ecf3a28202a",
+      "anchors": ["['/giam-sat', entry()],", "['/tuan-duong/so-sach/ky-tuan-duong/:lineId', '/tuan-duong/so-sach/ky-tuan-duong'],"],
+      "span": 2
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsShell/tabBarRules.ts", "sha1": "23b9055fbbbe42397609b8b9442b3eb9766d5c52",
+      "anchors": ["'/giam-sat': new Set(["],
+      "span": 1
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsShell/paths.ts", "sha1": "912942607e020e58c0d7b94ddb3909e9d0bf33a5",
+      "anchors": ["supervise: '/giam-sat',"],
+      "span": 1
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsMobileA/PatrolHubPage.tsx", "sha1": "5a4a8a83a5d3bcdbb7f50ae655143f4e203768b2",
+      "anchors": ["const showSupervise = readOnly || holdsPerm(caps.permissions, MobilePerm.superviseRead);", "data-testid=\"row-quick-supervise\""],
+      "span": 3
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsField/FieldHubPage.tsx", "sha1": "77ffc48c9ea114b7d4501088a5dd0971ecea3108",
+      "anchors": ["onClick={() => requireAuth(() => navigate(paths.supervise))}"],
+      "span": 1
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsCuc/dashboardLinks.ts", "sha1": "47f8d27fd17e779c4b1ad9b22e4d7f46ba5af72c",
+      "anchors": ["patrol: `/giam-sat?${query(range)}`,"],
+      "span": 1
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsCuc/moduleMenu.ts", "sha1": "63553f8dd3064471bcb96be0f7e975ac55baf206",
+      "anchors": ["const ASSET_DASHBOARD = '/giam-sat/tai-san';"],
+      "span": 1
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/auth/rmmsMobilePerm.ts", "sha1": "d784d08e78de3a72bedb18c0606f697f494551bc",
+      "anchors": ["superviseRead: 'rmms-mobile:supervise:read',"],
+      "span": 1
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/dev/devRoutes.ts", "sha1": "dc1f5d6500d5430cfe6d85d0dc5583ef79a0ca14",
+      "anchors": ["{ label: 'Giám sát list', url: '/giam-sat', badge: 'GET' },"],
+      "span": 1
+    },
+    { "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/Patrol/Controllers/PatrolCheckInsController.cs", "sha1": "2e4958d48487a5256953cbfb9ac538df78c332eb" },
+    {
+      "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/Patrol/Services/PatrolSessionService.cs", "sha1": "e7c85bd404b7419a2ee921973a01061e5c04065c",
+      "anchors": [
+        "public async Task<PatrolCheckInPagedResult> SearchCheckInsAsync(",
+        "public async Task<IReadOnlyList<PatrolCheckInDto>> ClearCheckInReceiverAsync(",
+        "public Task<IReadOnlyList<PatrolCheckInDto>> SignCheckInReceiverAsync(",
+        "private Task<bool> CallerIsAdminAsync(CancellationToken ct)"
+      ],
+      "span": 30
+    },
+    {
+      "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/Patrol/Services/PatrolSignBookService.cs", "sha1": "fba56e9fce2993f82aac37bedbe301f8eba3f329",
+      "anchors": [
+        "public async Task<PatrolPointNoteDto> SavePointNoteAsync(",
+        "public async Task<IReadOnlyList<SignedCheckInMarkDto>> SignAsync(",
+        "public async Task<PatrolSignDocumentDto> RevokeAsync(Guid id, CancellationToken ct = default)",
+        "public async Task<IReadOnlyList<PatrolSignDocumentDto>> SearchAsync(",
+        "private async Task<List<SignGroup>> CollectAsync(",
+        "internal static IQueryable<PatrolSignDocumentEntity> ScopeDocuments(",
+        "internal static bool CanTouch("
+      ],
+      "span": 66
+    },
+    {
+      "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/Patrol/Controllers/PatrolSignBookController.cs", "sha1": "62260291a290ad036b77663333bf33fa9d5f209b",
+      "anchors": [
+        "[Route(\"api/v1/patrol/sign-book\")]",
+        "[HttpPut(\"points/{id:guid}/note\")]",
+        "[HttpGet(\"preview\")]",
+        "[HttpGet]",
+        "[HttpPost]",
+        "[HttpPost(\"{id:guid}/revoke\")]"
+      ],
+      "span": 2
+    },
+    {
+      "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/Camera/Controllers/CamerasController.cs", "sha1": "d74384c4cea5eb79d0c81032834b65633f2e8aa7",
+      "anchors": [
+        "[Route(\"api/v1/cameras\")]",
+        "[RequirePermission(\"rmms-camera:devices:read\")]",
+        "[HttpPost(\"{id:guid}/live/start\")]",
+        "[HttpPost(\"{id:guid}/live/stop\")]",
+        "[HttpPost(\"{id:guid}/live/heartbeat\")]"
+      ],
+      "span": 2
+    },
+    {
+      "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/Gis/Controllers/GisMapController.cs", "sha1": "5732f0dd53194ef1df076e484ea2c38f5eeb59cf",
+      "anchors": [
+        "// Auth: JWT required by the global FallbackPolicy",
+        "[HttpGet(\"summary-by-type\")]",
+        "[HttpGet(\"map/km-marks\")]"
+      ],
+      "span": 3
+    }
+  ],
+  "watchDirs": [
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsSupervise",
+      "files": [
+        "CameraLivePane.tsx",
+        "RoadCheckInFacts.tsx",
+        "SignedBookListPage.tsx",
+        "SuperviseAssetDashPage.tsx",
+        "SuperviseCameraMapPage.tsx",
+        "SuperviseDetailPage.tsx",
+        "SuperviseListPage.tsx",
+        "SuperviseMapPage.tsx",
+        "SuperviseRoadDetailPage.tsx",
+        "SuperviseRoadJournalPage.tsx",
+        "SuperviseSignSheet.tsx",
+        "WebRmmsSuperviseLayout.tsx",
+        "aliasRedirects.tsx",
+        "index.ts",
+        "lookupStatic.ts",
+        "paths.ts",
+        "styles.module.css",
+        "superviseCheckIns.ts",
+        "superviseJournal.ts",
+        "supervisePhotos.tsx"
+      ]
+    }
+  ],
+  "sourceCommit": {
+    "Linm.Web.RMMS.Mobile": "c21b08dd88c07fbd3cfc634aba22fa4468b8b262",
+    "Linm.RMMS.WebService": "24cb72e5c44588252d42d1f2496558ca3ae24efa"
+  },
+  "fresh": true,
+  "skillVersion": "R1",
+  "updatedAt": "2026-12-05T01:16:50Z"
+}
