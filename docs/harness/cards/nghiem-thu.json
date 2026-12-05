@@ -1,0 +1,144 @@
+{
+  "schemaVersion": "2",
+  "skillId": "gen-feature-harness",
+  "alias": "nghiem-thu",
+  "slug": "web-rmms-nghiem-thu",
+  "title": "Nghiệm thu (danh sách tháng · lập phiếu BDTX / Công việc · chấm tiêu chí · ký số · tồn tại)",
+  "lane": "web",
+  "formType": "form",
+  "domain": "patrol",
+  "layers": {
+    "L1_context": { "exist": true, "path": "docs/context/features/web-rmms-nghiem-thu.md" },
+    "L2_demo": { "exist": false, "path": null },
+    "L3_specs": { "exist": true, "path": "specs/web-rmms-nghiem-thu", "status": "done", "prototype": "specs/web-rmms-nghiem-thu/ui/prototype/index.html" },
+    "L4_app": {
+      "exist": true,
+      "mfe": "Linm.Web.RMMS.Mobile",
+      "pages": [
+        "src/pages/WebRmmsNghiemThu/NghiemThuListPage.tsx",
+        "src/pages/WebRmmsNghiemThu/NghiemThuFormPage.tsx",
+        "src/pages/WebRmmsNghiemThu/WebRmmsNghiemThuLayout.tsx"
+      ],
+      "services": [
+        "src/services/patrol/endpoint.ts",
+        "src/pages/WebRmmsNghiemThu/nghiemThuRules.ts",
+        "src/pages/WebRmmsNghiemThu/camNghiemThuAccess.ts"
+      ]
+    },
+    "L5_state": { "exist": true, "statusMd": "specs/web-rmms-nghiem-thu/STATUS.md", "store": "component state (NghiemThuFormPage host giữ form qua các bước) + localStorage rmms.nt.lastKind (loại phiếu tạo gần nhất)" },
+    "L6_api": { "exist": true, "backend": "Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/Patrol/Controllers/NghiemThuController.cs", "prefix": "api/v1/" }
+  },
+  "urls": { "mfeStdUrl": null, "reviewUrl": null, "mfeStdRoute": "/nghiem-thu" },
+  "integrate": [
+    { "uiCallSite": "src/pages/WebRmmsNghiemThu/NghiemThuListPage.tsx:105", "apiRoute": "api/v1/patrol/nghiem-thu", "method": "GET" },
+    { "uiCallSite": "src/pages/WebRmmsNghiemThu/NghiemThuFormPage.tsx:230", "apiRoute": "api/v1/patrol/nghiem-thu/init-data", "method": "GET" },
+    { "uiCallSite": "src/pages/WebRmmsNghiemThu/NghiemThuFormPage.tsx:250", "apiRoute": "api/v1/patrol/nghiem-thu/{id}", "method": "GET" },
+    { "uiCallSite": "src/pages/WebRmmsNghiemThu/NghiemThuFormPage.tsx:335", "apiRoute": "api/v1/patrol/nghiem-thu", "method": "POST" },
+    { "uiCallSite": "src/pages/WebRmmsNghiemThu/NghiemThuFormPage.tsx:334", "apiRoute": "api/v1/patrol/nghiem-thu/{id}", "method": "PUT" },
+    { "uiCallSite": "src/pages/WebRmmsNghiemThu/form/StepWorkOrder.tsx:69", "apiRoute": "api/v1/patrol/nghiem-thu/work-orders/eligible", "method": "GET" },
+    { "uiCallSite": "src/pages/WebRmmsNghiemThu/form/StepSign.tsx:100", "apiRoute": "api/v1/patrol/nghiem-thu/{id}/sign/preview", "method": "GET" },
+    { "uiCallSite": "src/pages/WebRmmsNghiemThu/form/StepSign.tsx:180", "apiRoute": "api/v1/patrol/nghiem-thu/{id}/sign", "method": "POST" },
+    { "uiCallSite": "src/pages/WebRmmsNghiemThu/form/SignedView.tsx:164", "apiRoute": "api/v1/patrol/nghiem-thu/{id}/unsign", "method": "POST" },
+    { "uiCallSite": "src/pages/WebRmmsNghiemThu/form/SignedView.tsx:119", "apiRoute": "api/v1/patrol/nghiem-thu/{id}/defects/{defectId}/after-media", "method": "POST" },
+    { "uiCallSite": "src/pages/WebRmmsNghiemThu/form/SignedView.tsx:148", "apiRoute": "api/v1/patrol/nghiem-thu/{id}/defects/{defectId}/confirm-fix", "method": "POST" }
+  ],
+  "card": {
+    "summary": "Màn «Nghiệm thu» /nghiem-thu: danh sách phiếu theo tháng (tóm tắt tổng / không đạt / chưa ký, nhóm «Cần ký», lọc trạng thái · loại · tuyến, tìm kiếm) và form nhiều bước lập phiếu 2 loại — BDTX (bước Thông tin) và Công việc (chọn phiếu giao việc đã hoàn thành) → Kiểm tra (chấm từng tiêu chí của mẫu, chọn kết quả) → Ký số (PIN + hash). Phiếu đã ký chỉ xem; tiêu chí «không đạt» sinh tồn tại hạn 5 ngày, bổ sung ảnh sau khắc phục và xác nhận đã khắc phục. Người có acceptance:write lập/ký, acceptance:read chỉ xem.",
+    "routes": [
+      { "route": "/nghiem-thu", "page": "src/pages/WebRmmsNghiemThu/NghiemThuListPage.tsx:56", "children": ["src/pages/WebRmmsNghiemThu/WebRmmsNghiemThuLayout.tsx:8", "src/pages/WebRmmsNghiemThu/CreateSplitButton.tsx:18", "src/pages/WebRmmsNghiemThu/NghiemThuListPage.tsx:179", "src/pages/WebRmmsNghiemThu/NghiemThuListPage.tsx:409"] },
+      { "route": "/nghiem-thu/moi?kind=bdtx|cong_viec", "page": "src/pages/WebRmmsNghiemThu/NghiemThuFormPage.tsx:128", "children": ["src/pages/WebRmmsNghiemThu/form/StepInfo.tsx:1", "src/pages/WebRmmsNghiemThu/form/StepWorkOrder.tsx:37", "src/pages/WebRmmsNghiemThu/form/StepCriteria.tsx:1", "src/pages/WebRmmsNghiemThu/form/StepSign.tsx:70", "src/pages/WebRmmsNghiemThu/form/StepFrame.tsx:76"] },
+      { "route": "/nghiem-thu/:id", "page": "src/pages/WebRmmsNghiemThu/NghiemThuFormPage.tsx:128", "children": ["src/pages/WebRmmsNghiemThu/form/SignedView.tsx:1"] },
+      { "route": "/field/nghiem-thu · /field/nghiem-thu/new · /field/nghiem-thu/:id · /web-rmms-cam-nghiem-thu", "page": "src/pages/WebRmmsNghiemThu/aliasRedirects.tsx:6", "children": [] }
+    ],
+    "dataFlow": [
+      { "step": 1, "trigger": "mở /nghiem-thu (sau khi có profile, quyền khác hidden)", "apiRoute": "api/v1/patrol/nghiem-thu?month=yyyy-MM&search&kind&status&route&page&pageSize=50", "method": "GET", "evidence": "src/pages/WebRmmsNghiemThu/NghiemThuListPage.tsx:105" },
+      { "step": 2, "trigger": "«Xem thêm» (trang kế, gộp bỏ trùng id)", "apiRoute": "api/v1/patrol/nghiem-thu?page=n+1", "method": "GET", "evidence": "src/pages/WebRmmsNghiemThu/NghiemThuListPage.tsx:376" },
+      { "step": 3, "trigger": "mở form (tạo hoặc sửa)", "apiRoute": "api/v1/patrol/nghiem-thu/init-data (+ loadDefaultPatrolActor)", "method": "GET", "evidence": "src/pages/WebRmmsNghiemThu/NghiemThuFormPage.tsx:229" },
+      { "step": 4, "trigger": "mở /nghiem-thu/:id", "apiRoute": "api/v1/patrol/nghiem-thu/{id}", "method": "GET", "evidence": "src/pages/WebRmmsNghiemThu/NghiemThuFormPage.tsx:250" },
+      { "step": 5, "trigger": "loại cong_viec, phiếu mới: tìm phiếu giao việc đủ điều kiện", "apiRoute": "api/v1/patrol/nghiem-thu/work-orders/eligible?search", "method": "GET", "evidence": "src/pages/WebRmmsNghiemThu/form/StepWorkOrder.tsx:69" },
+      { "step": 6, "trigger": "«Lưu nháp» / «Lưu» (giữ draft / in_progress) — lần đầu POST, sau đó PUT", "apiRoute": "api/v1/patrol/nghiem-thu · api/v1/patrol/nghiem-thu/{id}", "method": "POST/PUT", "evidence": "src/pages/WebRmmsNghiemThu/NghiemThuFormPage.tsx:333" },
+      { "step": 7, "trigger": "«Ký nghiệm thu» ở bước Kiểm tra: lưu in_progress rồi sang bước Ký", "apiRoute": "api/v1/patrol/nghiem-thu/{id}", "method": "PUT", "evidence": "src/pages/WebRmmsNghiemThu/NghiemThuFormPage.tsx:373" },
+      { "step": 8, "trigger": "mount bước Ký: lấy payloadHash + pinLength + hasSignature", "apiRoute": "api/v1/patrol/nghiem-thu/{id}/sign/preview", "method": "GET", "evidence": "src/pages/WebRmmsNghiemThu/form/StepSign.tsx:100" },
+      { "step": 9, "trigger": "«Lưu ký» (pin, reviewed, payloadHash)", "apiRoute": "api/v1/patrol/nghiem-thu/{id}/sign", "method": "POST", "evidence": "src/pages/WebRmmsNghiemThu/form/StepSign.tsx:180" },
+      { "step": 10, "trigger": "phiếu đã ký · chụp ảnh sau khắc phục cho tồn tại (POST nối tiếp theo từng tồn tại)", "apiRoute": "api/v1/patrol/nghiem-thu/{id}/defects/{defectId}/after-media", "method": "POST", "evidence": "src/pages/WebRmmsNghiemThu/form/SignedView.tsx:119" },
+      { "step": 11, "trigger": "«Xác nhận đã khắc phục»", "apiRoute": "api/v1/patrol/nghiem-thu/{id}/defects/{defectId}/confirm-fix", "method": "POST", "evidence": "src/pages/WebRmmsNghiemThu/form/SignedView.tsx:148" },
+      { "step": 12, "trigger": "«Xóa ký» (admin) → phiếu về nháp", "apiRoute": "api/v1/patrol/nghiem-thu/{id}/unsign", "method": "POST", "evidence": "src/pages/WebRmmsNghiemThu/form/SignedView.tsx:164" }
+    ],
+    "rules": [
+      { "kind": "permission", "text": "FE: acceptance:write → write · acceptance:read → view · không có → hidden; UI_PERMISSION_OFF → write", "evidence": "src/pages/WebRmmsNghiemThu/camNghiemThuAccess.ts:9" },
+      { "kind": "permission", "text": "hidden → khối «không có quyền», không gọi list; view → banner chỉ xem, không có nút Tạo", "evidence": "src/pages/WebRmmsNghiemThu/NghiemThuListPage.tsx:245" },
+      { "kind": "permission", "text": "/nghiem-thu/moi khi không có write → về danh sách; phiếu mở bằng role chỉ xem → SignedView", "evidence": "src/pages/WebRmmsNghiemThu/NghiemThuFormPage.tsx:217" },
+      { "kind": "permission", "text": "Xác nhận khắc phục cần acceptance:confirm-fix (UI_PERMISSION_OFF mở); xóa ký cần role admin trên token hoặc acceptance:unsign (không mở theo UI_PERMISSION_OFF)", "evidence": "src/pages/WebRmmsNghiemThu/camNghiemThuAccess.ts:21" },
+      { "kind": "permission", "text": "BE: GET list / {id} cần rmms-field:patrol-sessions:read | rmms-mobile:acceptance:read; POST, PUT, eligible, sign/preview, sign, after-media cần acceptance:write; confirm-fix cần acceptance:confirm-fix; init-data chỉ cần đăng nhập", "evidence": "api/src/RMMS.Service.Api/Domains/Patrol/Controllers/NghiemThuController.cs:31" },
+      { "kind": "permission", "text": "BE: unsign kiểm admin claim hoặc acceptance:unsign, sai → 403 «Chỉ admin được xóa ký»", "evidence": "api/src/RMMS.Service.Api/Domains/Patrol/Controllers/NghiemThuController.cs:210" },
+      { "kind": "permission", "text": "BE: GetById phiếu đơn vị khác → 403 «Bạn không có quyền truy cập dữ liệu đơn vị cơ sở này.»", "evidence": "api/src/RMMS.Service.Api/Domains/Patrol/Services/NghiemThuService.cs:268" },
+      { "kind": "state", "text": "Nhóm «Cần ký» = chưa ký và status draft / in_progress (cùng định nghĩa đếm unsigned của server)", "evidence": "src/pages/WebRmmsNghiemThu/nghiemThuRules.ts:253" },
+      { "kind": "state", "text": "Chỉ xem (không lưu/ký): đã ký (signed / signedAt / signature cũ) · done không chữ ký (phiếu cũ) · cancelled", "evidence": "src/pages/WebRmmsNghiemThu/nghiemThuRules.ts:245" },
+      { "kind": "state", "text": "Lưu từ form chỉ giữ draft / in_progress; trạng thái khác → cảnh báo, không lưu", "evidence": "src/pages/WebRmmsNghiemThu/nghiemThuRules.ts:266" },
+      { "kind": "state", "text": "Ký thành công → status done; mỗi tiêu chí fail sinh 1 tồn tại hạn = ký + 5 ngày", "evidence": "api/src/RMMS.Service.Api/Domains/Patrol/Services/NghiemThuSignService.cs:90" },
+      { "kind": "state", "text": "Hash lệch → 422 «Dữ liệu đã đổi, xem lại trước khi ký»: FE bỏ tick rà soát, tải lại phiếu + preview; «Phiếu đã ký» (máy khác ký trước) → chuyển màn xem", "evidence": "src/pages/WebRmmsNghiemThu/form/StepSign.tsx:190" },
+      { "kind": "state", "text": "Xóa ký bị chặn khi đã có tồn tại được xác nhận khắc phục (FE ẩn nút, BE 422)", "evidence": "api/src/RMMS.Service.Api/Domains/Patrol/Services/NghiemThuSignService.cs:121" },
+      { "kind": "state", "text": "Phiếu giao việc đã gắn và loại phiếu không đổi được sau khi tạo", "evidence": "api/src/RMMS.Service.Api/Domains/Patrol/Services/NghiemThuService.cs:372" },
+      { "kind": "required", "text": "Lưu nháp BDTX: mẫu · tuyến · thông tin hiện trường, không đang tải ảnh; «Tiếp» thêm ≥1 ảnh và giờ kết thúc ≥ giờ bắt đầu", "evidence": "src/pages/WebRmmsNghiemThu/nghiemThuRules.ts:187" },
+      { "kind": "required", "text": "Lưu nháp Công việc: phiếu giao việc · mẫu · tuyến · thông tin hiện trường; «Tiếp» thêm ≥1 ảnh chụp tại chỗ", "evidence": "src/pages/WebRmmsNghiemThu/nghiemThuRules.ts:339" },
+      { "kind": "required", "text": "Ký: chấm đủ mọi tiêu chí + chọn kết quả + tick «Đã rà soát» + PIN đủ độ dài và xác thực; chưa đăng ký chữ ký → nút sang /toi/chu-ky", "evidence": "src/pages/WebRmmsNghiemThu/nghiemThuRules.ts:272" },
+      { "kind": "required", "text": "Xác nhận khắc phục cần ≥1 ảnh sau khắc phục, tồn tại chưa fixed", "evidence": "src/pages/WebRmmsNghiemThu/nghiemThuRules.ts:300" },
+      { "kind": "validation", "text": "BE ValidateRequired (mọi status kể cả draft): trạng thái · mẫu · tuyến · cán bộ · thông tin hiện trường · ngày; mẫu thuộc mau-01…mau-10; tuyến phải có trong danh mục đang hiệu lực", "evidence": "api/src/RMMS.Service.Api/Domains/Patrol/Services/NghiemThuService.cs:592" },
+      { "kind": "validation", "text": "BE cong_viec: phiếu giao việc phải đã hoàn thành, chưa có phiếu nghiệm thu; ảnh nghiệm thu không được trùng ảnh phiếu giao việc; ≥1 ảnh khi không phải draft", "evidence": "api/src/RMMS.Service.Api/Domains/Patrol/Services/NghiemThuRules.cs:84" },
+      { "kind": "validation", "text": "BE: mediaIds tối đa 10, phải là guid FileService; verdict pass/fail/n_a; ghi chú tiêu chí ≤ 500 ký tự; resultCode pass/fail/deduct", "evidence": "api/src/RMMS.Service.Api/Domains/Patrol/Services/NghiemThuService.cs:675" }
+    ],
+    "native": {
+      "screens": [
+        { "screen": "NghiemThuListPage", "blocks": ["Banner quyền (hidden / chỉ xem)", "MonthBar ‹ Tháng MM/yyyy › + tóm tắt", "SearchRow + nút lọc", "Section «Cần ký · n» → Card phiếu (mã · kết quả · mẫu · loại · tuyến · Km · ngày · chip trạng thái)", "Section còn lại → Card phiếu", "Xem thêm", "Link đối chiếu Ca tuần đường · Phiếu phát hiện đạt", "Dock split «Tạo nghiệm thu · {loại}» + BottomSheet chọn loại", "BottomSheet lọc (trạng thái · loại · tuyến)"], "mapRef": "docs/html-to-native-map.md" },
+        { "screen": "NghiemThuFormPage · bước 1 BDTX (StepInfo)", "blocks": ["Stepper 3 bước", "Chip trạng thái", "Chọn mẫu", "RouteChainageField (tuyến + Km)", "Giờ bắt đầu / kết thúc", "RouteCaptureControl ảnh", "Textarea thông tin hiện trường *", "Dock: Lưu nháp · Tiếp + dòng lý do khoá"], "mapRef": "docs/html-to-native-map.md" },
+        { "screen": "NghiemThuFormPage · bước 1 Công việc (StepWorkOrder)", "blocks": ["Stepper", "Search phiếu giao việc", "List phiếu giao việc (ảnh phiếu giao việc)", "Mẫu tự map / chọn", "Tuyến (tự khớp danh mục hoặc chọn tay)", "RouteCaptureControl ảnh chụp tại chỗ", "Dock: Lưu nháp · Tiếp: Kiểm tra"], "mapRef": "docs/html-to-native-map.md" },
+        { "screen": "NghiemThuFormPage · bước 2 Kiểm tra (StepCriteria)", "blocks": ["Card thông tin (bấm để sửa)", "List tiêu chí: Đạt / Không đạt / N/A + ghi chú + ảnh khi Không đạt", "Kết quả (gợi ý theo tiêu chí) + ghi chú", "Dock: Lưu · Ký nghiệm thu"], "mapRef": "docs/html-to-native-map.md" },
+        { "screen": "NghiemThuFormPage · bước 3 Ký (StepSign)", "blocks": ["Alert hash lệch", "SignSummary", "DigitalSignBlock (tick rà soát · PIN · chữ ký đã đăng ký)", "Dock: Huỷ · Lưu ký | Đăng ký chữ ký"], "mapRef": "docs/html-to-native-map.md" },
+        { "screen": "SignedView", "blocks": ["Banner hủy / phiếu cũ / chỉ xem", "Chip trạng thái + kết quả", "SignSummary", "List tồn tại: chip mở / quá hạn / đã khắc phục · hạn · ảnh trước | ảnh sau + chụp thêm · Xác nhận đã khắc phục", "Dock Xóa ký (admin) + xác nhận"], "mapRef": "docs/html-to-native-map.md" }
+      ],
+      "nativeOnly": ["camera chụp ảnh hiện trường / ảnh sau khắc phục + upload FileService", "GPS / lý trình cho tuyến + Km (RouteChainageField)", "nhập PIN ký số (secure input)", "lưu loại phiếu gần nhất (thay localStorage)"]
+    }
+  },
+  "sources": [
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsNghiemThu/WebRmmsNghiemThuLayout.tsx", "sha1": "61a6aad4846271232d5e8cadd738bc5640330721" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsNghiemThu/NghiemThuListPage.tsx", "sha1": "75fb6f5c37c2faec37d217023893246b9bc9d934" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsNghiemThu/NghiemThuFormPage.tsx", "sha1": "df13aa4c0c6830f5d30341054931fd61d467b597" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsNghiemThu/nghiemThuRules.ts", "sha1": "211bd4ced925adf984fcf06d0037154856585afd" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsNghiemThu/camNghiemThuAccess.ts", "sha1": "c16b4d1d97d92a080685b80fb8196141e5c95342" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsNghiemThu/CreateSplitButton.tsx", "sha1": "5e43cce762525db73edf20f3fba3a54cfa779bdf" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsNghiemThu/paths.ts", "sha1": "68ab6bd3b470b8bda7576500fe24d5902a88ad91" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsNghiemThu/aliasRedirects.tsx", "sha1": "671b8ba3e691e6ba24df27ebeecd0106436aed79" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsNghiemThu/form/StepFrame.tsx", "sha1": "3e809d550c00c768525bf5cb1756f6b0880e8851" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsNghiemThu/form/StepInfo.tsx", "sha1": "7c74053e41a5ccf39f5df33f10e01605db8a85c3" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsNghiemThu/form/StepWorkOrder.tsx", "sha1": "d58236bb0723cf931104cc76cd71a287b2ca2b4a" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsNghiemThu/form/StepCriteria.tsx", "sha1": "0a693e3a1362d71d4c10483ae94190b184bce7cf" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsNghiemThu/form/StepSign.tsx", "sha1": "be5755db76e3718e8aff7a607a08ca70776a69fc" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsNghiemThu/form/SignedView.tsx", "sha1": "f6c572d1c8bec868f57a729d71624365cfa7e9b8" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/index.tsx", "sha1": "87ace10310623c51306d4399ddf4a4ac9d91dbe5", "anchors": ["<Route path=\"nghiem-thu\" element={<WebRmmsNghiemThuLayout />}>", "path=\"field/nghiem-thu\"", "path=\"field/nghiem-thu/new\"", "path=\"field/nghiem-thu/:id\"", "<Route path=\"web-rmms-cam-nghiem-thu\" element={<CamNghiemThuAliasRedirect />} />"], "span": 4 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/patrol/endpoint.ts", "sha1": "cef05a197d8b6d68cdd9fb8418abc79aedd48e6f", "anchors": ["const NGHIEM_THU_BASE = '/patrol/nghiem-thu';", "export const patrolNghiemThuEndpoint = {"], "span": 87 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/patrol/types.ts", "sha1": "e589c1ec699dfc54c2493c4ee5f3131f3bec941e", "anchors": ["export const BASE_PATH_NGHIEM_THU = '/nghiem-thu';"], "span": 1 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/auth/rmmsMobilePerm.ts", "sha1": "05db835e5541919e96895e782b3fa9140cf2574e", "anchors": ["acceptanceWrite: 'rmms-mobile:acceptance:write',"], "span": 4 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsShell/paths.ts", "sha1": "46e5b681f968f23e591a8b4d9d4238199aad8b6b", "anchors": ["nghiemThu: '/nghiem-thu',"], "span": 1 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsShell/WebRmmsShellLayout.tsx", "sha1": "d922fef041b3bfbfbe2fa7e2073ab975c8b94ddf", "anchors": ["|| pathname.startsWith('/nghiem-thu')", "paths.nghiemThu,"], "span": 1 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsField/FieldHubPage.tsx", "sha1": "213ed06809cc022ea0692ef2596345d802dbb303", "anchors": ["data-action=\"tileNghiemThu\""], "span": 2 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsField/paths.ts", "sha1": "46e5b681f968f23e591a8b4d9d4238199aad8b6b", "anchors": ["nghiemThu: '/nghiem-thu',"], "span": 1 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsShell/FieldDoorsPage.tsx", "sha1": "7c50982fe87b33d058a402e41b21d10140fabae0", "anchors": ["id=\"doorNghiemThu\""], "span": 3 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/router/appBack.ts", "sha1": "4612389280bf158f54bc8226bbb0be760a27d5b0", "anchors": ["['/nghiem-thu', entry()],"], "span": 3 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/router/cucPublicPaths.ts", "sha1": "70cf78bca94d3a047b368680f9da536bb0baf7c9", "anchors": ["if (under(path, '/nghiem-thu')) return"], "span": 1 },
+    { "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/Patrol/Controllers/NghiemThuController.cs", "sha1": "0e1c48d3329f79dea57d7630dc5e00353b971615" },
+    { "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/Patrol/Services/NghiemThuService.cs", "sha1": "8ec00d60299f8251a588e7db2079eb998b7af588" },
+    { "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/Patrol/Services/NghiemThuSignService.cs", "sha1": "2ca8d3fd458003b5d866e9e9607946f49de28f65" },
+    { "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/Patrol/Services/NghiemThuRules.cs", "sha1": "adc77f737a2d58577a193099215f813913e9d58c" },
+    { "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/Integration/RmmsMobileRoleCatalog.cs", "sha1": "86cdca3e59977c32a67a36db053616a2fb5b8ed8", "anchors": ["public const string AcceptanceWrite = \"rmms-mobile:acceptance:write\";"], "span": 4 }
+  ],
+  "watchDirs": [
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsNghiemThu", "files": ["CreateSplitButton.tsx", "NghiemThuFormPage.tsx", "NghiemThuListPage.tsx", "SheetFrame.tsx", "SignaturePad.tsx", "WebRmmsNghiemThuLayout.tsx", "aliasRedirects.tsx", "camNghiemThuAccess.ts", "form/SignedView.tsx", "form/StepCriteria.tsx", "form/StepFrame.tsx", "form/StepInfo.tsx", "form/StepSign.tsx", "form/StepWorkOrder.tsx", "index.ts", "lookupStatic.ts", "nghiemThuRules.test.ts", "nghiemThuRules.ts", "paths.ts", "styles.module.css"] }
+  ],
+  "sourceCommit": {
+    "Linm.Web.RMMS.Mobile": "c21b08dd88c07fbd3cfc634aba22fa4468b8b262",
+    "Linm.RMMS.WebService": "24cb72e5c44588252d42d1f2496558ca3ae24efa"
+  },
+  "fresh": true,
+  "skillVersion": "R1",
+  "updatedAt": "2026-12-05T01:37:03Z"
+}
