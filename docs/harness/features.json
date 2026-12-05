@@ -1,7 +1,7 @@
 [
   {
     "alias": "ban-do-tuan",
-    "title": "patrolMap",
+    "title": "Bản đồ tuần",
     "routes": [
       "/ban-do-tuan"
     ],
@@ -12,24 +12,37 @@
   },
   {
     "alias": "camera-tuan",
-    "title": "camPatrol",
+    "title": "Thu thập camera",
     "routes": [
       "/camera-tuan"
     ],
     "mfe": "Linm.Web.RMMS.Mobile",
     "slug": "web-rmms-cam-patrol",
-    "specsDir": "specs/web-rmms-cam-patrol"
+    "specsDir": "specs/web-rmms-cam-patrol",
+    "menuPath": [
+      "quan-ly › Hoạt động › Tuần đường (tab vai td) › Khác › Thu thập camera",
+      "tuan-duong › Tuần đường · «Hoạt động» khi có thêm tab Quản lý › Tuần đường (tab vai td) › Khác › Thu thập camera",
+      "v2 › Tab vai theo hồ sơ (td · tk · ql) › Tuần đường (tab vai td) › Khác › Thu thập camera"
+    ]
   },
   {
     "alias": "cham-cong",
-    "title": "attendance",
+    "title": "Chấm công",
     "routes": [
       "/cham-cong"
     ],
     "mfe": "Linm.Web.RMMS.Mobile",
     "slug": "web-rmms-attendance",
     "specsDir": "specs/web-rmms-attendance",
-    "hangMucCode": "05"
+    "hangMucCode": "05",
+    "menuPath": [
+      "quan-ly › Hoạt động › Chung › Chấm công",
+      "tuan-duong › Tuần đường · «Hoạt động» khi có thêm tab Quản lý › Chung › Chấm công",
+      "tuan-kiem › Tuần kiểm · «Hoạt động» khi có thêm tab Quản lý › Chung › Chấm công",
+      "v2 › Tab vai theo hồ sơ (td · tk · ql) › Chung › Chấm công",
+      "quan-ly › Hoạt động › Tuần đường (tab vai td) › Khác › Chấm công (khi không ở hub Hoạt động)",
+      "tuan-duong › Tuần đường · «Hoạt động» khi có thêm tab Quản lý › Tuần đường (tab vai td) › Khác › Chấm công (khi không ở hub Hoạt động)"
+    ]
   },
   {
     "alias": "cong-tac",
@@ -39,17 +52,34 @@
     ],
     "mfe": "Linm.Web.RMMS.Mobile",
     "slug": "web-rmms-hub-hoat-dong",
-    "hangMucCode": "04"
+    "hangMucCode": "04",
+    "menuPath": [
+      "quan-ly › Hoạt động",
+      "tuan-duong › Tuần đường · «Hoạt động» khi có thêm tab Quản lý",
+      "tuan-kiem › Tuần kiểm · «Hoạt động» khi có thêm tab Quản lý",
+      "v2 › Tab vai theo hồ sơ (td · tk · ql)",
+      "quan-ly › Hoạt động › Quản lý (tab vai ql — khi seesStaff hoặc vai quan-ly)",
+      "quan-ly › Hoạt động › Tuần kiểm (tab vai tk)"
+    ]
   },
   {
     "alias": "cong-viec",
-    "title": "work",
+    "title": "Công việc",
     "routes": [
-      "/cong-viec"
+      "/cong-viec",
+      "/uoc-luong"
     ],
     "mfe": "Linm.Web.RMMS.Mobile",
     "slug": "web-rmms-work",
-    "specsDir": "specs/web-rmms-work"
+    "specsDir": "specs/web-rmms-work",
+    "menuPath": [
+      "quan-ly › Công việc",
+      "tuan-duong › Công việc",
+      "tuan-kiem › Công việc",
+      "v2 › Công việc",
+      "quan-ly › Vấn đề › Việc quá hạn (lọc hôm nay)",
+      "quan-ly › Vấn đề › Việc đang xử lý (lọc hôm nay)"
+    ]
   },
   {
     "alias": "cuc",
@@ -59,13 +89,22 @@
     ],
     "mfe": "Linm.Web.RMMS.Mobile",
     "slug": "web-rmms-layout",
-    "specsDir": "specs/web-rmms-layout"
+    "specsDir": "specs/web-rmms-layout",
+    "menuPath": [
+      "cuc › Trang Chủ (hub Cục)",
+      "quan-ly › Vấn đề",
+      "tuan-duong › Vấn đề",
+      "tuan-kiem › Vấn đề",
+      "v2 › Trang Chủ (hub Cục)",
+      "v2 › Vấn đề"
+    ]
   },
   {
     "alias": "dot-tuan",
-    "title": "waveD",
+    "title": "Đợt D — Kết ca · Sổ kiến nghị",
     "routes": [
-      "/dot-tuan"
+      "/dot-tuan",
+      "/kien-nghi"
     ],
     "mfe": "Linm.Web.RMMS.Mobile",
     "slug": "web-rmms-mobile-d",
@@ -73,34 +112,58 @@
   },
   {
     "alias": "giam-sat",
-    "title": "supervise",
+    "title": "Giám sát",
     "routes": [
       "/giam-sat"
     ],
     "mfe": "Linm.Web.RMMS.Mobile",
     "slug": "web-rmms-supervise",
     "specsDir": "specs/web-rmms-supervise",
-    "hangMucCode": "04"
+    "hangMucCode": "04",
+    "menuPath": [
+      "cuc › Trang Chủ (hub Cục) › Quản lý tài sản › Dashboard tài sản",
+      "cuc › Trang Chủ (hub Cục) › Tuần kiểm › Giám sát (khi có nhân sự) › Giám sát tuần kiểm",
+      "cuc › Trang Chủ (hub Cục) › Tuần kiểm › Giám sát (khi có nhân sự) › Sổ đã ký",
+      "cuc › Trang Chủ (hub Cục) › Tuần đường › Giám sát (khi có nhân sự) › Bản đồ camera",
+      "cuc › Trang Chủ (hub Cục) › Tuần đường › Giám sát (khi có nhân sự) › Giám sát tuần đường",
+      "quan-ly › Hoạt động › Quản lý (tab vai ql — khi seesStaff hoặc vai quan-ly) › Giám sát › Giám sát tuần kiểm"
+    ]
   },
   {
     "alias": "gop-y",
-    "title": "feedbackSystem",
+    "title": "Góp ý hệ thống",
     "routes": [
       "/toi/gop-y"
     ],
     "mfe": "Linm.Web.RMMS.Mobile",
     "slug": "feedback",
-    "specsDir": "specs/feedback"
+    "specsDir": "specs/feedback",
+    "menuPath": [
+      "cuc › Tôi › Góp ý hệ thống",
+      "pick › Tôi › Góp ý hệ thống",
+      "quan-ly › Tôi › Góp ý hệ thống",
+      "tuan-duong › Tôi › Góp ý hệ thống",
+      "tuan-kiem › Tôi › Góp ý hệ thống",
+      "v2 › Tôi › Góp ý hệ thống"
+    ]
   },
   {
     "alias": "luu-tru",
-    "title": "offline",
+    "title": "Lưu trữ",
     "routes": [
       "/luu-tru"
     ],
     "mfe": "Linm.Web.RMMS.Mobile",
     "slug": "web-rmms-offline",
-    "specsDir": "specs/web-rmms-offline"
+    "specsDir": "specs/web-rmms-offline",
+    "menuPath": [
+      "cuc › Tôi › Hàng đợi mất sóng",
+      "pick › Tôi › Hàng đợi mất sóng",
+      "quan-ly › Tôi › Hàng đợi mất sóng",
+      "tuan-duong › Tôi › Hàng đợi mất sóng",
+      "tuan-kiem › Tôi › Hàng đợi mất sóng",
+      "v2 › Tôi › Hàng đợi mất sóng"
+    ]
   },
   {
     "alias": "mang-luoi",
@@ -114,58 +177,93 @@
   },
   {
     "alias": "nghiem-thu",
-    "title": "nghiemThu",
+    "title": "Công tác nghiệm thu",
     "routes": [
       "/nghiem-thu"
     ],
     "mfe": "Linm.Web.RMMS.Mobile",
     "slug": "web-rmms-nghiem-thu",
-    "specsDir": "specs/web-rmms-nghiem-thu"
+    "specsDir": "specs/web-rmms-nghiem-thu",
+    "menuPath": [
+      "quan-ly › Hoạt động › Quản lý (tab vai ql — khi seesStaff hoặc vai quan-ly) › Đã xử lý › Công tác nghiệm thu (khi acceptance:read)",
+      "tuan-duong › Tuần đường · «Hoạt động» khi có thêm tab Quản lý › Quản lý (tab vai ql — khi seesStaff hoặc vai quan-ly) › Đã xử lý › Công tác nghiệm thu (khi acceptance:read)",
+      "tuan-kiem › Tuần kiểm · «Hoạt động» khi có thêm tab Quản lý › Quản lý (tab vai ql — khi seesStaff hoặc vai quan-ly) › Đã xử lý › Công tác nghiệm thu (khi acceptance:read)",
+      "v2 › Tab vai theo hồ sơ (td · tk · ql) › Quản lý (tab vai ql — khi seesStaff hoặc vai quan-ly) › Đã xử lý › Công tác nghiệm thu (khi acceptance:read)"
+    ]
   },
   {
     "alias": "phan-anh",
-    "title": "reflect",
+    "title": "Ghi nhận hư hỏng",
     "routes": [
       "/phan-anh"
     ],
     "mfe": "Linm.Web.RMMS.Mobile",
     "slug": "web-rmms-field-reflect",
-    "specsDir": "specs/web-rmms-field-reflect"
+    "specsDir": "specs/web-rmms-field-reflect",
+    "menuPath": [
+      "quan-ly › Hoạt động › Tuần đường (tab vai td) › Ghi nhận hư hỏng",
+      "tuan-duong › Tuần đường · «Hoạt động» khi có thêm tab Quản lý › Tuần đường (tab vai td) › Ghi nhận hư hỏng",
+      "v2 › Tab vai theo hồ sơ (td · tk · ql) › Tuần đường (tab vai td) › Ghi nhận hư hỏng"
+    ]
   },
   {
     "alias": "thong-bao",
-    "title": "ops",
+    "title": "Thông báo",
     "routes": [
       "/thong-bao"
     ],
     "mfe": "Linm.Web.RMMS.Mobile",
     "slug": "web-rmms-ops",
     "specsDir": "specs/web-rmms-ops",
-    "hangMucCode": "09"
+    "hangMucCode": "09",
+    "menuPath": [
+      "cuc › Tôi › Thông báo",
+      "pick › Tôi › Thông báo",
+      "quan-ly › Tôi › Thông báo",
+      "tuan-duong › Tôi › Thông báo",
+      "tuan-kiem › Tôi › Thông báo",
+      "v2 › Tôi › Thông báo"
+    ]
   },
   {
     "alias": "toi",
-    "title": "me",
+    "title": "Tôi",
     "routes": [
-      "/toi"
+      "/toi",
+      "/xac-nhan-tuyen",
+      "/cau-hinh-chuc-vu"
     ],
     "mfe": "Linm.Web.RMMS.Mobile",
     "slug": "me",
-    "specsDir": "specs/me"
+    "specsDir": "specs/me",
+    "menuPath": [
+      "cuc › Tôi",
+      "pick › Tôi",
+      "quan-ly › Tôi",
+      "tuan-duong › Tôi",
+      "tuan-kiem › Tôi",
+      "v2 › Tôi"
+    ]
   },
   {
     "alias": "trang-chu",
-    "title": "home",
+    "title": "Trang chủ",
     "routes": [
       "/trang-chu"
     ],
     "mfe": "Linm.Web.RMMS.Mobile",
     "slug": "web-rmms-home",
-    "specsDir": "specs/web-rmms-home"
+    "specsDir": "specs/web-rmms-home",
+    "menuPath": [
+      "pick › Trang Chủ",
+      "quan-ly › Trang Chủ",
+      "tuan-duong › Trang Chủ",
+      "tuan-kiem › Trang Chủ"
+    ]
   },
   {
     "alias": "tuan-duong",
-    "title": "field",
+    "title": "Tuần đường",
     "routes": [
       "/tuan-duong",
       "/tuan-duong/ghi-nhan",
@@ -174,28 +272,53 @@
     "mfe": "Linm.Web.RMMS.Mobile",
     "slug": "web-rmms-field",
     "specsDir": "specs/web-rmms-field",
-    "hangMucCode": "04"
+    "hangMucCode": "04",
+    "menuPath": [
+      "quan-ly › Hoạt động › Tuần đường (tab vai td) › Ghi điểm tuần",
+      "quan-ly › Hoạt động › Tuần đường (tab vai td) › Mở ca",
+      "tuan-duong › Tuần đường · «Hoạt động» khi có thêm tab Quản lý › Tuần đường (tab vai td) › Ghi điểm tuần",
+      "tuan-duong › Tuần đường · «Hoạt động» khi có thêm tab Quản lý › Tuần đường (tab vai td) › Mở ca",
+      "v2 › Tab vai theo hồ sơ (td · tk · ql) › Tuần đường (tab vai td) › Ghi điểm tuần",
+      "v2 › Tab vai theo hồ sơ (td · tk · ql) › Tuần đường (tab vai td) › Mở ca"
+    ]
   },
   {
     "alias": "tuan-kiem",
-    "title": "peerInspect",
+    "title": "Tuần kiểm",
     "routes": [
-      "/tuan-kiem"
+      "/tuan-kiem",
+      "/phat-hien"
     ],
     "mfe": "Linm.Web.RMMS.Mobile",
     "slug": "tuan-kiem-context",
-    "hangMucCode": "04"
+    "hangMucCode": "04",
+    "menuPath": [
+      "quan-ly › Hoạt động › Tuần kiểm (tab vai tk) › Ghi điểm tuần",
+      "quan-ly › Hoạt động › Tuần kiểm (tab vai tk) › Mở ca",
+      "quan-ly › Hoạt động › Tuần kiểm (tab vai tk) › Tạm dừng",
+      "tuan-kiem › Tuần kiểm · «Hoạt động» khi có thêm tab Quản lý › Tuần kiểm (tab vai tk) › Ghi điểm tuần",
+      "tuan-kiem › Tuần kiểm · «Hoạt động» khi có thêm tab Quản lý › Tuần kiểm (tab vai tk) › Mở ca",
+      "tuan-kiem › Tuần kiểm · «Hoạt động» khi có thêm tab Quản lý › Tuần kiểm (tab vai tk) › Tạm dừng"
+    ]
   },
   {
     "alias": "van-de",
-    "title": "incident",
+    "title": "Vấn đề",
     "routes": [
       "/van-de"
     ],
     "mfe": "Linm.Web.RMMS.Mobile",
     "slug": "web-rmms-incident",
     "specsDir": "specs/web-rmms-incident",
-    "hangMucCode": "06"
+    "hangMucCode": "06",
+    "menuPath": [
+      "quan-ly › Vấn đề › Ghi sự cố",
+      "quan-ly › Vấn đề › Giao việc xử lý",
+      "quan-ly › Vấn đề › Vấn đề đang mở (lọc hôm nay)",
+      "tuan-duong › Vấn đề › Ghi sự cố",
+      "tuan-duong › Vấn đề › Giao việc xử lý",
+      "tuan-duong › Vấn đề › Vấn đề đang mở (lọc hôm nay)"
+    ]
   },
   {
     "alias": "web-rmms-cam-view",
@@ -210,6 +333,76 @@
     "title": "feedback",
     "routes": [
       "/web-rmms-feedback"
+    ],
+    "mfe": "Linm.Web.RMMS.Mobile"
+  },
+  {
+    "alias": "tai-san",
+    "title": "Tài sản",
+    "routes": [
+      "/tai-san"
+    ],
+    "mfe": "Linm.Web.RMMS.Mobile"
+  },
+  {
+    "alias": "ban-do",
+    "title": "Bản đồ tài sản",
+    "routes": [
+      "/ban-do"
+    ],
+    "mfe": "Linm.Web.RMMS.Mobile"
+  },
+  {
+    "alias": "chup-hien-truong",
+    "title": "Nhận diện sự cố",
+    "routes": [
+      "/chup-hien-truong"
+    ],
+    "mfe": "Linm.Web.RMMS.Mobile"
+  },
+  {
+    "alias": "anh-vi-tri",
+    "title": "Chụp ảnh kèm tọa độ",
+    "routes": [
+      "/anh-vi-tri"
+    ],
+    "mfe": "Linm.Web.RMMS.Mobile"
+  },
+  {
+    "alias": "bien-ban",
+    "title": "Đề nghị biên bản",
+    "routes": [
+      "/bien-ban"
+    ],
+    "mfe": "Linm.Web.RMMS.Mobile",
+    "slug": "web-rmms-bien-ban",
+    "specsDir": "specs/web-rmms-bien-ban",
+    "menuPath": [
+      "cuc › Trang Chủ (hub Cục) › Tuần kiểm › Báo cáo › Biên bản",
+      "quan-ly › Hoạt động › Tuần kiểm (tab vai tk) › Báo cáo › Biên bản",
+      "tuan-kiem › Tuần kiểm · «Hoạt động» khi có thêm tab Quản lý › Tuần kiểm (tab vai tk) › Báo cáo › Biên bản",
+      "v2 › Tab vai theo hồ sơ (td · tk · ql) › Tuần kiểm (tab vai tk) › Báo cáo › Biên bản"
+    ]
+  },
+  {
+    "alias": "tan-suat",
+    "title": "Tần suất",
+    "routes": [
+      "/tan-suat"
+    ],
+    "mfe": "Linm.Web.RMMS.Mobile",
+    "menuPath": [
+      "cuc › Trang Chủ (hub Cục) › Tuần kiểm › Báo cáo › Tần suất",
+      "quan-ly › Hoạt động › Tuần kiểm (tab vai tk) › Báo cáo › Tần suất",
+      "tuan-kiem › Tuần kiểm · «Hoạt động» khi có thêm tab Quản lý › Tuần kiểm (tab vai tk) › Báo cáo › Tần suất",
+      "v2 › Tab vai theo hồ sơ (td · tk · ql) › Tuần kiểm (tab vai tk) › Báo cáo › Tần suất"
+    ]
+  },
+  {
+    "alias": "nhat-ky",
+    "title": "Sổ nhật ký",
+    "routes": [
+      "/nhat-ky"
     ],
     "mfe": "Linm.Web.RMMS.Mobile"
   }

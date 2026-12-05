@@ -1,0 +1,2277 @@
+{
+  "schemaVersion": "2",
+  "updatedAt": "2026-12-05T02:26:45Z",
+  "lane": "web",
+  "fresh": true,
+  "sourceCommit": {
+    "Linm.Web.RMMS.Mobile": {
+      "branch": "dev",
+      "commit": "05f52c85fc38087eb69ee09e3169cc4eae406172"
+    }
+  },
+  "sources": [
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/services/auth/viewRoleRules.ts",
+      "sha1": "0638e1b385772be8a401803c2cfe40853c973825",
+      "anchors": [
+        "export function menuModeFromCaps",
+        "export function resolveMenuMode",
+        "export function roleEntryPath"
+      ],
+      "span": 14
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsShell/WebRmmsShellLayout.tsx",
+      "sha1": "36ed9fbfdc8da845cf27623111f9c8b3a6aee0b6",
+      "anchors": [
+        "function tabsForMode("
+      ],
+      "span": 29
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsShell/paths.ts",
+      "sha1": "5606aab00299e80e65d2afe24fa72f3f5fb73c5c"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsCongTac/roleTabs.ts",
+      "sha1": "5222308c0ea2a8df650d725dc80d8fb924491e18"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsCongTac/CongTacPage.tsx",
+      "sha1": "2e9ca9c71c7ad4f26d037f0e5e5dece2b51107b4",
+      "anchors": [
+        "layout=\"role-tab\"",
+        "<ManagerTabPanel",
+        "<CommonTiles"
+      ],
+      "span": 3
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsCongTac/CommonTiles.tsx",
+      "sha1": "bddcb63dbd1eca75f28fdca9982b8a79a77d4d70"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx",
+      "sha1": "187fb9473b73d4ea04d62d0583b2fa542bcafdfb",
+      "anchors": [
+        "const books",
+        "const done",
+        "const watch",
+        "const other",
+        "sectionLabel"
+      ],
+      "span": 9
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsMobileA/PatrolHubPage.tsx",
+      "sha1": "8f45232e0ecc2f97ff8ec6b972fb59a75521b851",
+      "anchors": [
+        "navigate(",
+        "sectionLabel"
+      ],
+      "span": 8
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsMobileA/InspectHubPage.tsx",
+      "sha1": "66bbfb4483bd160d95ab45d13ea22b239e545484",
+      "anchors": [
+        "navigate(",
+        "to: ",
+        "sectionLabel"
+      ],
+      "span": 3
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsIssueHub/IssueHubPage.tsx",
+      "sha1": "e4283f7e81971112d2e26aa7f9b2f104f4b73d6b",
+      "anchors": [
+        "navigate(",
+        "to: issueHubPaths",
+        "sectionLabel"
+      ],
+      "span": 8
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsShell/MeTabPage.tsx",
+      "sha1": "6b0dde8f2f6fd2bc1df63eb62cd5bb8f2a79578f",
+      "anchors": [
+        "label={t(",
+        "navigate('"
+      ],
+      "span": 2
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsCuc/moduleMenu.ts",
+      "sha1": "e993a1a6fdc507d3645caa41a51986aeb4ef4a29",
+      "anchors": [
+        "export function moduleMenuGroups",
+        "export const CUC_MODULE_ROWS"
+      ],
+      "span": 45
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsQuanLy/lookupStatic.ts",
+      "sha1": "abe8374630064cd064e22cb28c33bb876202d630",
+      "anchors": [
+        "'ql.grp.",
+        "'ql.book.",
+        "'ql.sup.",
+        "'ql.accept.row'"
+      ],
+      "span": 1
+    }
+  ],
+  "ignoreRoutes": [
+    "/dev",
+    "/dang-nhap",
+    "/web-rmms-role-gate"
+  ],
+  "roles": [
+    {
+      "id": "tuan-duong",
+      "label": "Tuần đường (cũng là mode default)",
+      "tabs": [
+        {
+          "label": "Trang Chủ",
+          "route": "/trang-chu",
+          "alias": "trang-chu",
+          "cite": "src/pages/WebRmmsShell/WebRmmsShellLayout.tsx:118"
+        },
+        {
+          "label": "Tuần đường · «Hoạt động» khi có thêm tab Quản lý",
+          "route": "/cong-tac",
+          "alias": "cong-tac",
+          "cite": "src/pages/WebRmmsShell/WebRmmsShellLayout.tsx:138",
+          "items": [
+            {
+              "label": "Tuần đường (tab vai td)",
+              "route": "/cong-tac?vai=td",
+              "alias": "cong-tac",
+              "cite": "src/pages/WebRmmsCongTac/CongTacPage.tsx:63",
+              "items": [
+                {
+                  "label": "Mở ca",
+                  "route": "/tuan-duong/mo-ca",
+                  "alias": "tuan-duong",
+                  "cite": "src/pages/WebRmmsMobileA/PatrolHubPage.tsx:247"
+                },
+                {
+                  "label": "Ghi điểm tuần",
+                  "route": "/tuan-duong/:id/diem-tuan",
+                  "alias": "tuan-duong",
+                  "cite": "src/pages/WebRmmsMobileA/PatrolHubPage.tsx:334"
+                },
+                {
+                  "label": "Ghi nhận hư hỏng",
+                  "route": "/phan-anh",
+                  "alias": "phan-anh",
+                  "cite": "src/pages/WebRmmsMobileA/PatrolHubPage.tsx:376"
+                },
+                {
+                  "label": "Hoạt động tuần đường",
+                  "cite": "src/pages/WebRmmsMobileA/PatrolHubPage.tsx:393",
+                  "items": [
+                    {
+                      "label": "Ca của tôi · Nhân sự quản lý → chi tiết ca",
+                      "route": "/tuan-duong/:id",
+                      "alias": "tuan-duong",
+                      "cite": "src/pages/WebRmmsMobileA/PatrolHubPage.tsx:425"
+                    }
+                  ]
+                },
+                {
+                  "label": "Báo cáo",
+                  "cite": "src/pages/WebRmmsMobileA/PatrolHubPage.tsx:576",
+                  "items": [
+                    {
+                      "label": "Danh sách sự cố",
+                      "route": "/tuan-duong/su-co",
+                      "alias": "tuan-duong",
+                      "cite": "src/pages/WebRmmsMobileA/PatrolHubPage.tsx:582"
+                    },
+                    {
+                      "label": "Nhật ký tuần đường",
+                      "route": "/tuan-duong/nhat-ky-tuan",
+                      "alias": "tuan-duong",
+                      "cite": "src/pages/WebRmmsMobileA/PatrolHubPage.tsx:598"
+                    }
+                  ]
+                },
+                {
+                  "label": "Bản đồ",
+                  "cite": "src/pages/WebRmmsMobileA/PatrolHubPage.tsx:616",
+                  "items": [
+                    {
+                      "label": "Bản đồ ca / tuần đường",
+                      "route": "/tuan-duong/ban-do",
+                      "alias": "tuan-duong",
+                      "cite": "src/pages/WebRmmsMobileA/PatrolHubPage.tsx:621"
+                    }
+                  ]
+                },
+                {
+                  "label": "Khác",
+                  "cite": "src/pages/WebRmmsMobileA/PatrolHubPage.tsx:635",
+                  "items": [
+                    {
+                      "label": "Lưu trữ",
+                      "route": "/luu-tru",
+                      "alias": "luu-tru",
+                      "cite": "src/pages/WebRmmsMobileA/PatrolHubPage.tsx:641"
+                    },
+                    {
+                      "label": "Thu thập camera",
+                      "route": "/camera-tuan",
+                      "alias": "camera-tuan",
+                      "cite": "src/pages/WebRmmsMobileA/PatrolHubPage.tsx:670"
+                    },
+                    {
+                      "label": "Chấm công (khi không ở hub Hoạt động)",
+                      "route": "/cham-cong",
+                      "alias": "cham-cong",
+                      "cite": "src/pages/WebRmmsMobileA/PatrolHubPage.tsx:686"
+                    },
+                    {
+                      "label": "Giám sát (khi supervise:read / chỉ xem)",
+                      "route": "/giam-sat",
+                      "alias": "giam-sat",
+                      "cite": "src/pages/WebRmmsMobileA/PatrolHubPage.tsx:704"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Quản lý (tab vai ql — khi seesStaff hoặc vai quan-ly)",
+              "route": "/cong-tac?vai=ql",
+              "alias": "cong-tac",
+              "cite": "src/pages/WebRmmsCongTac/CongTacPage.tsx:73",
+              "items": [
+                {
+                  "label": "Giám sát",
+                  "cite": "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:148",
+                  "items": [
+                    {
+                      "label": "Giám sát tuần đường",
+                      "route": "/giam-sat/tuan-duong",
+                      "alias": "giam-sat",
+                      "cite": "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:135"
+                    },
+                    {
+                      "label": "Giám sát tuần kiểm",
+                      "route": "/giam-sat/tuan-kiem",
+                      "alias": "giam-sat",
+                      "cite": "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:136"
+                    }
+                  ]
+                },
+                {
+                  "label": "Sổ cần tôi ký",
+                  "cite": "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:157",
+                  "items": [
+                    {
+                      "label": "Ký nhật ký tuần đường",
+                      "route": "/tuan-duong/so-sach/ky-tuan-duong",
+                      "alias": "tuan-duong",
+                      "cite": "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:123"
+                    },
+                    {
+                      "label": "Ký nhật ký tuần kiểm",
+                      "route": "/tuan-kiem/so-sach/yeu-cau",
+                      "alias": "tuan-kiem",
+                      "cite": "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:124"
+                    },
+                    {
+                      "label": "Sổ trực BĐGT, trực chốt, xử lý sự cố",
+                      "route": "/tuan-duong/so-sach/so-truc",
+                      "alias": "tuan-duong",
+                      "cite": "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:125"
+                    },
+                    {
+                      "label": "Sổ theo dõi kết quả BDTX",
+                      "route": "/tuan-kiem/so-sach/ket-qua-bdtx",
+                      "alias": "tuan-kiem",
+                      "cite": "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:126"
+                    }
+                  ]
+                },
+                {
+                  "label": "Nhân sự ca hôm nay",
+                  "route": "/cong-tac/nhan-su",
+                  "alias": "cong-tac",
+                  "cite": "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:165"
+                },
+                {
+                  "label": "Đã xử lý",
+                  "cite": "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:201",
+                  "items": [
+                    {
+                      "label": "Sổ đã ký",
+                      "route": "/giam-sat/so-da-ky",
+                      "alias": "giam-sat",
+                      "cite": "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:129"
+                    },
+                    {
+                      "label": "Công tác nghiệm thu (khi acceptance:read)",
+                      "route": "/nghiem-thu",
+                      "alias": "nghiem-thu",
+                      "cite": "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:131"
+                    }
+                  ]
+                },
+                {
+                  "label": "Khác",
+                  "cite": "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:207",
+                  "items": [
+                    {
+                      "label": "Bản đồ camera",
+                      "route": "/giam-sat/ban-do-camera",
+                      "alias": "giam-sat",
+                      "cite": "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:140"
+                    },
+                    {
+                      "label": "Dashboard tài sản",
+                      "route": "/giam-sat/tai-san",
+                      "alias": "giam-sat",
+                      "cite": "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:141"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Chung",
+              "cite": "src/pages/WebRmmsCongTac/CommonTiles.tsx:23",
+              "items": [
+                {
+                  "label": "Lưu trữ",
+                  "route": "/luu-tru",
+                  "alias": "luu-tru",
+                  "cite": "src/pages/WebRmmsCongTac/CommonTiles.tsx:29"
+                },
+                {
+                  "label": "Chấm công",
+                  "route": "/cham-cong",
+                  "alias": "cham-cong",
+                  "cite": "src/pages/WebRmmsCongTac/CommonTiles.tsx:49"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Vấn đề",
+          "route": "/cuc/tuan/van-de-cong-viec",
+          "alias": "cuc",
+          "cite": "src/pages/WebRmmsShell/WebRmmsShellLayout.tsx:123",
+          "items": [
+            {
+              "label": "Vấn đề đang mở (lọc hôm nay)",
+              "route": "/van-de",
+              "alias": "van-de",
+              "cite": "src/pages/WebRmmsIssueHub/IssueHubPage.tsx:82"
+            },
+            {
+              "label": "Việc đang xử lý (lọc hôm nay)",
+              "route": "/cong-viec",
+              "alias": "cong-viec",
+              "cite": "src/pages/WebRmmsIssueHub/IssueHubPage.tsx:89"
+            },
+            {
+              "label": "Việc quá hạn (lọc hôm nay)",
+              "route": "/cong-viec",
+              "alias": "cong-viec",
+              "cite": "src/pages/WebRmmsIssueHub/IssueHubPage.tsx:96"
+            },
+            {
+              "label": "Ghi sự cố",
+              "route": "/van-de/moi",
+              "alias": "van-de",
+              "cite": "src/pages/WebRmmsIssueHub/IssueHubPage.tsx:135"
+            },
+            {
+              "label": "Giao việc xử lý",
+              "route": "/van-de",
+              "alias": "van-de",
+              "cite": "src/pages/WebRmmsIssueHub/IssueHubPage.tsx:146"
+            },
+            {
+              "label": "Vấn đề",
+              "cite": "src/pages/WebRmmsIssueHub/IssueHubPage.tsx:156",
+              "items": [
+                {
+                  "label": "Quản lý vấn đề",
+                  "route": "/van-de",
+                  "alias": "van-de",
+                  "cite": "src/pages/WebRmmsIssueHub/IssueHubPage.tsx:161"
+                },
+                {
+                  "label": "Bản đồ sự cố",
+                  "route": "/van-de?view=map",
+                  "alias": "van-de",
+                  "cite": "src/pages/WebRmmsIssueHub/IssueHubPage.tsx:177"
+                }
+              ]
+            },
+            {
+              "label": "Công việc",
+              "cite": "src/pages/WebRmmsIssueHub/IssueHubPage.tsx:191",
+              "items": [
+                {
+                  "label": "Danh sách công việc",
+                  "route": "/cong-viec",
+                  "alias": "cong-viec",
+                  "cite": "src/pages/WebRmmsIssueHub/IssueHubPage.tsx:196"
+                }
+              ]
+            },
+            {
+              "label": "Khác",
+              "cite": "src/pages/WebRmmsIssueHub/IssueHubPage.tsx:212",
+              "items": [
+                {
+                  "label": "Mẫu kiểm tra",
+                  "route": "/van-de/checklist",
+                  "alias": "van-de",
+                  "cite": "src/pages/WebRmmsIssueHub/IssueHubPage.tsx:217"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Công việc",
+          "route": "/cong-viec",
+          "alias": "cong-viec",
+          "cite": "src/pages/WebRmmsShell/WebRmmsShellLayout.tsx:128"
+        },
+        {
+          "label": "Tôi",
+          "route": "/toi",
+          "alias": "toi",
+          "cite": "src/pages/WebRmmsShell/WebRmmsShellLayout.tsx:133",
+          "items": [
+            {
+              "label": "Cấu hình chức vụ (phiên linm-soft)",
+              "route": "/cau-hinh-chuc-vu",
+              "alias": "toi",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:286"
+            },
+            {
+              "label": "Mimic user (mimic host)",
+              "route": "/web-rmms-role-gate",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:295"
+            },
+            {
+              "label": "Hàng đợi mất sóng",
+              "route": "/luu-tru",
+              "alias": "luu-tru",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:308"
+            },
+            {
+              "label": "Thông báo",
+              "route": "/thong-bao",
+              "alias": "thong-bao",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:321"
+            },
+            {
+              "label": "Góp ý hệ thống",
+              "route": "/toi/gop-y",
+              "alias": "gop-y",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:328"
+            },
+            {
+              "label": "Xem lý trình của tôi",
+              "route": "/toi/ly-trinh",
+              "alias": "toi",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:336"
+            },
+            {
+              "label": "Thiết bị đăng nhập",
+              "route": "/toi/thiet-bi",
+              "alias": "toi",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:344"
+            },
+            {
+              "label": "Đăng ký chữ ký",
+              "route": "/toi/chu-ky",
+              "alias": "toi",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:352"
+            },
+            {
+              "label": "Đổi mật khẩu",
+              "route": "/toi/doi-mat-khau",
+              "alias": "toi",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:360"
+            },
+            {
+              "label": "Cập nhật thông tin",
+              "route": "/toi/cap-nhat",
+              "alias": "toi",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:368"
+            },
+            {
+              "label": "Xem thông tin tổ chức",
+              "route": "/toi/to-chuc",
+              "alias": "toi",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:376"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuan-kiem",
+      "label": "Tuần kiểm",
+      "tabs": [
+        {
+          "label": "Trang Chủ",
+          "route": "/trang-chu",
+          "alias": "trang-chu",
+          "cite": "src/pages/WebRmmsShell/WebRmmsShellLayout.tsx:118"
+        },
+        {
+          "label": "Tuần kiểm · «Hoạt động» khi có thêm tab Quản lý",
+          "route": "/cong-tac",
+          "alias": "cong-tac",
+          "cite": "src/pages/WebRmmsShell/WebRmmsShellLayout.tsx:138",
+          "items": [
+            {
+              "label": "Tuần kiểm (tab vai tk)",
+              "route": "/cong-tac?vai=tk",
+              "alias": "cong-tac",
+              "cite": "src/pages/WebRmmsCongTac/CongTacPage.tsx:68",
+              "items": [
+                {
+                  "label": "Mở ca",
+                  "route": "/tuan-kiem/mo-dot",
+                  "alias": "tuan-kiem",
+                  "cite": "src/pages/WebRmmsMobileA/InspectHubPage.tsx:246"
+                },
+                {
+                  "label": "Ghi điểm tuần",
+                  "route": "/tuan-kiem/:id/diem-tuan",
+                  "alias": "tuan-kiem",
+                  "cite": "src/pages/WebRmmsMobileA/InspectHubPage.tsx:259"
+                },
+                {
+                  "label": "Tạm dừng",
+                  "route": "/tuan-kiem/:id/ket-ca?action=tam-dung",
+                  "alias": "tuan-kiem",
+                  "cite": "src/pages/WebRmmsMobileA/InspectHubPage.tsx:278"
+                },
+                {
+                  "label": "Hoạt động tuần kiểm",
+                  "cite": "src/pages/WebRmmsMobileA/InspectHubPage.tsx:363",
+                  "items": [
+                    {
+                      "label": "Vào ca · 6 việc tuần kiểm",
+                      "route": "/tuan-kiem/:id",
+                      "alias": "tuan-kiem",
+                      "cite": "src/pages/WebRmmsMobileA/InspectHubPage.tsx:225"
+                    }
+                  ]
+                },
+                {
+                  "label": "Báo cáo",
+                  "cite": "src/pages/WebRmmsMobileA/InspectHubPage.tsx:454",
+                  "items": [
+                    {
+                      "label": "Sổ phát hiện",
+                      "route": "/tuan-kiem/phat-hien",
+                      "alias": "tuan-kiem",
+                      "cite": "src/pages/WebRmmsMobileA/InspectHubPage.tsx:457"
+                    },
+                    {
+                      "label": "Nhật ký tuần kiểm",
+                      "route": "/tuan-kiem/nhat-ky",
+                      "alias": "tuan-kiem",
+                      "cite": "src/pages/WebRmmsMobileA/InspectHubPage.tsx:465"
+                    },
+                    {
+                      "label": "Biên bản",
+                      "route": "/bien-ban",
+                      "alias": "bien-ban",
+                      "cite": "src/pages/WebRmmsMobileA/InspectHubPage.tsx:475"
+                    },
+                    {
+                      "label": "Tần suất",
+                      "route": "/tan-suat",
+                      "alias": "tan-suat",
+                      "cite": "src/pages/WebRmmsMobileA/InspectHubPage.tsx:483"
+                    }
+                  ]
+                },
+                {
+                  "label": "Bản đồ",
+                  "cite": "src/pages/WebRmmsMobileA/InspectHubPage.tsx:492",
+                  "items": [
+                    {
+                      "label": "Bản đồ đợt tuần kiểm",
+                      "route": "/tuan-kiem/ban-do",
+                      "alias": "tuan-kiem",
+                      "cite": "src/pages/WebRmmsMobileA/InspectHubPage.tsx:495"
+                    }
+                  ]
+                },
+                {
+                  "label": "Giám sát",
+                  "cite": "src/pages/WebRmmsMobileA/InspectHubPage.tsx:505",
+                  "items": [
+                    {
+                      "label": "Ký nhật ký tuần đường",
+                      "route": "/tuan-duong/so-sach/ky-tuan-duong",
+                      "alias": "tuan-duong",
+                      "cite": "src/pages/WebRmmsMobileA/InspectHubPage.tsx:510"
+                    },
+                    {
+                      "label": "Sổ đã ký",
+                      "route": "/giam-sat/so-da-ky",
+                      "alias": "giam-sat",
+                      "cite": "src/pages/WebRmmsMobileA/InspectHubPage.tsx:525"
+                    }
+                  ]
+                },
+                {
+                  "label": "Khác",
+                  "cite": "src/pages/WebRmmsMobileA/InspectHubPage.tsx:536",
+                  "items": [
+                    {
+                      "label": "Lưu trữ",
+                      "route": "/luu-tru",
+                      "alias": "luu-tru",
+                      "cite": "src/pages/WebRmmsMobileA/InspectHubPage.tsx:541"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Quản lý (tab vai ql — khi seesStaff hoặc vai quan-ly)",
+              "route": "/cong-tac?vai=ql",
+              "alias": "cong-tac",
+              "cite": "src/pages/WebRmmsCongTac/CongTacPage.tsx:73",
+              "items": [
+                {
+                  "label": "Giám sát",
+                  "cite": "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:148",
+                  "items": [
+                    {
+                      "label": "Giám sát tuần đường",
+                      "route": "/giam-sat/tuan-duong",
+                      "alias": "giam-sat",
+                      "cite": "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:135"
+                    },
+                    {
+                      "label": "Giám sát tuần kiểm",
+                      "route": "/giam-sat/tuan-kiem",
+                      "alias": "giam-sat",
+                      "cite": "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:136"
+                    }
+                  ]
+                },
+                {
+                  "label": "Sổ cần tôi ký",
+                  "cite": "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:157",
+                  "items": [
+                    {
+                      "label": "Ký nhật ký tuần đường",
+                      "route": "/tuan-duong/so-sach/ky-tuan-duong",
+                      "alias": "tuan-duong",
+                      "cite": "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:123"
+                    },
+                    {
+                      "label": "Ký nhật ký tuần kiểm",
+                      "route": "/tuan-kiem/so-sach/yeu-cau",
+                      "alias": "tuan-kiem",
+                      "cite": "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:124"
+                    },
+                    {
+                      "label": "Sổ trực BĐGT, trực chốt, xử lý sự cố",
+                      "route": "/tuan-duong/so-sach/so-truc",
+                      "alias": "tuan-duong",
+                      "cite": "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:125"
+                    },
+                    {
+                      "label": "Sổ theo dõi kết quả BDTX",
+                      "route": "/tuan-kiem/so-sach/ket-qua-bdtx",
+                      "alias": "tuan-kiem",
+                      "cite": "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:126"
+                    }
+                  ]
+                },
+                {
+                  "label": "Nhân sự ca hôm nay",
+                  "route": "/cong-tac/nhan-su",
+                  "alias": "cong-tac",
+                  "cite": "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:165"
+                },
+                {
+                  "label": "Đã xử lý",
+                  "cite": "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:201",
+                  "items": [
+                    {
+                      "label": "Sổ đã ký",
+                      "route": "/giam-sat/so-da-ky",
+                      "alias": "giam-sat",
+                      "cite": "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:129"
+                    },
+                    {
+                      "label": "Công tác nghiệm thu (khi acceptance:read)",
+                      "route": "/nghiem-thu",
+                      "alias": "nghiem-thu",
+                      "cite": "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:131"
+                    }
+                  ]
+                },
+                {
+                  "label": "Khác",
+                  "cite": "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:207",
+                  "items": [
+                    {
+                      "label": "Bản đồ camera",
+                      "route": "/giam-sat/ban-do-camera",
+                      "alias": "giam-sat",
+                      "cite": "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:140"
+                    },
+                    {
+                      "label": "Dashboard tài sản",
+                      "route": "/giam-sat/tai-san",
+                      "alias": "giam-sat",
+                      "cite": "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:141"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Chung",
+              "cite": "src/pages/WebRmmsCongTac/CommonTiles.tsx:23",
+              "items": [
+                {
+                  "label": "Lưu trữ",
+                  "route": "/luu-tru",
+                  "alias": "luu-tru",
+                  "cite": "src/pages/WebRmmsCongTac/CommonTiles.tsx:29"
+                },
+                {
+                  "label": "Chấm công",
+                  "route": "/cham-cong",
+                  "alias": "cham-cong",
+                  "cite": "src/pages/WebRmmsCongTac/CommonTiles.tsx:49"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Vấn đề",
+          "route": "/cuc/tuan/van-de-cong-viec",
+          "alias": "cuc",
+          "cite": "src/pages/WebRmmsShell/WebRmmsShellLayout.tsx:123",
+          "items": [
+            {
+              "label": "Vấn đề đang mở (lọc hôm nay)",
+              "route": "/van-de",
+              "alias": "van-de",
+              "cite": "src/pages/WebRmmsIssueHub/IssueHubPage.tsx:82"
+            },
+            {
+              "label": "Việc đang xử lý (lọc hôm nay)",
+              "route": "/cong-viec",
+              "alias": "cong-viec",
+              "cite": "src/pages/WebRmmsIssueHub/IssueHubPage.tsx:89"
+            },
+            {
+              "label": "Việc quá hạn (lọc hôm nay)",
+              "route": "/cong-viec",
+              "alias": "cong-viec",
+              "cite": "src/pages/WebRmmsIssueHub/IssueHubPage.tsx:96"
+            },
+            {
+              "label": "Ghi sự cố",
+              "route": "/van-de/moi",
+              "alias": "van-de",
+              "cite": "src/pages/WebRmmsIssueHub/IssueHubPage.tsx:135"
+            },
+            {
+              "label": "Giao việc xử lý",
+              "route": "/van-de",
+              "alias": "van-de",
+              "cite": "src/pages/WebRmmsIssueHub/IssueHubPage.tsx:146"
+            },
+            {
+              "label": "Vấn đề",
+              "cite": "src/pages/WebRmmsIssueHub/IssueHubPage.tsx:156",
+              "items": [
+                {
+                  "label": "Quản lý vấn đề",
+                  "route": "/van-de",
+                  "alias": "van-de",
+                  "cite": "src/pages/WebRmmsIssueHub/IssueHubPage.tsx:161"
+                },
+                {
+                  "label": "Bản đồ sự cố",
+                  "route": "/van-de?view=map",
+                  "alias": "van-de",
+                  "cite": "src/pages/WebRmmsIssueHub/IssueHubPage.tsx:177"
+                }
+              ]
+            },
+            {
+              "label": "Công việc",
+              "cite": "src/pages/WebRmmsIssueHub/IssueHubPage.tsx:191",
+              "items": [
+                {
+                  "label": "Danh sách công việc",
+                  "route": "/cong-viec",
+                  "alias": "cong-viec",
+                  "cite": "src/pages/WebRmmsIssueHub/IssueHubPage.tsx:196"
+                }
+              ]
+            },
+            {
+              "label": "Khác",
+              "cite": "src/pages/WebRmmsIssueHub/IssueHubPage.tsx:212",
+              "items": [
+                {
+                  "label": "Mẫu kiểm tra",
+                  "route": "/van-de/checklist",
+                  "alias": "van-de",
+                  "cite": "src/pages/WebRmmsIssueHub/IssueHubPage.tsx:217"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Công việc",
+          "route": "/cong-viec",
+          "alias": "cong-viec",
+          "cite": "src/pages/WebRmmsShell/WebRmmsShellLayout.tsx:128"
+        },
+        {
+          "label": "Tôi",
+          "route": "/toi",
+          "alias": "toi",
+          "cite": "src/pages/WebRmmsShell/WebRmmsShellLayout.tsx:133",
+          "items": [
+            {
+              "label": "Cấu hình chức vụ (phiên linm-soft)",
+              "route": "/cau-hinh-chuc-vu",
+              "alias": "toi",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:286"
+            },
+            {
+              "label": "Mimic user (mimic host)",
+              "route": "/web-rmms-role-gate",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:295"
+            },
+            {
+              "label": "Hàng đợi mất sóng",
+              "route": "/luu-tru",
+              "alias": "luu-tru",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:308"
+            },
+            {
+              "label": "Thông báo",
+              "route": "/thong-bao",
+              "alias": "thong-bao",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:321"
+            },
+            {
+              "label": "Góp ý hệ thống",
+              "route": "/toi/gop-y",
+              "alias": "gop-y",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:328"
+            },
+            {
+              "label": "Xem lý trình của tôi",
+              "route": "/toi/ly-trinh",
+              "alias": "toi",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:336"
+            },
+            {
+              "label": "Thiết bị đăng nhập",
+              "route": "/toi/thiet-bi",
+              "alias": "toi",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:344"
+            },
+            {
+              "label": "Đăng ký chữ ký",
+              "route": "/toi/chu-ky",
+              "alias": "toi",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:352"
+            },
+            {
+              "label": "Đổi mật khẩu",
+              "route": "/toi/doi-mat-khau",
+              "alias": "toi",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:360"
+            },
+            {
+              "label": "Cập nhật thông tin",
+              "route": "/toi/cap-nhat",
+              "alias": "toi",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:368"
+            },
+            {
+              "label": "Xem thông tin tổ chức",
+              "route": "/toi/to-chuc",
+              "alias": "toi",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:376"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quan-ly",
+      "label": "Quản lý",
+      "tabs": [
+        {
+          "label": "Trang Chủ",
+          "route": "/trang-chu",
+          "alias": "trang-chu",
+          "cite": "src/pages/WebRmmsShell/WebRmmsShellLayout.tsx:118"
+        },
+        {
+          "label": "Hoạt động",
+          "route": "/cong-tac",
+          "alias": "cong-tac",
+          "cite": "src/pages/WebRmmsShell/WebRmmsShellLayout.tsx:138",
+          "items": [
+            {
+              "label": "Tuần đường (tab vai td)",
+              "route": "/cong-tac?vai=td",
+              "alias": "cong-tac",
+              "cite": "src/pages/WebRmmsCongTac/CongTacPage.tsx:63",
+              "items": [
+                {
+                  "label": "Mở ca",
+                  "route": "/tuan-duong/mo-ca",
+                  "alias": "tuan-duong",
+                  "cite": "src/pages/WebRmmsMobileA/PatrolHubPage.tsx:247"
+                },
+                {
+                  "label": "Ghi điểm tuần",
+                  "route": "/tuan-duong/:id/diem-tuan",
+                  "alias": "tuan-duong",
+                  "cite": "src/pages/WebRmmsMobileA/PatrolHubPage.tsx:334"
+                },
+                {
+                  "label": "Ghi nhận hư hỏng",
+                  "route": "/phan-anh",
+                  "alias": "phan-anh",
+                  "cite": "src/pages/WebRmmsMobileA/PatrolHubPage.tsx:376"
+                },
+                {
+                  "label": "Hoạt động tuần đường",
+                  "cite": "src/pages/WebRmmsMobileA/PatrolHubPage.tsx:393",
+                  "items": [
+                    {
+                      "label": "Ca của tôi · Nhân sự quản lý → chi tiết ca",
+                      "route": "/tuan-duong/:id",
+                      "alias": "tuan-duong",
+                      "cite": "src/pages/WebRmmsMobileA/PatrolHubPage.tsx:425"
+                    }
+                  ]
+                },
+                {
+                  "label": "Báo cáo",
+                  "cite": "src/pages/WebRmmsMobileA/PatrolHubPage.tsx:576",
+                  "items": [
+                    {
+                      "label": "Danh sách sự cố",
+                      "route": "/tuan-duong/su-co",
+                      "alias": "tuan-duong",
+                      "cite": "src/pages/WebRmmsMobileA/PatrolHubPage.tsx:582"
+                    },
+                    {
+                      "label": "Nhật ký tuần đường",
+                      "route": "/tuan-duong/nhat-ky-tuan",
+                      "alias": "tuan-duong",
+                      "cite": "src/pages/WebRmmsMobileA/PatrolHubPage.tsx:598"
+                    }
+                  ]
+                },
+                {
+                  "label": "Bản đồ",
+                  "cite": "src/pages/WebRmmsMobileA/PatrolHubPage.tsx:616",
+                  "items": [
+                    {
+                      "label": "Bản đồ ca / tuần đường",
+                      "route": "/tuan-duong/ban-do",
+                      "alias": "tuan-duong",
+                      "cite": "src/pages/WebRmmsMobileA/PatrolHubPage.tsx:621"
+                    }
+                  ]
+                },
+                {
+                  "label": "Khác",
+                  "cite": "src/pages/WebRmmsMobileA/PatrolHubPage.tsx:635",
+                  "items": [
+                    {
+                      "label": "Lưu trữ",
+                      "route": "/luu-tru",
+                      "alias": "luu-tru",
+                      "cite": "src/pages/WebRmmsMobileA/PatrolHubPage.tsx:641"
+                    },
+                    {
+                      "label": "Thu thập camera",
+                      "route": "/camera-tuan",
+                      "alias": "camera-tuan",
+                      "cite": "src/pages/WebRmmsMobileA/PatrolHubPage.tsx:670"
+                    },
+                    {
+                      "label": "Chấm công (khi không ở hub Hoạt động)",
+                      "route": "/cham-cong",
+                      "alias": "cham-cong",
+                      "cite": "src/pages/WebRmmsMobileA/PatrolHubPage.tsx:686"
+                    },
+                    {
+                      "label": "Giám sát (khi supervise:read / chỉ xem)",
+                      "route": "/giam-sat",
+                      "alias": "giam-sat",
+                      "cite": "src/pages/WebRmmsMobileA/PatrolHubPage.tsx:704"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Tuần kiểm (tab vai tk)",
+              "route": "/cong-tac?vai=tk",
+              "alias": "cong-tac",
+              "cite": "src/pages/WebRmmsCongTac/CongTacPage.tsx:68",
+              "items": [
+                {
+                  "label": "Mở ca",
+                  "route": "/tuan-kiem/mo-dot",
+                  "alias": "tuan-kiem",
+                  "cite": "src/pages/WebRmmsMobileA/InspectHubPage.tsx:246"
+                },
+                {
+                  "label": "Ghi điểm tuần",
+                  "route": "/tuan-kiem/:id/diem-tuan",
+                  "alias": "tuan-kiem",
+                  "cite": "src/pages/WebRmmsMobileA/InspectHubPage.tsx:259"
+                },
+                {
+                  "label": "Tạm dừng",
+                  "route": "/tuan-kiem/:id/ket-ca?action=tam-dung",
+                  "alias": "tuan-kiem",
+                  "cite": "src/pages/WebRmmsMobileA/InspectHubPage.tsx:278"
+                },
+                {
+                  "label": "Hoạt động tuần kiểm",
+                  "cite": "src/pages/WebRmmsMobileA/InspectHubPage.tsx:363",
+                  "items": [
+                    {
+                      "label": "Vào ca · 6 việc tuần kiểm",
+                      "route": "/tuan-kiem/:id",
+                      "alias": "tuan-kiem",
+                      "cite": "src/pages/WebRmmsMobileA/InspectHubPage.tsx:225"
+                    }
+                  ]
+                },
+                {
+                  "label": "Báo cáo",
+                  "cite": "src/pages/WebRmmsMobileA/InspectHubPage.tsx:454",
+                  "items": [
+                    {
+                      "label": "Sổ phát hiện",
+                      "route": "/tuan-kiem/phat-hien",
+                      "alias": "tuan-kiem",
+                      "cite": "src/pages/WebRmmsMobileA/InspectHubPage.tsx:457"
+                    },
+                    {
+                      "label": "Nhật ký tuần kiểm",
+                      "route": "/tuan-kiem/nhat-ky",
+                      "alias": "tuan-kiem",
+                      "cite": "src/pages/WebRmmsMobileA/InspectHubPage.tsx:465"
+                    },
+                    {
+                      "label": "Biên bản",
+                      "route": "/bien-ban",
+                      "alias": "bien-ban",
+                      "cite": "src/pages/WebRmmsMobileA/InspectHubPage.tsx:475"
+                    },
+                    {
+                      "label": "Tần suất",
+                      "route": "/tan-suat",
+                      "alias": "tan-suat",
+                      "cite": "src/pages/WebRmmsMobileA/InspectHubPage.tsx:483"
+                    }
+                  ]
+                },
+                {
+                  "label": "Bản đồ",
+                  "cite": "src/pages/WebRmmsMobileA/InspectHubPage.tsx:492",
+                  "items": [
+                    {
+                      "label": "Bản đồ đợt tuần kiểm",
+                      "route": "/tuan-kiem/ban-do",
+                      "alias": "tuan-kiem",
+                      "cite": "src/pages/WebRmmsMobileA/InspectHubPage.tsx:495"
+                    }
+                  ]
+                },
+                {
+                  "label": "Giám sát",
+                  "cite": "src/pages/WebRmmsMobileA/InspectHubPage.tsx:505",
+                  "items": [
+                    {
+                      "label": "Ký nhật ký tuần đường",
+                      "route": "/tuan-duong/so-sach/ky-tuan-duong",
+                      "alias": "tuan-duong",
+                      "cite": "src/pages/WebRmmsMobileA/InspectHubPage.tsx:510"
+                    },
+                    {
+                      "label": "Sổ đã ký",
+                      "route": "/giam-sat/so-da-ky",
+                      "alias": "giam-sat",
+                      "cite": "src/pages/WebRmmsMobileA/InspectHubPage.tsx:525"
+                    }
+                  ]
+                },
+                {
+                  "label": "Khác",
+                  "cite": "src/pages/WebRmmsMobileA/InspectHubPage.tsx:536",
+                  "items": [
+                    {
+                      "label": "Lưu trữ",
+                      "route": "/luu-tru",
+                      "alias": "luu-tru",
+                      "cite": "src/pages/WebRmmsMobileA/InspectHubPage.tsx:541"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Quản lý (tab vai ql — khi seesStaff hoặc vai quan-ly)",
+              "route": "/cong-tac?vai=ql",
+              "alias": "cong-tac",
+              "cite": "src/pages/WebRmmsCongTac/CongTacPage.tsx:73",
+              "items": [
+                {
+                  "label": "Giám sát",
+                  "cite": "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:148",
+                  "items": [
+                    {
+                      "label": "Giám sát tuần đường",
+                      "route": "/giam-sat/tuan-duong",
+                      "alias": "giam-sat",
+                      "cite": "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:135"
+                    },
+                    {
+                      "label": "Giám sát tuần kiểm",
+                      "route": "/giam-sat/tuan-kiem",
+                      "alias": "giam-sat",
+                      "cite": "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:136"
+                    }
+                  ]
+                },
+                {
+                  "label": "Sổ cần tôi ký",
+                  "cite": "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:157",
+                  "items": [
+                    {
+                      "label": "Ký nhật ký tuần đường",
+                      "route": "/tuan-duong/so-sach/ky-tuan-duong",
+                      "alias": "tuan-duong",
+                      "cite": "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:123"
+                    },
+                    {
+                      "label": "Ký nhật ký tuần kiểm",
+                      "route": "/tuan-kiem/so-sach/yeu-cau",
+                      "alias": "tuan-kiem",
+                      "cite": "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:124"
+                    },
+                    {
+                      "label": "Sổ trực BĐGT, trực chốt, xử lý sự cố",
+                      "route": "/tuan-duong/so-sach/so-truc",
+                      "alias": "tuan-duong",
+                      "cite": "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:125"
+                    },
+                    {
+                      "label": "Sổ theo dõi kết quả BDTX",
+                      "route": "/tuan-kiem/so-sach/ket-qua-bdtx",
+                      "alias": "tuan-kiem",
+                      "cite": "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:126"
+                    }
+                  ]
+                },
+                {
+                  "label": "Nhân sự ca hôm nay",
+                  "route": "/cong-tac/nhan-su",
+                  "alias": "cong-tac",
+                  "cite": "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:165"
+                },
+                {
+                  "label": "Đã xử lý",
+                  "cite": "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:201",
+                  "items": [
+                    {
+                      "label": "Sổ đã ký",
+                      "route": "/giam-sat/so-da-ky",
+                      "alias": "giam-sat",
+                      "cite": "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:129"
+                    },
+                    {
+                      "label": "Công tác nghiệm thu (khi acceptance:read)",
+                      "route": "/nghiem-thu",
+                      "alias": "nghiem-thu",
+                      "cite": "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:131"
+                    }
+                  ]
+                },
+                {
+                  "label": "Khác",
+                  "cite": "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:207",
+                  "items": [
+                    {
+                      "label": "Bản đồ camera",
+                      "route": "/giam-sat/ban-do-camera",
+                      "alias": "giam-sat",
+                      "cite": "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:140"
+                    },
+                    {
+                      "label": "Dashboard tài sản",
+                      "route": "/giam-sat/tai-san",
+                      "alias": "giam-sat",
+                      "cite": "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:141"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Chung",
+              "cite": "src/pages/WebRmmsCongTac/CommonTiles.tsx:23",
+              "items": [
+                {
+                  "label": "Lưu trữ",
+                  "route": "/luu-tru",
+                  "alias": "luu-tru",
+                  "cite": "src/pages/WebRmmsCongTac/CommonTiles.tsx:29"
+                },
+                {
+                  "label": "Chấm công",
+                  "route": "/cham-cong",
+                  "alias": "cham-cong",
+                  "cite": "src/pages/WebRmmsCongTac/CommonTiles.tsx:49"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Vấn đề",
+          "route": "/cuc/tuan/van-de-cong-viec",
+          "alias": "cuc",
+          "cite": "src/pages/WebRmmsShell/WebRmmsShellLayout.tsx:123",
+          "items": [
+            {
+              "label": "Vấn đề đang mở (lọc hôm nay)",
+              "route": "/van-de",
+              "alias": "van-de",
+              "cite": "src/pages/WebRmmsIssueHub/IssueHubPage.tsx:82"
+            },
+            {
+              "label": "Việc đang xử lý (lọc hôm nay)",
+              "route": "/cong-viec",
+              "alias": "cong-viec",
+              "cite": "src/pages/WebRmmsIssueHub/IssueHubPage.tsx:89"
+            },
+            {
+              "label": "Việc quá hạn (lọc hôm nay)",
+              "route": "/cong-viec",
+              "alias": "cong-viec",
+              "cite": "src/pages/WebRmmsIssueHub/IssueHubPage.tsx:96"
+            },
+            {
+              "label": "Ghi sự cố",
+              "route": "/van-de/moi",
+              "alias": "van-de",
+              "cite": "src/pages/WebRmmsIssueHub/IssueHubPage.tsx:135"
+            },
+            {
+              "label": "Giao việc xử lý",
+              "route": "/van-de",
+              "alias": "van-de",
+              "cite": "src/pages/WebRmmsIssueHub/IssueHubPage.tsx:146"
+            },
+            {
+              "label": "Vấn đề",
+              "cite": "src/pages/WebRmmsIssueHub/IssueHubPage.tsx:156",
+              "items": [
+                {
+                  "label": "Quản lý vấn đề",
+                  "route": "/van-de",
+                  "alias": "van-de",
+                  "cite": "src/pages/WebRmmsIssueHub/IssueHubPage.tsx:161"
+                },
+                {
+                  "label": "Bản đồ sự cố",
+                  "route": "/van-de?view=map",
+                  "alias": "van-de",
+                  "cite": "src/pages/WebRmmsIssueHub/IssueHubPage.tsx:177"
+                }
+              ]
+            },
+            {
+              "label": "Công việc",
+              "cite": "src/pages/WebRmmsIssueHub/IssueHubPage.tsx:191",
+              "items": [
+                {
+                  "label": "Danh sách công việc",
+                  "route": "/cong-viec",
+                  "alias": "cong-viec",
+                  "cite": "src/pages/WebRmmsIssueHub/IssueHubPage.tsx:196"
+                }
+              ]
+            },
+            {
+              "label": "Khác",
+              "cite": "src/pages/WebRmmsIssueHub/IssueHubPage.tsx:212",
+              "items": [
+                {
+                  "label": "Mẫu kiểm tra",
+                  "route": "/van-de/checklist",
+                  "alias": "van-de",
+                  "cite": "src/pages/WebRmmsIssueHub/IssueHubPage.tsx:217"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Công việc",
+          "route": "/cong-viec",
+          "alias": "cong-viec",
+          "cite": "src/pages/WebRmmsShell/WebRmmsShellLayout.tsx:128"
+        },
+        {
+          "label": "Tôi",
+          "route": "/toi",
+          "alias": "toi",
+          "cite": "src/pages/WebRmmsShell/WebRmmsShellLayout.tsx:133",
+          "items": [
+            {
+              "label": "Cấu hình chức vụ (phiên linm-soft)",
+              "route": "/cau-hinh-chuc-vu",
+              "alias": "toi",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:286"
+            },
+            {
+              "label": "Mimic user (mimic host)",
+              "route": "/web-rmms-role-gate",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:295"
+            },
+            {
+              "label": "Hàng đợi mất sóng",
+              "route": "/luu-tru",
+              "alias": "luu-tru",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:308"
+            },
+            {
+              "label": "Thông báo",
+              "route": "/thong-bao",
+              "alias": "thong-bao",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:321"
+            },
+            {
+              "label": "Góp ý hệ thống",
+              "route": "/toi/gop-y",
+              "alias": "gop-y",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:328"
+            },
+            {
+              "label": "Xem lý trình của tôi",
+              "route": "/toi/ly-trinh",
+              "alias": "toi",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:336"
+            },
+            {
+              "label": "Thiết bị đăng nhập",
+              "route": "/toi/thiet-bi",
+              "alias": "toi",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:344"
+            },
+            {
+              "label": "Đăng ký chữ ký",
+              "route": "/toi/chu-ky",
+              "alias": "toi",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:352"
+            },
+            {
+              "label": "Đổi mật khẩu",
+              "route": "/toi/doi-mat-khau",
+              "alias": "toi",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:360"
+            },
+            {
+              "label": "Cập nhật thông tin",
+              "route": "/toi/cap-nhat",
+              "alias": "toi",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:368"
+            },
+            {
+              "label": "Xem thông tin tổ chức",
+              "route": "/toi/to-chuc",
+              "alias": "toi",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:376"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cuc",
+      "label": "Cục Đường bộ Việt Nam",
+      "tabs": [
+        {
+          "label": "Trang Chủ (hub Cục)",
+          "route": "/cuc",
+          "alias": "cuc",
+          "cite": "src/pages/WebRmmsShell/WebRmmsShellLayout.tsx:140",
+          "items": [
+            {
+              "label": "Tuần đường",
+              "route": "/cuc/bao-cao/tuan-duong",
+              "alias": "cuc",
+              "cite": "src/pages/WebRmmsCuc/moduleMenu.ts:166",
+              "items": [
+                {
+                  "label": "Giám sát (khi có nhân sự)",
+                  "cite": "src/pages/WebRmmsCuc/moduleMenu.ts:75",
+                  "items": [
+                    {
+                      "label": "Giám sát tuần đường",
+                      "route": "/giam-sat/tuan-duong",
+                      "alias": "giam-sat",
+                      "cite": "src/pages/WebRmmsCuc/moduleMenu.ts:76"
+                    },
+                    {
+                      "label": "Bản đồ ca / tuần đường",
+                      "route": "/tuan-duong/ban-do",
+                      "alias": "tuan-duong",
+                      "cite": "src/pages/WebRmmsCuc/moduleMenu.ts:77"
+                    },
+                    {
+                      "label": "Bản đồ camera",
+                      "route": "/giam-sat/ban-do-camera",
+                      "alias": "giam-sat",
+                      "cite": "src/pages/WebRmmsCuc/moduleMenu.ts:78"
+                    }
+                  ]
+                },
+                {
+                  "label": "Báo cáo",
+                  "cite": "src/pages/WebRmmsCuc/moduleMenu.ts:80",
+                  "items": [
+                    {
+                      "label": "Nhật ký tuần đường (Mẫu 2)",
+                      "route": "/tuan-duong/nhat-ky-tuan",
+                      "alias": "tuan-duong",
+                      "cite": "src/pages/WebRmmsCuc/moduleMenu.ts:81"
+                    },
+                    {
+                      "label": "Danh sách sự cố",
+                      "route": "/tuan-duong/su-co",
+                      "alias": "tuan-duong",
+                      "cite": "src/pages/WebRmmsCuc/moduleMenu.ts:82"
+                    },
+                    {
+                      "label": "Sổ trực BĐGT, trực chốt, xử lý sự cố (Mẫu 3)",
+                      "route": "/cuc/tuan/tuan-duong/so-sach/so-truc",
+                      "alias": "cuc",
+                      "cite": "src/pages/WebRmmsCuc/moduleMenu.ts:83"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Tuần kiểm",
+              "route": "/cuc/bao-cao/tuan-kiem",
+              "alias": "cuc",
+              "cite": "src/pages/WebRmmsCuc/moduleMenu.ts:176",
+              "items": [
+                {
+                  "label": "Giám sát (khi có nhân sự)",
+                  "cite": "src/pages/WebRmmsCuc/moduleMenu.ts:89",
+                  "items": [
+                    {
+                      "label": "Giám sát tuần kiểm",
+                      "route": "/giam-sat/tuan-kiem",
+                      "alias": "giam-sat",
+                      "cite": "src/pages/WebRmmsCuc/moduleMenu.ts:90"
+                    },
+                    {
+                      "label": "Bản đồ đợt tuần kiểm",
+                      "route": "/tuan-kiem/ban-do",
+                      "alias": "tuan-kiem",
+                      "cite": "src/pages/WebRmmsCuc/moduleMenu.ts:91"
+                    },
+                    {
+                      "label": "Sổ đã ký",
+                      "route": "/giam-sat/so-da-ky",
+                      "alias": "giam-sat",
+                      "cite": "src/pages/WebRmmsCuc/moduleMenu.ts:92"
+                    }
+                  ]
+                },
+                {
+                  "label": "Báo cáo",
+                  "cite": "src/pages/WebRmmsCuc/moduleMenu.ts:94",
+                  "items": [
+                    {
+                      "label": "Sổ phát hiện",
+                      "route": "/tuan-kiem/phat-hien",
+                      "alias": "tuan-kiem",
+                      "cite": "src/pages/WebRmmsCuc/moduleMenu.ts:95"
+                    },
+                    {
+                      "label": "Nhật ký tuần kiểm (xuất file)",
+                      "route": "/cuc/bao-cao/nhat-ky-tuan-kiem",
+                      "alias": "cuc",
+                      "cite": "src/pages/WebRmmsCuc/moduleMenu.ts:96"
+                    },
+                    {
+                      "label": "Biên bản",
+                      "route": "/bien-ban",
+                      "alias": "bien-ban",
+                      "cite": "src/pages/WebRmmsCuc/moduleMenu.ts:97"
+                    },
+                    {
+                      "label": "Tần suất",
+                      "route": "/tan-suat",
+                      "alias": "tan-suat",
+                      "cite": "src/pages/WebRmmsCuc/moduleMenu.ts:98"
+                    },
+                    {
+                      "label": "Sổ theo dõi kết quả BDTX (Mẫu 8)",
+                      "route": "/cuc/tuan/tuan-kiem/so-sach/ket-qua-bdtx",
+                      "alias": "cuc",
+                      "cite": "src/pages/WebRmmsCuc/moduleMenu.ts:99"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Quản lý tài sản",
+              "route": "/cuc/bao-cao/tai-san",
+              "alias": "cuc",
+              "cite": "src/pages/WebRmmsCuc/moduleMenu.ts:186",
+              "items": [
+                {
+                  "label": "Dashboard tài sản",
+                  "route": "/giam-sat/tai-san",
+                  "alias": "giam-sat",
+                  "cite": "src/pages/WebRmmsCuc/moduleMenu.ts:105"
+                },
+                {
+                  "label": "Tra cứu tài sản theo loại",
+                  "route": "/cuc/tai-san",
+                  "alias": "cuc",
+                  "cite": "src/pages/WebRmmsCuc/moduleMenu.ts:108"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tôi",
+          "route": "/toi",
+          "alias": "toi",
+          "cite": "src/pages/WebRmmsShell/WebRmmsShellLayout.tsx:133",
+          "items": [
+            {
+              "label": "Cấu hình chức vụ (phiên linm-soft)",
+              "route": "/cau-hinh-chuc-vu",
+              "alias": "toi",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:286"
+            },
+            {
+              "label": "Mimic user (mimic host)",
+              "route": "/web-rmms-role-gate",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:295"
+            },
+            {
+              "label": "Hàng đợi mất sóng",
+              "route": "/luu-tru",
+              "alias": "luu-tru",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:308"
+            },
+            {
+              "label": "Thông báo",
+              "route": "/thong-bao",
+              "alias": "thong-bao",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:321"
+            },
+            {
+              "label": "Góp ý hệ thống",
+              "route": "/toi/gop-y",
+              "alias": "gop-y",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:328"
+            },
+            {
+              "label": "Xem lý trình của tôi",
+              "route": "/toi/ly-trinh",
+              "alias": "toi",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:336"
+            },
+            {
+              "label": "Thiết bị đăng nhập",
+              "route": "/toi/thiet-bi",
+              "alias": "toi",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:344"
+            },
+            {
+              "label": "Đăng ký chữ ký",
+              "route": "/toi/chu-ky",
+              "alias": "toi",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:352"
+            },
+            {
+              "label": "Đổi mật khẩu",
+              "route": "/toi/doi-mat-khau",
+              "alias": "toi",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:360"
+            },
+            {
+              "label": "Cập nhật thông tin",
+              "route": "/toi/cap-nhat",
+              "alias": "toi",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:368"
+            },
+            {
+              "label": "Xem thông tin tổ chức",
+              "route": "/toi/to-chuc",
+              "alias": "toi",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:376"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v2",
+      "label": "View v2 (VITE_ENABLE_VIEW_V2)",
+      "tabs": [
+        {
+          "label": "Trang Chủ (hub Cục)",
+          "route": "/cuc",
+          "alias": "cuc",
+          "cite": "src/pages/WebRmmsShell/WebRmmsShellLayout.tsx:142"
+        },
+        {
+          "label": "Tab vai theo hồ sơ (td · tk · ql)",
+          "route": "/cong-tac",
+          "alias": "cong-tac",
+          "cite": "src/pages/WebRmmsShell/WebRmmsShellLayout.tsx:138",
+          "items": [
+            {
+              "label": "Tuần đường (tab vai td)",
+              "route": "/cong-tac?vai=td",
+              "alias": "cong-tac",
+              "cite": "src/pages/WebRmmsCongTac/CongTacPage.tsx:63",
+              "items": [
+                {
+                  "label": "Mở ca",
+                  "route": "/tuan-duong/mo-ca",
+                  "alias": "tuan-duong",
+                  "cite": "src/pages/WebRmmsMobileA/PatrolHubPage.tsx:247"
+                },
+                {
+                  "label": "Ghi điểm tuần",
+                  "route": "/tuan-duong/:id/diem-tuan",
+                  "alias": "tuan-duong",
+                  "cite": "src/pages/WebRmmsMobileA/PatrolHubPage.tsx:334"
+                },
+                {
+                  "label": "Ghi nhận hư hỏng",
+                  "route": "/phan-anh",
+                  "alias": "phan-anh",
+                  "cite": "src/pages/WebRmmsMobileA/PatrolHubPage.tsx:376"
+                },
+                {
+                  "label": "Hoạt động tuần đường",
+                  "cite": "src/pages/WebRmmsMobileA/PatrolHubPage.tsx:393",
+                  "items": [
+                    {
+                      "label": "Ca của tôi · Nhân sự quản lý → chi tiết ca",
+                      "route": "/tuan-duong/:id",
+                      "alias": "tuan-duong",
+                      "cite": "src/pages/WebRmmsMobileA/PatrolHubPage.tsx:425"
+                    }
+                  ]
+                },
+                {
+                  "label": "Báo cáo",
+                  "cite": "src/pages/WebRmmsMobileA/PatrolHubPage.tsx:576",
+                  "items": [
+                    {
+                      "label": "Danh sách sự cố",
+                      "route": "/tuan-duong/su-co",
+                      "alias": "tuan-duong",
+                      "cite": "src/pages/WebRmmsMobileA/PatrolHubPage.tsx:582"
+                    },
+                    {
+                      "label": "Nhật ký tuần đường",
+                      "route": "/tuan-duong/nhat-ky-tuan",
+                      "alias": "tuan-duong",
+                      "cite": "src/pages/WebRmmsMobileA/PatrolHubPage.tsx:598"
+                    }
+                  ]
+                },
+                {
+                  "label": "Bản đồ",
+                  "cite": "src/pages/WebRmmsMobileA/PatrolHubPage.tsx:616",
+                  "items": [
+                    {
+                      "label": "Bản đồ ca / tuần đường",
+                      "route": "/tuan-duong/ban-do",
+                      "alias": "tuan-duong",
+                      "cite": "src/pages/WebRmmsMobileA/PatrolHubPage.tsx:621"
+                    }
+                  ]
+                },
+                {
+                  "label": "Khác",
+                  "cite": "src/pages/WebRmmsMobileA/PatrolHubPage.tsx:635",
+                  "items": [
+                    {
+                      "label": "Lưu trữ",
+                      "route": "/luu-tru",
+                      "alias": "luu-tru",
+                      "cite": "src/pages/WebRmmsMobileA/PatrolHubPage.tsx:641"
+                    },
+                    {
+                      "label": "Thu thập camera",
+                      "route": "/camera-tuan",
+                      "alias": "camera-tuan",
+                      "cite": "src/pages/WebRmmsMobileA/PatrolHubPage.tsx:670"
+                    },
+                    {
+                      "label": "Chấm công (khi không ở hub Hoạt động)",
+                      "route": "/cham-cong",
+                      "alias": "cham-cong",
+                      "cite": "src/pages/WebRmmsMobileA/PatrolHubPage.tsx:686"
+                    },
+                    {
+                      "label": "Giám sát (khi supervise:read / chỉ xem)",
+                      "route": "/giam-sat",
+                      "alias": "giam-sat",
+                      "cite": "src/pages/WebRmmsMobileA/PatrolHubPage.tsx:704"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Tuần kiểm (tab vai tk)",
+              "route": "/cong-tac?vai=tk",
+              "alias": "cong-tac",
+              "cite": "src/pages/WebRmmsCongTac/CongTacPage.tsx:68",
+              "items": [
+                {
+                  "label": "Mở ca",
+                  "route": "/tuan-kiem/mo-dot",
+                  "alias": "tuan-kiem",
+                  "cite": "src/pages/WebRmmsMobileA/InspectHubPage.tsx:246"
+                },
+                {
+                  "label": "Ghi điểm tuần",
+                  "route": "/tuan-kiem/:id/diem-tuan",
+                  "alias": "tuan-kiem",
+                  "cite": "src/pages/WebRmmsMobileA/InspectHubPage.tsx:259"
+                },
+                {
+                  "label": "Tạm dừng",
+                  "route": "/tuan-kiem/:id/ket-ca?action=tam-dung",
+                  "alias": "tuan-kiem",
+                  "cite": "src/pages/WebRmmsMobileA/InspectHubPage.tsx:278"
+                },
+                {
+                  "label": "Hoạt động tuần kiểm",
+                  "cite": "src/pages/WebRmmsMobileA/InspectHubPage.tsx:363",
+                  "items": [
+                    {
+                      "label": "Vào ca · 6 việc tuần kiểm",
+                      "route": "/tuan-kiem/:id",
+                      "alias": "tuan-kiem",
+                      "cite": "src/pages/WebRmmsMobileA/InspectHubPage.tsx:225"
+                    }
+                  ]
+                },
+                {
+                  "label": "Báo cáo",
+                  "cite": "src/pages/WebRmmsMobileA/InspectHubPage.tsx:454",
+                  "items": [
+                    {
+                      "label": "Sổ phát hiện",
+                      "route": "/tuan-kiem/phat-hien",
+                      "alias": "tuan-kiem",
+                      "cite": "src/pages/WebRmmsMobileA/InspectHubPage.tsx:457"
+                    },
+                    {
+                      "label": "Nhật ký tuần kiểm",
+                      "route": "/tuan-kiem/nhat-ky",
+                      "alias": "tuan-kiem",
+                      "cite": "src/pages/WebRmmsMobileA/InspectHubPage.tsx:465"
+                    },
+                    {
+                      "label": "Biên bản",
+                      "route": "/bien-ban",
+                      "alias": "bien-ban",
+                      "cite": "src/pages/WebRmmsMobileA/InspectHubPage.tsx:475"
+                    },
+                    {
+                      "label": "Tần suất",
+                      "route": "/tan-suat",
+                      "alias": "tan-suat",
+                      "cite": "src/pages/WebRmmsMobileA/InspectHubPage.tsx:483"
+                    }
+                  ]
+                },
+                {
+                  "label": "Bản đồ",
+                  "cite": "src/pages/WebRmmsMobileA/InspectHubPage.tsx:492",
+                  "items": [
+                    {
+                      "label": "Bản đồ đợt tuần kiểm",
+                      "route": "/tuan-kiem/ban-do",
+                      "alias": "tuan-kiem",
+                      "cite": "src/pages/WebRmmsMobileA/InspectHubPage.tsx:495"
+                    }
+                  ]
+                },
+                {
+                  "label": "Giám sát",
+                  "cite": "src/pages/WebRmmsMobileA/InspectHubPage.tsx:505",
+                  "items": [
+                    {
+                      "label": "Ký nhật ký tuần đường",
+                      "route": "/tuan-duong/so-sach/ky-tuan-duong",
+                      "alias": "tuan-duong",
+                      "cite": "src/pages/WebRmmsMobileA/InspectHubPage.tsx:510"
+                    },
+                    {
+                      "label": "Sổ đã ký",
+                      "route": "/giam-sat/so-da-ky",
+                      "alias": "giam-sat",
+                      "cite": "src/pages/WebRmmsMobileA/InspectHubPage.tsx:525"
+                    }
+                  ]
+                },
+                {
+                  "label": "Khác",
+                  "cite": "src/pages/WebRmmsMobileA/InspectHubPage.tsx:536",
+                  "items": [
+                    {
+                      "label": "Lưu trữ",
+                      "route": "/luu-tru",
+                      "alias": "luu-tru",
+                      "cite": "src/pages/WebRmmsMobileA/InspectHubPage.tsx:541"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Quản lý (tab vai ql — khi seesStaff hoặc vai quan-ly)",
+              "route": "/cong-tac?vai=ql",
+              "alias": "cong-tac",
+              "cite": "src/pages/WebRmmsCongTac/CongTacPage.tsx:73",
+              "items": [
+                {
+                  "label": "Giám sát",
+                  "cite": "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:148",
+                  "items": [
+                    {
+                      "label": "Giám sát tuần đường",
+                      "route": "/giam-sat/tuan-duong",
+                      "alias": "giam-sat",
+                      "cite": "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:135"
+                    },
+                    {
+                      "label": "Giám sát tuần kiểm",
+                      "route": "/giam-sat/tuan-kiem",
+                      "alias": "giam-sat",
+                      "cite": "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:136"
+                    }
+                  ]
+                },
+                {
+                  "label": "Sổ cần tôi ký",
+                  "cite": "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:157",
+                  "items": [
+                    {
+                      "label": "Ký nhật ký tuần đường",
+                      "route": "/tuan-duong/so-sach/ky-tuan-duong",
+                      "alias": "tuan-duong",
+                      "cite": "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:123"
+                    },
+                    {
+                      "label": "Ký nhật ký tuần kiểm",
+                      "route": "/tuan-kiem/so-sach/yeu-cau",
+                      "alias": "tuan-kiem",
+                      "cite": "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:124"
+                    },
+                    {
+                      "label": "Sổ trực BĐGT, trực chốt, xử lý sự cố",
+                      "route": "/tuan-duong/so-sach/so-truc",
+                      "alias": "tuan-duong",
+                      "cite": "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:125"
+                    },
+                    {
+                      "label": "Sổ theo dõi kết quả BDTX",
+                      "route": "/tuan-kiem/so-sach/ket-qua-bdtx",
+                      "alias": "tuan-kiem",
+                      "cite": "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:126"
+                    }
+                  ]
+                },
+                {
+                  "label": "Nhân sự ca hôm nay",
+                  "route": "/cong-tac/nhan-su",
+                  "alias": "cong-tac",
+                  "cite": "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:165"
+                },
+                {
+                  "label": "Đã xử lý",
+                  "cite": "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:201",
+                  "items": [
+                    {
+                      "label": "Sổ đã ký",
+                      "route": "/giam-sat/so-da-ky",
+                      "alias": "giam-sat",
+                      "cite": "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:129"
+                    },
+                    {
+                      "label": "Công tác nghiệm thu (khi acceptance:read)",
+                      "route": "/nghiem-thu",
+                      "alias": "nghiem-thu",
+                      "cite": "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:131"
+                    }
+                  ]
+                },
+                {
+                  "label": "Khác",
+                  "cite": "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:207",
+                  "items": [
+                    {
+                      "label": "Bản đồ camera",
+                      "route": "/giam-sat/ban-do-camera",
+                      "alias": "giam-sat",
+                      "cite": "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:140"
+                    },
+                    {
+                      "label": "Dashboard tài sản",
+                      "route": "/giam-sat/tai-san",
+                      "alias": "giam-sat",
+                      "cite": "src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:141"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Chung",
+              "cite": "src/pages/WebRmmsCongTac/CommonTiles.tsx:23",
+              "items": [
+                {
+                  "label": "Lưu trữ",
+                  "route": "/luu-tru",
+                  "alias": "luu-tru",
+                  "cite": "src/pages/WebRmmsCongTac/CommonTiles.tsx:29"
+                },
+                {
+                  "label": "Chấm công",
+                  "route": "/cham-cong",
+                  "alias": "cham-cong",
+                  "cite": "src/pages/WebRmmsCongTac/CommonTiles.tsx:49"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Vấn đề",
+          "route": "/cuc/tuan/van-de-cong-viec",
+          "alias": "cuc",
+          "cite": "src/pages/WebRmmsShell/WebRmmsShellLayout.tsx:123",
+          "items": [
+            {
+              "label": "Vấn đề đang mở (lọc hôm nay)",
+              "route": "/van-de",
+              "alias": "van-de",
+              "cite": "src/pages/WebRmmsIssueHub/IssueHubPage.tsx:82"
+            },
+            {
+              "label": "Việc đang xử lý (lọc hôm nay)",
+              "route": "/cong-viec",
+              "alias": "cong-viec",
+              "cite": "src/pages/WebRmmsIssueHub/IssueHubPage.tsx:89"
+            },
+            {
+              "label": "Việc quá hạn (lọc hôm nay)",
+              "route": "/cong-viec",
+              "alias": "cong-viec",
+              "cite": "src/pages/WebRmmsIssueHub/IssueHubPage.tsx:96"
+            },
+            {
+              "label": "Ghi sự cố",
+              "route": "/van-de/moi",
+              "alias": "van-de",
+              "cite": "src/pages/WebRmmsIssueHub/IssueHubPage.tsx:135"
+            },
+            {
+              "label": "Giao việc xử lý",
+              "route": "/van-de",
+              "alias": "van-de",
+              "cite": "src/pages/WebRmmsIssueHub/IssueHubPage.tsx:146"
+            },
+            {
+              "label": "Vấn đề",
+              "cite": "src/pages/WebRmmsIssueHub/IssueHubPage.tsx:156",
+              "items": [
+                {
+                  "label": "Quản lý vấn đề",
+                  "route": "/van-de",
+                  "alias": "van-de",
+                  "cite": "src/pages/WebRmmsIssueHub/IssueHubPage.tsx:161"
+                },
+                {
+                  "label": "Bản đồ sự cố",
+                  "route": "/van-de?view=map",
+                  "alias": "van-de",
+                  "cite": "src/pages/WebRmmsIssueHub/IssueHubPage.tsx:177"
+                }
+              ]
+            },
+            {
+              "label": "Công việc",
+              "cite": "src/pages/WebRmmsIssueHub/IssueHubPage.tsx:191",
+              "items": [
+                {
+                  "label": "Danh sách công việc",
+                  "route": "/cong-viec",
+                  "alias": "cong-viec",
+                  "cite": "src/pages/WebRmmsIssueHub/IssueHubPage.tsx:196"
+                }
+              ]
+            },
+            {
+              "label": "Khác",
+              "cite": "src/pages/WebRmmsIssueHub/IssueHubPage.tsx:212",
+              "items": [
+                {
+                  "label": "Mẫu kiểm tra",
+                  "route": "/van-de/checklist",
+                  "alias": "van-de",
+                  "cite": "src/pages/WebRmmsIssueHub/IssueHubPage.tsx:217"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Công việc",
+          "route": "/cong-viec",
+          "alias": "cong-viec",
+          "cite": "src/pages/WebRmmsShell/WebRmmsShellLayout.tsx:128"
+        },
+        {
+          "label": "Tôi",
+          "route": "/toi",
+          "alias": "toi",
+          "cite": "src/pages/WebRmmsShell/WebRmmsShellLayout.tsx:133",
+          "items": [
+            {
+              "label": "Cấu hình chức vụ (phiên linm-soft)",
+              "route": "/cau-hinh-chuc-vu",
+              "alias": "toi",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:286"
+            },
+            {
+              "label": "Mimic user (mimic host)",
+              "route": "/web-rmms-role-gate",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:295"
+            },
+            {
+              "label": "Hàng đợi mất sóng",
+              "route": "/luu-tru",
+              "alias": "luu-tru",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:308"
+            },
+            {
+              "label": "Thông báo",
+              "route": "/thong-bao",
+              "alias": "thong-bao",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:321"
+            },
+            {
+              "label": "Góp ý hệ thống",
+              "route": "/toi/gop-y",
+              "alias": "gop-y",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:328"
+            },
+            {
+              "label": "Xem lý trình của tôi",
+              "route": "/toi/ly-trinh",
+              "alias": "toi",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:336"
+            },
+            {
+              "label": "Thiết bị đăng nhập",
+              "route": "/toi/thiet-bi",
+              "alias": "toi",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:344"
+            },
+            {
+              "label": "Đăng ký chữ ký",
+              "route": "/toi/chu-ky",
+              "alias": "toi",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:352"
+            },
+            {
+              "label": "Đổi mật khẩu",
+              "route": "/toi/doi-mat-khau",
+              "alias": "toi",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:360"
+            },
+            {
+              "label": "Cập nhật thông tin",
+              "route": "/toi/cap-nhat",
+              "alias": "toi",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:368"
+            },
+            {
+              "label": "Xem thông tin tổ chức",
+              "route": "/toi/to-chuc",
+              "alias": "toi",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:376"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pick",
+      "label": "Admin chưa chọn vai",
+      "tabs": [
+        {
+          "label": "Trang Chủ",
+          "route": "/trang-chu",
+          "alias": "trang-chu",
+          "cite": "src/pages/WebRmmsShell/WebRmmsShellLayout.tsx:118"
+        },
+        {
+          "label": "Tôi",
+          "route": "/toi",
+          "alias": "toi",
+          "cite": "src/pages/WebRmmsShell/WebRmmsShellLayout.tsx:133",
+          "items": [
+            {
+              "label": "Cấu hình chức vụ (phiên linm-soft)",
+              "route": "/cau-hinh-chuc-vu",
+              "alias": "toi",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:286"
+            },
+            {
+              "label": "Mimic user (mimic host)",
+              "route": "/web-rmms-role-gate",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:295"
+            },
+            {
+              "label": "Hàng đợi mất sóng",
+              "route": "/luu-tru",
+              "alias": "luu-tru",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:308"
+            },
+            {
+              "label": "Thông báo",
+              "route": "/thong-bao",
+              "alias": "thong-bao",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:321"
+            },
+            {
+              "label": "Góp ý hệ thống",
+              "route": "/toi/gop-y",
+              "alias": "gop-y",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:328"
+            },
+            {
+              "label": "Xem lý trình của tôi",
+              "route": "/toi/ly-trinh",
+              "alias": "toi",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:336"
+            },
+            {
+              "label": "Thiết bị đăng nhập",
+              "route": "/toi/thiet-bi",
+              "alias": "toi",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:344"
+            },
+            {
+              "label": "Đăng ký chữ ký",
+              "route": "/toi/chu-ky",
+              "alias": "toi",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:352"
+            },
+            {
+              "label": "Đổi mật khẩu",
+              "route": "/toi/doi-mat-khau",
+              "alias": "toi",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:360"
+            },
+            {
+              "label": "Cập nhật thông tin",
+              "route": "/toi/cap-nhat",
+              "alias": "toi",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:368"
+            },
+            {
+              "label": "Xem thông tin tổ chức",
+              "route": "/toi/to-chuc",
+              "alias": "toi",
+              "cite": "src/pages/WebRmmsShell/MeTabPage.tsx:376"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,565 @@
+{
+  "schemaVersion": "2",
+  "skillId": "gen-feature-harness",
+  "alias": "bien-ban",
+  "slug": "web-rmms-bien-ban",
+  "title": "Đề nghị biên bản",
+  "lane": "web",
+  "formType": "list",
+  "domain": "patrol",
+  "layers": {
+    "L1_context": {
+      "exist": true,
+      "path": "docs/context/features/web-rmms-bien-ban.md"
+    },
+    "L2_demo": {
+      "exist": false,
+      "path": null
+    },
+    "L3_specs": {
+      "exist": true,
+      "path": "specs/web-rmms-bien-ban",
+      "status": "done",
+      "prototype": "specs/web-rmms-bien-ban/ui/prototype/index.html"
+    },
+    "L4_app": {
+      "exist": true,
+      "mfe": "Linm.Web.RMMS.Mobile",
+      "pages": [
+        "src/pages/WebRmmsBienBan/WebRmmsBienBanLayout.tsx",
+        "src/pages/WebRmmsBienBan/BienBanListPage.tsx",
+        "src/pages/WebRmmsBienBan/BienBanCreateTdPage.tsx",
+        "src/pages/WebRmmsBienBan/BienBanCreateTkPage.tsx",
+        "src/pages/WebRmmsBienBan/BienBanDetailPage.tsx"
+      ],
+      "services": [
+        "src/services/patrol/endpoint.ts",
+        "src/services/patrol/lookupStatic.ts",
+        "src/services/patrol/lookups.ts",
+        "src/pages/WebRmmsBienBan/lookupStatic.ts",
+        "src/pages/WebRmmsBienBan/paths.ts"
+      ]
+    },
+    "L5_state": {
+      "exist": true,
+      "statusMd": "specs/web-rmms-bien-ban/STATUS.md",
+      "store": null
+    },
+    "L6_api": {
+      "exist": true,
+      "backend": "Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/Patrol/Controllers/PatrolPetitionsController.cs · Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/Patrol/Services/PatrolPetitionService.cs · Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/Patrol/Controllers/PatrolJournalLinesController.cs · Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/Patrol/Controllers/PatrolFindingsController.cs",
+      "prefix": "api/v1/"
+    }
+  },
+  "urls": {
+    "mfeStdUrl": null,
+    "reviewUrl": null,
+    "mfeStdRoute": "/bien-ban"
+  },
+  "integrate": [
+    {
+      "uiCallSite": "src/pages/WebRmmsBienBan/BienBanListPage.tsx:55",
+      "apiRoute": "api/v1/patrol/petitions",
+      "method": "GET"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsBienBan/BienBanDetailPage.tsx:51",
+      "apiRoute": "api/v1/patrol/petitions/{id}",
+      "method": "GET"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsBienBan/BienBanCreateTdPage.tsx:188",
+      "apiRoute": "api/v1/patrol/journal-lines/{id}",
+      "method": "GET"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsBienBan/BienBanCreateTdPage.tsx:317",
+      "apiRoute": "api/v1/patrol/petitions",
+      "method": "POST"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsBienBan/BienBanCreateTdPage.tsx:329",
+      "apiRoute": "api/v1/patrol/journal-lines/{id}",
+      "method": "PUT"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsBienBan/BienBanCreateTkPage.tsx:163",
+      "apiRoute": "api/v1/patrol/findings/{id}",
+      "method": "GET"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsBienBan/BienBanCreateTkPage.tsx:167",
+      "apiRoute": "api/v1/integration/road-routes/search",
+      "method": "GET"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsBienBan/BienBanCreateTkPage.tsx:305",
+      "apiRoute": "api/v1/patrol/petitions",
+      "method": "POST"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsBienBan/BienBanCreateTkPage.tsx:318",
+      "apiRoute": "api/v1/patrol/findings/{id}",
+      "method": "PUT"
+    }
+  ],
+  "card": {
+    "summary": "Sổ «Đề nghị biên bản» (/bien-ban) cho cán bộ tuần đường / tuần kiểm: danh sách kiến nghị loại hành lang (kind=hanh-lang) có tìm kiếm, tạo đề nghị từ một dòng nhật ký tuần đường (?journalLineId) hoặc một phiếu phát hiện tuần kiểm (?findingId) — lưu = POST kiến nghị rồi PUT cập nhật bản ghi cha — và xem chi tiết chỉ đọc (nút «Mở sổ 07» tắt vì Mobile chưa host). Dùng chung API kiến nghị với /kien-nghi (card dot-tuan).",
+    "routes": [
+      {
+        "route": "/bien-ban (layout)",
+        "page": "src/pages/WebRmmsBienBan/WebRmmsBienBanLayout.tsx:8",
+        "children": [
+          "src/index.tsx:1294"
+        ]
+      },
+      {
+        "route": "/bien-ban",
+        "page": "src/pages/WebRmmsBienBan/BienBanListPage.tsx:32",
+        "children": [
+          "src/pages/WebRmmsBienBan/BienBanListPage.tsx:114",
+          "src/pages/WebRmmsBienBan/BienBanListPage.tsx:124",
+          "src/pages/WebRmmsBienBan/BienBanListPage.tsx:149",
+          "src/pages/WebRmmsBienBan/BienBanListPage.tsx:158"
+        ]
+      },
+      {
+        "route": "/bien-ban/td/new?journalLineId=",
+        "page": "src/pages/WebRmmsBienBan/BienBanCreateTdPage.tsx:82",
+        "children": [
+          "src/pages/WebRmmsBienBan/BienBanCreateTdPage.tsx:422",
+          "src/pages/WebRmmsBienBan/BienBanCreateTdPage.tsx:430",
+          "src/pages/WebRmmsBienBan/BienBanCreateTdPage.tsx:451",
+          "src/pages/WebRmmsBienBan/BienBanCreateTdPage.tsx:472",
+          "src/pages/WebRmmsBienBan/BienBanCreateTdPage.tsx:500",
+          "src/pages/WebRmmsBienBan/BienBanCreateTdPage.tsx:513",
+          "src/pages/WebRmmsBienBan/BienBanCreateTdPage.tsx:533",
+          "src/pages/WebRmmsBienBan/BienBanCreateTdPage.tsx:547",
+          "src/pages/WebRmmsBienBan/BienBanCreateTdPage.tsx:586",
+          "src/pages/WebRmmsBienBan/BienBanCreateTdPage.tsx:595",
+          "src/pages/WebRmmsBienBan/BienBanCreateTdPage.tsx:616"
+        ]
+      },
+      {
+        "route": "/bien-ban/tk/new?findingId=",
+        "page": "src/pages/WebRmmsBienBan/BienBanCreateTkPage.tsx:57",
+        "children": [
+          "src/pages/WebRmmsBienBan/BienBanCreateTkPage.tsx:408",
+          "src/pages/WebRmmsBienBan/BienBanCreateTkPage.tsx:416",
+          "src/pages/WebRmmsBienBan/BienBanCreateTkPage.tsx:450",
+          "src/pages/WebRmmsBienBan/BienBanCreateTkPage.tsx:464",
+          "src/pages/WebRmmsBienBan/BienBanCreateTkPage.tsx:492",
+          "src/pages/WebRmmsBienBan/BienBanCreateTkPage.tsx:505",
+          "src/pages/WebRmmsBienBan/BienBanCreateTkPage.tsx:525",
+          "src/pages/WebRmmsBienBan/BienBanCreateTkPage.tsx:539",
+          "src/pages/WebRmmsBienBan/BienBanCreateTkPage.tsx:578",
+          "src/pages/WebRmmsBienBan/BienBanCreateTkPage.tsx:587",
+          "src/pages/WebRmmsBienBan/BienBanCreateTkPage.tsx:608"
+        ]
+      },
+      {
+        "route": "/bien-ban/:id",
+        "page": "src/pages/WebRmmsBienBan/BienBanDetailPage.tsx:31",
+        "children": [
+          "src/pages/WebRmmsBienBan/BienBanDetailPage.tsx:112",
+          "src/pages/WebRmmsBienBan/BienBanDetailPage.tsx:139"
+        ]
+      }
+    ],
+    "dataFlow": [
+      {
+        "step": 1,
+        "trigger": "mở /bien-ban · gõ ô tìm (debounce 300 ms)",
+        "apiRoute": "api/v1/patrol/petitions?kind=hanh-lang&search&page=1&pageSize=50",
+        "method": "GET",
+        "evidence": "src/pages/WebRmmsBienBan/BienBanListPage.tsx:55"
+      },
+      {
+        "step": 2,
+        "trigger": "bấm thẻ → /bien-ban/{id}",
+        "apiRoute": "api/v1/patrol/petitions/{id}",
+        "method": "GET",
+        "evidence": "src/pages/WebRmmsBienBan/BienBanDetailPage.tsx:51"
+      },
+      {
+        "step": 3,
+        "trigger": "mở /bien-ban/td/new?journalLineId={id} — điền sẵn Km + Nội dung từ dòng nhật ký",
+        "apiRoute": "api/v1/patrol/journal-lines/{id}",
+        "method": "GET",
+        "evidence": "src/pages/WebRmmsBienBan/BienBanCreateTdPage.tsx:188"
+      },
+      {
+        "step": 4,
+        "trigger": "TD bấm Lưu (bước 1/2)",
+        "apiRoute": "api/v1/patrol/petitions",
+        "method": "POST",
+        "evidence": "src/pages/WebRmmsBienBan/BienBanCreateTdPage.tsx:317"
+      },
+      {
+        "step": 5,
+        "trigger": "TD bấm Lưu (bước 2/2) — ghi lại cả dòng nhật ký với violationFlag=true",
+        "apiRoute": "api/v1/patrol/journal-lines/{id}",
+        "method": "PUT",
+        "evidence": "src/pages/WebRmmsBienBan/BienBanCreateTdPage.tsx:329"
+      },
+      {
+        "step": 6,
+        "trigger": "mở /bien-ban/tk/new?findingId={id} — điền sẵn Km + Nội dung + Hành động vi phạm từ phiếu",
+        "apiRoute": "api/v1/patrol/findings/{id}",
+        "method": "GET",
+        "evidence": "src/pages/WebRmmsBienBan/BienBanCreateTkPage.tsx:163"
+      },
+      {
+        "step": 7,
+        "trigger": "cùng lúc bước 6 — tra tuyến theo sessionRoute của phiếu",
+        "apiRoute": "api/v1/integration/road-routes/search",
+        "method": "GET",
+        "evidence": "src/services/patrol/lookups.ts:89"
+      },
+      {
+        "step": 8,
+        "trigger": "TK bấm Lưu (bước 1/2) — kèm findingId",
+        "apiRoute": "api/v1/patrol/petitions",
+        "method": "POST",
+        "evidence": "src/pages/WebRmmsBienBan/BienBanCreateTkPage.tsx:305"
+      },
+      {
+        "step": 9,
+        "trigger": "TK bấm Lưu (bước 2/2) — ghi violationAction lên phiếu",
+        "apiRoute": "api/v1/patrol/findings/{id}",
+        "method": "PUT",
+        "evidence": "src/pages/WebRmmsBienBan/BienBanCreateTkPage.tsx:318"
+      }
+    ],
+    "rules": [
+      {
+        "kind": "permission",
+        "text": "FE: chỉ kiểm token (hasAccessToken) — khách thấy «Đăng nhập để xem đề nghị biên bản» + nút về /dang-nhap; không kiểm permission code (MobilePerm.petitionWrite khai báo nhưng màn không dùng)",
+        "evidence": "src/pages/WebRmmsBienBan/BienBanListPage.tsx:87"
+      },
+      {
+        "kind": "permission",
+        "text": "BE kiến nghị: list / chi tiết cần rmms-field:patrol-sessions:read | rmms-mobile:petition:read; tạo cần rmms-field:patrol-sessions:write | rmms-mobile:petition:write",
+        "evidence": "api/src/RMMS.Service.Api/Domains/Patrol/Controllers/PatrolPetitionsController.cs:24"
+      },
+      {
+        "kind": "permission",
+        "text": "BE kiến nghị: phạm vi IPatrolDataScope — RestrictsRoutes thì chỉ thấy kiến nghị có Route được phép; chi tiết ngoài phạm vi → 404",
+        "evidence": "api/src/RMMS.Service.Api/Domains/Patrol/Services/PatrolPetitionService.cs:110"
+      },
+      {
+        "kind": "permission",
+        "text": "BE bản ghi cha: GET journal-lines/{id} cần patrol-sessions:read | rmms-mobile:journal:read; PUT cần patrol-sessions:write | journal:write | book:sign. GET findings/{id} cần patrol-sessions:read | finding:read | inspect:read; PUT chỉ rmms-mobile:finding:write",
+        "evidence": "api/src/RMMS.Service.Api/Domains/Patrol/Controllers/PatrolFindingsController.cs:122"
+      },
+      {
+        "kind": "permission",
+        "text": "Lối vào: hub Tuần kiểm › Báo cáo › «Biên bản» → /bien-ban; nhóm việc bao-ve có «Danh sách biên bản» và nút «Lập biên bản» trên từng phiếu → /bien-ban/tk/new?findingId; menu Cục module inspect «Biên bản»",
+        "evidence": "src/pages/WebRmmsMobileA/InspectGroupPage.tsx:210"
+      },
+      {
+        "kind": "state",
+        "text": "Danh sách cố định kind=hanh-lang, 50 dòng đầu, không phân trang; kiến nghị loại khác (tạo ở /kien-nghi) không hiện",
+        "evidence": "src/pages/WebRmmsBienBan/BienBanListPage.tsx:56"
+      },
+      {
+        "kind": "state",
+        "text": "Nhãn trạng thái chỉ có «Mới» (moi); giá trị khác → «Chưa phân loại»",
+        "evidence": "src/pages/WebRmmsBienBan/BienBanListPage.tsx:28"
+      },
+      {
+        "kind": "state",
+        "text": "Đơn vị gửi điền sẵn bằng userName của hồ sơ; GPS tự đọc khi mở form; Loại khoá = Hành lang (select disabled); status gửi lên = moi",
+        "evidence": "src/pages/WebRmmsBienBan/BienBanCreateTdPage.tsx:163"
+      },
+      {
+        "kind": "state",
+        "text": "Lưu xong → toast «Đã tạo đề nghị biên bản» và thay URL sang /bien-ban/{id}; form có LeaveConfirmModal khi rời trang lúc dirty",
+        "evidence": "src/pages/WebRmmsBienBan/BienBanCreateTdPage.tsx:338"
+      },
+      {
+        "kind": "state",
+        "text": "Chi tiết: SO07_HOSTED = false → nút «Mở sổ 07» disabled + dòng «Sổ 07 chưa có trên Mobile — mở trên Web.»",
+        "evidence": "src/pages/WebRmmsBienBan/paths.ts:12"
+      },
+      {
+        "kind": "required",
+        "text": "TD: bản ghi cha (journalLineId tải được) · bật «Đề nghị lập biên bản» · Đơn vị gửi · Tuyến · Km · Nội dung · GPS OK hoặc tích «Không có mặt tại hiện trường» — banner lỗi + cuộn tới ô đầu",
+        "evidence": "src/pages/WebRmmsBienBan/BienBanCreateTdPage.tsx:305"
+      },
+      {
+        "kind": "required",
+        "text": "TK: như TD nhưng thay cờ bằng «Hành động vi phạm» (lap-bien-ban | de-nghi-vphc); Tuyến bắt buộc theo profile.routeRequired",
+        "evidence": "src/pages/WebRmmsBienBan/BienBanCreateTkPage.tsx:294"
+      },
+      {
+        "kind": "validation",
+        "text": "BE tạo: SenderUnit · Route · KmText · Content bắt buộc; Kind ∈ {hu-hong, hanh-lang, atgt, tuan-duong, khac}; NoFace = false thì bắt buộc Lat/Lng → 422",
+        "evidence": "api/src/RMMS.Service.Api/Domains/Patrol/Services/PatrolPetitionService.cs:119"
+      },
+      {
+        "kind": "validation",
+        "text": "BE list: search khớp từng từ trên Code · Route · KmText · Content (không dấu)",
+        "evidence": "api/src/RMMS.Service.Api/Domains/Patrol/Services/PatrolPetitionService.cs:68"
+      }
+    ],
+    "native": {
+      "screens": [
+        {
+          "screen": "BienBanListPage",
+          "blocks": [
+            "SearchInput",
+            "PillRow(Từ tuần đường · Từ tuần kiểm)",
+            "Loading",
+            "ErrorText",
+            "EmptyState",
+            "List(Card: mã · chip trạng thái · loại · tuyến · km · nội dung 120 ký tự)"
+          ],
+          "mapRef": "docs/html-to-native-map.md"
+        },
+        {
+          "screen": "BienBanCreateTdPage",
+          "blocks": [
+            "ValidationBanner",
+            "ReadOnlyField(Nguồn)",
+            "ToggleButton(Đề nghị lập biên bản)",
+            "TextInput(Đơn vị gửi)",
+            "RouteChainageField(point)",
+            "Select(disabled)",
+            "TextArea",
+            "Checkbox(Không có mặt)",
+            "GpsStatus + Retry",
+            "GhostButton(Mở nhật ký Field)",
+            "ActionBar(Huỷ · Lưu)",
+            "LeaveConfirmModal"
+          ],
+          "mapRef": "docs/html-to-native-map.md"
+        },
+        {
+          "screen": "BienBanCreateTkPage",
+          "blocks": [
+            "ValidationBanner",
+            "ReadOnlyField(Nguồn)",
+            "Select(Hành động vi phạm)",
+            "TextInput(Đơn vị gửi)",
+            "RouteChainageField(point)",
+            "Select(disabled)",
+            "TextArea",
+            "Checkbox(Không có mặt)",
+            "GpsStatus + Retry",
+            "GhostButton(Mở phiếu phát hiện Field)",
+            "ActionBar(Huỷ · Lưu)",
+            "LeaveConfirmModal"
+          ],
+          "mapRef": "docs/html-to-native-map.md"
+        },
+        {
+          "screen": "BienBanDetailPage",
+          "blocks": [
+            "Loading",
+            "ErrorText",
+            "Card(ReadOnly)",
+            "SecondaryButton(disabled · Mở sổ 07)"
+          ],
+          "mapRef": "docs/html-to-native-map.md"
+        }
+      ],
+      "nativeOnly": [
+        "gps"
+      ]
+    }
+  },
+  "sources": [
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsBienBan/BienBanListPage.tsx",
+      "sha1": "d17e614b7c4b3361eb60fa9f2dd0e5cbdc79ed2e"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsBienBan/BienBanCreateTdPage.tsx",
+      "sha1": "514ddb91d5e48c6e42733506e803098be54556aa"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsBienBan/BienBanCreateTkPage.tsx",
+      "sha1": "0c99602b1b4fbe4a6e1e968428887bee90992f33"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsBienBan/BienBanDetailPage.tsx",
+      "sha1": "4f9a6ea119a02a6cbec59e96661cb3bacef9e408"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsBienBan/WebRmmsBienBanLayout.tsx",
+      "sha1": "07e7c5c19bd7dbf08d4697f2859849756b9b1097"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsBienBan/paths.ts",
+      "sha1": "3170a13d841df3177b9dbfbb8c418e68ad20201b"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsBienBan/lookupStatic.ts",
+      "sha1": "0136b69b741b783b16cd96e3101309e60f5f0941"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/index.tsx",
+      "sha1": "6f90286b3cbfc5d9896c0e0f763001d4608a8135",
+      "anchors": [
+        "<Route path=\"bien-ban\" element={<WebRmmsBienBanLayout />}>"
+      ],
+      "span": 6
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/services/patrol/endpoint.ts",
+      "sha1": "822996de68f1f1ac0aa54ff1384653a8748fe98c",
+      "anchors": [
+        "const PETITION_BASE = '/patrol/petitions';",
+        "export const patrolPetitionsEndpoint = {",
+        "get<BffResponse<PatrolJournalLineDto>>(`${JOURNAL_BASE}/${id}`)",
+        "update: async (id: string, body: UpdatePatrolJournalLineRequest)",
+        "get<BffResponse<PatrolFindingDto>>(`${FINDING_BASE}/${id}`)",
+        "update: async (id: string, body: UpdatePatrolFindingRequest)"
+      ],
+      "span": 23
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/services/patrol/lookupStatic.ts",
+      "sha1": "285d990bcd405e888c2adab9d0136a6a848cf618",
+      "anchors": [
+        "export const PETITION_STATUS_LOOKUP_STATIC"
+      ],
+      "span": 3
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsMobileA/InspectHubPage.tsx",
+      "sha1": "64bc313854367302efa1cea97ffe487f890bf210",
+      "anchors": [
+        "const BIEN_BAN_PATH = '/bien-ban';",
+        "testId: 'row-inspect-bien-ban',"
+      ],
+      "span": 6
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsMobileA/InspectGroupPage.tsx",
+      "sha1": "ef744275a024bf9c164cba3837e8808c159bddac",
+      "anchors": [
+        "key: 'bien-ban-list',",
+        "navigate(bienBanPaths.createTkWithParent(row.id))"
+      ],
+      "span": 4
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsCuc/moduleMenu.ts",
+      "sha1": "e8b6dc05261f2af60e3914723130998a67a17fb5",
+      "anchors": [
+        "item('inspect', 'minutes', 'Biên bản', BIEN_BAN_BASE"
+      ],
+      "span": 1
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/router/appBack.ts",
+      "sha1": "d8a03cb3d4d8e5e2904cf1f9269e161a793b766c",
+      "anchors": [
+        "['/bien-ban', entry()],",
+        "'/bien-ban/td/new',"
+      ],
+      "span": 4
+    },
+    {
+      "repo": "Linm.RMMS.WebService",
+      "branch": "dev",
+      "path": "api/src/RMMS.Service.Api/Domains/Patrol/Controllers/PatrolPetitionsController.cs",
+      "sha1": "e7ddbb6c2d59380a532a1285652a33a599427f11",
+      "anchors": [
+        "[Route(\"api/v1/patrol/petitions\")]"
+      ],
+      "span": 60
+    },
+    {
+      "repo": "Linm.RMMS.WebService",
+      "branch": "dev",
+      "path": "api/src/RMMS.Service.Api/Domains/Patrol/Services/PatrolPetitionService.cs",
+      "sha1": "26be33748bf18489647e4525036c40e7553a9a90",
+      "anchors": [
+        "q = q.WhereEachWord(search",
+        "if (access.RestrictsRoutes && !access.AllowsRoute(entity.Route)) return null;",
+        "throw new ArgumentException(\"SenderUnit bắt buộc.\");"
+      ],
+      "span": 16
+    },
+    {
+      "repo": "Linm.RMMS.WebService",
+      "branch": "dev",
+      "path": "api/src/RMMS.Service.Api/Domains/Patrol/Controllers/PatrolJournalLinesController.cs",
+      "sha1": "326a999998c49aa1d4c2549137509ab411df8ac3",
+      "anchors": [
+        "[HttpGet(\"{id:guid}\")]",
+        "[HttpPut(\"{id:guid}\")]",
+        "\"rmms-mobile:journal:write\""
+      ],
+      "span": 3
+    },
+    {
+      "repo": "Linm.RMMS.WebService",
+      "branch": "dev",
+      "path": "api/src/RMMS.Service.Api/Domains/Patrol/Controllers/PatrolFindingsController.cs",
+      "sha1": "3eff5c092f716beb1eed2beb2f30b0a405b2f4af",
+      "anchors": [
+        "[HttpGet(\"{id:guid}\")]",
+        "[HttpPut(\"{id:guid}\")]",
+        "\"rmms-mobile:inspect:read\""
+      ],
+      "span": 5
+    }
+  ],
+  "watchDirs": [
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsBienBan",
+      "files": [
+        "BienBanCreateTdPage.tsx",
+        "BienBanCreateTkPage.tsx",
+        "BienBanDetailPage.tsx",
+        "BienBanListPage.tsx",
+        "WebRmmsBienBanLayout.tsx",
+        "index.ts",
+        "lookupStatic.ts",
+        "paths.ts",
+        "styles.module.css"
+      ]
+    }
+  ],
+  "sourceCommit": {
+    "Linm.Web.RMMS.Mobile": "05f52c85fc38087eb69ee09e3169cc4eae406172",
+    "Linm.RMMS.WebService": "766fc2d7e438d4f7ed143ce6e046b0021f945aba"
+  },
+  "fresh": true,
+  "skillVersion": "R1",
+  "updatedAt": "2026-12-05T03:31:37Z"
+}
