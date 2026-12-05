@@ -1,0 +1,142 @@
+{
+  "schemaVersion": "2",
+  "skillId": "gen-feature-harness",
+  "alias": "van-de",
+  "slug": "web-rmms-incident",
+  "hangMucCode": "06",
+  "title": "Vấn đề (danh sách · bản đồ sự cố · chi tiết · đóng · mẫu kiểm tra)",
+  "lane": "web",
+  "formType": "list",
+  "domain": "incident",
+  "layers": {
+    "L1_context": { "exist": true, "path": "docs/context/features/web-rmms-incident.md" },
+    "L2_demo": { "exist": false, "path": null },
+    "L3_specs": { "exist": true, "path": "specs/web-rmms-incident", "status": "done", "prototype": "specs/web-rmms-incident/ui/prototype/index.html" },
+    "L4_app": {
+      "exist": true,
+      "mfe": "Linm.Web.RMMS.Mobile",
+      "pages": [
+        "src/pages/WebRmmsIncident/WebRmmsIncidentLayout.tsx",
+        "src/pages/WebRmmsIncident/IncidentListPage.tsx",
+        "src/pages/WebRmmsIncident/IncidentCreatePage.tsx",
+        "src/pages/WebRmmsIncident/IncidentDetailPage.tsx",
+        "src/pages/WebRmmsIncident/IncidentChecklistConfigPage.tsx",
+        "src/pages/WebRmmsIncident/aliasRedirects.tsx"
+      ],
+      "services": [
+        "src/services/incident/endpoint.ts",
+        "src/services/patrol/endpoint.ts",
+        "src/services/patrol/lookups.ts",
+        "src/pages/WebRmmsIncident/camIncidentAccess.ts",
+        "src/pages/WebRmmsIncident/useIncidentSeverities.ts"
+      ]
+    },
+    "L5_state": { "exist": true, "statusMd": "specs/web-rmms-incident/STATUS.md", "store": "component state từng màn + sessionStorage rmms.incident.listFilter (bộ lọc danh sách, mặc định hôm nay ICT) + query ?status/from/to/group/view=map/sessionId/focus từ hub + ?peer=chat|estimate ở chi tiết" },
+    "L6_api": { "exist": true, "backend": "Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/Incident/Controllers/IncidentsController.cs", "prefix": "api/v1/" }
+  },
+  "urls": { "mfeStdUrl": null, "reviewUrl": null, "mfeStdRoute": "/van-de" },
+  "integrate": [
+    { "uiCallSite": "src/pages/WebRmmsIncident/IncidentListPage.tsx:269", "apiRoute": "api/v1/incident/incidents?page=1&pageSize=50&search&status&severity&incidentType&routeName&kmFrom&kmTo&fromDate&toDate&group", "method": "GET" },
+    { "uiCallSite": "src/pages/WebRmmsIncident/IncidentListPage.tsx:256", "apiRoute": "api/v1/patrol/sessions/{id}", "method": "GET" },
+    { "uiCallSite": "src/pages/WebRmmsIncident/IncidentListPage.tsx:257", "apiRoute": "api/v1/patrol/findings?sessionId&page=1&pageSize=50", "method": "GET" },
+    { "uiCallSite": "src/pages/WebRmmsIncident/IncidentListPage.tsx:349", "apiRoute": "api/v1/integration/road-routes/search?pageSize=200", "method": "GET" },
+    { "uiCallSite": "src/pages/WebRmmsIncident/IncidentDetailPage.tsx:112", "apiRoute": "api/v1/incident/incidents/{id}", "method": "GET" },
+    { "uiCallSite": "src/pages/WebRmmsIncident/IncidentDetailPage.tsx:144", "apiRoute": "api/v1/incident/incidents/{id}/close", "method": "POST" },
+    { "uiCallSite": "src/pages/WebRmmsIncident/useIncidentSeverities.ts:12", "apiRoute": "api/v1/incident/incidents/init-data", "method": "GET" },
+    { "uiCallSite": "src/pages/WebRmmsIncident/IncidentChecklistConfigPage.tsx:55", "apiRoute": "api/v1/integration/asset-types?page=1&pageSize=200", "method": "GET" },
+    { "uiCallSite": "src/pages/WebRmmsIncident/IncidentChecklistConfigPage.tsx:79", "apiRoute": "api/v1/incident/checklist?assetTypeCode", "method": "GET" },
+    { "uiCallSite": "src/pages/WebRmmsIncident/IncidentChecklistConfigPage.tsx:128", "apiRoute": "api/v1/incident/checklist/tabs", "method": "POST" },
+    { "uiCallSite": "src/pages/WebRmmsIncident/IncidentChecklistConfigPage.tsx:131", "apiRoute": "api/v1/incident/checklist/lines", "method": "POST" },
+    { "uiCallSite": "src/pages/WebRmmsIncident/IncidentChecklistConfigPage.tsx:133", "apiRoute": "api/v1/incident/checklist/tabs/{id}", "method": "PATCH" },
+    { "uiCallSite": "src/pages/WebRmmsIncident/IncidentChecklistConfigPage.tsx:135", "apiRoute": "api/v1/incident/checklist/lines/{id}", "method": "PATCH" },
+    { "uiCallSite": "src/pages/WebRmmsIncident/IncidentChecklistConfigPage.tsx:137", "apiRoute": "api/v1/incident/checklist/tabs/{id}", "method": "DELETE" },
+    { "uiCallSite": "src/pages/WebRmmsIncident/IncidentChecklistConfigPage.tsx:139", "apiRoute": "api/v1/incident/checklist/lines/{id}", "method": "DELETE" },
+    { "uiCallSite": "src/pages/WebRmmsIncident/IncidentCreatePage.tsx:1241", "apiRoute": "api/v1/incident/incidents", "method": "POST" }
+  ],
+  "card": {
+    "summary": "Tính năng «Vấn đề» /van-de: danh sách sự cố (mặc định lọc hôm nay ICT, chip trạng thái / mức độ, sheet lọc tuyến · loại · trạng thái · khoảng ngày, nhóm theo đơn vị) + tab «Bản đồ sự cố» (GisMapPage incidentOnly) → chi tiết /van-de/:id (thông tin, ảnh có ghim, Trao đổi · Ước lượng · Giao việc xử lý, Đóng sự cố) · tạo /van-de/moi (IncidentCreatePage, chi tiết ở card phan-anh) · cấu hình mẫu kiểm tra theo loại tài sản /van-de/checklist. Lối vào chính: hub «Vấn đề và công việc» (tab shell Vấn đề). Ai đăng nhập đọc được theo phạm vi dữ liệu; tạo cần rmms-mobile:incident:create, giao việc cần incident:assign (v1 đang UI_PERMISSION_OFF).",
+    "routes": [
+      { "route": "/van-de", "page": "src/pages/WebRmmsIncident/IncidentListPage.tsx:167", "children": ["src/pages/WebRmmsIncident/WebRmmsIncidentLayout.tsx:7", "src/pages/WebRmmsIncident/IncidentListPage.tsx:563", "src/pages/WebRmmsIncident/IncidentListPage.tsx:585", "src/pages/WebRmmsIncident/IncidentListPage.tsx:605", "src/pages/WebRmmsIncident/IncidentListPage.tsx:740"] },
+      { "route": "/van-de/moi", "page": "src/pages/WebRmmsIncident/IncidentCreatePage.tsx:313", "children": [] },
+      { "route": "/van-de/checklist", "page": "src/pages/WebRmmsIncident/IncidentChecklistConfigPage.tsx:35", "children": [] },
+      { "route": "/van-de/:id", "page": "src/pages/WebRmmsIncident/IncidentDetailPage.tsx:83", "children": ["src/pages/WebRmmsIncident/IncidentDetailPage.tsx:207", "src/pages/WebRmmsIncident/IncidentDetailPage.tsx:296"] },
+      { "route": "/incident · /incident/new · /incident/:id", "page": "src/pages/WebRmmsIncident/aliasRedirects.tsx:6", "children": [] }
+    ],
+    "dataFlow": [
+      { "step": 1, "trigger": "mở /van-de: đọc bộ lọc đã lưu (sessionStorage rmms.incident.listFilter, mặc định hôm nay ICT); query ?group/from/to/status từ hub ghi đè và lưu lại", "apiRoute": "—", "method": "—", "evidence": "src/pages/WebRmmsIncident/IncidentListPage.tsx:192" },
+      { "step": 2, "trigger": "có ?sessionId (đợt tuần kiểm): lấy đợt để khoanh tuyến + Km, lấy phát hiện của đợt để nối incidentId → phiếu", "apiRoute": "api/v1/patrol/sessions/{id} · api/v1/patrol/findings?sessionId", "method": "GET", "evidence": "src/pages/WebRmmsIncident/IncidentListPage.tsx:254" },
+      { "step": 3, "trigger": "tải danh sách (≤50, không phân trang thêm) + summary nhóm đơn vị; mất mạng → banner, không giả dữ liệu", "apiRoute": "api/v1/incident/incidents", "method": "GET", "evidence": "src/pages/WebRmmsIncident/IncidentListPage.tsx:269" },
+      { "step": 4, "trigger": "danh mục tuyến cho sheet lọc", "apiRoute": "api/v1/integration/road-routes/search?pageSize=200", "method": "GET", "evidence": "src/pages/WebRmmsIncident/IncidentListPage.tsx:349" },
+      { "step": 5, "trigger": "tab «Bản đồ sự cố» (hoặc ?view=map): GisMapPage embedded incidentOnly nhận cùng bộ lọc, bấm pin → /van-de/:id (API bản đồ chưa đọc trong card này)", "apiRoute": "—", "method": "—", "evidence": "src/pages/WebRmmsIncident/IncidentListPage.tsx:585" },
+      { "step": 6, "trigger": "mở /van-de/:id: tải chi tiết; ?peer=chat|estimate → chuyển thẳng sang trao đổi / ước lượng", "apiRoute": "api/v1/incident/incidents/{id}", "method": "GET", "evidence": "src/pages/WebRmmsIncident/IncidentDetailPage.tsx:112" },
+      { "step": 7, "trigger": "chi tiết: nhãn mức độ từ init-data severities (lỗi → danh mục tĩnh)", "apiRoute": "api/v1/incident/incidents/init-data", "method": "GET", "evidence": "src/pages/WebRmmsIncident/useIncidentSeverities.ts:12" },
+      { "step": 8, "trigger": "«Đóng sự cố» (kèm ghi chú tuỳ chọn) → cập nhật row + toast", "apiRoute": "api/v1/incident/incidents/{id}/close", "method": "POST", "evidence": "src/pages/WebRmmsIncident/IncidentDetailPage.tsx:144" },
+      { "step": 9, "trigger": "/van-de/checklist: loại tài sản → mẫu (tab + hạng mục) → thêm / đổi tên / ẩn hiện / lên xuống / xoá, mỗi thao tác xong tải lại mẫu", "apiRoute": "api/v1/integration/asset-types · api/v1/incident/checklist (+ /tabs · /lines)", "method": "GET/POST/PATCH/DELETE", "evidence": "src/pages/WebRmmsIncident/IncidentChecklistConfigPage.tsx:116" },
+      { "step": 10, "trigger": "FAB «+» / banner «Nhận diện sự cố» → /van-de/moi (luồng tạo: xem card phan-anh)", "apiRoute": "api/v1/incident/incidents", "method": "POST", "evidence": "src/pages/WebRmmsIncident/IncidentCreatePage.tsx:1241" }
+    ],
+    "rules": [
+      { "kind": "permission", "text": "FE list/detail không có cổng khách hay kiểm mã đọc — chưa thấy trong code; BE list + chi tiết cần rmms-field:incidents:read | rmms-mobile:incident:read", "evidence": "api/src/RMMS.Service.Api/Domains/Incident/Controllers/IncidentsController.cs:25" },
+      { "kind": "permission", "text": "Tạo (FAB, banner, nút Mẫu kiểm tra): v2 theo mã rmms-mobile:incident:create trên hồ sơ (issueAccessV2); v1 camIncidentAccess — UI_PERMISSION_OFF = true đang mở cho mọi người", "evidence": "src/pages/WebRmmsIncident/IncidentListPage.tsx:178" },
+      { "kind": "permission", "text": "Nút Giao việc trên thẻ: v2 incident:assign, v1 camIncidentCanAssign; ẩn khi danh sách theo đợt (?sessionId)", "evidence": "src/pages/WebRmmsIncident/IncidentListPage.tsx:190" },
+      { "kind": "permission", "text": "Chi tiết: «Đóng sự cố» khi có incident:create và KHÔNG có incident:assign; «Giao việc xử lý» khi incident:assign; chi tiết không đọc issueAccessV2 (UI_PERMISSION_OFF mở cả hai)", "evidence": "src/pages/WebRmmsIncident/camIncidentAccess.ts:21" },
+      { "kind": "permission", "text": "BE close cần rmms-field:incidents:write | incident:create | incident:assign; chỉ đóng được sự cố trong phạm vi nhìn thấy (CanSeeAsync), ngoài phạm vi → 404", "evidence": "api/src/RMMS.Service.Api/Domains/Incident/Services/IncidentRecordService.cs:587" },
+      { "kind": "permission", "text": "BE phạm vi dữ liệu: list lọc WhereVisibleIncidents (IPatrolDataScope); chi tiết khác công ty → 403, ngoài phạm vi → 404", "evidence": "api/src/RMMS.Service.Api/Domains/Incident/Services/IncidentRecordService.cs:89" },
+      { "kind": "permission", "text": "Mẫu kiểm tra: nút Xóa chỉ hiện khi packageCode ADMIN / ADMIN-RMMS hoặc user linm-soft / linm-admin; BE xoá tab/hạng mục chỉ quản trị (RmmsCatalogAdmin) → 403; checklist controller không có attribute quyền", "evidence": "src/pages/WebRmmsIncident/IncidentChecklistConfigPage.tsx:39" },
+      { "kind": "state", "text": "status=open là bộ lọc (BE: new + in_progress), không phải trạng thái lưu; chip «Mới» = open", "evidence": "api/src/RMMS.Service.Api/Domains/Incident/Services/IncidentRecordService.cs:99" },
+      { "kind": "state", "text": "Ẩn khối đóng khi status closed hoặc completed; BE CloseAsync đặt status closed và KHÔNG lưu ghi chú (request.Note không dùng)", "evidence": "src/pages/WebRmmsIncident/IncidentDetailPage.tsx:77" },
+      { "kind": "state", "text": "Danh sách theo đợt (?sessionId): bấm thẻ mở phiếu phát hiện (/phat-hien/:sessionId/:findingId) hoặc lập phiếu mới, badge = Lập phiếu / Chờ xác nhận / Đạt / Chưa đạt", "evidence": "src/pages/WebRmmsIncident/IncidentListPage.tsx:421" },
+      { "kind": "validation", "text": "Bộ lọc: từ > đến thì đổi chỗ; kind Broken cũ → Damage; status chỉ nhận '' | open | new | in_progress | completed | closed", "evidence": "src/pages/WebRmmsIncident/IncidentListPage.tsx:123" },
+      { "kind": "required", "text": "Mẫu kiểm tra: thêm / đổi tên tab hoặc hạng mục phải nhập tên («Nhập tên.»)", "evidence": "src/pages/WebRmmsIncident/IncidentChecklistConfigPage.tsx:121" }
+    ],
+    "native": {
+      "screens": [
+        { "screen": "IncidentListPage", "blocks": ["SegmentedControl Danh sách / Bản đồ sự cố", "ManagerFilterBand (badge lọc + nhóm Khu / Văn phòng / Phòng)", "Chips khoảng ngày (Hôm nay · 7 ngày)", "Chips trạng thái + mức độ", "Banner «Nhận diện sự cố» (khi tạo được)", "List IncidentListCard (ảnh, badge, 5 dòng, actions Trao đổi · Gọi · Giao việc · Chi tiết · Bản đồ)", "Empty / loading / banner lỗi", "FAB «+»", "BottomSheet bộ lọc (tìm · tuyến · loại · trạng thái · từ/đến ngày · Hôm nay · Áp dụng)", "Header actions: Mẫu kiểm tra · Lọc"], "mapRef": "docs/html-to-native-map.md" },
+        { "screen": "IncidentListPage · Bản đồ sự cố", "blocks": ["Map embedded chỉ lớp sự cố (GisMapPage incidentOnly)", "Pin → chi tiết"], "mapRef": "docs/html-to-native-map.md" },
+        { "screen": "IncidentDetailPage", "blocks": ["DetailView (mã · trạng thái · Loại · Tuyến · Km · Mức · Định vị → bản đồ · Người phát hiện · SĐT gọi · Thời gian · Hạng mục · Mô tả · Kết quả)", "Ảnh: RouteCaptureControl view (ghim) hoặc gallery", "Hàng thao tác Trao đổi · Ước lượng · Giao việc xử lý", "Textarea ghi chú đóng", "ActionBar «Đóng sự cố»"], "mapRef": "docs/html-to-native-map.md" },
+        { "screen": "IncidentChecklistConfigPage", "blocks": ["SearchField loại tài sản + danh sách gợi ý (≤8)", "Tabs mẫu", "Rows: checkbox Hiện · tên · Lên · Xuống · Sửa · Xóa", "Khối xác nhận (ô tên hoặc tên cần xoá)", "ActionBar Thêm tab · Thêm hạng mục / Hủy · Lưu"], "mapRef": "docs/html-to-native-map.md" }
+      ],
+      "nativeOnly": ["gọi điện tel: người phát hiện", "bản đồ sự cố (map SDK + pin + bay tới toạ độ ?focus)", "xem ảnh có ghim vị trí", "mất mạng: danh sách không có cache (chỉ banner)", "tạo sự cố: GPS · camera · offline — xem card phan-anh"]
+    }
+  },
+  "sources": [
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsIncident/WebRmmsIncidentLayout.tsx", "sha1": "d5aa276b4e7960c6f678896bbbd4902a87578841" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsIncident/IncidentListPage.tsx", "sha1": "8b4b269f9637782e44092d96d41961ad80d373ca" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsIncident/IncidentDetailPage.tsx", "sha1": "1bf9e6020338ccdab838d789f0634acf5fc79979" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsIncident/IncidentChecklistConfigPage.tsx", "sha1": "5d2ae2f55a45d04124d5da30ea2777e1bbc4ae88" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsIncident/IncidentCreatePage.tsx", "sha1": "e250a2901806ea16c3654f1fc9662e222ab7310e" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsIncident/aliasRedirects.tsx", "sha1": "15653ff1bc3a22d3836a4e01c25889d6aa9877e3" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsIncident/paths.ts", "sha1": "14705b0a7a0ebd437fbebd399e4e379df7b9b708" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsIncident/camIncidentAccess.ts", "sha1": "1d92165e7ad6b73486c426b118e535182730a93d" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsIncident/useIncidentSeverities.ts", "sha1": "c5bc10658c337715101b4cb80d81c2dab5459e37" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsIncident/lookupStatic.ts", "sha1": "334761f180ec1f2f8835041566c30156f7423913" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/index.tsx", "sha1": "8f80bde47890b0298957ff2fae5be8e1a2e2be83", "anchors": ["<Route path=\"van-de\" element={<WebRmmsIncidentLayout />}>", "/* webpackChunkName: \"van-de\" */", "<Route path=\"incident\" element={<IncidentAliasRedirect />} />", "<Route path=\"incident/new\" element={<IncidentNewAliasRedirect />} />", "<Route path=\"incident/:id\" element={<IncidentDetailAliasRedirect />} />"], "span": 5 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/incident/endpoint.ts", "sha1": "125cd2a5455038a317b842b4bbb9d9aef4b8b36e", "anchors": ["async getList(query: IncidentListQuery = {}): Promise<IncidentPagedResult> {", "async getById(id: string): Promise<IncidentDto> {", "async close(id: string, body: CloseIncidentRequest = {}): Promise<IncidentDto> {", "async getInitData(): Promise<IncidentInitData> {", "async getAssetChecklist(assetTypeCode: string): Promise<AssetChecklistDto> {", "createChecklistTab(assetTypeCode: string, name: string): Promise<void> {"], "span": 40 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/patrol/endpoint.ts", "sha1": "96fa3dee417ee8180dafc840c21e635cf3cfbb4c", "anchors": ["const BASE = '/patrol/sessions';", "const FINDING_BASE = '/patrol/findings';", "export const patrolFindingsEndpoint = {"], "span": 13 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/patrol/lookups.ts", "sha1": "e3288b1ed1c9fc434a8d07b9a56f21c7c17507ec", "anchors": ["async function searchRoadRoutes(search?: string, pageSize = 50): Promise<MasterLookupItem[]> {"], "span": 20 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/auth/v2Access.ts", "sha1": "cb09865aa7dfb4cf33b96f637299900ec9ad040a", "anchors": ["export function issueAccessV2(permissions: string[]): {"], "span": 11 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/auth/rmmsMobilePerm.ts", "sha1": "842626cf98b4aea67bad46b3590bf7c1505ee6e7", "anchors": ["incidentCreate: 'rmms-mobile:incident:create',", "incidentAssign: 'rmms-mobile:incident:assign',"], "span": 1 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/auth/uiPermission.ts", "sha1": "212f38cc2b1091b3b9cc724808218e1ce8a8f96f", "anchors": ["export const UI_PERMISSION_OFF = true;"], "span": 1 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/auth/mimicUser.ts", "sha1": "76517b574d849e4be657bb31e6990a2d1d86b006", "anchors": ["export function isPlatformAdminId(value: string | null | undefined): boolean {"], "span": 4 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsIssueHub/paths.ts", "sha1": "a565a6bdaa3c516198eac8dfb8842f3ddde1916f", "anchors": ["const INCIDENT = '/van-de';", "export const issueHubPaths = {"], "span": 13 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsIssueHub/IssueHubPage.tsx", "sha1": "5709257166366a298eea3a05389206c96c74e553", "anchors": ["const canCreate = v2 ? v2.create : camIncidentAccess(caps) === 'write';", "data-testid=\"issue-act-new\"", "data-testid=\"issue-act-assign\"", "data-testid=\"row-issue-incidents\"", "data-testid=\"row-issue-map\"", "data-testid=\"row-issue-checklist\""], "span": 3 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsShell/paths.ts", "sha1": "dda7bb77a228cbbf416fa5fb8a09efdb68f2dc7c", "anchors": ["incident: '/van-de',"], "span": 1 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsShell/tabBarRules.ts", "sha1": "af90747b41b1f0c0cb9de65545a64e62abdfa7b7", "anchors": ["['/van-de/checklist', 'IncidentChecklistConfigPage · Lưu'],", "['/van-de/:id', 'IncidentDetailPage · Đóng vấn đề'],", "'/van-de': new Set(['moi', 'checklist', 'trao-doi']),"], "span": 1 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsShell/WebRmmsShellLayout.tsx", "sha1": "da0e1eebd6e489e032794989c593cba40e6f8b86", "anchors": ["const incident: ShellTab = {"], "span": 5 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsGis/GisMapPage.tsx", "sha1": "544ee23793bc18178c6f63bfda66fdc034eca0a9", "anchors": ["incidentOnly?: boolean;"], "span": 1 },
+    { "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/Incident/Controllers/IncidentsController.cs", "sha1": "50748e01bec1d9a8578d039892d20ef6c7c70a86", "anchors": ["[Route(\"api/v1/incident/incidents\")]", "[RequirePermission(\"rmms-field:incidents:read\", \"rmms-mobile:incident:read\", MatchMode = PermissionMatchMode.Any)]", "[HttpGet(\"init-data\")]", "[HttpPost(\"{id:guid}/close\")]"], "span": 18 },
+    { "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/Incident/Controllers/IncidentChecklistController.cs", "sha1": "cad9810178bb7b6e96ce35451bfc1f491de6e069", "anchors": ["[Route(\"api/v1/incident/checklist\")]", "[HttpPost(\"tabs\")]", "[HttpPatch(\"tabs/{id:guid}\")]", "[HttpDelete(\"tabs/{id:guid}\")]", "[HttpPost(\"lines\")]", "[HttpPatch(\"lines/{id:guid}\")]", "[HttpDelete(\"lines/{id:guid}\")]"], "span": 12 },
+    { "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/Incident/Services/IncidentRecordService.cs", "sha1": "8d1bf00ef5eed66aea1f6c95517984ec0e0b65de", "anchors": ["public async Task<IncidentPagedResult> GetListAsync(", "q = ApplyKindFilter(q, incidentType);", "var mapped = (await MapManyAsync(items, ct)).ToList();", "public async Task<IncidentDto?> GetByIdAsync(Guid id, CancellationToken ct = default)", "public async Task<IncidentDto?> CloseAsync(Guid id, CloseIncidentRequest request, CancellationToken ct = default)", "private async Task<bool> CanSeeAsync(IncidentEntity entity, CancellationToken ct)"], "span": 30 },
+    { "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/Incident/Services/IncidentChecklistService.cs", "sha1": "2ce42a3e90cca7792a512b2d77d08359d5fb15c7", "anchors": ["if (!await IsAdminAsync(ct)) throw new IncidentChecklistForbiddenException();", "private Task<bool> IsAdminAsync(CancellationToken ct) =>"], "span": 2 },
+    { "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/Integration/Controllers/RoadRoutesController.cs", "sha1": "6a14deda9ea9b3411ad40a71ac9156035ae7c496", "anchors": ["[Route(\"api/v1/integration/road-routes\")]", "// Permission: lookup — authenticated only (gen-api-permission skip; was master.road-routes.read)"], "span": 1 }
+  ],
+  "watchDirs": [
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsIncident", "files": ["IncidentCaptureSheet.tsx", "IncidentChecklistConfigPage.tsx", "IncidentCreatePage.tsx", "IncidentDetailPage.tsx", "IncidentListPage.tsx", "TrainCaptureGuideSheet.tsx", "TunnelCheckSection.tsx", "WebRmmsIncidentLayout.tsx", "aliasRedirects.tsx", "assetTypeCard.test.ts", "camCreatePrefill.ts", "camIncidentAccess.ts", "discovererPhone.ts", "incidentChecklist.test.ts", "incidentChecklist.ts", "incidentOffline.test.ts", "incidentOffline.ts", "incidentPhotos.tsx", "index.ts", "lookupStatic.ts", "paths.ts", "pinSidecar.test.ts", "pinSidecar.ts", "styles.module.css", "trainCaptureGuide.ts", "tunnelCheck.ts", "useIncidentSeverities.ts"] }
+  ],
+  "sourceCommit": {
+    "Linm.Web.RMMS.Mobile": "05f52c85fc38087eb69ee09e3169cc4eae406172",
+    "Linm.RMMS.WebService": "766fc2d7e438d4f7ed143ce6e046b0021f945aba"
+  },
+  "fresh": true,
+  "skillVersion": "R1",
+  "updatedAt": "2026-12-05T02:35:51Z"
+}
