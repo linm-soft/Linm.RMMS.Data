@@ -1,0 +1,154 @@
+{
+  "schemaVersion": "2",
+  "skillId": "gen-feature-harness",
+  "alias": "luu-tru",
+  "slug": "web-rmms-offline",
+  "title": "Dữ liệu lưu trữ (hàng đợi offline · đồng bộ · trang chủ offline)",
+  "lane": "web",
+  "formType": "list",
+  "domain": "patrol",
+  "layers": {
+    "L1_context": { "exist": true, "path": "docs/context/features/web-rmms-offline.md" },
+    "L2_demo": { "exist": false, "path": null },
+    "L3_specs": { "exist": true, "path": "specs/web-rmms-offline", "status": "done", "prototype": "specs/web-rmms-offline/ui/prototype/index.html" },
+    "L4_app": {
+      "exist": true,
+      "mfe": "Linm.Web.RMMS.Mobile",
+      "pages": [
+        "src/pages/WebRmmsOffline/OfflineQueuePage.tsx",
+        "src/pages/WebRmmsOffline/OfflineHomePage.tsx",
+        "src/pages/WebRmmsOffline/OfflineHomeGate.tsx"
+      ],
+      "services": [
+        "src/services/offlineQueue/store.ts",
+        "src/services/offlineQueue/syncEngine.ts",
+        "src/services/offlineQueue/syncBind.ts",
+        "src/services/offlineQueue/queueModel.ts",
+        "src/services/offlineQueue/syncLog.ts",
+        "src/services/offline/preloadOfflineScreens.ts",
+        "src/services/integration/endpoint.ts"
+      ]
+    },
+    "L5_state": { "exist": true, "statusMd": "specs/web-rmms-offline/STATUS.md", "store": "localStorage per user (linm.offline.queue.v2.{userId} · syncLog · sessionKeys · formSeed · photoResults) + IndexedDB linm-rmms-photo-upload + module state syncBind (progress)" },
+    "L6_api": { "exist": true, "backend": "Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/Patrol/Controllers/PatrolSessionsController.cs · Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/Patrol/Controllers/PatrolActorsController.cs · Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/Incident/Controllers/IncidentsController.cs · Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/Incident/Controllers/ImageMarksController.cs · Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/Integration/Controllers/IntegrationEndpointsController.cs · files/* (FileService qua mobile BFF, không có trong Linm.RMMS.WebService)", "prefix": "api/v1/" }
+  },
+  "urls": { "mfeStdUrl": null, "reviewUrl": null, "mfeStdRoute": "/luu-tru" },
+  "integrate": [
+    { "uiCallSite": "src/services/offlineQueue/syncBind.ts:319", "apiRoute": "api/v1/patrol/sessions", "method": "GET" },
+    { "uiCallSite": "src/services/offlineQueue/syncBind.ts:335", "apiRoute": "api/v1/patrol/sessions/start-options", "method": "GET" },
+    { "uiCallSite": "src/services/offlineQueue/syncBind.ts:381", "apiRoute": "api/v1/patrol/sessions", "method": "POST" },
+    { "uiCallSite": "src/services/offlineQueue/syncBind.ts:474", "apiRoute": "api/v1/patrol/sessions/{id}/check-ins", "method": "POST" },
+    { "uiCallSite": "src/services/offlineQueue/syncBind.ts:300", "apiRoute": "api/v1/patrol/actors", "method": "GET" },
+    { "uiCallSite": "src/services/offlineQueue/syncBind.ts:401", "apiRoute": "api/v1/incident/incidents", "method": "POST" },
+    { "uiCallSite": "src/services/offlineQueue/syncBind.ts:420", "apiRoute": "api/v1/incident/image-marks", "method": "POST" },
+    { "uiCallSite": "src/services/offlineQueue/syncBind.ts:491", "apiRoute": "api/v1/integration/sync/offline-batch", "method": "POST" },
+    { "uiCallSite": "src/services/photoGeo/endpoint.ts:125", "apiRoute": "api/v1/files/init", "method": "POST" },
+    { "uiCallSite": "src/services/photoGeo/endpoint.ts:131", "apiRoute": "api/v1/files/{uploadId}/object", "method": "PUT" },
+    { "uiCallSite": "src/services/photoGeo/endpoint.ts:139", "apiRoute": "api/v1/files/commit", "method": "POST" }
+  ],
+  "card": {
+    "summary": "Màn «Dữ liệu lưu trữ» /luu-tru: hàng đợi các bản ghi điểm tuần / sự cố đã lưu trên máy khi mất sóng, theo từng tài khoản. Nhóm «Cần xử lý» (bị server từ chối / bản cũ v1) · «Đang chờ» · «Đã gửi» (nhật ký trên máy), nút «Đồng bộ» trên header, thao tác Sửa và gửi lại / Gửi lại / Gửi vào ca khác / Xoá. Đồng bộ chạy tự động ở shell (có mạng lại, mở app, ghi bản mới). Cùng thư mục có trang chủ offline (OfflineHomeGate) thay /trang-chu và /cuc khi mất mạng và đã đăng nhập.",
+    "routes": [
+      { "route": "/luu-tru", "page": "src/pages/WebRmmsOffline/OfflineQueuePage.tsx:190", "children": ["src/pages/WebRmmsOffline/WebRmmsOfflineLayout.tsx:8", "src/pages/WebRmmsOffline/OfflineQueuePage.tsx:116", "src/pages/WebRmmsOffline/OfflineQueuePage.tsx:89", "src/pages/WebRmmsOffline/OfflineQueuePage.tsx:426"] },
+      { "route": "/offline · /field/offline", "page": "src/pages/WebRmmsOffline/aliasRedirects.tsx:6", "children": [] },
+      { "route": "/trang-chu · /cuc (khi offline + có token)", "page": "src/pages/WebRmmsOffline/OfflineHomeGate.tsx:13", "children": ["src/pages/WebRmmsOffline/OfflineHomePage.tsx:67"] }
+    ],
+    "dataFlow": [
+      { "step": 1, "trigger": "mở /luu-tru (có token)", "apiRoute": "localStorage offlineQueue.list() (+ migrate v1 → v2) · subscribe + sự kiện storage", "method": "LOCAL", "evidence": "src/pages/WebRmmsOffline/OfflineQueuePage.tsx:212" },
+      { "step": 2, "trigger": "dựng nhóm Cần xử lý / Đang chờ", "apiRoute": "buildQueueView (failed + legacy · pending, cũ trước)", "method": "LOCAL", "evidence": "src/pages/WebRmmsOffline/queueView.ts:72" },
+      { "step": 3, "trigger": "nhóm Đã gửi", "apiRoute": "useSyncLog → localStorage linm.offline.syncLog.v1.{userId} (≤50 bản, ≤7 ngày)", "method": "LOCAL", "evidence": "src/services/offlineQueue/syncTrack.ts:33" },
+      { "step": 4, "trigger": "bấm «Đồng bộ» (header) / shell tự chạy", "apiRoute": "requestSync → runSync: mỗi item pending, cũ trước", "method": "SYNC", "evidence": "src/pages/WebRmmsOffline/OfflineQueuePage.tsx:244" },
+      { "step": 5, "trigger": "sync · item có ảnh chờ", "apiRoute": "api/v1/files/init → PUT api/v1/files/{uploadId}/object → api/v1/files/commit", "method": "POST/PUT", "evidence": "src/services/photoGeo/endpoint.ts:111" },
+      { "step": 6, "trigger": "sync · điểm tuần chưa có ca", "apiRoute": "api/v1/patrol/sessions?status=Đang tuần&audience=self&page=1&pageSize=50", "method": "GET", "evidence": "src/services/offlineQueue/syncBind.ts:317" },
+      { "step": 6, "trigger": "sync · không thấy ca → mở ca (offlineQueued + clientRequestId theo sessionKey; tuần kiểm lấy giờ ca từ start-options; người tuần từ formSeed hoặc patrol/actors)", "apiRoute": "api/v1/patrol/sessions", "method": "POST", "evidence": "src/services/offlineQueue/syncBind.ts:350" },
+      { "step": 7, "trigger": "sync · gửi điểm tuần (clientRequestId = clientId, capturedAt)", "apiRoute": "api/v1/patrol/sessions/{id}/check-ins", "method": "POST", "evidence": "src/services/offlineQueue/syncEngine.ts:239" },
+      { "step": 7, "trigger": "sync · gửi sự cố (clientRequestId, requestedAt) rồi gắn Pin ảnh (bỏ qua lỗi)", "apiRoute": "api/v1/incident/incidents · api/v1/incident/image-marks", "method": "POST", "evidence": "src/services/offlineQueue/syncBind.ts:394" },
+      { "step": 8, "trigger": "sync xong, sent > 0 (biên nhận, lỗi bỏ qua)", "apiRoute": "api/v1/integration/sync/offline-batch", "method": "POST", "evidence": "src/services/offlineQueue/syncBind.ts:488" }
+    ],
+    "rules": [
+      { "kind": "permission", "text": "Không có token → chỉ cổng khách «Đăng nhập để đồng bộ hàng đợi mất sóng.»; nút «Đăng nhập» điều hướng /trang-chu", "evidence": "src/pages/WebRmmsOffline/OfflineQueuePage.tsx:336" },
+      { "kind": "permission", "text": "Màn /luu-tru không kiểm permission code; hàng đợi theo user (token sub), bản ghi của người khác không bao giờ được liệt kê / gửi", "evidence": "src/services/offlineQueue/store.ts:199" },
+      { "kind": "permission", "text": "Đăng nhập tài khoản khác → xoá dữ liệu offline (queue · syncLog · photoResults · sessionKeys · formSeed · ảnh chờ) của user khác trên máy", "evidence": "src/services/offlineQueue/syncBind.ts:654" },
+      { "kind": "permission", "text": "BE: GET patrol/sessions + patrol/actors cần rmms-field:patrol-sessions:read | rmms-mobile:patrol:read | rmms-mobile:supervise:read", "evidence": "api/src/RMMS.Service.Api/Domains/Patrol/Controllers/PatrolSessionsController.cs:30" },
+      { "kind": "permission", "text": "BE: POST patrol/sessions + POST {id}/check-ins cần rmms-field:patrol-sessions:write | rmms-mobile:patrol:open | rmms-mobile:patrol:check-in", "evidence": "api/src/RMMS.Service.Api/Domains/Patrol/Controllers/PatrolSessionsController.cs:268" },
+      { "kind": "permission", "text": "BE: POST incident/incidents cần rmms-mobile:incident:create; incident/image-marks không có attribute quyền", "evidence": "api/src/RMMS.Service.Api/Domains/Incident/Controllers/IncidentsController.cs:82" },
+      { "kind": "permission", "text": "BE: offline-batch cần rmms-integration:hub:write | rmms-mobile:patrol:check-in | rmms-mobile:journal:write | rmms-mobile:incident:create; chỉ là biên nhận («Offline batch mock done»)", "evidence": "api/src/RMMS.Service.Api/Domains/Integration/Controllers/IntegrationEndpointsController.cs:126" },
+      { "kind": "state", "text": "Nút «Đồng bộ» disabled khi đang đồng bộ (bấm tay hoặc tự động) · chưa đăng nhập · offline; nhãn thêm «Chưa có mạng» khi offline", "evidence": "src/pages/WebRmmsOffline/OfflineQueuePage.tsx:254" },
+      { "kind": "state", "text": "Thao tác theo trạng thái: pending / legacy → chỉ Xoá; failed sự cố → Gửi lại · Xoá; failed điểm tuần → Sửa và gửi lại · Gửi lại · (Gửi vào ca khác khi lỗi nói về ca) · Xoá", "evidence": "src/pages/WebRmmsOffline/queueView.ts:40" },
+      { "kind": "state", "text": "«Gửi vào ca khác» chỉ khi message lỗi khớp regex ca đã ký / không tồn tại / đã kết thúc / đang tuần / trùng ca → bỏ sessionId, gắn lại sessionKey, về pending", "evidence": "src/pages/WebRmmsOffline/queueView.ts:25" },
+      { "kind": "state", "text": "«Gửi lại» lỗi ảnh: bỏ ảnh đã mất khỏi máy, bỏ pin / cột Km trỏ ảnh đó; hết ảnh → điểm tuần mở form sửa, sự cố báo cần ảnh mới", "evidence": "src/pages/WebRmmsOffline/queueView.ts:106" },
+      { "kind": "state", "text": "Sync: lỗi mạng hoặc 401 → dừng lượt, item giữ pending (mạng: attempts + 1); HTTP khác → item failed kèm status + message", "evidence": "src/services/offlineQueue/syncEngine.ts:138" },
+      { "kind": "state", "text": "Tự đồng bộ khi: mạng có lại · shell mount · ghi hàng đợi khi online (debounce 1,5 s) · đổi người đăng nhập; dừng vì mạng mà netState vẫn online → thử lại 1 lần sau 30 s", "evidence": "src/services/offlineQueue/syncBind.ts:603" },
+      { "kind": "state", "text": "Trang chủ offline hiện ngay khi offline + có token; có mạng lại vẫn giữ 3 s liên tục mới trả trang chủ thường", "evidence": "src/pages/WebRmmsOffline/offlineHome.ts:147" },
+      { "kind": "required", "text": "Xoá cần xác nhận «Xoá bản ghi này khỏi hàng đợi? Bản ghi chưa gửi sẽ mất.»; xoá kèm ảnh chờ của bản ghi", "evidence": "src/pages/WebRmmsOffline/OfflineQueuePage.tsx:318" },
+      { "kind": "validation", "text": "BE: replay cùng clientRequestId trả bản đã lưu (ca · điểm tuần · sự cố); người khác dùng lại id → 422 «Mã yêu cầu đã dùng cho bản ghi khác.»", "evidence": "api/src/RMMS.Service.Api/Domains/Patrol/Services/PatrolSessionService.cs:609" },
+      { "kind": "validation", "text": "BE: ca offline mở quá OfflineMaxBackdateDays (mặc định 7) → 422 «Ca ghi offline quá cũ, không đồng bộ được.»", "evidence": "api/src/RMMS.Service.Api/Domains/Patrol/Services/PatrolOfflineRules.cs:146" }
+    ],
+    "native": {
+      "screens": [
+        { "screen": "OfflineQueuePage", "blocks": ["Header action «Đồng bộ»", "Banner mạng (offline / có mạng)", "EmptyState", "Section «Cần xử lý (n)» → QueueCard (loại · tiêu đề · vị trí · giờ · số ảnh · Lỗi · Bị từ chối lúc) + action buttons", "Section «Đang chờ (n)» → QueueCard + trạng thái Chờ gửi / Đang gửi… / đã thử n lần", "Section «Đã gửi (n)» + hint → SentCard (Lưu trên máy lúc · Đã gửi lúc)", "ConfirmDialog xoá", "Guest gate"], "mapRef": "docs/html-to-native-map.md" },
+        { "screen": "OfflineHomePage", "blocks": ["Header tag Offline + tiêu đề + phụ đề", "SectionLabel «Tính năng dành cho offline»", "ActionRow «Ghi điểm tuần» × loại tuần", "ActionRow «Ghi sự cố»", "ActionRow «Hàng chờ đồng bộ» + badge lỗi + Gửi gần nhất", "Card «Đã lưu trên máy» (Tuyến · Ca đang mở · Điểm tuần gần nhất)", "Expander «Cần mạng» list"], "mapRef": "docs/html-to-native-map.md" }
+      ],
+      "nativeOnly": ["persistent offline queue per user (thay localStorage secure item)", "photo blob store (thay IndexedDB) + upload nền", "network state listener + auto sync / background sync", "auth-changed event → dọn dữ liệu user khác"]
+    }
+  },
+  "sources": [
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsOffline/OfflineQueuePage.tsx", "sha1": "65842e3d2167865dde24095681ecc380e2a02361" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsOffline/queueView.ts", "sha1": "8d681978c0f8545713c2e8396a09c9710af358b4" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsOffline/paths.ts", "sha1": "c43fb91d5f13d6f9b5afafd5d4a28d7382a38394" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsOffline/WebRmmsOfflineLayout.tsx", "sha1": "a6829d9dfbb5fcb1fd058ed0986cda47eeddaed5" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsOffline/aliasRedirects.tsx", "sha1": "211cfec7b71b46851829436a69a4fa9639dbeaeb" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsOffline/OfflineHomeGate.tsx", "sha1": "f1e5577168e11aeaeb45c3ede55707de0033aab0" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsOffline/OfflineHomePage.tsx", "sha1": "b84e0c30c95279a72764a57a61833c1d3e1bb134" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsOffline/offlineHome.ts", "sha1": "26206913b80fb81f53a8844de90a7107130d4262" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/offlineQueue/store.ts", "sha1": "9b967468f6f54698298277b64efd25ba553637de" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/offlineQueue/syncEngine.ts", "sha1": "1d15c9d2a8b9fb14f13b134dbf4234bff6976c26" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/offlineQueue/syncBind.ts", "sha1": "ac0ba7fb7ea792764896afd48be0626692db9083" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/offlineQueue/queueModel.ts", "sha1": "8b294f91f2b35036d2fff5e320b4ea1a1ee5a876" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/offlineQueue/types.ts", "sha1": "9b9648431765a370ad5ccbd71db96acf496bbf01" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/offlineQueue/syncTrack.ts", "sha1": "9b62ddc226e08b96f675c441c4b76ea83e84b006" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/offlineQueue/syncLog.ts", "sha1": "9446ae01cc4e6bdda4da719640e80ab04e67979c" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/offlineQueue/ownerCleanup.ts", "sha1": "21efebdd57a348ab1bdfd181995f8e4c903e50cc" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/offlineQueue/ownerModel.ts", "sha1": "a26161ed05ab9004d5f8455aaa7fa8d64852ec15" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/offlineQueue/useOfflineCounts.ts", "sha1": "4527281c4878f709fb5f0fa64ebe6161627de74a" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/offline/preloadOfflineScreens.ts", "sha1": "62d831dd173264ab6261ef361477d366ce2f67fa" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/integration/endpoint.ts", "sha1": "bd0b7a8674f2d4553d53097ea654f3f9c02f9637" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/index.tsx", "sha1": "5ec4dafc9076c8625e934657b51cb70fc776e511", "anchors": ["<Route path=\"luu-tru\" element={<WebRmmsOfflineLayout />}>", "<Route path=\"offline\" element={<OfflineAliasRedirect />} />", "<Route path=\"trang-chu\" element={<OfflineHomeGate>", "<Route path=\"cuc\" element={<OfflineHomeGate>"], "span": 2 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsShell/paths.ts", "sha1": "34b0d2ba80661fdb91f11b3294a5980506a2c445", "anchors": ["offline: '/luu-tru',"], "span": 1 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsShell/WebRmmsShellLayout.tsx", "sha1": "1c696d8c2ced681c4a7670bd446da56af9674380", "anchors": ["bindOfflineSync(", "const syncingText = (() => {", "paths.offline,"], "span": 25 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsCongTac/CommonTiles.tsx", "sha1": "929d7edd54ba63cc8da28fcf50faa8b22efbeef9", "anchors": ["data-testid=\"row-quick-patrol-offline\""], "span": 2 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsMobileA/PatrolHubPage.tsx", "sha1": "53a025e17211f6be4ade8b99d6a33cc4d9d3e1bc", "anchors": ["data-testid=\"row-quick-patrol-offline\""], "span": 2 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsMobileA/InspectHubPage.tsx", "sha1": "4f7aafe7cb5d3ec81519d22f299990c63027db22", "anchors": ["data-testid=\"row-inspect-offline\""], "span": 2 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsShell/MeTabPage.tsx", "sha1": "d792382048aea7cf490b621d6c582fa7a0e43691", "anchors": ["onClick={() => navigate(paths.offline)}", "navigate(paths.offline);"], "span": 1 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsField/FieldHubPage.tsx", "sha1": "99774a8efb47d4a61d1d2ed0f451676db83a869c", "anchors": ["onClick: () => requireAuth(() => navigate(paths.offline)),"], "span": 1 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsShell/FieldDoorsPage.tsx", "sha1": "e74971636790ee2a155f7cea96dcdf83500f0d20", "anchors": ["const onSync = () => {"], "span": 6 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/patrol/endpoint.ts", "sha1": "780546c8058c8bc8768a95817671cd01f2a3de40", "anchors": ["const BASE = '/patrol/sessions';", "getList: async (query: SessionListQuery = {}) => {", "getStartOptions: async (patrolType?: string) => {", "create: async (body: CreatePatrolSessionRequest) => {", "createCheckIn: async (sessionId: string, body: CreatePatrolCheckInRequest) => {"], "span": 4 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/patrol/lookups.ts", "sha1": "a2b272bc5ad1c4e8de688a23f02ddf062838afc6", "anchors": ["async function requestPatrolActors(search?: string): Promise<ActorPage> {", "export async function requestDefaultPatrolActor(): Promise<ActorLookupItem | null> {"], "span": 7 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/camPatrol/endpoint.ts", "sha1": "4d261983bbe66640ec158325c48150d497787d2d", "anchors": ["const INCIDENTS = '/incident/incidents';", "async createIncident(body: CreateIncidentRequest): Promise<IncidentDto> {"], "span": 3 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/incident/endpoint.ts", "sha1": "d986524dd11e30b01b4bb2f1f3b985db3c341772", "anchors": ["replaceImageMarks(body: ReplaceImageMarksBody): Promise<void> {"], "span": 4 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/photoGeo/endpoint.ts", "sha1": "7357b7e32231702e49fc84f2e2618cd3da5fe108", "anchors": ["async uploadJpeg("], "span": 43 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/photoGeo/uploadQueue.ts", "sha1": "cbcb3adaf249f660952c1809239405a407e48a4f", "anchors": ["const DB_NAME = 'linm-rmms-photo-upload';"], "span": 1 },
+    { "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/Patrol/Controllers/PatrolSessionsController.cs", "sha1": "2cb7698442445a1d1354eeee5f3142580103b4f3", "anchors": ["[Route(\"api/v1/patrol/sessions\")]", "[HttpGet(\"start-options\")]", "[RequirePermission(\"rmms-field:patrol-sessions:read\", \"rmms-mobile:patrol:read\", \"rmms-mobile:supervise:read\", MatchMode = PermissionMatchMode.Any)]", "[RequirePermission(\"rmms-field:patrol-sessions:write\", \"rmms-mobile:patrol:open\", \"rmms-mobile:patrol:check-in\", MatchMode = PermissionMatchMode.Any)]"], "span": 2 },
+    { "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/Incident/Controllers/IncidentsController.cs", "sha1": "af48b272dee377c90fc941e4a4cd8a29024a2e33", "anchors": ["[Route(\"api/v1/incident/incidents\")]", "[RequirePermission(RmmsMobileRoleCatalog.IncidentCreate)]"], "span": 1 },
+    { "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/Incident/Controllers/ImageMarksController.cs", "sha1": "1ab3fcddccf17131935f33b300cc40d74fdb8611", "anchors": ["[Route(\"api/v1/incident/image-marks\")]"], "span": 2 },
+    { "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/Patrol/Controllers/PatrolActorsController.cs", "sha1": "59526ddbd39ed265805b53f8bb38d6a4c30265a1", "anchors": ["[Route(\"api/v1/patrol/actors\")]", "[RequirePermission(\"rmms-field:patrol-sessions:read\", \"rmms-mobile:patrol:read\", \"rmms-mobile:supervise:read\", MatchMode = PermissionMatchMode.Any)]"], "span": 2 },
+    { "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/Integration/Controllers/IntegrationEndpointsController.cs", "sha1": "3584ed2fcf4ee1dac1f995bedaad1b7c7d8f38a1", "anchors": ["[RequirePermission(\"rmms-integration:hub:write\", \"rmms-mobile:patrol:check-in\", \"rmms-mobile:journal:write\", \"rmms-mobile:incident:create\", MatchMode = PermissionMatchMode.Any)]", "return Ok(ApiResponse<SyncJobDto>.Ok(data, \"Offline batch mock done\"));"], "span": 2 },
+    { "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/Integration/RmmsMobileRoleCatalog.cs", "sha1": "adf0fb663780fcee73c17ab60a0bcd4c5815260a", "anchors": ["public const string IncidentCreate = \"rmms-mobile:incident:create\";"], "span": 1 },
+    { "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/Patrol/Services/PatrolSessionService.cs", "sha1": "a0d78b1d72eb276223f755db78fabd83175b0bbc", "anchors": [".FirstOrDefaultAsync(x => x.CompanyCode == company && x.ClientRequestId == requestId, ct);", "var offlineSync = request.OfflineQueued && request.ClientRequestId is not null;", "if (existing.SessionId != sessionId)"], "span": 5 },
+    { "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/Incident/Services/IncidentRecordService.cs", "sha1": "8f2c5997a8ac74940d82add59254b606555f9443", "anchors": [".FirstOrDefaultAsync(x => x.CompanyCode == company && x.ClientRequestId == requestId, ct);"], "span": 12 },
+    { "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/Patrol/Services/PatrolOptions.cs", "sha1": "37215132f4e80181a2a36832c54a3c52d97e18aa", "anchors": ["public int OfflineMaxBackdateDays { get; set; } = 7;"], "span": 1 },
+    { "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/Patrol/Services/PatrolOfflineRules.cs", "sha1": "fa48380dd9fd8906320c6b509122ba3cc8a91710" }
+  ],
+  "watchDirs": [
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsOffline", "files": ["OfflineHomeGate.tsx", "OfflineHomePage.tsx", "OfflineQueuePage.tsx", "WebRmmsOfflineLayout.tsx", "aliasRedirects.tsx", "index.ts", "lookupStatic.ts", "offlineHome.test.ts", "offlineHome.ts", "paths.ts", "queueView.test.ts", "queueView.ts", "styles.module.css"] },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/offlineQueue", "files": ["checkInBody.test.ts", "checkInBody.ts", "formSeed.ts", "formSeedModel.test.ts", "formSeedModel.ts", "index.ts", "newClientId.test.ts", "newClientId.ts", "ownerCleanup.ts", "ownerModel.test.ts", "ownerModel.ts", "queueModel.test.ts", "queueModel.ts", "store.ts", "syncBind.ts", "syncEngine.test.ts", "syncEngine.ts", "syncErrors.test.ts", "syncErrors.ts", "syncLog.ts", "syncTrack.test.ts", "syncTrack.ts", "types.ts", "useOfflineCounts.ts", "useSyncTrack.ts"] },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/offline", "files": ["announceOfflineReady.ts", "preloadOfflineScreens.ts", "runOnce.test.ts", "runOnce.ts", "warmUrls.test.ts", "warmUrls.ts"] }
+  ],
+  "sourceCommit": {
+    "Linm.Web.RMMS.Mobile": "c21b08dd88c07fbd3cfc634aba22fa4468b8b262",
+    "Linm.RMMS.WebService": "24cb72e5c44588252d42d1f2496558ca3ae24efa"
+  },
+  "fresh": true,
+  "skillVersion": "R1",
+  "updatedAt": "2026-12-05T01:28:42Z"
+}
