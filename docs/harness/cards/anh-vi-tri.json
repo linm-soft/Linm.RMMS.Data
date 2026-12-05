@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "2",
+  "skillId": "gen-feature-harness",
+  "alias": "anh-vi-tri",
+  "slug": "web-rmms-photo-geo",
+  "title": "Chụp ảnh kèm tọa độ (overlay chụp still · gim vật thể · HITL kéo pin bản đồ · tải FileService · trả attachmentId + tọa độ vật thể cho màn gọi)",
+  "lane": "web",
+  "formType": "form",
+  "domain": "file · ai-vision",
+  "layers": {
+    "L1_context": { "exist": true, "path": "docs/context/features/web-rmms-photo-geo.md" },
+    "L2_demo": { "exist": false, "path": null },
+    "L3_specs": { "exist": true, "path": "specs/web-rmms-photo-geo", "status": "done", "prototype": "specs/web-rmms-photo-geo/ui/prototype/index.html" },
+    "L4_app": {
+      "exist": true,
+      "mfe": "Linm.Web.RMMS.Mobile",
+      "pages": [
+        "src/pages/WebRmmsPhotoGeo/WebRmmsPhotoGeoLayout.tsx",
+        "src/pages/WebRmmsPhotoGeo/PhotoGeoPage.tsx"
+      ],
+      "services": [
+        "src/services/photoGeo/endpoint.ts",
+        "src/services/photoGeo/openCapture.ts",
+        "src/services/photoGeo/types.ts",
+        "src/services/camPatrol/endpoint.ts",
+        "src/services/patrol/endpoint.ts"
+      ]
+    },
+    "L5_state": { "exist": true, "statusMd": "specs/web-rmms-photo-geo/STATUS.md", "store": "state cục bộ PhotoGeoPage (step live → still → map → ready; không Redux slice riêng) · return path sessionStorage rmms.photoGeo.returnTo (PGC_RETURN_KEY, ghi bởi openPhotoGeoCapture) · kết quả sessionStorage rmms.photoGeo.result (PGC_RESULT_KEY, sidecar PhotoGeoSidecar) · query giả lập ?deny=1|conf=|compass=1|step=map|fail=1" },
+    "L6_api": { "exist": true, "backend": "Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/AiVision/Controllers/AiVisionOpsController.cs", "prefix": "api/v1/" }
+  },
+  "urls": { "mfeStdUrl": null, "reviewUrl": null, "mfeStdRoute": "/anh-vi-tri" },
+  "integrate": [
+    { "uiCallSite": "src/services/camPatrol/endpoint.ts:26", "apiRoute": "api/v1/patrol/sessions?status=active&audience=self&page=1&pageSize=20", "method": "GET" },
+    { "uiCallSite": "src/services/camPatrol/endpoint.ts:38", "apiRoute": "api/v1/patrol/sessions/{id}/check-ins", "method": "GET" },
+    { "uiCallSite": "src/services/photoGeo/endpoint.ts:125", "apiRoute": "api/v1/files/init", "method": "POST" },
+    { "uiCallSite": "src/services/photoGeo/endpoint.ts:63", "apiRoute": "api/v1/files/{uploadId}/object", "method": "PUT" },
+    { "uiCallSite": "src/services/photoGeo/endpoint.ts:139", "apiRoute": "api/v1/files/commit", "method": "POST" },
+    { "uiCallSite": "src/services/photoGeo/endpoint.ts:78", "apiRoute": "api/v1/files/abort", "method": "POST" },
+    { "uiCallSite": "src/pages/WebRmmsPhotoGeo/PhotoGeoPage.tsx:878", "apiRoute": "api/v1/ai-vision/detect", "method": "POST" }
+  ],
+  "card": {
+    "summary": "Màn web mobile «Chụp ảnh kèm tọa độ» (/anh-vi-tri) — overlay dùng chung: nhân viên đã đăng nhập chụp 1 ảnh still, app lấy GPS chỗ đứng, chạm gim vật thể trên ảnh → ước lượng tọa độ vật thể, kéo pin trên bản đồ để chỉnh (HITL), «Xác nhận vị trí» tải ảnh lên FileService, «Dùng ảnh» ghi sidecar (attachmentId + tọa độ vật thể/người chụp) vào sessionStorage rồi quay về màn gọi; «Nhận diện AI» tuỳ chọn gọi AI Vision P1. Theo code chỉ /chup-hien-truong mở màn này; không có lối vào menu/hub.",
+    "routes": [
+      { "route": "/anh-vi-tri", "page": "src/pages/WebRmmsPhotoGeo/PhotoGeoPage.tsx:148", "children": ["src/pages/WebRmmsPhotoGeo/WebRmmsPhotoGeoLayout.tsx:8", "src/index.tsx:1282", "src/pages/WebRmmsPhotoGeo/PhotoGeoPage.tsx:1130", "src/pages/WebRmmsPhotoGeo/PhotoGeoPage.tsx:1278"] }
+    ],
+    "dataFlow": [
+      { "step": 1, "trigger": "open (guest)", "apiRoute": null, "method": null, "evidence": "src/pages/WebRmmsPhotoGeo/PhotoGeoPage.tsx:943" },
+      { "step": 2, "trigger": "open — camera (máy tính: getUserMedia; điện thoại: app camera qua input ẩn) + GPS + gợi ý ca", "apiRoute": null, "method": null, "evidence": "src/pages/WebRmmsPhotoGeo/PhotoGeoPage.tsx:464" },
+      { "step": 3, "trigger": "open — ca đang tuần của mình", "apiRoute": "api/v1/patrol/sessions?status=active&audience=self&page=1&pageSize=20", "method": "GET", "evidence": "src/pages/WebRmmsPhotoGeo/PhotoGeoPage.tsx:449" },
+      { "step": 4, "trigger": "open — có ca → lý trình check-in cuối", "apiRoute": "api/v1/patrol/sessions/{id}/check-ins", "method": "GET", "evidence": "src/pages/WebRmmsPhotoGeo/PhotoGeoPage.tsx:454" },
+      { "step": 5, "trigger": "Chụp → ảnh still + gim tự đặt giữa ảnh → bước map", "apiRoute": null, "method": null, "evidence": "src/pages/WebRmmsPhotoGeo/PhotoGeoPage.tsx:506" },
+      { "step": 6, "trigger": "chạm/kéo gim trên ảnh hoặc kéo pin vật thể trên bản đồ", "apiRoute": null, "method": null, "evidence": "src/pages/WebRmmsPhotoGeo/PhotoGeoPage.tsx:615" },
+      { "step": 7, "trigger": "Xác nhận vị trí → thu nhỏ ảnh → files init/PUT object/commit (abort khi lỗi)", "apiRoute": "api/v1/files/init", "method": "POST", "evidence": "src/pages/WebRmmsPhotoGeo/PhotoGeoPage.tsx:786" },
+      { "step": 8, "trigger": "Nhận diện AI (tuỳ chọn) — lat/lng = tọa độ vật thể", "apiRoute": "api/v1/ai-vision/detect", "method": "POST", "evidence": "src/pages/WebRmmsPhotoGeo/PhotoGeoPage.tsx:878" },
+      { "step": 9, "trigger": "Dùng ảnh → ghi sidecar sessionStorage → về returnTo (hoặc /trang-chu)", "apiRoute": null, "method": null, "evidence": "src/pages/WebRmmsPhotoGeo/PhotoGeoPage.tsx:832" },
+      { "step": 10, "trigger": "Hủy / Back shell → leave guard → closeFormPage", "apiRoute": null, "method": null, "evidence": "src/pages/WebRmmsPhotoGeo/PhotoGeoPage.tsx:819" }
+    ],
+    "rules": [
+      { "kind": "permission", "text": "Thấy màn: FE chỉ kiểm hasAccessToken(); khách → khối «Đăng nhập để dùng chụp ảnh kèm tọa độ.» + nút đi /dang-nhap. Route dưới WebRmmsShellLayout, không guard riêng", "evidence": "src/pages/WebRmmsPhotoGeo/PhotoGeoPage.tsx:943" },
+      { "kind": "permission", "text": "BE danh sách ca + check-ins: rmms-field:patrol-sessions:read | rmms-mobile:patrol:read | rmms-mobile:supervise:read (Any); lỗi → bỏ gợi ý ca, không chặn màn", "evidence": "Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/Patrol/Controllers/PatrolSessionsController.cs:230" },
+      { "kind": "permission", "text": "BE ai-vision/detect: không attribute quyền trên action (chỉ JWT)", "evidence": "Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/AiVision/Controllers/AiVisionOpsController.cs:21" },
+      { "kind": "permission", "text": "files/* (init · object · commit · abort) do FileService qua Mobile BFF — controller chưa thấy trong workspace", "evidence": "src/services/photoGeo/endpoint.ts:18" },
+      { "kind": "validation", "text": "Chụp: GPS ok|poor, không deny, đang ở bước live, có camera (điện thoại dùng app camera). Lỗi chỉ hiện sau khi bấm (Pattern B banner); deny do quyền → mở modal vị trí", "evidence": "src/pages/WebRmmsPhotoGeo/PhotoGeoPage.tsx:235" },
+      { "kind": "validation", "text": "Xác nhận vị trí: có ảnh + gim + GPS ok|poor + online", "evidence": "src/pages/WebRmmsPhotoGeo/PhotoGeoPage.tsx:243" },
+      { "kind": "validation", "text": "Nhận diện AI: đã xác nhận map + có attachmentId + GPS ok (sai số ≤ 30 m, GPS_ACC_MAX_M) + online", "evidence": "src/pages/WebRmmsPhotoGeo/PhotoGeoPage.tsx:238" },
+      { "kind": "validation", "text": "Dùng ảnh: đã xác nhận map + có attachmentId + GPS ok|poor (GPS poor vẫn được dùng, chỉ chặn nhận diện)", "evidence": "src/pages/WebRmmsPhotoGeo/PhotoGeoPage.tsx:236" },
+      { "kind": "validation", "text": "Điện thoại: chỉ nhận ảnh chụp sau lúc mở camera (freshShots), ảnh chọn từ thư viện → toast «Chỉ nhận ảnh chụp trực tiếp bằng camera»", "evidence": "src/pages/WebRmmsPhotoGeo/PhotoGeoPage.tsx:533" },
+      { "kind": "state", "text": "Nút «Xác nhận vị trí» chỉ hiện ở bước map/ready khi chưa xác nhận; «Nhận diện AI» chỉ hiện sau xác nhận; «Hủy» + «Dùng ảnh» luôn hiện (disabled khi đang tải)", "evidence": "src/pages/WebRmmsPhotoGeo/PhotoGeoPage.tsx:1193" },
+      { "kind": "state", "text": "Đổi gim / kéo pin sau khi đã tải → xoá attachmentId + kết quả nhận diện, phải xác nhận lại (tải lại ảnh)", "evidence": "src/pages/WebRmmsPhotoGeo/PhotoGeoPage.tsx:498" },
+      { "kind": "state", "text": "Form bẩn (đã chụp / đã xác nhận) → chặn rời trang «Huỷ chụp?»", "evidence": "src/pages/WebRmmsPhotoGeo/PhotoGeoPage.tsx:213" },
+      { "kind": "state", "text": "Upload bị từ chối hẳn (400/413/415/422) → toast text server; lỗi khác → «Không tải được ảnh»", "evidence": "src/services/photoGeo/uploadError.ts:29" },
+      { "kind": "state", "text": "Kết quả nhận diện chỉ hiện banner trên màn, không ghi vào sidecar trả về màn gọi", "evidence": "src/pages/WebRmmsPhotoGeo/PhotoGeoPage.tsx:843" },
+      { "kind": "state", "text": "PhotoGeoAliasRedirect có export nhưng chưa thấy route nào dùng", "evidence": "src/pages/WebRmmsPhotoGeo/aliasRedirects.tsx:6" }
+    ],
+    "native": {
+      "screens": [
+        { "screen": "PhotoGeoPage", "blocks": ["SheetHeader (tiêu đề + Đóng)", "Banner gợi ý ca", "Banner lỗi validate (list + ×)", "Banner sai số cao", "CameraPreview (video/ảnh still + tâm ngắm + Flash + HUD + gim)", "Shutter", "CardGroup ListRow (Mã · Vị trí đã chốt · Tọa độ vật thể)", "Map HITL (pin người chụp + pin vật thể kéo được + popup + nút định vị)", "Banner kết quả nhận diện", "Nút Làm mới định vị", "ActionBar (Xác nhận vị trí · Nhận diện AI · Hủy · Dùng ảnh)", "Dialog quyền vị trí", "Dialog rời trang"], "mapRef": "docs/html-to-native-map.md" }
+      ],
+      "nativeOnly": ["camera", "gps", "compass-heading", "os-permission-camera", "os-permission-location", "file-upload"]
+    }
+  },
+  "sources": [
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsPhotoGeo/PhotoGeoPage.tsx", "sha1": "754c7a4b089dfa7ed7218c51f9aa4b89341c93a9" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsPhotoGeo/WebRmmsPhotoGeoLayout.tsx", "sha1": "415627cf3f97c7e12d6a8e2dc465260aedd5de68" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsPhotoGeo/paths.ts", "sha1": "ca538ac9a3e4fec57cd5a9ba2e20b68e5c0d9616" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsPhotoGeo/aliasRedirects.tsx", "sha1": "01f8ecbcb71099b05491ec8024f3d41555c8bc9b" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsPhotoGeo/index.ts", "sha1": "223367606ec0295244c27736437aa97f68213013" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsPhotoGeo/lookupStatic.ts", "sha1": "c85c43456c036f933cabc3b931e7007c970ce57c" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsPhotoGeo/geoMath.ts", "sha1": "45a0fca6fab3d8d425c223a46834ef66a37af6fb" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/photoGeo/openCapture.ts", "sha1": "f57cc2f8ef40552469814b4224520b83a28334a0" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/photoGeo/endpoint.ts", "sha1": "a9f6af97a2d2493cc96c7ca94533d15c1ae6dea8", "anchors": ["export const photoGeoEndpoint = {"], "span": 70 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/photoGeo/types.ts", "sha1": "d10b9d50d7d07218c199b80609e41a23056180ac", "anchors": ["export type PhotoGeoSidecar = {", "export const PGC_RESULT_KEY", "export const PGC_RETURN_KEY"], "span": 15 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/photoGeo/uploadError.ts", "sha1": "467088b341aa7e4ee94810390cb9797f9d1743bc", "anchors": ["export function rejectedUploadMessage", "const REJECT_STATUSES"], "span": 4 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/camPatrol/endpoint.ts", "sha1": "6225093e8748541a83159599091e5187f22efa14", "anchors": ["async fetchActiveSession()", "async fetchLatestKm(", "async detect(body: DetectAiVisionRequest)"], "span": 14 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/patrol/endpoint.ts", "sha1": "5e441ef266f874af800cc3301fa7d930c4d8d03c", "anchors": ["getList: async (query: SessionListQuery", "getCheckIns: async (sessionId: string)"], "span": 8 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/index.tsx", "sha1": "e76c401a790896cbd3512e17e6ff51d7754bf4a4", "anchors": ["<Route path=\"anh-vi-tri\"", "/* webpackChunkName: \"anh-vi-tri\" */"], "span": 2 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/router/appBack.ts", "sha1": "4a167658fdf625a3069f158b04523fb254a40816", "anchors": ["'/anh-vi-tri',"], "span": 1 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/shared/device/webDevicePermission.ts", "sha1": "4a167658fdf625a3069f158b04523fb254a40816", "anchors": ["'/anh-vi-tri',"], "span": 1 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/dev/devRoutes.ts", "sha1": "0bf4849e8419c8e8133ab85ffec7acc82901b666", "anchors": ["prefix: 'anh-vi-tri',"], "span": 6 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/shell/chrome.ts", "sha1": "439f85a828d7276cc39c695dc62d4a92937cc046", "anchors": ["export function hasAccessToken"], "span": 3 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsVisCapture/VisCapturePage.tsx", "sha1": "b6db4d8fdd06c036b6abeecc459ac73d5fd2b14f", "anchors": ["navigate(openPhotoGeoCapture(paths.root))", "sessionStorage.getItem(PGC_RESULT_KEY)"], "span": 1 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/config/objectDistance.ts", "sha1": "e3469e31a710bacbe70fd7614b91f127b90f85e8", "anchors": ["export const SHOW_OBJECT_DISTANCE"], "span": 1 },
+    { "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/AiVision/Controllers/AiVisionOpsController.cs", "sha1": "bf29fe4bfd2c38a61326b6fd547bfe5e752a94c4", "anchors": ["[Route(\"api/v1/ai-vision\")]", "[HttpPost(\"detect\")]"], "span": 3 },
+    { "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/AiVision/Services/AiVisionDetectionService.cs", "sha1": "f896e680643610c93cf229d1f59cca48227a3451", "anchors": ["{request.ImageFileId.Value:D}"], "span": 1 },
+    { "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/Patrol/Controllers/PatrolSessionsController.cs", "sha1": "1a8c69bb13d0e25c9e58cbc0fb9822d3601cedcd", "anchors": ["/// <summary>GIS / mobile map — GET api/v1/patrol/sessions/{id}/check-ins", "[Route(\"api/v1/patrol/sessions\")]"], "span": 3 }
+  ],
+  "watchDirs": [
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsPhotoGeo", "files": ["PhotoGeoPage.tsx", "WebRmmsPhotoGeoLayout.tsx", "aliasRedirects.tsx", "geoMath.ts", "index.ts", "lookupStatic.ts", "paths.ts", "styles.module.css"] }
+  ],
+  "sourceCommit": {
+    "Linm.Web.RMMS.Mobile": "05f52c85fc38087eb69ee09e3169cc4eae406172",
+    "Linm.RMMS.WebService": "766fc2d7e438d4f7ed143ce6e046b0021f945aba"
+  },
+  "fresh": true,
+  "skillVersion": "R1",
+  "updatedAt": "2026-12-05T03:20:59Z"
+}
