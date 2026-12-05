@@ -21,8 +21,7 @@
     "specsDir": "specs/web-rmms-cam-patrol",
     "menuPath": [
       "quan-ly › Hoạt động › Tuần đường (tab vai td) › Khác › Thu thập camera",
-      "tuan-duong › Tuần đường · «Hoạt động» khi có thêm tab Quản lý › Tuần đường (tab vai td) › Khác › Thu thập camera",
-      "v2 › Tab vai theo hồ sơ (td · tk · ql) › Tuần đường (tab vai td) › Khác › Thu thập camera"
+      "tuan-duong › Tuần đường · «Hoạt động» khi có thêm tab Quản lý › Tuần đường (tab vai td) › Khác › Thu thập camera"
     ]
   },
   {
@@ -39,7 +38,6 @@
       "quan-ly › Hoạt động › Chung › Chấm công",
       "tuan-duong › Tuần đường · «Hoạt động» khi có thêm tab Quản lý › Chung › Chấm công",
       "tuan-kiem › Tuần kiểm · «Hoạt động» khi có thêm tab Quản lý › Chung › Chấm công",
-      "v2 › Tab vai theo hồ sơ (td · tk · ql) › Chung › Chấm công",
       "quan-ly › Hoạt động › Tuần đường (tab vai td) › Khác › Chấm công (khi không ở hub Hoạt động)",
       "tuan-duong › Tuần đường · «Hoạt động» khi có thêm tab Quản lý › Tuần đường (tab vai td) › Khác › Chấm công (khi không ở hub Hoạt động)"
     ]
@@ -57,8 +55,8 @@
       "quan-ly › Hoạt động",
       "tuan-duong › Tuần đường · «Hoạt động» khi có thêm tab Quản lý",
       "tuan-kiem › Tuần kiểm · «Hoạt động» khi có thêm tab Quản lý",
-      "v2 › Tab vai theo hồ sơ (td · tk · ql)",
       "quan-ly › Hoạt động › Quản lý (tab vai ql — khi seesStaff hoặc vai quan-ly)",
+      "quan-ly › Hoạt động › Tuần đường (tab vai td)",
       "quan-ly › Hoạt động › Tuần kiểm (tab vai tk)"
     ]
   },
@@ -76,27 +74,34 @@
       "quan-ly › Công việc",
       "tuan-duong › Công việc",
       "tuan-kiem › Công việc",
-      "v2 › Công việc",
+      "quan-ly › Vấn đề › Việc đang xử lý (lọc hôm nay)",
       "quan-ly › Vấn đề › Việc quá hạn (lọc hôm nay)",
-      "quan-ly › Vấn đề › Việc đang xử lý (lọc hôm nay)"
+      "tuan-duong › Vấn đề › Việc đang xử lý (lọc hôm nay)"
     ]
   },
   {
     "alias": "cuc",
     "title": "Cục Đường bộ (trang công khai · hub Cục · bảng Khu)",
     "routes": [
-      "/cuc"
+      "/cuc",
+      "/thong-tin",
+      "/duong-day-nong",
+      "/dbvn",
+      "/phien",
+      "/khu",
+      "/bao-cao/khu",
+      "/bao-cao/:mod"
     ],
     "mfe": "Linm.Web.RMMS.Mobile",
     "slug": "web-rmms-layout",
     "specsDir": "specs/web-rmms-layout",
     "menuPath": [
-      "cuc › Trang Chủ (hub Cục)",
-      "quan-ly › Vấn đề",
-      "tuan-duong › Vấn đề",
-      "tuan-kiem › Vấn đề",
-      "v2 › Trang Chủ (hub Cục)",
-      "v2 › Vấn đề"
+      "quan-ly › Trang Chủ › Đường dây nóng",
+      "quan-ly › Trang Chủ › Hoạt động quản lý, bảo trì đường bộ",
+      "quan-ly › Trang Chủ › Thông tin về hệ thống đường bộ",
+      "tuan-duong › Trang Chủ › Đường dây nóng",
+      "tuan-duong › Trang Chủ › Hoạt động quản lý, bảo trì đường bộ",
+      "tuan-duong › Trang Chủ › Thông tin về hệ thống đường bộ"
     ]
   },
   {
@@ -114,19 +119,20 @@
     "alias": "giam-sat",
     "title": "Giám sát",
     "routes": [
-      "/giam-sat"
+      "/giam-sat",
+      "/tuan/tuan-duong/so-sach/ky-tuan-duong"
     ],
     "mfe": "Linm.Web.RMMS.Mobile",
     "slug": "web-rmms-supervise",
     "specsDir": "specs/web-rmms-supervise",
     "hangMucCode": "04",
     "menuPath": [
-      "cuc › Trang Chủ (hub Cục) › Quản lý tài sản › Dashboard tài sản",
-      "cuc › Trang Chủ (hub Cục) › Tuần kiểm › Giám sát (khi có nhân sự) › Giám sát tuần kiểm",
-      "cuc › Trang Chủ (hub Cục) › Tuần kiểm › Giám sát (khi có nhân sự) › Sổ đã ký",
-      "cuc › Trang Chủ (hub Cục) › Tuần đường › Giám sát (khi có nhân sự) › Bản đồ camera",
-      "cuc › Trang Chủ (hub Cục) › Tuần đường › Giám sát (khi có nhân sự) › Giám sát tuần đường",
-      "quan-ly › Hoạt động › Quản lý (tab vai ql — khi seesStaff hoặc vai quan-ly) › Giám sát › Giám sát tuần kiểm"
+      "quan-ly › Hoạt động › Quản lý (tab vai ql — khi seesStaff hoặc vai quan-ly) › Đã xử lý › Sổ đã ký",
+      "quan-ly › Hoạt động › Quản lý (tab vai ql — khi seesStaff hoặc vai quan-ly) › Giám sát › Giám sát tuần đường",
+      "quan-ly › Hoạt động › Quản lý (tab vai ql — khi seesStaff hoặc vai quan-ly) › Giám sát › Giám sát tuần kiểm",
+      "quan-ly › Hoạt động › Quản lý (tab vai ql — khi seesStaff hoặc vai quan-ly) › Khác › Bản đồ camera",
+      "quan-ly › Hoạt động › Quản lý (tab vai ql — khi seesStaff hoặc vai quan-ly) › Khác › Dashboard tài sản",
+      "quan-ly › Hoạt động › Tuần đường (tab vai td) › Khác › Giám sát (khi supervise:read / chỉ xem)"
     ]
   },
   {
@@ -139,12 +145,10 @@
     "slug": "feedback",
     "specsDir": "specs/feedback",
     "menuPath": [
-      "cuc › Tôi › Góp ý hệ thống",
-      "pick › Tôi › Góp ý hệ thống",
       "quan-ly › Tôi › Góp ý hệ thống",
       "tuan-duong › Tôi › Góp ý hệ thống",
       "tuan-kiem › Tôi › Góp ý hệ thống",
-      "v2 › Tôi › Góp ý hệ thống"
+      "pick › Tôi › Góp ý hệ thống"
     ]
   },
   {
@@ -157,12 +161,12 @@
     "slug": "web-rmms-offline",
     "specsDir": "specs/web-rmms-offline",
     "menuPath": [
-      "cuc › Tôi › Hàng đợi mất sóng",
-      "pick › Tôi › Hàng đợi mất sóng",
       "quan-ly › Tôi › Hàng đợi mất sóng",
       "tuan-duong › Tôi › Hàng đợi mất sóng",
       "tuan-kiem › Tôi › Hàng đợi mất sóng",
-      "v2 › Tôi › Hàng đợi mất sóng"
+      "pick › Tôi › Hàng đợi mất sóng",
+      "quan-ly › Hoạt động › Chung › Lưu trữ",
+      "tuan-duong › Tuần đường · «Hoạt động» khi có thêm tab Quản lý › Chung › Lưu trữ"
     ]
   },
   {
@@ -170,10 +174,18 @@
     "title": "Mạng lưới đường bộ",
     "routes": [
       "/cuc/mang-luoi",
-      "/cuc/mang-luoi/:id"
+      "/cuc/mang-luoi/:id",
+      "/mang-luoi",
+      "/mang-luoi/:id"
     ],
     "mfe": "Linm.Web.RMMS.Mobile",
-    "slug": "web-rmms-ph-net"
+    "slug": "web-rmms-ph-net",
+    "menuPath": [
+      "quan-ly › Trang Chủ › Thông tin về hệ thống đường bộ › Hệ thống đường bộ thuộc Cục Đường bộ Việt Nam quản lý",
+      "tuan-duong › Trang Chủ › Thông tin về hệ thống đường bộ › Hệ thống đường bộ thuộc Cục Đường bộ Việt Nam quản lý",
+      "tuan-kiem › Trang Chủ › Thông tin về hệ thống đường bộ › Hệ thống đường bộ thuộc Cục Đường bộ Việt Nam quản lý",
+      "pick › Trang Chủ › Thông tin về hệ thống đường bộ › Hệ thống đường bộ thuộc Cục Đường bộ Việt Nam quản lý"
+    ]
   },
   {
     "alias": "nghiem-thu",
@@ -185,10 +197,12 @@
     "slug": "web-rmms-nghiem-thu",
     "specsDir": "specs/web-rmms-nghiem-thu",
     "menuPath": [
+      "quan-ly › Trang Chủ › Hoạt động quản lý, bảo trì đường bộ › Nghiệm thu, thanh toán",
+      "tuan-duong › Trang Chủ › Hoạt động quản lý, bảo trì đường bộ › Nghiệm thu, thanh toán",
+      "tuan-kiem › Trang Chủ › Hoạt động quản lý, bảo trì đường bộ › Nghiệm thu, thanh toán",
+      "pick › Trang Chủ › Hoạt động quản lý, bảo trì đường bộ › Nghiệm thu, thanh toán",
       "quan-ly › Hoạt động › Quản lý (tab vai ql — khi seesStaff hoặc vai quan-ly) › Đã xử lý › Công tác nghiệm thu (khi acceptance:read)",
-      "tuan-duong › Tuần đường · «Hoạt động» khi có thêm tab Quản lý › Quản lý (tab vai ql — khi seesStaff hoặc vai quan-ly) › Đã xử lý › Công tác nghiệm thu (khi acceptance:read)",
-      "tuan-kiem › Tuần kiểm · «Hoạt động» khi có thêm tab Quản lý › Quản lý (tab vai ql — khi seesStaff hoặc vai quan-ly) › Đã xử lý › Công tác nghiệm thu (khi acceptance:read)",
-      "v2 › Tab vai theo hồ sơ (td · tk · ql) › Quản lý (tab vai ql — khi seesStaff hoặc vai quan-ly) › Đã xử lý › Công tác nghiệm thu (khi acceptance:read)"
+      "tuan-duong › Tuần đường · «Hoạt động» khi có thêm tab Quản lý › Quản lý (tab vai ql — khi seesStaff hoặc vai quan-ly) › Đã xử lý › Công tác nghiệm thu (khi acceptance:read)"
     ]
   },
   {
@@ -202,8 +216,7 @@
     "specsDir": "specs/web-rmms-field-reflect",
     "menuPath": [
       "quan-ly › Hoạt động › Tuần đường (tab vai td) › Ghi nhận hư hỏng",
-      "tuan-duong › Tuần đường · «Hoạt động» khi có thêm tab Quản lý › Tuần đường (tab vai td) › Ghi nhận hư hỏng",
-      "v2 › Tab vai theo hồ sơ (td · tk · ql) › Tuần đường (tab vai td) › Ghi nhận hư hỏng"
+      "tuan-duong › Tuần đường · «Hoạt động» khi có thêm tab Quản lý › Tuần đường (tab vai td) › Ghi nhận hư hỏng"
     ]
   },
   {
@@ -217,12 +230,10 @@
     "specsDir": "specs/web-rmms-ops",
     "hangMucCode": "09",
     "menuPath": [
-      "cuc › Tôi › Thông báo",
-      "pick › Tôi › Thông báo",
       "quan-ly › Tôi › Thông báo",
       "tuan-duong › Tôi › Thông báo",
       "tuan-kiem › Tôi › Thông báo",
-      "v2 › Tôi › Thông báo"
+      "pick › Tôi › Thông báo"
     ]
   },
   {
@@ -237,12 +248,12 @@
     "slug": "me",
     "specsDir": "specs/me",
     "menuPath": [
-      "cuc › Tôi",
-      "pick › Tôi",
       "quan-ly › Tôi",
       "tuan-duong › Tôi",
       "tuan-kiem › Tôi",
-      "v2 › Tôi"
+      "pick › Tôi",
+      "quan-ly › Tôi › Cập nhật thông tin",
+      "quan-ly › Tôi › Cấu hình chức vụ (phiên linm-soft)"
     ]
   },
   {
@@ -255,10 +266,10 @@
     "slug": "web-rmms-home",
     "specsDir": "specs/web-rmms-home",
     "menuPath": [
-      "pick › Trang Chủ",
       "quan-ly › Trang Chủ",
       "tuan-duong › Trang Chủ",
-      "tuan-kiem › Trang Chủ"
+      "tuan-kiem › Trang Chủ",
+      "pick › Trang Chủ"
     ]
   },
   {
@@ -267,7 +278,8 @@
     "routes": [
       "/tuan-duong",
       "/tuan-duong/ghi-nhan",
-      "/tuan-duong/lich-su"
+      "/tuan-duong/lich-su",
+      "/tuan/tuan-duong"
     ],
     "mfe": "Linm.Web.RMMS.Mobile",
     "slug": "web-rmms-field",
@@ -278,8 +290,8 @@
       "quan-ly › Hoạt động › Tuần đường (tab vai td) › Mở ca",
       "tuan-duong › Tuần đường · «Hoạt động» khi có thêm tab Quản lý › Tuần đường (tab vai td) › Ghi điểm tuần",
       "tuan-duong › Tuần đường · «Hoạt động» khi có thêm tab Quản lý › Tuần đường (tab vai td) › Mở ca",
-      "v2 › Tab vai theo hồ sơ (td · tk · ql) › Tuần đường (tab vai td) › Ghi điểm tuần",
-      "v2 › Tab vai theo hồ sơ (td · tk · ql) › Tuần đường (tab vai td) › Mở ca"
+      "quan-ly › Hoạt động › Quản lý (tab vai ql — khi seesStaff hoặc vai quan-ly) › Sổ cần tôi ký › Ký nhật ký tuần đường",
+      "quan-ly › Hoạt động › Quản lý (tab vai ql — khi seesStaff hoặc vai quan-ly) › Sổ cần tôi ký › Sổ trực BĐGT, trực chốt, xử lý sự cố"
     ]
   },
   {
@@ -287,7 +299,8 @@
     "title": "Tuần kiểm",
     "routes": [
       "/tuan-kiem",
-      "/phat-hien"
+      "/phat-hien",
+      "/tuan/tuan-kiem"
     ],
     "mfe": "Linm.Web.RMMS.Mobile",
     "slug": "tuan-kiem-context",
@@ -305,19 +318,20 @@
     "alias": "van-de",
     "title": "Vấn đề",
     "routes": [
-      "/van-de"
+      "/van-de",
+      "/tuan/van-de-cong-viec"
     ],
     "mfe": "Linm.Web.RMMS.Mobile",
     "slug": "web-rmms-incident",
     "specsDir": "specs/web-rmms-incident",
     "hangMucCode": "06",
     "menuPath": [
+      "quan-ly › Vấn đề",
+      "tuan-duong › Vấn đề",
+      "tuan-kiem › Vấn đề",
       "quan-ly › Vấn đề › Ghi sự cố",
       "quan-ly › Vấn đề › Giao việc xử lý",
-      "quan-ly › Vấn đề › Vấn đề đang mở (lọc hôm nay)",
-      "tuan-duong › Vấn đề › Ghi sự cố",
-      "tuan-duong › Vấn đề › Giao việc xử lý",
-      "tuan-duong › Vấn đề › Vấn đề đang mở (lọc hôm nay)"
+      "quan-ly › Vấn đề › Vấn đề đang mở (lọc hôm nay)"
     ]
   },
   {
@@ -340,9 +354,18 @@
     "alias": "tai-san",
     "title": "Tài sản",
     "routes": [
-      "/tai-san"
+      "/tai-san",
+      "/quan-ly-tai-san"
     ],
-    "mfe": "Linm.Web.RMMS.Mobile"
+    "mfe": "Linm.Web.RMMS.Mobile",
+    "menuPath": [
+      "quan-ly › Trang Chủ › Hoạt động quản lý, bảo trì đường bộ › Quản lý tài sản",
+      "quan-ly › Trang Chủ › Thông tin về hệ thống đường bộ › Công trình đường bộ (cầu, hầm, cống...)",
+      "tuan-duong › Trang Chủ › Hoạt động quản lý, bảo trì đường bộ › Quản lý tài sản",
+      "tuan-duong › Trang Chủ › Thông tin về hệ thống đường bộ › Công trình đường bộ (cầu, hầm, cống...)",
+      "tuan-kiem › Trang Chủ › Hoạt động quản lý, bảo trì đường bộ › Quản lý tài sản",
+      "tuan-kiem › Trang Chủ › Thông tin về hệ thống đường bộ › Công trình đường bộ (cầu, hầm, cống...)"
+    ]
   },
   {
     "alias": "ban-do",
@@ -378,10 +401,8 @@
     "slug": "web-rmms-bien-ban",
     "specsDir": "specs/web-rmms-bien-ban",
     "menuPath": [
-      "cuc › Trang Chủ (hub Cục) › Tuần kiểm › Báo cáo › Biên bản",
       "quan-ly › Hoạt động › Tuần kiểm (tab vai tk) › Báo cáo › Biên bản",
-      "tuan-kiem › Tuần kiểm · «Hoạt động» khi có thêm tab Quản lý › Tuần kiểm (tab vai tk) › Báo cáo › Biên bản",
-      "v2 › Tab vai theo hồ sơ (td · tk · ql) › Tuần kiểm (tab vai tk) › Báo cáo › Biên bản"
+      "tuan-kiem › Tuần kiểm · «Hoạt động» khi có thêm tab Quản lý › Tuần kiểm (tab vai tk) › Báo cáo › Biên bản"
     ]
   },
   {
@@ -394,10 +415,8 @@
     "slug": "web-rmms-mobile-e",
     "specsDir": "specs/web-rmms-mobile-e",
     "menuPath": [
-      "cuc › Trang Chủ (hub Cục) › Tuần kiểm › Báo cáo › Tần suất",
       "quan-ly › Hoạt động › Tuần kiểm (tab vai tk) › Báo cáo › Tần suất",
-      "tuan-kiem › Tuần kiểm · «Hoạt động» khi có thêm tab Quản lý › Tuần kiểm (tab vai tk) › Báo cáo › Tần suất",
-      "v2 › Tab vai theo hồ sơ (td · tk · ql) › Tuần kiểm (tab vai tk) › Báo cáo › Tần suất"
+      "tuan-kiem › Tuần kiểm · «Hoạt động» khi có thêm tab Quản lý › Tuần kiểm (tab vai tk) › Báo cáo › Tần suất"
     ]
   },
   {
@@ -409,5 +428,89 @@
     "mfe": "Linm.Web.RMMS.Mobile",
     "slug": "web-rmms-mobile-b",
     "specsDir": "specs/web-rmms-mobile-b"
+  },
+  {
+    "alias": "tuan",
+    "title": "Hoạt động Tuần đường và Tuần kiểm đường bộ",
+    "routes": [
+      "/tuan"
+    ],
+    "mfe": "Linm.Web.RMMS.Mobile",
+    "menuPath": [
+      "quan-ly › Trang Chủ › Hoạt động quản lý, bảo trì đường bộ › Hoạt động Tuần đường và Tuần kiểm đường bộ",
+      "tuan-duong › Trang Chủ › Hoạt động quản lý, bảo trì đường bộ › Hoạt động Tuần đường và Tuần kiểm đường bộ",
+      "tuan-kiem › Trang Chủ › Hoạt động quản lý, bảo trì đường bộ › Hoạt động Tuần đường và Tuần kiểm đường bộ",
+      "pick › Trang Chủ › Hoạt động quản lý, bảo trì đường bộ › Hoạt động Tuần đường và Tuần kiểm đường bộ"
+    ]
+  },
+  {
+    "alias": "ke-hoach",
+    "title": "Kế hoạch bảo trì",
+    "routes": [
+      "/ke-hoach"
+    ],
+    "mfe": "Linm.Web.RMMS.Mobile",
+    "menuPath": [
+      "quan-ly › Trang Chủ › Hoạt động quản lý, bảo trì đường bộ › Kế hoạch bảo trì",
+      "tuan-duong › Trang Chủ › Hoạt động quản lý, bảo trì đường bộ › Kế hoạch bảo trì",
+      "tuan-kiem › Trang Chủ › Hoạt động quản lý, bảo trì đường bộ › Kế hoạch bảo trì",
+      "pick › Trang Chủ › Hoạt động quản lý, bảo trì đường bộ › Kế hoạch bảo trì"
+    ]
+  },
+  {
+    "alias": "thien-tai",
+    "title": "Phòng chống thiên tai",
+    "routes": [
+      "/thien-tai"
+    ],
+    "mfe": "Linm.Web.RMMS.Mobile",
+    "menuPath": [
+      "quan-ly › Trang Chủ › Hoạt động quản lý, bảo trì đường bộ › Phòng chống thiên tai",
+      "tuan-duong › Trang Chủ › Hoạt động quản lý, bảo trì đường bộ › Phòng chống thiên tai",
+      "tuan-kiem › Trang Chủ › Hoạt động quản lý, bảo trì đường bộ › Phòng chống thiên tai",
+      "pick › Trang Chủ › Hoạt động quản lý, bảo trì đường bộ › Phòng chống thiên tai"
+    ]
+  },
+  {
+    "alias": "atgt",
+    "title": "An toàn giao thông",
+    "routes": [
+      "/atgt"
+    ],
+    "mfe": "Linm.Web.RMMS.Mobile",
+    "menuPath": [
+      "quan-ly › Trang Chủ › Hoạt động quản lý, bảo trì đường bộ › An toàn giao thông",
+      "tuan-duong › Trang Chủ › Hoạt động quản lý, bảo trì đường bộ › An toàn giao thông",
+      "tuan-kiem › Trang Chủ › Hoạt động quản lý, bảo trì đường bộ › An toàn giao thông",
+      "pick › Trang Chủ › Hoạt động quản lý, bảo trì đường bộ › An toàn giao thông"
+    ]
+  },
+  {
+    "alias": "bao-cao",
+    "title": "Báo cáo, thống kê",
+    "routes": [
+      "/bao-cao"
+    ],
+    "mfe": "Linm.Web.RMMS.Mobile",
+    "menuPath": [
+      "quan-ly › Trang Chủ › Hoạt động quản lý, bảo trì đường bộ › Báo cáo, thống kê",
+      "tuan-duong › Trang Chủ › Hoạt động quản lý, bảo trì đường bộ › Báo cáo, thống kê",
+      "tuan-kiem › Trang Chủ › Hoạt động quản lý, bảo trì đường bộ › Báo cáo, thống kê",
+      "pick › Trang Chủ › Hoạt động quản lý, bảo trì đường bộ › Báo cáo, thống kê"
+    ]
+  },
+  {
+    "alias": "ban-do-so",
+    "title": "Bản đồ số & tra cứu thông tin",
+    "routes": [
+      "/ban-do-so"
+    ],
+    "mfe": "Linm.Web.RMMS.Mobile",
+    "menuPath": [
+      "quan-ly › Trang Chủ › Thông tin về hệ thống đường bộ › Bản đồ số & tra cứu thông tin",
+      "tuan-duong › Trang Chủ › Thông tin về hệ thống đường bộ › Bản đồ số & tra cứu thông tin",
+      "tuan-kiem › Trang Chủ › Thông tin về hệ thống đường bộ › Bản đồ số & tra cứu thông tin",
+      "pick › Trang Chủ › Thông tin về hệ thống đường bộ › Bản đồ số & tra cứu thông tin"
+    ]
   }
 ]

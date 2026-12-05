@@ -4,6 +4,8 @@
 
 Theo menu app (vai → tab → hub/ô → alias): [`MENU.md`](MENU.md).
 
+> ⚠ **2026-12-05:** vai Cục (`cuc`) và view v2 **đã bỏ** — đoạn nào dưới đây nhắc vai Cục / mode `cuc` / v2 là mô tả code cũ còn sót, chờ dọn (`docs/plan/drop-cuc-v2/plan.md`, repo MFE). Trang chủ `/cuc` vẫn dùng; các trang trước ở `/cuc/*` nay ở gốc (`/thong-tin`, `/dbvn`, `/tuan/*`, `/bao-cao/*`, `/khu/:khuKey`… — xem [`MENU.md`](MENU.md)) — card nào còn ghi `/cuc/…` là route cũ, card sẽ stale và dựng lại.
+
 Cột `status` là trạng thái **lúc dựng card**. Trạng thái hiện tại: `harness-check --json --detail`.
 
 Tài liệu của tính năng: `docs/tinh-nang/{mã}-{slug}/` (`docs/tinh-nang/README.md`) · trao đổi theo kỳ: `ky-hop-bo/README.md` · context: `docs/context/features/{slug}.md`.
