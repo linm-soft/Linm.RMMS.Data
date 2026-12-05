@@ -1,0 +1,529 @@
+{
+  "schemaVersion": "2",
+  "skillId": "gen-feature-harness",
+  "alias": "dot-tuan",
+  "slug": "web-rmms-mobile-d",
+  "title": "Đợt D — Kết ca · Sổ kiến nghị",
+  "lane": "web",
+  "formType": "list",
+  "domain": "patrol",
+  "layers": {
+    "L1_context": {
+      "exist": true,
+      "path": "docs/context/features/web-rmms-mobile-d.md"
+    },
+    "L2_demo": {
+      "exist": false,
+      "path": null
+    },
+    "L3_specs": {
+      "exist": true,
+      "path": "specs/web-rmms-mobile-d",
+      "status": "done",
+      "prototype": "specs/web-rmms-mobile-d/ui/prototype/index.html"
+    },
+    "L4_app": {
+      "exist": true,
+      "mfe": "Linm.Web.RMMS.Mobile",
+      "pages": [
+        "src/pages/WebRmmsMobileD/WaveDHubPage.tsx",
+        "src/pages/WebRmmsMobileD/PetitionListPage.tsx",
+        "src/pages/WebRmmsMobileD/PetitionFormPage.tsx",
+        "src/pages/WebRmmsMobileD/PetitionDetailPage.tsx",
+        "src/pages/WebRmmsMobileD/CloseSessionPage.tsx"
+      ],
+      "services": [
+        "src/services/patrol/endpoint.ts",
+        "src/services/patrol/lookupStatic.ts",
+        "src/services/patrol/lookups.ts"
+      ]
+    },
+    "L5_state": {
+      "exist": true,
+      "statusMd": "specs/web-rmms-mobile-d/STATUS.md",
+      "store": null
+    },
+    "L6_api": {
+      "exist": true,
+      "backend": "Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/Patrol/Controllers/PatrolPetitionsController.cs · Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/Patrol/Services/PatrolPetitionService.cs · Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/Patrol/Controllers/PatrolSessionsController.cs · Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/Integration/Controllers/AppUsersController.cs",
+      "prefix": "api/v1/"
+    }
+  },
+  "urls": {
+    "mfeStdUrl": null,
+    "reviewUrl": null,
+    "mfeStdRoute": "/kien-nghi/moi"
+  },
+  "integrate": [
+    {
+      "uiCallSite": "src/pages/WebRmmsMobileD/WaveDHubPage.tsx:28",
+      "apiRoute": "api/v1/patrol/sessions",
+      "method": "GET"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsMobileD/CloseSessionPage.tsx:103",
+      "apiRoute": "api/v1/patrol/sessions/{id}",
+      "method": "GET"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsMobileD/CloseSessionPage.tsx:104",
+      "apiRoute": "api/v1/patrol/sessions/{id}/journal-lines",
+      "method": "GET"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsMobileD/CloseSessionPage.tsx:325",
+      "apiRoute": "api/v1/integration/users",
+      "method": "GET"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsMobileD/CloseSessionPage.tsx:198",
+      "apiRoute": "api/v1/patrol/sessions/{id}",
+      "method": "PUT"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsMobileD/PetitionListPage.tsx:35",
+      "apiRoute": "api/v1/patrol/petitions",
+      "method": "GET"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsMobileD/PetitionDetailPage.tsx:32",
+      "apiRoute": "api/v1/patrol/petitions/{id}",
+      "method": "GET"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsMobileD/PetitionFormPage.tsx:186",
+      "apiRoute": "api/v1/patrol/petitions",
+      "method": "POST"
+    }
+  ],
+  "card": {
+    "summary": "Hub đợt D (/dot-tuan) cho nhân viên tuần đường: tìm ca tuần đường đang mở của chính mình, mở màn Kết ca / Bàn giao / Tạm dừng (/tuan-duong/:id/ket-ca, dùng chung với Tuần đường / Tuần kiểm), và vào Sổ kiến nghị (/kien-nghi): danh sách, tạo kiến nghị (đơn vị gửi, tuyến + km, loại, nội dung, định vị hoặc «không có mặt tại hiện trường»), xem chi tiết chỉ đọc. Chưa thấy route nào gắn cửa vào hub trong app.",
+    "routes": [
+      {
+        "route": "/dot-tuan",
+        "page": "src/pages/WebRmmsMobileD/WaveDHubPage.tsx:17",
+        "children": [
+          "src/pages/WebRmmsMobileD/WaveDHubPage.tsx:52",
+          "src/pages/WebRmmsMobileD/WaveDHubPage.tsx:58",
+          "src/pages/WebRmmsMobileD/WaveDHubPage.tsx:83",
+          "src/pages/WebRmmsMobileD/WaveDHubPage.tsx:90"
+        ]
+      },
+      {
+        "route": "/kien-nghi",
+        "page": "src/pages/WebRmmsMobileD/PetitionListPage.tsx:22",
+        "children": [
+          "src/pages/WebRmmsMobileD/PetitionListPage.tsx:86",
+          "src/pages/WebRmmsMobileD/PetitionListPage.tsx:98",
+          "src/pages/WebRmmsMobileD/PetitionListPage.tsx:114",
+          "src/pages/WebRmmsMobileD/PetitionListPage.tsx:54",
+          "src/pages/WebRmmsMobileD/PetitionListPage.tsx:135"
+        ]
+      },
+      {
+        "route": "/kien-nghi/moi",
+        "page": "src/pages/WebRmmsMobileD/PetitionFormPage.tsx:40",
+        "children": [
+          "src/pages/WebRmmsMobileD/PetitionFormPage.tsx:211",
+          "src/pages/WebRmmsMobileD/PetitionFormPage.tsx:237",
+          "src/pages/WebRmmsMobileD/PetitionFormPage.tsx:252",
+          "src/pages/WebRmmsMobileD/PetitionFormPage.tsx:275",
+          "src/pages/WebRmmsMobileD/PetitionFormPage.tsx:293",
+          "src/pages/WebRmmsMobileD/PetitionFormPage.tsx:309",
+          "src/pages/WebRmmsMobileD/PetitionFormPage.tsx:320",
+          "src/pages/WebRmmsMobileD/PetitionFormPage.tsx:348",
+          "src/pages/WebRmmsMobileD/PetitionFormPage.tsx:365"
+        ]
+      },
+      {
+        "route": "/kien-nghi/:petitionId",
+        "page": "src/pages/WebRmmsMobileD/PetitionDetailPage.tsx:20",
+        "children": [
+          "src/pages/WebRmmsMobileD/PetitionDetailPage.tsx:51"
+        ]
+      },
+      {
+        "route": "/tuan-duong/:sessionId/ket-ca · /tuan-kiem/:sessionId/ket-ca",
+        "page": "src/pages/WebRmmsMobileD/CloseSessionPage.tsx:43",
+        "children": [
+          "src/pages/WebRmmsMobileD/CloseSessionPage.tsx:285",
+          "src/pages/WebRmmsMobileD/CloseSessionPage.tsx:295",
+          "src/pages/WebRmmsMobileD/CloseSessionPage.tsx:315",
+          "src/pages/WebRmmsMobileD/CloseSessionPage.tsx:387",
+          "src/pages/WebRmmsMobileD/CloseSessionPage.tsx:428"
+        ]
+      }
+    ],
+    "dataFlow": [
+      {
+        "step": 1,
+        "trigger": "open /dot-tuan",
+        "apiRoute": "api/v1/patrol/sessions?status=active&audience=self&page=1&pageSize=50",
+        "method": "GET",
+        "evidence": "src/pages/WebRmmsMobileD/WaveDHubPage.tsx:28"
+      },
+      {
+        "step": 2,
+        "trigger": "bấm «Kết ca / bàn giao / tạm dừng» → /tuan-duong/{id}/ket-ca",
+        "apiRoute": "api/v1/patrol/sessions/{id}",
+        "method": "GET",
+        "evidence": "src/pages/WebRmmsMobileD/CloseSessionPage.tsx:103"
+      },
+      {
+        "step": 3,
+        "trigger": "cùng lúc bước 2",
+        "apiRoute": "api/v1/patrol/sessions/{id}/journal-lines?open=true&pageSize=100",
+        "method": "GET",
+        "evidence": "src/pages/WebRmmsMobileD/CloseSessionPage.tsx:104"
+      },
+      {
+        "step": 4,
+        "trigger": "Bàn giao — gõ tìm Người nhận (SearchInput)",
+        "apiRoute": "api/v1/integration/users?search&page=1&pageSize=50",
+        "method": "GET",
+        "evidence": "src/services/patrol/lookups.ts:216"
+      },
+      {
+        "step": 5,
+        "trigger": "bấm Lưu (Kết ca | Bàn giao | Tạm dừng)",
+        "apiRoute": "api/v1/patrol/sessions/{id}",
+        "method": "PUT",
+        "evidence": "src/pages/WebRmmsMobileD/CloseSessionPage.tsx:197"
+      },
+      {
+        "step": 6,
+        "trigger": "bấm «Sổ kiến nghị» → /kien-nghi · đổi lọc trạng thái / tuyến",
+        "apiRoute": "api/v1/patrol/petitions?status&route&page=1&pageSize=50",
+        "method": "GET",
+        "evidence": "src/pages/WebRmmsMobileD/PetitionListPage.tsx:35"
+      },
+      {
+        "step": 7,
+        "trigger": "bấm thẻ → /kien-nghi/{id}",
+        "apiRoute": "api/v1/patrol/petitions/{id}",
+        "method": "GET",
+        "evidence": "src/pages/WebRmmsMobileD/PetitionDetailPage.tsx:32"
+      },
+      {
+        "step": 8,
+        "trigger": "/kien-nghi/moi bấm Lưu",
+        "apiRoute": "api/v1/patrol/petitions",
+        "method": "POST",
+        "evidence": "src/pages/WebRmmsMobileD/PetitionFormPage.tsx:186"
+      }
+    ],
+    "rules": [
+      {
+        "kind": "permission",
+        "text": "FE: chưa thấy kiểm tra quyền / cổng khách ở /dot-tuan, /kien-nghi*, ket-ca (trang gọi API thẳng); MobilePerm.petitionWrite khai báo nhưng không nơi nào dùng",
+        "evidence": "src/services/auth/rmmsMobilePerm.ts:17"
+      },
+      {
+        "kind": "permission",
+        "text": "BE kiến nghị: đọc (list / chi tiết) cần rmms-field:patrol-sessions:read | rmms-mobile:petition:read; tạo cần rmms-field:patrol-sessions:write | rmms-mobile:petition:write",
+        "evidence": "api/src/RMMS.Service.Api/Domains/Patrol/Controllers/PatrolPetitionsController.cs:24"
+      },
+      {
+        "kind": "permission",
+        "text": "BE kiến nghị: phạm vi theo IPatrolDataScope — RestrictsRoutes thì chỉ thấy kiến nghị có Route được phép; chi tiết ngoài phạm vi → 404",
+        "evidence": "api/src/RMMS.Service.Api/Domains/Patrol/Services/PatrolPetitionService.cs:77"
+      },
+      {
+        "kind": "permission",
+        "text": "BE ca: GET sessions / {id} cần patrol-sessions:read | patrol:read | supervise:read; PUT cần patrol-sessions:write | patrol:open | patrol:check-in; journal-lines cần patrol-sessions:read | journal:read; tìm người nhận cần rmms-integration:users:read | rmms-mobile:account:read",
+        "evidence": "api/src/RMMS.Service.Api/Domains/Patrol/Controllers/PatrolSessionsController.cs:129"
+      },
+      {
+        "kind": "state",
+        "text": "Hub chỉ lấy ca đầu tiên có patrolType = road trong 50 ca đang mở của chính mình (audience=self); không có → «Chưa có ca đang tuần», ẩn nút kết ca",
+        "evidence": "src/pages/WebRmmsMobileD/WaveDHubPage.tsx:34"
+      },
+      {
+        "kind": "state",
+        "text": "Kết ca → status done, xoá pause / handover; Bàn giao → status active + receiverName + handoverNote + handoverOpenLineIds; Tạm dừng → status active + isPaused + pauseReason (+ ghi chú)",
+        "evidence": "src/pages/WebRmmsMobileD/CloseSessionPage.tsx:197"
+      },
+      {
+        "kind": "state",
+        "text": "?action=tam-dung chọn sẵn Tạm dừng; lý do tạm dừng dùng bộ TK khi path chứa /tuan-kiem/; xong về /tuan-kiem hoặc /tuan-duong",
+        "evidence": "src/pages/WebRmmsMobileD/CloseSessionPage.tsx:48"
+      },
+      {
+        "kind": "required",
+        "text": "Ket-ca: Bàn giao bắt buộc Người nhận + Nội dung bàn giao; Tạm dừng bắt buộc Lý do",
+        "evidence": "src/pages/WebRmmsMobileD/CloseSessionPage.tsx:130"
+      },
+      {
+        "kind": "required",
+        "text": "Tạo kiến nghị (FE): Đơn vị gửi · Tuyến · Km · Loại · Nội dung · có định vị OK hoặc tích «Không có mặt tại hiện trường» — banner lỗi + cuộn tới ô đầu",
+        "evidence": "src/pages/WebRmmsMobileD/PetitionFormPage.tsx:119"
+      },
+      {
+        "kind": "validation",
+        "text": "BE tạo: SenderUnit · Route · KmText · Content bắt buộc; Kind ∈ {hu-hong, hanh-lang, atgt, tuan-duong, khac}; NoFace = false thì bắt buộc Lat/Lng → 422; Status trống → moi; mã KN-yyyyMMdd-NNN theo công ty",
+        "evidence": "api/src/RMMS.Service.Api/Domains/Patrol/Services/PatrolPetitionService.cs:118"
+      },
+      {
+        "kind": "validation",
+        "text": "BE list kiến nghị: pageSize chỉ 20/50/100/200 (khác → 50); route lọc bằng so khớp bằng nhau; sắp CreatedAt giảm dần",
+        "evidence": "api/src/RMMS.Service.Api/Domains/Patrol/Services/PatrolPetitionService.cs:58"
+      }
+    ],
+    "native": {
+      "screens": [
+        {
+          "screen": "WaveDHubPage",
+          "blocks": ["Loading", "ErrorText", "EmptyState", "SessionCard", "PrimaryButton", "GhostButton", "GhostButton"],
+          "mapRef": "docs/html-to-native-map.md"
+        },
+        {
+          "screen": "PetitionListPage",
+          "blocks": ["HeaderAction(+)", "Select", "TextInput", "List(Card)", "EmptyState", "BottomDock"],
+          "mapRef": "docs/html-to-native-map.md"
+        },
+        {
+          "screen": "PetitionFormPage",
+          "blocks": ["ValidationBanner", "TextInput", "RouteChainageField(point)", "Select", "TextArea", "Checkbox", "GpsPinBlock", "BottomDock", "LeaveConfirm"],
+          "mapRef": "docs/html-to-native-map.md"
+        },
+        {
+          "screen": "PetitionDetailPage",
+          "blocks": ["Card(read-only)"],
+          "mapRef": "docs/html-to-native-map.md"
+        },
+        {
+          "screen": "CloseSessionPage",
+          "blocks": ["BottomSheet", "ValidationBanner", "SessionCard", "RadioGroup", "SearchInput", "TextArea", "CheckboxList", "Select", "BottomDock", "LeaveConfirm"],
+          "mapRef": "docs/html-to-native-map.md"
+        }
+      ],
+      "nativeOnly": ["gps", "os-permission-location", "hardware-back-leave-guard"]
+    }
+  },
+  "sources": [
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsMobileD/WaveDHubPage.tsx",
+      "sha1": "55c99d6decbd63c78ad7f3e94d3f913719a38099"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsMobileD/PetitionListPage.tsx",
+      "sha1": "3c228791d7d2fbb792b9aaaa0a917df1523d565b"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsMobileD/PetitionFormPage.tsx",
+      "sha1": "0877a741c933fc1b956f4dcd8cf4935a459e6aba"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsMobileD/PetitionDetailPage.tsx",
+      "sha1": "e4e970d5616ba31bc48db13bfc838548ea57a007"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsMobileD/CloseSessionPage.tsx",
+      "sha1": "2c8372706c6e3c3ab73f0b979ab7f7ba30db4720"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsMobileD/paths.ts",
+      "sha1": "0958a7c9c8fcd23ba2d9844e7583d75f94ceeb4b"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsMobileD/WebRmmsMobileDLayout.tsx",
+      "sha1": "9d51d518d7c0e986d051c960158a97f11fe89d6f"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/index.tsx",
+      "sha1": "3364145ea769749d5f08cba7a8e9d7901d32dc83",
+      "anchors": [
+        "<Route element={<WebRmmsMobileDLayout />}>",
+        "<Route path=\"ket-ca\" element={<CloseSessionPage />} />",
+        "<Route path=\"tuan-kiem/:sessionId/ket-ca\" element={<CloseSessionPage />} />"
+      ],
+      "span": 5
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/services/patrol/endpoint.ts",
+      "sha1": "eb3773851a5aaf1f4ac301771f92c97d7774a1a9",
+      "anchors": [
+        "const PETITION_BASE = '/patrol/petitions';",
+        "export const patrolPetitionsEndpoint = {",
+        "getList: async (query: SessionListQuery",
+        "update: async (id: string, body: UpdatePatrolSessionRequest)",
+        "getJournalLines: async (",
+        "const res = await apiClient.get<BffResponse<PatrolSessionDto>>("
+      ],
+      "span": 23
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/services/patrol/lookupStatic.ts",
+      "sha1": "8c9993696b7c789ff0804840bcb442be4eb1f7b1",
+      "anchors": [
+        "export const ACTION_KIND_LOOKUP_STATIC",
+        "export const PETITION_KIND_LOOKUP_STATIC"
+      ],
+      "span": 20
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/services/patrol/lookups.ts",
+      "sha1": "20d26adefe79ddc2732e64684cbf2fa8d8f610dd",
+      "anchors": [
+        "export const USER_LOOKUP_CONFIG",
+        "async function searchUsers("
+      ],
+      "span": 15
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsShell/FieldDoorsPage.tsx",
+      "sha1": "cc8d065dbb3a4acc065f8124b8f71e8175113f92",
+      "anchors": [
+        "id=\"doorWaveD\"",
+        "const requireStaff = (go: () => void) => {"
+      ],
+      "span": 15
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsShell/paths.ts",
+      "sha1": "8b3884e477828024436b11b7b3c1e7f1e2706d82",
+      "anchors": [
+        "waveD: '/dot-tuan',"
+      ],
+      "span": 1
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsShell/WebRmmsShellLayout.tsx",
+      "sha1": "75415e7f483ad87246d90936b51a5e093ed45bcf",
+      "anchors": [
+        "'/dot-tuan',"
+      ],
+      "span": 2
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/router/appBack.ts",
+      "sha1": "d6e3c4b1f8b03425504752f4c1aa03ebd6e65e3a",
+      "anchors": [
+        "['/kien-nghi', entry()],",
+        "'/kien-nghi/moi',"
+      ],
+      "span": 3
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsShell/tabBarRules.ts",
+      "sha1": "b3c47fcbafeadbd6d702ae7370243a0014883014",
+      "anchors": [
+        "['/kien-nghi', 'PetitionListPage"
+      ],
+      "span": 1
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsMobileC/FindingDetailPage.tsx",
+      "sha1": "23d660bfe6108751283e8b09f49a95a2b59ac47f",
+      "anchors": [
+        "navigate('/kien-nghi/moi')"
+      ],
+      "span": 1
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/dev/devRoutes.ts",
+      "sha1": "893bc9eff6026fb23bb5b471668b89a82e9354a6",
+      "anchors": [
+        "prefix: 'dot-tuan',"
+      ],
+      "span": 7
+    },
+    {
+      "repo": "Linm.RMMS.WebService",
+      "branch": "dev",
+      "path": "api/src/RMMS.Service.Api/Domains/Patrol/Controllers/PatrolPetitionsController.cs",
+      "sha1": "49c2513c5fbc6484c24db356f8d08e0d9a221481"
+    },
+    {
+      "repo": "Linm.RMMS.WebService",
+      "branch": "dev",
+      "path": "api/src/RMMS.Service.Api/Domains/Patrol/Services/PatrolPetitionService.cs",
+      "sha1": "4dd222be8a21e7d294bd551a81327057e4aef2d8"
+    },
+    {
+      "repo": "Linm.RMMS.WebService",
+      "branch": "dev",
+      "path": "api/src/RMMS.Service.Api/Domains/Patrol/Controllers/PatrolSessionsController.cs",
+      "sha1": "6e3d821fbcdb1443c15f6dee97d2c95c7f46cf6f",
+      "anchors": [
+        "[Route(\"api/v1/patrol/sessions\")]",
+        "[HttpPut(\"{id:guid}\")]",
+        "[HttpGet(\"{id:guid}/journal-lines\")]",
+        "[RequirePermission(\"rmms-field:patrol-sessions:read\", \"rmms-mobile:patrol:read\", \"rmms-mobile:supervise:read\", MatchMode = PermissionMatchMode.Any)]",
+        "[RequirePermission(\"rmms-field:patrol-sessions:write\", \"rmms-mobile:patrol:open\", \"rmms-mobile:patrol:check-in\", MatchMode = PermissionMatchMode.Any)]",
+        "[RequirePermission(\"rmms-field:patrol-sessions:read\", \"rmms-mobile:journal:read\", MatchMode = PermissionMatchMode.Any)]"
+      ],
+      "span": 2
+    },
+    {
+      "repo": "Linm.RMMS.WebService",
+      "branch": "dev",
+      "path": "api/src/RMMS.Service.Api/Domains/Integration/Controllers/AppUsersController.cs",
+      "sha1": "3a7cff257406b4f470e3b647c97684fbe12a0a99",
+      "anchors": [
+        "[RequirePermission(\"rmms-integration:users:read\", \"rmms-mobile:account:read\""
+      ],
+      "span": 2
+    }
+  ],
+  "watchDirs": [
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsMobileD",
+      "files": [
+        "CloseSessionPage.tsx",
+        "PetitionDetailPage.tsx",
+        "PetitionFormPage.tsx",
+        "PetitionListPage.tsx",
+        "WaveDHubPage.tsx",
+        "WebRmmsMobileDLayout.tsx",
+        "index.ts",
+        "paths.ts"
+      ]
+    }
+  ],
+  "sourceCommit": {
+    "Linm.Web.RMMS.Mobile": "c21b08dd88c07fbd3cfc634aba22fa4468b8b262",
+    "Linm.RMMS.WebService": "24cb72e5c44588252d42d1f2496558ca3ae24efa"
+  },
+  "fresh": true,
+  "skillVersion": "R1",
+  "updatedAt": "2026-12-05T01:06:24Z"
+}

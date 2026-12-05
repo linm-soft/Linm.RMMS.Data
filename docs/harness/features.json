@@ -67,7 +67,9 @@
     "routes": [
       "/dot-tuan"
     ],
-    "mfe": "Linm.Web.RMMS.Mobile"
+    "mfe": "Linm.Web.RMMS.Mobile",
+    "slug": "web-rmms-mobile-d",
+    "specsDir": "specs/web-rmms-mobile-d"
   },
   {
     "alias": "giam-sat",
