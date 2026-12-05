@@ -1,0 +1,116 @@
+{
+  "schemaVersion": "2",
+  "skillId": "gen-feature-harness",
+  "alias": "chup-hien-truong",
+  "slug": "web-rmms-vis-capture",
+  "title": "Nhận diện sự cố (chụp ảnh hiện trường · GPS ≤ 30 m · AI nhận diện P1 · gắn sự cố)",
+  "lane": "web",
+  "formType": "form",
+  "domain": "ai-vision",
+  "layers": {
+    "L1_context": { "exist": true, "path": "docs/context/features/web-rmms-vis-capture.md" },
+    "L2_demo": { "exist": false, "path": null },
+    "L3_specs": { "exist": true, "path": "specs/web-rmms-vis-capture", "status": "done", "prototype": "specs/web-rmms-vis-capture/ui/prototype/index.html" },
+    "L4_app": {
+      "exist": true,
+      "mfe": "Linm.Web.RMMS.Mobile",
+      "pages": [
+        "src/pages/WebRmmsVisCapture/WebRmmsVisCaptureLayout.tsx",
+        "src/pages/WebRmmsVisCapture/VisCapturePage.tsx"
+      ],
+      "services": [
+        "src/services/visCapture/endpoint.ts",
+        "src/services/camPatrol/endpoint.ts",
+        "src/services/patrol/endpoint.ts",
+        "src/services/photoGeo/openCapture.ts",
+        "src/services/incident/endpoint.ts"
+      ]
+    },
+    "L5_state": { "exist": true, "statusMd": "specs/web-rmms-vis-capture/STATUS.md", "store": "state cục bộ VisCapturePage (không Redux slice riêng) · ảnh nhận qua sessionStorage rmms.photoGeo.result (PGC_RESULT_KEY) sau khi quay về từ /anh-vi-tri · return path rmms.photoGeo.returnTo · query giả lập ?gps=deny|deny=1|acc=|nophoto=1|nosession=1|error=1|banner=1" },
+    "L6_api": { "exist": true, "backend": "Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/AiVision/Controllers/AiVisionOpsController.cs", "prefix": "api/v1/" }
+  },
+  "urls": { "mfeStdUrl": null, "reviewUrl": null, "mfeStdRoute": "/chup-hien-truong" },
+  "integrate": [
+    { "uiCallSite": "src/services/camPatrol/endpoint.ts:26", "apiRoute": "api/v1/patrol/sessions?status=active&audience=self&page=1&pageSize=20", "method": "GET" },
+    { "uiCallSite": "src/services/camPatrol/endpoint.ts:38", "apiRoute": "api/v1/patrol/sessions/{id}/check-ins", "method": "GET" },
+    { "uiCallSite": "src/pages/WebRmmsIncident/useIncidentSeverities.ts:12", "apiRoute": "api/v1/incident/incidents/init-data", "method": "GET" },
+    { "uiCallSite": "src/pages/WebRmmsVisCapture/VisCapturePage.tsx:423", "apiRoute": "api/v1/ai-vision/detect", "method": "POST" },
+    { "uiCallSite": "src/pages/WebRmmsVisCapture/VisCapturePage.tsx:437", "apiRoute": "api/v1/ai-vision/detections/{id}", "method": "GET" },
+    { "uiCallSite": "src/pages/WebRmmsVisCapture/VisCapturePage.tsx:484", "apiRoute": "api/v1/incident/incidents", "method": "POST" }
+  ],
+  "card": {
+    "summary": "Màn web mobile «Nhận diện sự cố» (/chup-hien-truong, alias native /incident/vis): nhân viên đã đăng nhập chụp 1 ảnh hiện trường (qua màn chụp ảnh kèm tọa độ /anh-vi-tri), app chốt GPS (sai số ≤ 30 m), bấm «Nhận diện» gửi ảnh + tọa độ sang AI Vision (engine P1) → hiện Phân loại + Mức; «Gắn sự cố» tạo sự cố Open từ kết quả rồi về /van-de; «Bỏ qua» bỏ kết quả. Có ca tuần đang chạy thì đóng dấu vị trí theo ca (loại tuần + lý trình gần nhất), không có ca thì chỉ ghi GPS. Chưa thấy lối vào từ menu/hub trong code (chỉ hằng paths chưa dùng + trang dev).",
+    "routes": [
+      { "route": "/chup-hien-truong", "page": "src/pages/WebRmmsVisCapture/VisCapturePage.tsx:72", "children": ["src/pages/WebRmmsVisCapture/WebRmmsVisCaptureLayout.tsx:8", "src/shared/image/FieldImageView (VisCapturePage.tsx:614)", "LeaveConfirmModal (VisCapturePage.tsx:791)"] },
+      { "route": "/incident/vis (redirect → /chup-hien-truong)", "page": "src/index.tsx:1402", "children": ["src/pages/WebRmmsVisCapture/aliasRedirects.tsx:6"] }
+    ],
+    "dataFlow": [
+      { "step": 1, "trigger": "mở màn: khách (không token) → khối «Đăng nhập để dùng Nhận diện sự cố» + nút «Đăng nhập» (điều hướng /trang-chu); có token → tải ca + đọc GPS song song", "apiRoute": "—", "method": "—", "evidence": "src/pages/WebRmmsVisCapture/VisCapturePage.tsx:531" },
+      { "step": 2, "trigger": "tải ca đang tuần của chính mình (audience=self, status active, lấy phần tử đầu isActive !== false); không có ca → toast info «Không có ca đang tuần. Chỉ ghi vị trí.»; lỗi → toast «Không tải ca tuần. Thử lại.»", "apiRoute": "api/v1/patrol/sessions?status=active&audience=self", "method": "GET", "evidence": "src/pages/WebRmmsVisCapture/VisCapturePage.tsx:212" },
+      { "step": 3, "trigger": "có ca → lấy lý trình gần nhất từ check-in cuối (chainageLabel | planPointLabel) để đóng dấu «— · {km} · {patrolType}»", "apiRoute": "api/v1/patrol/sessions/{id}/check-ins", "method": "GET", "evidence": "src/services/camPatrol/endpoint.ts:36" },
+      { "step": 4, "trigger": "GPS trình duyệt (readBrowserGeolocation): lỗi → status deny + modal quyền vị trí khi là lỗi quyền; sai số > 30 m → poor (giữ tọa độ, banner + nút «Làm mới định vị»); ≤ 30 m → ok", "apiRoute": "—", "method": "—", "evidence": "src/pages/WebRmmsVisCapture/VisCapturePage.tsx:143" },
+      { "step": 5, "trigger": "danh mục mức độ (severities) để hiện nhãn «Mức»; lỗi giữ SEVERITY_OPTIONS tĩnh", "apiRoute": "api/v1/incident/incidents/init-data", "method": "GET", "evidence": "src/pages/WebRmmsIncident/useIncidentSeverities.ts:11" },
+      { "step": 6, "trigger": "bấm ô camera → lưu return path rồi sang /anh-vi-tri (chụp ảnh kèm tọa độ); quay về đọc sessionStorage rmms.photoGeo.result → lấy attachmentId làm mediaId, toast «Đã gắn ảnh». Bị chặn khi GPS deny/poor", "apiRoute": "—", "method": "—", "evidence": "src/pages/WebRmmsVisCapture/VisCapturePage.tsx:364" },
+      { "step": 7, "trigger": "bấm «Nhận diện»: cần online + GPS ok + có ảnh, thiếu → banner lỗi (Pattern B) + mở chụp ảnh nếu thiếu ảnh; đủ → detect engine P1 (imageFileId = mediaId, lat/lng/accuracyM, note = mã ca) rồi đọc lại detection theo id (lỗi đọc lại thì giữ kết quả detect)", "apiRoute": "api/v1/ai-vision/detect · api/v1/ai-vision/detections/{id}", "method": "POST · GET", "evidence": "src/pages/WebRmmsVisCapture/VisCapturePage.tsx:398" },
+      { "step": 8, "trigger": "bấm «Gắn sự cố»: cần detection + online + GPS ok → tạo sự cố (title = incidentType = defectClass, routeName = routeLabel, detectionId, hasGps true, severity, mediaIds [mediaId], status Open, requestedAt now) → toast «Đã gắn sự cố · định vị đã chốt» → /van-de", "apiRoute": "api/v1/incident/incidents", "method": "POST", "evidence": "src/pages/WebRmmsVisCapture/VisCapturePage.tsx:462" },
+      { "step": 9, "trigger": "bấm «Bỏ qua» → xóa kết quả nhận diện (không gọi API), toast «Đã bỏ qua»; Back / rời trang khi còn kết quả → LeaveConfirmModal «Huỷ kết quả?»", "apiRoute": "—", "method": "—", "evidence": "src/pages/WebRmmsVisCapture/VisCapturePage.tsx:521" }
+    ],
+    "rules": [
+      { "kind": "permission", "text": "FE chỉ kiểm hasAccessToken; không kiểm permission code. Route nằm dưới WebRmmsShellLayout, không guard riêng", "evidence": "src/pages/WebRmmsVisCapture/VisCapturePage.tsx:78" },
+      { "kind": "permission", "text": "BE tạo sự cố cần rmms-mobile:incident:create", "evidence": "api/src/RMMS.Service.Api/Domains/Incident/Controllers/IncidentsController.cs:82" },
+      { "kind": "permission", "text": "BE danh sách ca + check-ins cần rmms-field:patrol-sessions:read | rmms-mobile:patrol:read | rmms-mobile:supervise:read (Any)", "evidence": "api/src/RMMS.Service.Api/Domains/Patrol/Controllers/PatrolSessionsController.cs:30" },
+      { "kind": "permission", "text": "BE api/v1/ai-vision/detect và detections/{id} không có attribute quyền (chỉ JWT); incidents/init-data chỉ cần đăng nhập", "evidence": "api/src/RMMS.Service.Api/Domains/AiVision/Controllers/AiVisionOpsController.cs:21" },
+      { "kind": "validation", "text": "Nhận diện cần: online + GPS status ok (sai số ≤ 30 m, GPS_ACC_MAX_M) + có ảnh (mediaId | imageUrl); lỗi chỉ hiện sau khi bấm (Pattern B banner)", "evidence": "src/pages/WebRmmsVisCapture/VisCapturePage.tsx:273" },
+      { "kind": "validation", "text": "Gắn sự cố cần đã nhận diện (detection.id) + online + GPS ok; không có detection → banner «Cần nhận diện trước khi gắn sự cố.»", "evidence": "src/pages/WebRmmsVisCapture/VisCapturePage.tsx:466" },
+      { "kind": "state", "text": "Nút «Nhận diện» chỉ hiện khi chưa có kết quả; «Bỏ qua» / «Gắn sự cố» luôn hiện, disabled khi đang gắn", "evidence": "src/pages/WebRmmsVisCapture/VisCapturePage.tsx:711" },
+      { "kind": "state", "text": "Form bẩn = có kết quả nhận diện → useFormLeaveGuard chặn rời trang", "evidence": "src/pages/WebRmmsVisCapture/VisCapturePage.tsx:115" },
+      { "kind": "state", "text": "Dòng «Vị trí đã chốt»: GPS deny/pending → «— · chưa chốt»; có ca → dấu ca; không ca → «Định vị · chưa có ca»", "evidence": "src/pages/WebRmmsVisCapture/VisCapturePage.tsx:337" },
+      { "kind": "state", "text": "Theo code: ảnh nhận từ /anh-vi-tri gán previewUrl rỗng (sidecar có previewDataUrl nhưng không dùng) → ô ảnh đã gắn có thể trống hình", "evidence": "src/pages/WebRmmsVisCapture/VisCapturePage.tsx:371" },
+      { "kind": "state", "text": "Theo code: nút «Đăng nhập» của khối khách điều hướng /trang-chu (paths.home), không phải /dang-nhap", "evidence": "src/pages/WebRmmsVisCapture/VisCapturePage.tsx:540" },
+      { "kind": "state", "text": "Chưa thấy lối vào UI: hằng VIS_CAPTURE ở WebRmmsIncident/paths.ts (visCapture · peerVis) và WebRmmsPhotoGeo/paths.ts không được navigate ở đâu; chỉ trang dev «VIS capture» + alias /incident/vis", "evidence": "src/pages/WebRmmsIncident/paths.ts:9" },
+      { "kind": "state", "text": "Query giả lập QA: ?gps=deny | deny=1 · acc= · nophoto=1 · nosession=1 · error=1 · banner=1", "evidence": "src/pages/WebRmmsVisCapture/VisCapturePage.tsx:81" }
+    ],
+    "native": {
+      "screens": [
+        { "screen": "VisCapturePage (/chup-hien-truong)", "blocks": ["Header shell «Nhận diện sự cố» + Back (leave guard)", "Khối khách + Đăng nhập", "Banner offline", "Banner lỗi validate (danh sách + nút đóng)", "Status «Đang tải…»", "Section «Ảnh hiện trường» + PhotoRow (thumb ảnh đã gắn + ô camera)", "Banner GPS deny/poor + nút «Làm mới định vị»", "Card group 4 ListRow: Vị trí đã chốt · Sai số định vị · Phân loại · Mức (+ badge)", "Action bar: Nhận diện · Bỏ qua · Gắn sự cố", "Dialog quyền vị trí (Làm mới định vị · Để sau)", "Trình xem ảnh (geo · map)", "Dialog rời trang «Huỷ kết quả?»"], "mapRef": "docs/html-to-native-map.md" }
+      ],
+      "nativeOnly": ["camera (chụp ảnh kèm tọa độ — web dùng màn /anh-vi-tri)", "gps (độ chính xác ≤ 30 m)", "os-permission vị trí + camera", "deep link /incident/vis → /chup-hien-truong"]
+    }
+  },
+  "sources": [
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsVisCapture/VisCapturePage.tsx", "sha1": "06908289a29499db343a7876863f9563e0c21189" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsVisCapture/WebRmmsVisCaptureLayout.tsx", "sha1": "e626f7a5f5db87b78e36e98b86fccc40ad4326f1" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsVisCapture/paths.ts", "sha1": "79d98a14dd2f1ad525bb15300035629bdcfb88f3" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsVisCapture/aliasRedirects.tsx", "sha1": "f6c6510f48dfc7612bf57752355c4200769f60af" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsVisCapture/lookupStatic.ts", "sha1": "50f5e93dcaee4b5830bd8b6675e164427a2e5e8a" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/visCapture/endpoint.ts", "sha1": "1f96c6e42d9ab09657738dd9e6a5043988905261" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/index.tsx", "sha1": "d282c0f25a110320836cf1a062e79d5c42a65b22", "anchors": ["<Route path=\"chup-hien-truong\" element={<WebRmmsVisCaptureLayout />}>", "<Route path=\"incident/vis\" element={<VisCaptureAliasRedirect />} />"], "span": 2 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/camPatrol/endpoint.ts", "sha1": "eee5b7d54ecf1dda6a38cd16718801fe80b4f873", "anchors": ["const DETECT =", "const DETECTIONS =", "const INCIDENTS =", "async fetchActiveSession", "async fetchLatestKm", "async detect(body", "async getDetection(id", "async createIncident"], "span": 14 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/patrol/endpoint.ts", "sha1": "932b677cc232d99ddd3ecfca1c633dd7c7bb2d94", "anchors": ["getList: async (query: SessionListQuery", "getCheckIns: async"], "span": 16 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/photoGeo/openCapture.ts", "sha1": "15abba6be437cda2102037f32778888cc3c8f13a", "anchors": ["export function openPhotoGeoCapture"], "span": 12 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/photoGeo/types.ts", "sha1": "b70640263c2d78fb3d5899fbe942af0a9ec7cc94", "anchors": ["export const PGC_RESULT_KEY", "previewDataUrl?: string;"], "span": 1 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsPhotoGeo/paths.ts", "sha1": "eb475d0610614a7e60cc1a10519dad7fa09a8f30", "anchors": ["export const PHOTO_GEO_BASE"], "span": 1 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/incident/endpoint.ts", "sha1": "7245796273aee55e95abdcd13173da587101e7b8", "anchors": ["async getInitData(): Promise<IncidentInitData>"], "span": 4 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsIncident/useIncidentSeverities.ts", "sha1": "596c1a4049ca2add984c10ed2d809a893412929f", "anchors": ["export function useIncidentSeverities"], "span": 19 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsIncident/paths.ts", "sha1": "f916c653f863fd17ccebb14b7c7b81770c287642", "anchors": ["export const VIS_CAPTURE = '/chup-hien-truong';"], "span": 1 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/shared/device/webDevicePermission.ts", "sha1": "2f88fbdb9569b7de56c8359835254a594ff5c6e6", "anchors": ["export function readBrowserGeolocation", "'/chup-hien-truong',"], "span": 30 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/router/appBack.ts", "sha1": "9dce7975c8403073a6353f8191625cdbdf4bf0ad", "anchors": ["'/chup-hien-truong',"], "span": 1 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/shell/chrome.ts", "sha1": "439f85a828d7276cc39c695dc62d4a92937cc046", "anchors": ["export function hasAccessToken"], "span": 3 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/dev/devRoutes.ts", "sha1": "6924158fc897a51f7483e6b45d1a874090373e3b", "anchors": ["prefix: 'chup-hien-truong',"], "span": 8 },
+    { "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/AiVision/Controllers/AiVisionOpsController.cs", "sha1": "23d1d025d1acc5915189c2c8e281624e10f7012d", "anchors": ["[Route(\"api/v1/ai-vision\")]", "[HttpPost(\"detect\")]"], "span": 4 },
+    { "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/AiVision/Controllers/AiVisionDetectionsController.cs", "sha1": "6bb4bbb22460f2d040d4e5c77b39ef00b06c74ba", "anchors": ["[Route(\"api/v1/ai-vision/detections\")]", "[HttpGet(\"{id:guid}\")]"], "span": 4 },
+    { "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/Incident/Controllers/IncidentsController.cs", "sha1": "c8192a85a3dc0dadf400ef911554065eb4a6784f", "anchors": ["[Route(\"api/v1/incident/incidents\")]", "[RequirePermission(RmmsMobileRoleCatalog.IncidentCreate)]", "[HttpGet(\"init-data\")]"], "span": 2 },
+    { "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/Patrol/Controllers/PatrolSessionsController.cs", "sha1": "912ad19c0c20b1aa71fa1180ba78001470bb24ae", "anchors": ["[Route(\"api/v1/patrol/sessions\")]", "PatrolSessionPagedResult>>> GetList(", "[HttpGet(\"{id:guid}/check-ins\")]", "RequirePermission(\"rmms-field:patrol-sessions:read\", \"rmms-mobile:patrol:read\", \"rmms-mobile:supervise:read\""], "span": 1 },
+    { "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/Integration/RmmsMobileRoleCatalog.cs", "sha1": "adf0fb663780fcee73c17ab60a0bcd4c5815260a", "anchors": ["public const string IncidentCreate ="], "span": 1 }
+  ],
+  "watchDirs": [
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsVisCapture", "files": ["VisCapturePage.tsx", "WebRmmsVisCaptureLayout.tsx", "aliasRedirects.tsx", "index.ts", "lookupStatic.ts", "paths.ts", "styles.module.css"] }
+  ],
+  "sourceCommit": {
+    "Linm.Web.RMMS.Mobile": "05f52c85fc38087eb69ee09e3169cc4eae406172",
+    "Linm.RMMS.WebService": "766fc2d7e438d4f7ed143ce6e046b0021f945aba"
+  },
+  "fresh": true,
+  "skillVersion": "R1",
+  "updatedAt": "2026-12-05T03:12:44Z"
+}
