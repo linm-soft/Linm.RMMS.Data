@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "2",
+  "skillId": "gen-feature-harness",
+  "alias": "trang-chu",
+  "slug": "web-rmms-home",
+  "title": "Trang chủ (nội dung trang chủ Cục · cổng offline · đích mặc định của app)",
+  "lane": "web",
+  "formType": "list",
+  "domain": "shell",
+  "layers": {
+    "L1_context": { "exist": true, "path": "docs/context/features/web-rmms-home.md" },
+    "L2_demo": { "exist": false, "path": null },
+    "L3_specs": { "exist": true, "path": "specs/web-rmms-home", "status": "done", "prototype": "specs/web-rmms-home/ui/prototype/index.html" },
+    "L4_app": {
+      "exist": true,
+      "mfe": "Linm.Web.RMMS.Mobile",
+      "pages": [
+        "src/pages/WebRmmsCucPublic/PublicHomePage.tsx",
+        "src/pages/WebRmmsCucPublic/SkyLayout.tsx",
+        "src/pages/WebRmmsOffline/OfflineHomeGate.tsx",
+        "src/pages/WebRmmsHome/HomePage.tsx"
+      ],
+      "services": []
+    },
+    "L5_state": { "exist": true, "statusMd": "specs/web-rmms-home/STATUS.md", "store": null },
+    "L6_api": { "exist": false, "backend": null, "prefix": "api/v1/" }
+  },
+  "urls": { "mfeStdUrl": null, "reviewUrl": null, "mfeStdRoute": "/trang-chu" },
+  "integrate": [],
+  "card": {
+    "summary": "/trang-chu là đích mặc định của app (route index `/`, sau đăng nhập ở chế độ default, back khi không có cha). Từ 2026-12-02 nó render cùng PublicHomePage của Cục như /cuc (nền sky, logo Cục + AI-RMMS, 3 cửa Thông tin · Hoạt động · Đường dây nóng), bọc OfflineHomeGate (mất mạng + có token → trang chủ offline). Không gọi API riêng. HomePage cũ (WebRmmsHome: hero + lưới ô + ví tài sản) vẫn còn trong code nhưng không gắn route.",
+    "routes": [
+      { "route": "/ (index)", "page": "src/index.tsx:966", "children": [] },
+      { "route": "/trang-chu", "page": "src/pages/WebRmmsCucPublic/PublicHomePage.tsx:20", "children": ["src/index.tsx:970", "src/pages/WebRmmsOffline/OfflineHomeGate.tsx:13", "src/pages/WebRmmsCucPublic/SkyLayout.tsx:19", "src/pages/WebRmmsCucPublic/PublicHomePage.tsx:30", "src/pages/WebRmmsCucPublic/PublicHomePage.tsx:37", "src/pages/WebRmmsCucPublic/PublicHomePage.tsx:45"] },
+      { "route": "/m/trang-chu (URL trình duyệt v1) · /m/v2/trang-chu (v2)", "page": "src/router/mobilePublicBase.ts:47", "children": ["src/router/viewV2Paths.ts:84"] }
+    ],
+    "dataFlow": [
+      { "step": 1, "trigger": "mở /trang-chu", "apiRoute": "không gọi API; hasAccessToken() chọn đích cửa Thông tin / Hoạt động", "method": "LOCAL", "evidence": "src/pages/WebRmmsCucPublic/PublicHomePage.tsx:23" },
+      { "step": 2, "trigger": "mất mạng + có token", "apiRoute": "OfflineHomeGate thay bằng OfflineHomePage (giữ 3 s sau khi có mạng lại)", "method": "LOCAL", "evidence": "src/pages/WebRmmsOffline/OfflineHomeGate.tsx:31" },
+      { "step": 3, "trigger": "bấm cửa", "apiRoute": "điều hướng /cuc/thong-tin · /cuc/dbvn · /cuc/duong-day-nong (khách: /dang-nhap?next=…)", "method": "NAV", "evidence": "src/pages/WebRmmsCucPublic/paths.ts:3" }
+    ],
+    "rules": [
+      { "kind": "permission", "text": "Khách và cán bộ đều xem được /trang-chu; FE không kiểm permission code. Khách: cửa Thông tin / Hoạt động → /dang-nhap?next=/cuc/thong-tin | /cuc/dbvn; Đường dây nóng mở thẳng", "evidence": "src/pages/WebRmmsCucPublic/PublicHomePage.tsx:23" },
+      { "kind": "permission", "text": "Tab bar dạng sóng trong SkyLayout chỉ hiện khi đã đăng nhập (showSkyMenu)", "evidence": "src/pages/WebRmmsCucPublic/skyChrome.ts:9" },
+      { "kind": "permission", "text": "Vai Cục (v1 menuMode cuc): foreignRolePath đẩy /trang-chu → /cuc — nhưng shell return sớm khi UI_PERMISSION_OFF (đang true)", "evidence": "src/services/auth/viewRoleRules.ts:194" },
+      { "kind": "state", "text": "Phiên bị chặn (session window not allowed) → đăng xuất + mở /dang-nhap; /trang-chu KHÔNG nằm trong danh sách miễn (chỉ /cuc, /cuc/duong-day-nong)", "evidence": "src/pages/WebRmmsShell/WebRmmsShellLayout.tsx:299" },
+      { "kind": "state", "text": "Đích Trang chủ theo vai: sau đăng nhập roleEntryPath (default → /trang-chu; v2, cuc → /cuc; tuan-duong, tuan-kiem → hub; quan-ly → /cong-tac); back/home roleHomePath tương tự", "evidence": "src/services/auth/viewRoleRules.ts:133" },
+      { "kind": "state", "text": "View v2: /trang-chu và / canonical thành /cuc, URL công khai /m/v2/trang-chu", "evidence": "src/router/viewV2Paths.ts:61" },
+      { "kind": "state", "text": "Mất mạng: shell chỉ giữ tab Trang Chủ", "evidence": "src/pages/WebRmmsShell/WebRmmsShellLayout.tsx:390" }
+    ],
+    "native": {
+      "screens": [
+        { "screen": "PublicHomePage (/trang-chu)", "blocks": ["Sky header (logo Cục + tên + tên tiếng Anh)", "Nền bản đồ + logo AI-RMMS", "3 Door row (ô màu + tiêu đề + dòng phụ khoá + chevron)", "Wave", "TabBar (chỉ khi đăng nhập)"], "mapRef": "docs/html-to-native-map.md" }
+      ],
+      "nativeOnly": ["network state → swap trang chủ offline", "secure token check để chọn đích cửa", "deep link /m/trang-chu"]
+    }
+  },
+  "sources": [
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsCucPublic/PublicHomePage.tsx", "sha1": "88f98fc65986e32cfc65faa44cfcda6cb825e758" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsCucPublic/SkyLayout.tsx", "sha1": "1e00eeefcd460d6f3dc5b49df83b7056fdfad694" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsCucPublic/skyChrome.ts", "sha1": "c3650502a4a414826d305b4a161e6481c27aa35e" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsOffline/OfflineHomeGate.tsx", "sha1": "f1e5577168e11aeaeb45c3ede55707de0033aab0" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsHome/HomePage.tsx", "sha1": "516d3c37b19584f9986db79caf48a15f0077a4c5" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsHome/paths.ts", "sha1": "9d6f761edff5c179551d81570bb1357589b80699" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/index.tsx", "sha1": "d5a19df54d65bb5f48b4ab3baf6d1e2663d076a9", "anchors": ["<Route index element={<Navigate to=\"/trang-chu\" replace />} />", "<Route path=\"trang-chu\" element={<OfflineHomeGate><CucPublicHomePage /></OfflineHomeGate>} />", "() => import(/* webpackChunkName: \"cuc\" */ './pages/WebRmmsCucPublic/PublicHomePage'),"], "span": 1 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsShell/paths.ts", "sha1": "cb864c20c8073bf68e3a49a6a5752b620f760db9", "anchors": ["export const HOME = '/trang-chu';", "home: HOME,", "shell: HOME,", "cuc: '/cuc',"], "span": 1 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsShell/WebRmmsShellLayout.tsx", "sha1": "6188218726daf6b4d985412052b3ed467aaad327", "anchors": ["const home: ShellTab = {", "if (tab === 'home') {", "? menuMode === 'cuc' || menuMode === 'v2'", "const skyPage = location.pathname === '/cuc' || location.pathname === '/trang-chu';", "const publicCuc = path === '/cuc' || path === '/cuc/duong-day-nong';", "return netOnline ? all : all.filter((tab) => tab.id === 'tabHome');", "{!skyLayout && (showTabbar || onActivityLayout(location.pathname) || skyPage) ? ("], "span": 8 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsShell/shellHeaderPreset.ts", "sha1": "4bd8da45749a272f255e26e197ff6da93ab46fca", "anchors": ["if (usesSkyLayout(pathname, staff)) return 'none';"], "span": 2 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsShell/waveSurface.ts", "sha1": "6c463ea62e143ce8646102047e5371cb4d391e41", "anchors": ["if (path === '/trang-chu' || !activity) return HOME_SURFACE;"], "span": 1 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/router/appHistory.ts", "sha1": "c9afdbf5145590dfac540f12f191dc972c68f8bc", "anchors": ["export function roleHomePath(): string {"], "span": 8 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/router/appBack.ts", "sha1": "b205266aac9e8245898ca30d6f46f2f7547076eb", "anchors": ["const HOME = '/trang-chu';", "function isHomePath(path: string, home: string): boolean {", "if (path === LOGIN || isHomePath(path, home)) return home;"], "span": 3 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/auth/viewRoleRules.ts", "sha1": "34bb60e7397f44424e305927707d0b6be6af285e", "anchors": ["export function roleEntryPath(mode: MenuMode): string {", "const onHome = path === '/trang-chu' || path === '/trang-chu/';", "if (onHome || onIncidentNew || assigning || onWorkWrite || onQl) return '/cuc';"], "span": 13 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/router/viewV2Paths.ts", "sha1": "9e87288e9959b34f22858eff0823f65eaa21280a", "anchors": ["const HOME = '/cuc';", "if (path === '/' || path === '/trang-chu') return HOME + search;", "if (path === HOME) return `${V2_PREFIX}/trang-chu${search}`;", "if (rest === '/' || rest === '/trang-chu') return HOME + search;"], "span": 1 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/router/mobilePublicBase.ts", "sha1": "c8cf0ee2dbdb5b2f1c5e4e62d9a4e24568ca5eb5", "anchors": ["const HOME = '/trang-chu';", "if (path === '/' || path === HOME || path === `${HOME}/`) {", "if (path === '/' || path === '' || path === MOBILE_PUBLIC_BASE || path === `${MOBILE_PUBLIC_BASE}/`) {"], "span": 3 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/LoginPage/LoginPage.tsx", "sha1": "b5bb0b514222b034976380c99743314b9976d759", "anchors": ["const returnTo =", "const next = cucReturnPath(new URLSearchParams(location.search).get('next'));"], "span": 4 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/LoginPage/installedLoginHistory.ts", "sha1": "4828e935a21432ce9ac0dc4f179090e51d819ec8", "anchors": ["const GUEST_HOME_WINDOW = '/m/trang-chu';"], "span": 1 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsCucPublic/paths.ts", "sha1": "9bbbd47ab5310cba614d8a9e4485be189eb60e19", "anchors": ["info: '/cuc/thong-tin',", "work: '/cuc/dbvn',", "hotline: '/cuc/duong-day-nong',", "login: '/dang-nhap?next=/cuc/dbvn',", "infoLogin: '/dang-nhap?next=/cuc/thong-tin',"], "span": 1 }
+  ],
+  "watchDirs": [
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsHome", "files": ["GuestHome.tsx", "HomePage.tsx", "StaffHero.tsx", "SuperviseHomeCard.tsx", "index.ts", "lookupStatic.ts", "paths.ts", "styles.module.css", "superviseHomeCard.module.css"] }
+  ],
+  "sourceCommit": {
+    "Linm.Web.RMMS.Mobile": "c21b08dd88c07fbd3cfc634aba22fa4468b8b262"
+  },
+  "fresh": true,
+  "skillVersion": "R1",
+  "updatedAt": "2026-12-05T02:01:37Z"
+}
