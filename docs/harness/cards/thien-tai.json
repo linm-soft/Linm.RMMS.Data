@@ -1,0 +1,314 @@
+{
+  "schemaVersion": "2",
+  "skillId": "gen-feature-harness",
+  "alias": "thien-tai",
+  "title": "Phòng chống thiên tai",
+  "lane": "web",
+  "formType": "hub",
+  "domain": "storm",
+  "layers": {
+    "L1_context": {
+      "exist": false,
+      "path": null
+    },
+    "L2_demo": {
+      "exist": false,
+      "path": null
+    },
+    "L3_specs": {
+      "exist": false,
+      "path": null,
+      "status": "missing",
+      "prototype": null
+    },
+    "L4_app": {
+      "exist": true,
+      "mfe": "Linm.Web.RMMS.Mobile",
+      "pages": [
+        "src/pages/WebRmmsActivity/StormHubPage.tsx",
+        "src/pages/WebRmmsActivity/HubCards.tsx"
+      ],
+      "services": [
+        "src/pages/WebRmmsActivity/lookupStatic.ts",
+        "src/pages/WebRmmsPhStormDoc/paths.ts",
+        "src/pages/WebRmmsPhStormForecast/paths.ts",
+        "src/pages/WebRmmsPhStormWork/paths.ts",
+        "src/pages/WebRmmsPhStormResult/paths.ts"
+      ]
+    },
+    "L5_state": {
+      "exist": true,
+      "statusMd": null,
+      "store": "query param ?focus (không store)"
+    },
+    "L6_api": {
+      "exist": false,
+      "backend": null,
+      "prefix": "api/v1/"
+    }
+  },
+  "urls": {
+    "mfeStdUrl": null,
+    "reviewUrl": null,
+    "mfeStdRoute": "/thien-tai"
+  },
+  "integrate": [],
+  "card": {
+    "summary": "Hub «Phòng chống thiên tai» (/thien-tai) cho người đã đăng nhập, mở từ ô storm trên /dbvn: ảnh banner + 4 dòng Văn bản chỉ đạo · Dự báo · Hoạt động · Kết quả. Cả 4 dòng đang là placeholder («Chưa có màn hình.»), không bấm được, không gọi API. ?focus=<key> làm nổi + cuộn tới một dòng. Màn đích (/thien-tai/van-ban|du-bao|ung-pho|ket-qua) chỉ là hằng listDeferred, chưa mount.",
+    "routes": [
+      {
+        "route": "/thien-tai",
+        "page": "src/pages/WebRmmsActivity/StormHubPage.tsx:13",
+        "children": [
+          "src/index.tsx:823",
+          "src/pages/WebRmmsActivity/HubCards.tsx:123",
+          "src/pages/WebRmmsActivity/HubCards.tsx:161"
+        ]
+      }
+    ],
+    "dataFlow": [
+      {
+        "step": 1,
+        "trigger": "mở /thien-tai → nhãn useFormOptions('web-rmms-activity') + fallback ACTIVITY_LOOKUP_STATIC; không gọi API riêng",
+        "apiRoute": null,
+        "method": null,
+        "evidence": "src/pages/WebRmmsActivity/HubCards.tsx:67"
+      },
+      {
+        "step": 2,
+        "trigger": "?focus=stormDoc|doc|stormForecast|forecast|stormWork|work|stormResult|result → titleKey focus",
+        "apiRoute": null,
+        "method": null,
+        "evidence": "src/pages/WebRmmsActivity/StormHubPage.tsx:5"
+      },
+      {
+        "step": 3,
+        "trigger": "dòng focus: data-focus=1 + ref → scrollIntoView (nearest, smooth)",
+        "apiRoute": null,
+        "method": null,
+        "evidence": "src/pages/WebRmmsActivity/StormHubPage.tsx:19"
+      },
+      {
+        "step": 4,
+        "trigger": "bấm dòng → không làm gì (article data-placeholder=1, không có to)",
+        "apiRoute": null,
+        "method": null,
+        "evidence": "src/pages/WebRmmsActivity/HubCards.tsx:215"
+      }
+    ],
+    "rules": [
+      {
+        "kind": "permission",
+        "text": "Khách (không access token) → Navigate /dang-nhap?next=/thien-tai… (replace, giữ query); FE không kiểm permission code / vai trên màn",
+        "evidence": "src/pages/WebRmmsActivity/HubCards.tsx:145"
+      },
+      {
+        "kind": "state",
+        "text": "Cả 4 dòng không có to → hiện «Chưa có màn hình.» và render article placeholder",
+        "evidence": "src/pages/WebRmmsActivity/HubCards.tsx:190"
+      },
+      {
+        "kind": "state",
+        "text": "Dòng «Hoạt động» (stormWork) phải là placeholder, không trỏ danh sách sự cố (test)",
+        "evidence": "src/pages/WebRmmsActivity/cellTargetMap.test.ts:52"
+      },
+      {
+        "kind": "state",
+        "text": "Màn đích /thien-tai/van-ban|du-bao|ung-pho|ket-qua: hằng listDeferred «Deferred P1 — do not mount», không file nào import",
+        "evidence": "src/pages/WebRmmsPhStormDoc/paths.ts:13"
+      },
+      {
+        "kind": "state",
+        "text": "Back header → /dbvn ('thien-tai' thuộc ACTIVITY_CHILD); bảng back shell ['/thien-tai', '/dbvn']",
+        "evidence": "src/pages/WebRmmsActivity/HubCards.tsx:72"
+      },
+      {
+        "kind": "state",
+        "text": "Shell: /thien-tai thuộc ACTIVITY_ROOTS → layout hoạt động, tab Trang chủ sáng",
+        "evidence": "src/pages/WebRmmsShell/WebRmmsShellLayout.tsx:65"
+      },
+      {
+        "kind": "state",
+        "text": "Khi thêm to cho dòng, dòng thành InAppLink và ref focus không còn được gắn (chỉ nhánh article gắn ref)",
+        "evidence": "src/pages/WebRmmsActivity/HubCards.tsx:224"
+      }
+    ],
+    "native": {
+      "screens": [
+        {
+          "screen": "StormHubPage",
+          "blocks": [
+            "Header(back → /dbvn · tiêu đề «Phòng chống thiên tai»)",
+            "Ảnh banner storm (ẩn khi lỗi tải)",
+            "List chồng lên ảnh (Row ×4: icon · tiêu đề · mô tả · «Chưa có màn hình.» · chevron — placeholder/disabled)",
+            "Deep link focus → highlight + cuộn tới dòng"
+          ],
+          "mapRef": "docs/html-to-native-map.md"
+        }
+      ],
+      "nativeOnly": []
+    }
+  },
+  "sources": [
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsActivity/StormHubPage.tsx",
+      "sha1": "6d443cd4d2ec0d68bd6031cd57c1fcc750eb09f6"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsPhStormDoc/paths.ts",
+      "sha1": "a653582eadee1621576208ebdcce160586281fef"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsPhStormForecast/paths.ts",
+      "sha1": "b3f2a403705901a3ab5626e673205ca5e5b56d33"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsPhStormWork/paths.ts",
+      "sha1": "78e37801a12ab5920602e512a4f5e5e16b44076d"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsPhStormResult/paths.ts",
+      "sha1": "8358e9e9d1919294c4675fd7a79172900dcb5719"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/index.tsx",
+      "sha1": "382e0af36fe5cdb87318fa3469c6edb087d2352c",
+      "anchors": [
+        "element={<StormHubPage />}"
+      ],
+      "span": 1
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsActivity/HubCards.tsx",
+      "sha1": "46d1bb67918eb1e3bef5982576e614174658ad08",
+      "anchors": [
+        "function guestLoginTo(",
+        "const ACTIVITY_CHILD = [",
+        "export function ActivityScreen({",
+        "export function RowList({"
+      ],
+      "span": 72
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsActivity/lookupStatic.ts",
+      "sha1": "a9e3d63c2fe0c821c62561dec30ce8d6e56db4fd",
+      "anchors": [
+        "{ value: 'placeholder',",
+        "{ value: 'rootStorm',",
+        "{ value: 'stormTitle',"
+      ],
+      "span": 9
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsActivity/activity.module.css",
+      "sha1": "b7a3c1af564535dd88e306a5aeb1b5dc58b9d652",
+      "anchors": [
+        ".row[data-focus='1'] {"
+      ],
+      "span": 5
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsActivity/cellTargetMap.test.ts",
+      "sha1": "b816dfa305ce7ac4ebbc29ec87454c05a67249bf",
+      "anchors": [
+        "test('storm «Hoạt động» is a placeholder again"
+      ],
+      "span": 3
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsCuc/CucHomePage.tsx",
+      "sha1": "674ade25e8401e3617d1afe27bbbf523bd0a1b72",
+      "anchors": [
+        "{ id: 'storm', titleKey: 'rootStorm'"
+      ],
+      "span": 1
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsShell/WebRmmsShellLayout.tsx",
+      "sha1": "bf30396d24b0fd6411d51c9260464fef1278d068",
+      "anchors": [
+        "const ACTIVITY_ROOTS = ["
+      ],
+      "span": 9
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/router/appBack.ts",
+      "sha1": "8a1fb6e5eff940f82ea9190470f2c88689a6bdbf",
+      "anchors": [
+        "['/thien-tai', '/dbvn'],"
+      ],
+      "span": 1
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/dev/devRoutes.ts",
+      "sha1": "db24cd4e9e22f0ffad3a6e6ae5a54a07a3a23ce9",
+      "anchors": [
+        "url: '/thien-tai?focus=stormDoc',",
+        "url: '/thien-tai?focus=stormForecast',",
+        "url: '/thien-tai?focus=stormWork',",
+        "url: '/thien-tai?focus=stormResult',"
+      ],
+      "span": 1
+    }
+  ],
+  "watchDirs": [
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsPhStormDoc",
+      "files": ["paths.ts"]
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsPhStormForecast",
+      "files": ["paths.ts"]
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsPhStormWork",
+      "files": ["paths.ts"]
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsPhStormResult",
+      "files": ["paths.ts"]
+    }
+  ],
+  "sourceCommit": {
+    "Linm.Web.RMMS.Mobile": "25b30a4522c921e402e614777b0d5322176010a9"
+  },
+  "fresh": true,
+  "skillVersion": "R1",
+  "updatedAt": "2026-12-05T04:59:10Z"
+}
