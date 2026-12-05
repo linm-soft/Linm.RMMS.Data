@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "2",
+  "skillId": "gen-feature-harness",
+  "alias": "web-rmms-feedback",
+  "title": "feedback",
+  "lane": "web",
+  "formType": "ai",
+  "domain": "Integration",
+  "layers": {
+    "L1_context": { "exist": true, "path": "docs/context/features/feedback.md", "note": "khớp theo nghĩa (Góp ý); entry features.json chưa có slug — slug feedback đang thuộc alias gop-y" },
+    "L2_demo": { "exist": false, "path": null, "note": "demo feedback-demo.html đã ghi ở card gop-y; không gắn cho route peer chưa mount" },
+    "L3_specs": { "exist": true, "path": "specs/feedback", "status": "done", "prototype": "specs/feedback/ui/prototype/ios/index.html", "note": "STATUS ghi mfe Linm.Web.RMMS.Integration /integration/feedback — không phải route /web-rmms-feedback" },
+    "L4_app": { "exist": false, "mfe": "Linm.Web.RMMS.Mobile", "pages": [], "services": [], "note": "chỉ có hằng route paths.feedback; route chưa mount (MOUNTED_PEER_ROUTES rỗng). Màn góp ý thật ở /toi/gop-y — card gop-y" },
+    "L5_state": { "exist": true, "statusMd": "specs/feedback/STATUS.md", "store": null },
+    "L6_api": { "exist": false, "backend": "Linm.RMMS.WebService", "prefix": "api/v1/", "note": "route này không gọi API; API góp ý (api/v1/integration/feedbacks) xem card gop-y" }
+  },
+  "urls": { "mfeStdUrl": null, "reviewUrl": null, "mfeStdRoute": null },
+  "integrate": [],
+  "card": {
+    "summary": "Route peer /web-rmms-feedback (hằng paths.feedback) — CHƯA mount trong MFE web mobile, không có màn, không gọi API. Tính năng Góp ý thật chạy ở /toi/gop-y (alias gop-y, hàng «Góp ý hệ thống» tab Tôi điều hướng thẳng tới đó).",
+    "routes": [
+      { "route": "/web-rmms-feedback", "page": null, "children": [], "evidence": "src/pages/WebRmmsShell/paths.ts:20", "mounted": false, "mountedEvidence": "src/pages/WebRmmsShell/paths.ts:44" }
+    ],
+    "dataFlow": [],
+    "rules": [
+      { "kind": "state", "text": "Route peer chỉ coi là có khi nằm trong MOUNTED_PEER_ROUTES; hiện set rỗng, comment ghi feedback chưa mount, tab Tôi dùng toast me.peerPending", "evidence": "src/pages/WebRmmsShell/paths.ts:44" },
+      { "kind": "state", "text": "Hàng «Góp ý hệ thống» tab Tôi chỉ hiện khi staff và điều hướng thẳng /toi/gop-y (không qua paths.feedback)", "evidence": "src/pages/WebRmmsShell/MeTabPage.tsx:323" },
+      { "kind": "state", "text": "Nhãn tab Tôi: key feedback = «Góp ý» (chưa thấy nơi dùng), feedbackSystem = «Góp ý hệ thống»; toast peerPending = «Tính năng chưa mở trên bản này.»", "evidence": "src/services/shell/lookupStatic.ts:132" }
+    ],
+    "native": {
+      "screens": [],
+      "nativeOnly": [],
+      "note": "Không có màn web riêng để port — port màn Góp ý theo card gop-y (docs/harness/cards/gop-y.md § 5)"
+    }
+  },
+  "sources": [
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsShell/paths.ts", "sha1": "42042fb7fbbcd0540ef852a90a32a4fa89d710ad", "anchors": ["feedback: '/web-rmms-feedback'", "export const MOUNTED_PEER_ROUTES"], "span": 3 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/shell/lookupStatic.ts", "sha1": "f68f1347c4f777f35d004cc20c6cdf2c3ae622e4", "anchors": ["{ value: 'feedback'", "{ value: 'peerPending'"], "span": 2 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsShell/MeTabPage.tsx", "sha1": "1b23f0b0c7bea3f5ee9178c9b2928db3487c3311", "anchors": ["id=\"meFeedback\""], "span": 5 }
+  ],
+  "watchDirs": [],
+  "sourceCommit": {
+    "Linm.Web.RMMS.Mobile": "05f52c85fc38087eb69ee09e3169cc4eae406172"
+  },
+  "related": ["gop-y"],
+  "fresh": true,
+  "skillVersion": "gen-feature-harness R1",
+  "updatedAt": "2026-12-05T02:47:56Z"
+}
