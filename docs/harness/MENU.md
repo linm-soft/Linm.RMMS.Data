@@ -1,21 +1,21 @@
 # Harness MENU — RMMS web mobile
 
-> schemaVersion 2 · updatedAt 2026-12-05T04:20:45Z · MFE `Linm.Web.RMMS.Mobile` (`dev`, working tree). Path `src/…` tương đối MFE.
+> schemaVersion 2 · updatedAt 2026-12-05T04:54:33Z · MFE `Linm.Web.RMMS.Mobile` (`dev`, working tree). Path `src/…` tương đối MFE.
 > Cây vai → tab dưới → hub / nhóm / ô → màn. `alias` → card `cards/{alias}.md`. «chưa map» = route chưa thuộc tính năng nào.
 > Trạng thái hiện tại: `harness-check --json` (`menu`). Route chưa map: `harness-check --coverage`.
 
-> **2026-12-05:** vai Cục (`cuc`) và view v2 (`VITE_ENABLE_VIEW_V2`) **đã bỏ** (quyết định user) — code MFE đang ở nhánh `dev` (working tree) đã gỡ mode `cuc` / `v2` khỏi `MenuMode` (`src/services/auth/viewRoleRules.ts:8`) và `tabsForMode`. Chức danh server `role = 'cuc'` → vai Quản lý (`:105`). Các trang bảng trước ở `/cuc/*` nay ở gốc (`/thong-tin`, `/dbvn`, `/tuan`, `/bao-cao`, `/khu/:khuKey`… — `src/index.tsx:783`–`:845`); `/cuc` = trang chủ công khai vẫn dùng. Plan dọn: `docs/plan/drop-cuc-v2/plan.md` (repo MFE).
+> **2026-12-05:** vai Cục (`cuc`) và view v2 (`VITE_ENABLE_VIEW_V2`) **đã bỏ** (quyết định user) — không vẽ trong cây. Code MFE/BE đã bỏ nhánh `cuc` / `v2` (`docs/plan/drop-cuc-v2/plan.md`, repo MFE). Route `/cuc/*` cũ đã đổi thành route thật (`/dbvn`, `/tuan/*`, `/bao-cao/*`, `/khu/:k`…), không còn alias. Trang chủ `/trang-chu` và `/cuc` vẫn dùng (`src/index.tsx:776`–`:777`). «Cấu hình chức vụ» (`/cau-hinh-chuc-vu`) đã gỡ khỏi tab Tôi và router.
 
 ## Vai và tab
 
-- Chế độ menu: `menuModeFromCaps` / `resolveMenuMode` — `src/services/auth/viewRoleRules.ts:103`, `:112`; trang vào sau đăng nhập `roleEntryPath` — `:130`.
-- Tab dưới theo mode: `tabsForMode` — `src/pages/WebRmmsShell/WebRmmsShellLayout.tsx:104`–`:129` (`pick` → Trang Chủ + Tôi; mọi vai khác → 5 tab). Mất mạng → chỉ còn Trang Chủ — `src/pages/WebRmmsShell/WebRmmsShellLayout.tsx:375`.
+- Chế độ menu: `menuModeFromCaps` / `resolveMenuMode` — `src/services/auth/viewRoleRules.ts:103`, `:111`; trang vào sau đăng nhập `roleEntryPath` — `:129`.
+- Tab dưới theo mode: `tabsForMode` — `src/pages/WebRmmsShell/WebRmmsShellLayout.tsx:104`–`:131` (`pick` → Trang Chủ + Tôi; mọi vai khác → 5 tab). Mất mạng → chỉ còn Trang Chủ — `src/pages/WebRmmsShell/WebRmmsShellLayout.tsx:368`.
 - Tab 2 «Hoạt động» `/cong-tac`: tab vai theo `hubRoleTabs` — `src/pages/WebRmmsCongTac/roleTabs.ts:41`; tên tab 2 theo `fieldTabSpec` — `:69`.
-- Trang Chủ `/trang-chu` = `PublicHomePage` (3 cửa) — `src/index.tsx:782`, `:297`; cửa «Hoạt động» khi chưa đăng nhập → `/dang-nhap?next=/dbvn` — `src/pages/WebRmmsCucPublic/PublicHomePage.tsx:24`.
+- Trang Chủ `/trang-chu` = `PublicHomePage` (3 cửa) — `src/index.tsx:776`; cửa «Thông tin» / «Hoạt động» khi chưa đăng nhập → `/dang-nhap?next=…` — `src/pages/WebRmmsCucPublic/PublicHomePage.tsx:24`–`:25`.
 
 ## Tuần đường (cũng là mode default) (`tuan-duong`)
 
-- Trang Chủ `/trang-chu` → [`trang-chu`](cards/trang-chu.md) — `src/pages/WebRmmsShell/WebRmmsShellLayout.tsx:106`
+- Trang Chủ `/trang-chu` → [`trang-chu`](cards/trang-chu.md) — `src/pages/WebRmmsShell/WebRmmsShellLayout.tsx:108`
   - Thông tin về hệ thống đường bộ `/thong-tin` → [`cuc`](cards/cuc.md) — `src/pages/WebRmmsCucPublic/PublicHomePage.tsx:30`
     - Hệ thống đường bộ thuộc Cục Đường bộ Việt Nam quản lý `/mang-luoi` → [`mang-luoi`](cards/mang-luoi.md) — `src/pages/WebRmmsCucPublic/InfoHubPage.tsx:31`
     - Công trình đường bộ (cầu, hầm, cống...) `/tai-san` → [`tai-san`](cards/tai-san.md) — `src/pages/WebRmmsCucPublic/InfoHubPage.tsx:44`
@@ -47,25 +47,25 @@
       - Chấm công (khi không ở hub Hoạt động) `/cham-cong` → [`cham-cong`](cards/cham-cong.md) — `src/pages/WebRmmsMobileA/PatrolHubPage.tsx:684`
       - Giám sát (khi supervise:read / chỉ xem) `/giam-sat` → [`giam-sat`](cards/giam-sat.md) — `src/pages/WebRmmsMobileA/PatrolHubPage.tsx:702`
   - Quản lý (tab vai ql — khi seesStaff hoặc vai quan-ly) `/cong-tac?vai=ql` → [`cong-tac`](cards/cong-tac.md) — `src/pages/WebRmmsCongTac/CongTacPage.tsx:73`
-    - Giám sát — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:148`
-      - Giám sát tuần đường `/giam-sat/tuan-duong` → [`giam-sat`](cards/giam-sat.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:135`
-      - Giám sát tuần kiểm `/giam-sat/tuan-kiem` → [`giam-sat`](cards/giam-sat.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:136`
-    - Sổ cần tôi ký — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:157`
-      - Ký nhật ký tuần đường `/tuan-duong/so-sach/ky-tuan-duong` → [`tuan-duong`](cards/tuan-duong.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:123`
-      - Ký nhật ký tuần kiểm `/tuan-kiem/so-sach/yeu-cau` → [`tuan-kiem`](cards/tuan-kiem.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:124`
-      - Sổ trực BĐGT, trực chốt, xử lý sự cố `/tuan-duong/so-sach/so-truc` → [`tuan-duong`](cards/tuan-duong.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:125`
-      - Sổ theo dõi kết quả BDTX `/tuan-kiem/so-sach/ket-qua-bdtx` → [`tuan-kiem`](cards/tuan-kiem.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:126`
-    - Nhân sự ca hôm nay `/cong-tac/nhan-su` → [`cong-tac`](cards/cong-tac.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:165`
-    - Đã xử lý — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:201`
-      - Sổ đã ký `/giam-sat/so-da-ky` → [`giam-sat`](cards/giam-sat.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:129`
-      - Công tác nghiệm thu (khi acceptance:read) `/nghiem-thu/phieu` → [`nghiem-thu`](cards/nghiem-thu.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:131`
-    - Khác — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:207`
-      - Bản đồ camera `/giam-sat/ban-do-camera` → [`giam-sat`](cards/giam-sat.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:140`
-      - Dashboard tài sản `/giam-sat/tai-san` → [`giam-sat`](cards/giam-sat.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:141`
+    - Giám sát — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:154`
+      - Giám sát tuần đường `/giam-sat/tuan-duong` → [`giam-sat`](cards/giam-sat.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:141`
+      - Giám sát tuần kiểm `/giam-sat/tuan-kiem` → [`giam-sat`](cards/giam-sat.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:142`
+    - Sổ cần tôi ký (chip Hôm nay/Tuần/Tháng/Năm) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:163`
+      - Ký nhật ký tuần đường `/tuan-duong/so-sach/ky-tuan-duong` → [`tuan-duong`](cards/tuan-duong.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:129`
+      - Ký nhật ký tuần kiểm `/tuan-kiem/so-sach/yeu-cau` → [`tuan-kiem`](cards/tuan-kiem.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:130`
+      - Sổ trực BĐGT, trực chốt, xử lý sự cố `/tuan-duong/so-sach/so-truc` → [`tuan-duong`](cards/tuan-duong.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:131`
+      - Sổ theo dõi kết quả BDTX `/tuan-kiem/so-sach/ket-qua-bdtx` → [`tuan-kiem`](cards/tuan-kiem.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:132`
+    - Nhân sự ca (Tuần đường/Tuần kiểm · Đang mở · Quá giờ · Hoàn thành · Xem tất cả ca) `/cong-tac/nhan-su` → [`cong-tac`](cards/cong-tac.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:172`
+    - Đã xử lý — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:210`
+      - Sổ đã ký `/giam-sat/so-da-ky` → [`giam-sat`](cards/giam-sat.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:135`
+      - Công tác nghiệm thu (khi acceptance:read) `/nghiem-thu/phieu` → [`nghiem-thu`](cards/nghiem-thu.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:137`
+    - Khác — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:216`
+      - Bản đồ camera `/giam-sat/ban-do-camera` → [`giam-sat`](cards/giam-sat.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:146`
+      - Dashboard tài sản `/giam-sat/tai-san` → [`giam-sat`](cards/giam-sat.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:147`
   - Chung — `src/pages/WebRmmsCongTac/CommonTiles.tsx:23`
     - Lưu trữ `/luu-tru` → [`luu-tru`](cards/luu-tru.md) — `src/pages/WebRmmsCongTac/CommonTiles.tsx:29`
     - Chấm công `/cham-cong` → [`cham-cong`](cards/cham-cong.md) — `src/pages/WebRmmsCongTac/CommonTiles.tsx:49`
-- Vấn đề `/tuan/van-de-cong-viec` → [`van-de`](cards/van-de.md) — `src/pages/WebRmmsShell/WebRmmsShellLayout.tsx:111`
+- Vấn đề `/tuan/van-de-cong-viec` → [`van-de`](cards/van-de.md) — `src/pages/WebRmmsShell/WebRmmsShellLayout.tsx:114`
   - Vấn đề đang mở (lọc hôm nay) `/van-de` → [`van-de`](cards/van-de.md) — `src/pages/WebRmmsIssueHub/IssueHubPage.tsx:79`
   - Việc đang xử lý (lọc hôm nay) `/cong-viec` → [`cong-viec`](cards/cong-viec.md) — `src/pages/WebRmmsIssueHub/IssueHubPage.tsx:86`
   - Việc quá hạn (lọc hôm nay) `/cong-viec` → [`cong-viec`](cards/cong-viec.md) — `src/pages/WebRmmsIssueHub/IssueHubPage.tsx:93`
@@ -78,19 +78,18 @@
     - Danh sách công việc `/cong-viec` → [`cong-viec`](cards/cong-viec.md) — `src/pages/WebRmmsIssueHub/IssueHubPage.tsx:193`
   - Khác — `src/pages/WebRmmsIssueHub/IssueHubPage.tsx:209`
     - Mẫu kiểm tra `/van-de/checklist` → [`van-de`](cards/van-de.md) — `src/pages/WebRmmsIssueHub/IssueHubPage.tsx:214`
-- Công việc `/cong-viec` → [`cong-viec`](cards/cong-viec.md) — `src/pages/WebRmmsShell/WebRmmsShellLayout.tsx:116`
-- Tôi `/toi` → [`toi`](cards/toi.md) — `src/pages/WebRmmsShell/WebRmmsShellLayout.tsx:121`
-  - Cấu hình chức vụ (phiên linm-soft) `/cau-hinh-chuc-vu` → [`toi`](cards/toi.md) — `src/pages/WebRmmsShell/MeTabPage.tsx:285`
-  - Mimic user (mimic host) `/web-rmms-role-gate` · chưa map — `src/pages/WebRmmsShell/MeTabPage.tsx:294`
-  - Hàng đợi mất sóng `/luu-tru` → [`luu-tru`](cards/luu-tru.md) — `src/pages/WebRmmsShell/MeTabPage.tsx:307`
-  - Thông báo `/thong-bao` → [`thong-bao`](cards/thong-bao.md) — `src/pages/WebRmmsShell/MeTabPage.tsx:320`
-  - Góp ý hệ thống `/toi/gop-y` → [`gop-y`](cards/gop-y.md) — `src/pages/WebRmmsShell/MeTabPage.tsx:327`
-  - Xem lý trình của tôi `/toi/ly-trinh` → [`toi`](cards/toi.md) — `src/pages/WebRmmsShell/MeTabPage.tsx:335`
-  - Thiết bị đăng nhập `/toi/thiet-bi` → [`toi`](cards/toi.md) — `src/pages/WebRmmsShell/MeTabPage.tsx:343`
-  - Đăng ký chữ ký `/toi/chu-ky` → [`toi`](cards/toi.md) — `src/pages/WebRmmsShell/MeTabPage.tsx:351`
-  - Đổi mật khẩu `/toi/doi-mat-khau` → [`toi`](cards/toi.md) — `src/pages/WebRmmsShell/MeTabPage.tsx:359`
-  - Cập nhật thông tin `/toi/cap-nhat` → [`toi`](cards/toi.md) — `src/pages/WebRmmsShell/MeTabPage.tsx:367`
-  - Xem thông tin tổ chức `/toi/to-chuc` → [`toi`](cards/toi.md) — `src/pages/WebRmmsShell/MeTabPage.tsx:375`
+- Công việc `/cong-viec` → [`cong-viec`](cards/cong-viec.md) — `src/pages/WebRmmsShell/WebRmmsShellLayout.tsx:119`
+- Tôi `/toi` → [`toi`](cards/toi.md) — `src/pages/WebRmmsShell/WebRmmsShellLayout.tsx:124`
+  - Mimic user (mimic host) `/web-rmms-role-gate` · chưa map — `src/pages/WebRmmsShell/MeTabPage.tsx:285`
+  - Hàng đợi mất sóng `/luu-tru` → [`luu-tru`](cards/luu-tru.md) — `src/pages/WebRmmsShell/MeTabPage.tsx:298`
+  - Thông báo `/thong-bao` → [`thong-bao`](cards/thong-bao.md) — `src/pages/WebRmmsShell/MeTabPage.tsx:311`
+  - Góp ý hệ thống `/toi/gop-y` → [`gop-y`](cards/gop-y.md) — `src/pages/WebRmmsShell/MeTabPage.tsx:318`
+  - Xem lý trình của tôi `/toi/ly-trinh` → [`toi`](cards/toi.md) — `src/pages/WebRmmsShell/MeTabPage.tsx:326`
+  - Thiết bị đăng nhập `/toi/thiet-bi` → [`toi`](cards/toi.md) — `src/pages/WebRmmsShell/MeTabPage.tsx:334`
+  - Đăng ký chữ ký `/toi/chu-ky` → [`toi`](cards/toi.md) — `src/pages/WebRmmsShell/MeTabPage.tsx:342`
+  - Đổi mật khẩu `/toi/doi-mat-khau` → [`toi`](cards/toi.md) — `src/pages/WebRmmsShell/MeTabPage.tsx:350`
+  - Cập nhật thông tin `/toi/cap-nhat` → [`toi`](cards/toi.md) — `src/pages/WebRmmsShell/MeTabPage.tsx:358`
+  - Xem thông tin tổ chức `/toi/to-chuc` → [`toi`](cards/toi.md) — `src/pages/WebRmmsShell/MeTabPage.tsx:366`
 
 ## Tuần kiểm (`tuan-kiem`)
 
@@ -115,26 +114,26 @@
     - Khác — `src/pages/WebRmmsMobileA/InspectHubPage.tsx:534`
       - Lưu trữ `/luu-tru` → [`luu-tru`](cards/luu-tru.md) — `src/pages/WebRmmsMobileA/InspectHubPage.tsx:539`
   - Quản lý (tab vai ql — khi seesStaff hoặc vai quan-ly) `/cong-tac?vai=ql` → [`cong-tac`](cards/cong-tac.md) — `src/pages/WebRmmsCongTac/CongTacPage.tsx:73`
-    - Giám sát — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:148`
-      - Giám sát tuần đường `/giam-sat/tuan-duong` → [`giam-sat`](cards/giam-sat.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:135`
-      - Giám sát tuần kiểm `/giam-sat/tuan-kiem` → [`giam-sat`](cards/giam-sat.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:136`
-    - Sổ cần tôi ký — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:157`
-      - Ký nhật ký tuần đường `/tuan-duong/so-sach/ky-tuan-duong` → [`tuan-duong`](cards/tuan-duong.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:123`
-      - Ký nhật ký tuần kiểm `/tuan-kiem/so-sach/yeu-cau` → [`tuan-kiem`](cards/tuan-kiem.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:124`
-      - Sổ trực BĐGT, trực chốt, xử lý sự cố `/tuan-duong/so-sach/so-truc` → [`tuan-duong`](cards/tuan-duong.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:125`
-      - Sổ theo dõi kết quả BDTX `/tuan-kiem/so-sach/ket-qua-bdtx` → [`tuan-kiem`](cards/tuan-kiem.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:126`
-    - Nhân sự ca hôm nay `/cong-tac/nhan-su` → [`cong-tac`](cards/cong-tac.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:165`
-    - Đã xử lý — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:201`
-      - Sổ đã ký `/giam-sat/so-da-ky` → [`giam-sat`](cards/giam-sat.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:129`
-      - Công tác nghiệm thu (khi acceptance:read) `/nghiem-thu/phieu` → [`nghiem-thu`](cards/nghiem-thu.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:131`
-    - Khác — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:207`
-      - Bản đồ camera `/giam-sat/ban-do-camera` → [`giam-sat`](cards/giam-sat.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:140`
-      - Dashboard tài sản `/giam-sat/tai-san` → [`giam-sat`](cards/giam-sat.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:141`
+    - Giám sát — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:154`
+      - Giám sát tuần đường `/giam-sat/tuan-duong` → [`giam-sat`](cards/giam-sat.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:141`
+      - Giám sát tuần kiểm `/giam-sat/tuan-kiem` → [`giam-sat`](cards/giam-sat.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:142`
+    - Sổ cần tôi ký (chip Hôm nay/Tuần/Tháng/Năm) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:163`
+      - Ký nhật ký tuần đường `/tuan-duong/so-sach/ky-tuan-duong` → [`tuan-duong`](cards/tuan-duong.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:129`
+      - Ký nhật ký tuần kiểm `/tuan-kiem/so-sach/yeu-cau` → [`tuan-kiem`](cards/tuan-kiem.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:130`
+      - Sổ trực BĐGT, trực chốt, xử lý sự cố `/tuan-duong/so-sach/so-truc` → [`tuan-duong`](cards/tuan-duong.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:131`
+      - Sổ theo dõi kết quả BDTX `/tuan-kiem/so-sach/ket-qua-bdtx` → [`tuan-kiem`](cards/tuan-kiem.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:132`
+    - Nhân sự ca (Tuần đường/Tuần kiểm · Đang mở · Quá giờ · Hoàn thành · Xem tất cả ca) `/cong-tac/nhan-su` → [`cong-tac`](cards/cong-tac.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:172`
+    - Đã xử lý — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:210`
+      - Sổ đã ký `/giam-sat/so-da-ky` → [`giam-sat`](cards/giam-sat.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:135`
+      - Công tác nghiệm thu (khi acceptance:read) `/nghiem-thu/phieu` → [`nghiem-thu`](cards/nghiem-thu.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:137`
+    - Khác — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:216`
+      - Bản đồ camera `/giam-sat/ban-do-camera` → [`giam-sat`](cards/giam-sat.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:146`
+      - Dashboard tài sản `/giam-sat/tai-san` → [`giam-sat`](cards/giam-sat.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:147`
   - Chung — `src/pages/WebRmmsCongTac/CommonTiles.tsx:23`
     - Lưu trữ `/luu-tru` → [`luu-tru`](cards/luu-tru.md) — `src/pages/WebRmmsCongTac/CommonTiles.tsx:29`
     - Chấm công `/cham-cong` → [`cham-cong`](cards/cham-cong.md) — `src/pages/WebRmmsCongTac/CommonTiles.tsx:49`
 - Vấn đề `/tuan/van-de-cong-viec` — như ở vai `tuan-duong`
-- Công việc `/cong-viec` → [`cong-viec`](cards/cong-viec.md) — `src/pages/WebRmmsShell/WebRmmsShellLayout.tsx:116`
+- Công việc `/cong-viec` → [`cong-viec`](cards/cong-viec.md) — `src/pages/WebRmmsShell/WebRmmsShellLayout.tsx:119`
 - Tôi `/toi` — như ở vai `tuan-duong`
 
 ## Quản lý (`quan-ly`)
@@ -176,26 +175,26 @@
     - Khác — `src/pages/WebRmmsMobileA/InspectHubPage.tsx:534`
       - Lưu trữ `/luu-tru` → [`luu-tru`](cards/luu-tru.md) — `src/pages/WebRmmsMobileA/InspectHubPage.tsx:539`
   - Quản lý (tab vai ql — khi seesStaff hoặc vai quan-ly) `/cong-tac?vai=ql` → [`cong-tac`](cards/cong-tac.md) — `src/pages/WebRmmsCongTac/CongTacPage.tsx:73`
-    - Giám sát — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:148`
-      - Giám sát tuần đường `/giam-sat/tuan-duong` → [`giam-sat`](cards/giam-sat.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:135`
-      - Giám sát tuần kiểm `/giam-sat/tuan-kiem` → [`giam-sat`](cards/giam-sat.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:136`
-    - Sổ cần tôi ký — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:157`
-      - Ký nhật ký tuần đường `/tuan-duong/so-sach/ky-tuan-duong` → [`tuan-duong`](cards/tuan-duong.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:123`
-      - Ký nhật ký tuần kiểm `/tuan-kiem/so-sach/yeu-cau` → [`tuan-kiem`](cards/tuan-kiem.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:124`
-      - Sổ trực BĐGT, trực chốt, xử lý sự cố `/tuan-duong/so-sach/so-truc` → [`tuan-duong`](cards/tuan-duong.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:125`
-      - Sổ theo dõi kết quả BDTX `/tuan-kiem/so-sach/ket-qua-bdtx` → [`tuan-kiem`](cards/tuan-kiem.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:126`
-    - Nhân sự ca hôm nay `/cong-tac/nhan-su` → [`cong-tac`](cards/cong-tac.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:165`
-    - Đã xử lý — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:201`
-      - Sổ đã ký `/giam-sat/so-da-ky` → [`giam-sat`](cards/giam-sat.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:129`
-      - Công tác nghiệm thu (khi acceptance:read) `/nghiem-thu/phieu` → [`nghiem-thu`](cards/nghiem-thu.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:131`
-    - Khác — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:207`
-      - Bản đồ camera `/giam-sat/ban-do-camera` → [`giam-sat`](cards/giam-sat.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:140`
-      - Dashboard tài sản `/giam-sat/tai-san` → [`giam-sat`](cards/giam-sat.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:141`
+    - Giám sát — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:154`
+      - Giám sát tuần đường `/giam-sat/tuan-duong` → [`giam-sat`](cards/giam-sat.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:141`
+      - Giám sát tuần kiểm `/giam-sat/tuan-kiem` → [`giam-sat`](cards/giam-sat.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:142`
+    - Sổ cần tôi ký (chip Hôm nay/Tuần/Tháng/Năm) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:163`
+      - Ký nhật ký tuần đường `/tuan-duong/so-sach/ky-tuan-duong` → [`tuan-duong`](cards/tuan-duong.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:129`
+      - Ký nhật ký tuần kiểm `/tuan-kiem/so-sach/yeu-cau` → [`tuan-kiem`](cards/tuan-kiem.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:130`
+      - Sổ trực BĐGT, trực chốt, xử lý sự cố `/tuan-duong/so-sach/so-truc` → [`tuan-duong`](cards/tuan-duong.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:131`
+      - Sổ theo dõi kết quả BDTX `/tuan-kiem/so-sach/ket-qua-bdtx` → [`tuan-kiem`](cards/tuan-kiem.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:132`
+    - Nhân sự ca (Tuần đường/Tuần kiểm · Đang mở · Quá giờ · Hoàn thành · Xem tất cả ca) `/cong-tac/nhan-su` → [`cong-tac`](cards/cong-tac.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:172`
+    - Đã xử lý — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:210`
+      - Sổ đã ký `/giam-sat/so-da-ky` → [`giam-sat`](cards/giam-sat.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:135`
+      - Công tác nghiệm thu (khi acceptance:read) `/nghiem-thu/phieu` → [`nghiem-thu`](cards/nghiem-thu.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:137`
+    - Khác — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:216`
+      - Bản đồ camera `/giam-sat/ban-do-camera` → [`giam-sat`](cards/giam-sat.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:146`
+      - Dashboard tài sản `/giam-sat/tai-san` → [`giam-sat`](cards/giam-sat.md) — `src/pages/WebRmmsCongTac/ManagerTabPanel.tsx:147`
   - Chung — `src/pages/WebRmmsCongTac/CommonTiles.tsx:23`
     - Lưu trữ `/luu-tru` → [`luu-tru`](cards/luu-tru.md) — `src/pages/WebRmmsCongTac/CommonTiles.tsx:29`
     - Chấm công `/cham-cong` → [`cham-cong`](cards/cham-cong.md) — `src/pages/WebRmmsCongTac/CommonTiles.tsx:49`
 - Vấn đề `/tuan/van-de-cong-viec` — như ở vai `tuan-duong`
-- Công việc `/cong-viec` → [`cong-viec`](cards/cong-viec.md) — `src/pages/WebRmmsShell/WebRmmsShellLayout.tsx:116`
+- Công việc `/cong-viec` → [`cong-viec`](cards/cong-viec.md) — `src/pages/WebRmmsShell/WebRmmsShellLayout.tsx:119`
 - Tôi `/toi` — như ở vai `tuan-duong`
 
 ## Admin chưa chọn vai (`pick`)
@@ -222,7 +221,7 @@
 | Linm.Web.RMMS.Mobile | `src/pages/WebRmmsMobileA/InspectHubPage.tsx` | `navigate(`, `to: `, `sectionLabel` (span 3) |
 | Linm.Web.RMMS.Mobile | `src/pages/WebRmmsIssueHub/IssueHubPage.tsx` | `navigate(`, `to: issueHubPaths`, `sectionLabel` (span 8) |
 | Linm.Web.RMMS.Mobile | `src/pages/WebRmmsShell/MeTabPage.tsx` | `label={t(`, `navigate('` (span 2) |
-| Linm.Web.RMMS.Mobile | `src/pages/WebRmmsQuanLy/lookupStatic.ts` | `'ql.grp.`, `'ql.book.`, `'ql.sup.`, `'ql.accept.row'` (span 1) |
+| Linm.Web.RMMS.Mobile | `src/pages/WebRmmsQuanLy/lookupStatic.ts` | `'ql.grp.`, `'ql.book.`, `'ql.sup.`, `'ql.accept.row'`, `'ql.staff.all'` (span 1) |
 | Linm.Web.RMMS.Mobile | `src/pages/WebRmmsCucPublic/PublicHomePage.tsx` | cả file |
 | Linm.Web.RMMS.Mobile | `src/pages/WebRmmsCucPublic/InfoHubPage.tsx` | cả file |
 | Linm.Web.RMMS.Mobile | `src/pages/WebRmmsCuc/CucHomePage.tsx` | `const HOME` (span 10) |
