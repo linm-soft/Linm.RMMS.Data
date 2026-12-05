@@ -19,7 +19,7 @@ Lối vào:
 - hub Tuần kiểm, nhóm Báo cáo, hàng «Tần suất» («Số lượt theo hợp đồng») — `src/pages/WebRmmsMobileA/InspectHubPage.tsx:481`–`:488`
 - deep link `/tuan-kiem?group=tan-suat` → `navigate('/tan-suat', replace)` — `src/pages/WebRmmsMobileA/InspectHubPage.tsx:204`–`:206`
 - ô «Tần suất» trong lưới «Việc tuần kiểm» của chi tiết đợt (luôn hiện, kể cả khi không được ghi điểm) — `src/pages/WebRmmsMobileA/PatrolDetailPage.tsx:755`; đích ô — `src/pages/WebRmmsMobileA/inspectGroups.ts:23`, `:27`, `:31`
-- menu module Cục, inspect › Báo cáo › «Tần suất» — `src/pages/WebRmmsCuc/moduleMenu.ts:98`
+- menu module Cục, inspect › Báo cáo › «Tần suất» — `src/pages/WebRmmsCuc/moduleMenu.ts:98` (code cũ còn sót — vai Cục đã bỏ, xem mục 6)
 
 Back: chưa thấy `/tan-suat` trong `src/router/appBack.ts`.
 
@@ -55,7 +55,9 @@ Cây block `FrequencyPlanListPage`:
 Native-only: không — màn chỉ đọc, không GPS / camera / offline. (Có thể thêm kéo-để-làm-mới thay action header.)
 
 ## 6. Bẫy đã biết
-Chưa có (LEARNINGS chưa có dòng `[tan-suat]` hay `[*]`).
+- [*] 2026-12-05 · Vai Cục (`cuc`) và view v2 (`VITE_ENABLE_VIEW_V2`) **đã bỏ** (quyết định user). Code MFE/BE còn nhánh `cuc` / `v2` chờ dọn (`docs/plan/drop-cuc-v2/plan.md` repo MFE) — card không mô tả chúng như luồng đang dùng; ghi «code cũ còn sót». Trang chủ `/trang-chu` (= `CucPublicHomePage`) và trang công khai `/cuc/*` vẫn dùng.
+
+(Chưa có dòng `[tan-suat]`.)
 
 ## 7. Nguồn
 | Repo | Branch | Path | sha1 |
