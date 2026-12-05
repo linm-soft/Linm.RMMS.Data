@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "2",
+  "skillId": "gen-feature-harness",
+  "alias": "web-rmms-cam-view",
+  "title": "camView",
+  "lane": "web",
+  "formType": "ai",
+  "domain": "Camera",
+  "layers": {
+    "L1_context": { "exist": true, "path": "docs/context/features/cam-view.md", "note": "khớp theo nghĩa (hàng tab Tôi «Camera xem» / «Xem camera giám sát»); entry features.json chưa có slug" },
+    "L2_demo": { "exist": false, "path": null },
+    "L3_specs": { "exist": true, "path": "specs/cam-view", "status": "done", "prototype": "specs/cam-view/ui/prototype/ios/index.html", "note": "STATUS ghi mfe = — (native only, cấm mfeStdUrl)" },
+    "L4_app": { "exist": false, "mfe": "Linm.Web.RMMS.Mobile", "pages": [], "services": [], "note": "chỉ có hằng route paths.camView + label; route chưa mount (MOUNTED_PEER_ROUTES rỗng)" },
+    "L5_state": { "exist": true, "statusMd": "specs/cam-view/STATUS.md", "store": null },
+    "L6_api": { "exist": true, "backend": "Linm.RMMS.WebService", "prefix": "api/v1/", "controller": "api/src/RMMS.Service.Api/Domains/Camera/Controllers/CamerasController.cs", "note": "controller có thật; MFE chưa gọi cho tính năng này" }
+  },
+  "urls": { "mfeStdUrl": null, "reviewUrl": null, "mfeStdRoute": null },
+  "integrate": [],
+  "card": {
+    "summary": "Màn «Xem camera giám sát» (tab Tôi) — xem ảnh JPEG snapshot camera tuyến + danh sách sự kiện. Trên web mobile mới có hằng route /web-rmms-cam-view và nhãn; route CHƯA mount nên chưa có màn, chưa có call API. Specs cam-view chốt native-only.",
+    "routes": [
+      { "route": "/web-rmms-cam-view", "page": null, "children": [], "evidence": "src/pages/WebRmmsShell/paths.ts:21", "mounted": false, "mountedEvidence": "src/pages/WebRmmsShell/paths.ts:44" }
+    ],
+    "dataFlow": [],
+    "rules": [
+      { "kind": "state", "text": "Route peer chỉ coi là có khi nằm trong MOUNTED_PEER_ROUTES; hiện set rỗng, comment ghi cam-view chưa mount, tab Tôi dùng toast me.peerPending", "evidence": "src/pages/WebRmmsShell/paths.ts:44" },
+      { "kind": "state", "text": "Nhãn hàng tab Tôi: key camView = «Xem camera giám sát»; toast peerPending = «Tính năng chưa mở trên bản này.»", "evidence": "src/services/shell/lookupStatic.ts:134" }
+    ],
+    "native": {
+      "screens": [
+        { "screen": "CamView (theo specs cam-view, chưa có web)", "blocks": ["TopBar back Tôi + action Làm mới", "Card ảnh JPEG + dòng cập nhật", "SectionHeader Sự kiện", "List ListRow sự kiện"], "mapRef": "docs/html-to-native-map.md" }
+      ],
+      "nativeOnly": []
+    }
+  },
+  "sources": [
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsShell/paths.ts", "sha1": "67e9b102cfca8a5b1c9bd7d527a735fdde81c965", "anchors": ["camView: '/web-rmms-cam-view'", "export const MOUNTED_PEER_ROUTES"], "span": 3 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/shell/lookupStatic.ts", "sha1": "a17d90ada97702fadd91ba34fe8c4bcba40ebe82", "anchors": ["{ value: 'camView'", "{ value: 'peerPending'"], "span": 1 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsShell/MeTabPage.tsx", "sha1": "29b6c36112c31619fb1112a387bd919a3cac1844", "anchors": ["DES-MOB-ME — profile"], "span": 1 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/camera/endpoint.ts", "sha1": "a15e1ecb541c6bbf31bfa26226951bffa5db14ad", "anchors": ["const BASE = '/cameras'", "liveStart: async"], "span": 15 },
+    { "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/Camera/Controllers/CamerasController.cs", "sha1": "d609b8607d41e7a57656b6678f2f18100186182d", "anchors": ["[Route(\"api/v1/cameras\")]", "[HttpPost(\"{id:guid}/snapshot\")]", "[HttpGet(\"events\")]"], "span": 1 }
+  ],
+  "watchDirs": [],
+  "sourceCommit": {
+    "Linm.Web.RMMS.Mobile": "05f52c85fc38087eb69ee09e3169cc4eae406172",
+    "Linm.RMMS.WebService": "766fc2d7e438d4f7ed143ce6e046b0021f945aba"
+  },
+  "fresh": true,
+  "skillVersion": "gen-feature-harness R1",
+  "updatedAt": "2026-12-05T02:43:29Z"
+}
