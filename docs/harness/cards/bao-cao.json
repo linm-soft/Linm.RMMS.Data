@@ -1,0 +1,477 @@
+{
+  "schemaVersion": "2",
+  "skillId": "gen-feature-harness",
+  "alias": "bao-cao",
+  "title": "Báo cáo, thống kê",
+  "lane": "web",
+  "formType": "hub",
+  "domain": "report",
+  "layers": {
+    "L1_context": {
+      "exist": false,
+      "path": null
+    },
+    "L2_demo": {
+      "exist": false,
+      "path": null
+    },
+    "L3_specs": {
+      "exist": false,
+      "path": null,
+      "status": "missing",
+      "prototype": null
+    },
+    "L4_app": {
+      "exist": true,
+      "mfe": "Linm.Web.RMMS.Mobile",
+      "pages": [
+        "src/pages/WebRmmsActivity/ReportHubPage.tsx",
+        "src/pages/WebRmmsPhReportStat/ReportStatListPage.tsx",
+        "src/pages/WebRmmsActivity/HubCards.tsx"
+      ],
+      "services": [
+        "src/services/report/endpoint.ts",
+        "src/pages/WebRmmsCuc/moduleMenu.ts",
+        "src/pages/WebRmmsPhReportStat/paths.ts",
+        "src/pages/WebRmmsPhReportStat/lookupStatic.ts",
+        "src/pages/WebRmmsPhReportPeriod/paths.ts",
+        "src/pages/WebRmmsPhReportSudden/paths.ts",
+        "src/pages/WebRmmsPhReportChart/paths.ts",
+        "src/pages/WebRmmsPhReportInspect/paths.ts"
+      ]
+    },
+    "L5_state": {
+      "exist": true,
+      "statusMd": null,
+      "store": "query param ?focus (hub) · state cục bộ useState (bộ lọc / trang ở /bao-cao/thong-ke), không store"
+    },
+    "L6_api": {
+      "exist": true,
+      "backend": "Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/Report/Controllers/ReportQueryController.cs",
+      "prefix": "api/v1/"
+    }
+  },
+  "urls": {
+    "mfeStdUrl": null,
+    "reviewUrl": null,
+    "mfeStdRoute": "/bao-cao"
+  },
+  "integrate": [
+    {
+      "uiCallSite": "src/pages/WebRmmsPhReportStat/ReportStatListPage.tsx:80",
+      "apiRoute": "api/v1/report/maintenance-summary",
+      "method": "GET"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsPhReportStat/ReportStatListPage.tsx:117",
+      "apiRoute": "api/v1/report/assets",
+      "method": "GET"
+    }
+  ],
+  "card": {
+    "summary": "Hub «Báo cáo, thống kê» (/bao-cao) cho người đã đăng nhập, mở từ ô report trên /dbvn: nhóm «Giám sát và báo cáo theo phân hệ» (3 dòng → menu phân hệ /bao-cao/tuan-duong|tuan-kiem|tai-san, card cuc) + nhóm «Báo cáo chung» 4 ô: Báo cáo định kỳ · Báo cáo đột xuất (placeholder) · Thống kê, tổng hợp (→ /bao-cao/thong-ke) · Biểu đồ, phân tích (→ /bao-cao/khu, card cuc). /bao-cao/thong-ke: 6 KPI + danh sách tổng hợp bảo trì (work order, tìm / từ–đến ngày / loại việc, phân trang 20) + 20 tài sản báo cáo — chỉ đọc. ?focus=inspect cũ → /bao-cao/tuan-kiem.",
+    "routes": [
+      {
+        "route": "/bao-cao",
+        "page": "src/pages/WebRmmsActivity/ReportHubPage.tsx:20",
+        "children": [
+          "src/index.tsx:836",
+          "src/pages/WebRmmsActivity/HubCards.tsx:123",
+          "src/pages/WebRmmsActivity/HubCards.tsx:161",
+          "src/pages/WebRmmsActivity/HubCards.tsx:234",
+          "src/pages/WebRmmsCuc/moduleMenu.ts:111"
+        ]
+      },
+      {
+        "route": "/bao-cao/thong-ke",
+        "page": "src/pages/WebRmmsPhReportStat/ReportStatListPage.tsx:52",
+        "children": [
+          "src/index.tsx:826"
+        ]
+      },
+      {
+        "route": "/bao-cao/nhat-ky-tuan-kiem",
+        "page": "src/pages/WebRmmsInspectReports/InspectJournalPage.tsx:66",
+        "children": [
+          "src/index.tsx:831"
+        ]
+      }
+    ],
+    "dataFlow": [
+      {
+        "step": 1,
+        "trigger": "mở /bao-cao → không gọi API riêng; nhãn useFormOptions('web-rmms-activity') + fallback ACTIVITY_LOOKUP_STATIC; ô Biểu đồ lấy đích qua useCellTarget (đọc hồ sơ vai) nhưng reportChart là chuỗi cố định /bao-cao/khu",
+        "apiRoute": null,
+        "method": null,
+        "evidence": "src/pages/WebRmmsActivity/ReportHubPage.tsx:23"
+      },
+      {
+        "step": 2,
+        "trigger": "?focus=reportPeriod|period|reportSudden|sudden|reportStat|stat|reportChart|chart → titleKey focus (data-focus + scrollIntoView); ?focus=reportInspect|inspect → Navigate replace /bao-cao/tuan-kiem",
+        "apiRoute": null,
+        "method": null,
+        "evidence": "src/pages/WebRmmsActivity/ReportHubPage.tsx:8"
+      },
+      {
+        "step": 3,
+        "trigger": "mở /bao-cao/thong-ke (và mỗi lần đổi search / page / from / to / workType) → GET report/maintenance-summary page+pageSize 20",
+        "apiRoute": "api/v1/report/maintenance-summary",
+        "method": "GET",
+        "evidence": "src/services/report/endpoint.ts:209"
+      },
+      {
+        "step": 4,
+        "trigger": "mở /bao-cao/thong-ke (và đổi search / from / to) → GET report/assets page 1, pageSize 20",
+        "apiRoute": "api/v1/report/assets",
+        "method": "GET",
+        "evidence": "src/services/report/endpoint.ts:227"
+      }
+    ],
+    "rules": [
+      {
+        "kind": "permission",
+        "text": "Hub: khách (không access token) → Navigate /dang-nhap?next=/bao-cao… (replace, giữ query); FE không kiểm permission code / vai",
+        "evidence": "src/pages/WebRmmsActivity/HubCards.tsx:145"
+      },
+      {
+        "kind": "permission",
+        "text": "/bao-cao/thong-ke: khách → /dang-nhap?next=/bao-cao/thong-ke (không giữ query); FE không kiểm permission code",
+        "evidence": "src/pages/WebRmmsPhReportStat/ReportStatListPage.tsx:157"
+      },
+      {
+        "kind": "permission",
+        "text": "BE GET api/v1/report/assets và maintenance-summary không có attribute quyền (chỉ 2 action khác trong controller có RequirePermission rmms-report:reports:read); chưa thấy lọc theo grant / tuyến cho maintenance-summary",
+        "evidence": "Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/Report/Controllers/ReportQueryController.cs:584"
+      },
+      {
+        "kind": "state",
+        "text": "Báo cáo định kỳ / Báo cáo đột xuất không có to → «Chưa có màn hình.»; màn đích /bao-cao/dinh-ky, /dot-xuat, /bieu-do chỉ là hằng listDeferred «Deferred P1 — do not mount», không file nào import",
+        "evidence": "src/pages/WebRmmsPhReportPeriod/paths.ts:17"
+      },
+      {
+        "kind": "state",
+        "text": "Ô có to (Thống kê, Biểu đồ) render InAppLink không gắn ref → ?focus=reportStat|reportChart chỉ tô nổi, không cuộn",
+        "evidence": "src/pages/WebRmmsActivity/HubCards.tsx:259"
+      },
+      {
+        "kind": "state",
+        "text": "Back: /bao-cao → /dbvn; /bao-cao/thong-ke, /khu, /nhat-ky-tuan-kiem, /:mod → /bao-cao",
+        "evidence": "src/router/appBack.ts:64"
+      },
+      {
+        "kind": "state",
+        "text": "KPI tính trên toàn bộ dòng đã lọc (không chỉ trang hiện tại): Tổng · Mới · Đang làm · Xong · Hủy theo status, Khẩn theo workType=emergency",
+        "evidence": "Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/Report/Services/ReportService.cs:1134"
+      },
+      {
+        "kind": "validation",
+        "text": "Lọc ngày theo WorkOrder.CreatedAt (UTC, to = hết ngày); workType repair|inspect|emergency so khớp không phân biệt hoa thường; tìm trong code · title · route · team · assignee · incidentId",
+        "evidence": "Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/Report/Services/ReportService.cs:1111"
+      },
+      {
+        "kind": "state",
+        "text": "Tài sản báo cáo = GisAssetPins IsActive và Source == demo-seed (lọc UpdatedAt) + dòng CSDL nếu có",
+        "evidence": "Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/Report/Services/ReportService.AssetsLive.cs:13"
+      }
+    ],
+    "native": {
+      "screens": [
+        {
+          "screen": "ReportHubPage",
+          "blocks": [
+            "Header(back → /dbvn · tiêu đề «Báo cáo, thống kê»)",
+            "GroupLabel «Giám sát và báo cáo theo phân hệ» + List 3 Row (icon · tiêu đề · mô tả · chevron) → menu phân hệ",
+            "GroupLabel «Báo cáo chung» + Grid 2×2 Tile (icon · tiêu đề · «Chưa có màn hình.» khi placeholder)",
+            "Deep link focus → highlight (+ cuộn khi ô placeholder)"
+          ],
+          "mapRef": "docs/html-to-native-map.md"
+        },
+        {
+          "screen": "ReportStatListPage",
+          "blocks": [
+            "Header(back → /bao-cao · tiêu đề «Thống kê, tổng hợp»)",
+            "KPI grid 6 ô",
+            "SearchBar + nút Tìm",
+            "Filter row: 2 DatePicker + Select loại việc",
+            "Section «Tổng hợp bảo trì»: List Card (mã · tiêu đề · chip loại / trạng thái · ngày · tuyến · đội · tiến độ) · loading / lỗi + Thử lại / rỗng",
+            "Pager ‹ Trang x/y ›",
+            "Section «Tài sản»: List Card (tuyến · hạng mục · SL · tình trạng · cập nhật)"
+          ],
+          "mapRef": "docs/html-to-native-map.md"
+        }
+      ],
+      "nativeOnly": []
+    }
+  },
+  "sources": [
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsActivity/ReportHubPage.tsx",
+      "sha1": "4753b85335ea0de0207b98c881a7a43f99fb7bda"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsPhReportStat/ReportStatListPage.tsx",
+      "sha1": "ab202a388e948358d565d3b9e2772ebabc9fa2c2"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsPhReportStat/paths.ts",
+      "sha1": "833eaa4a2361a544bc0d0ae9bf83a4b50da505a2"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsPhReportStat/lookupStatic.ts",
+      "sha1": "da3c1055c59073fd6716438fceed79367cfa5e0f"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/services/report/endpoint.ts",
+      "sha1": "9391a8174dbdd8a7ca2b45dbe8e9718c599b98f6"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsPhReportPeriod/paths.ts",
+      "sha1": "d71f4ef737e76b66f2f9e5d7681fff1f00df8b10"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsPhReportSudden/paths.ts",
+      "sha1": "7984863e072dda24f026b273801b57c52be93966"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsPhReportChart/paths.ts",
+      "sha1": "a56ce46bf82cd9c9390a646ebbba5c616e38c775"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsPhReportInspect/paths.ts",
+      "sha1": "850d3f78ca02fcbfc82cb59bf25ada66df634866"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/index.tsx",
+      "sha1": "3abadcccb2f6961a7638ab058a8f6461bd336dcb",
+      "anchors": [
+        "const ReportHubPage = React.lazy(",
+        "path=\"bao-cao/thong-ke\"",
+        "path=\"bao-cao/nhat-ky-tuan-kiem\"",
+        "<Route path=\"bao-cao\" element={<ReportHubPage />} />"
+      ],
+      "span": 2
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsActivity/HubCards.tsx",
+      "sha1": "320e1976425b76b693f24154454c53d270a84cf1",
+      "anchors": [
+        "function guestLoginTo(",
+        "const ACTIVITY_CHILD = [",
+        "export function ActivityScreen({",
+        "export function RowList({",
+        "export function TileGrid({",
+        "export function GroupLabel({"
+      ],
+      "span": 72
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsActivity/lookupStatic.ts",
+      "sha1": "c970c85f5193bd94eb6256c1ffefdeaa9f4621be",
+      "anchors": [
+        "{ value: 'placeholder',",
+        "{ value: 'rootReport',",
+        "{ value: 'reportTitle',",
+        "{ value: 'reportGroupModules',"
+      ],
+      "span": 7
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsCuc/moduleMenu.ts",
+      "sha1": "ec06f2e44bf848c7ae24beed9b2bb5e1e386a254",
+      "anchors": [
+        "export const CUC_REPORT_BASE",
+        "export const CUC_MODULE_PATH",
+        "export const CUC_MODULE_ROWS"
+      ],
+      "span": 32
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsActivity/cellTargetMap.ts",
+      "sha1": "a414a36ce436cf778bbb2e4046836ee849bd941f",
+      "anchors": [
+        "reportChart: '/bao-cao/khu',"
+      ],
+      "span": 1
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsActivity/cellTargets.ts",
+      "sha1": "fe1d7d8924c1425d2f103af91722759e598a7e49",
+      "anchors": [
+        "export function useCellTarget()"
+      ],
+      "span": 5
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsCuc/CucHomePage.tsx",
+      "sha1": "ac391fb4114e880c2d1bf40603879cb28bd346b1",
+      "anchors": [
+        "{ id: 'report', titleKey: 'rootReport'"
+      ],
+      "span": 1
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsCuc/CucModuleMenuPage.tsx",
+      "sha1": "1e124c2a5a06106794eac936367ae72ed0e2bb05",
+      "anchors": [
+        "if (!mod) return <Navigate to={CUC_REPORT_BASE} replace />;"
+      ],
+      "span": 1
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsShell/WebRmmsShellLayout.tsx",
+      "sha1": "bf30396d24b0fd6411d51c9260464fef1278d068",
+      "anchors": [
+        "const ACTIVITY_ROOTS = ["
+      ],
+      "span": 9
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/router/appBack.ts",
+      "sha1": "f5f9fe42ba9b747b432a0de259402ff2950eb078",
+      "anchors": [
+        "['/bao-cao', '/dbvn'],"
+      ],
+      "span": 6
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/dev/devRoutes.ts",
+      "sha1": "10afa288cce8d7168b4f43964e08ed62e650dd36",
+      "anchors": [
+        "url: '/bao-cao?focus=reportPeriod',",
+        "url: '/bao-cao?focus=reportSudden',",
+        "url: '/bao-cao?focus=reportChart',",
+        "url: '/bao-cao?focus=reportStat',",
+        "url: '/bao-cao?focus=reportInspect',"
+      ],
+      "span": 1
+    },
+    {
+      "repo": "Linm.RMMS.WebService",
+      "branch": "dev",
+      "path": "api/src/RMMS.Service.Api/Domains/Report/Controllers/ReportQueryController.cs",
+      "sha1": "10b8d44bc4e9c366c9d0bcf23e32539c607599fa",
+      "anchors": [
+        "[Route(\"api/v1/report\")]",
+        "[HttpGet(\"assets\")]",
+        "[HttpGet(\"maintenance-summary\")]"
+      ],
+      "span": 21
+    },
+    {
+      "repo": "Linm.RMMS.WebService",
+      "branch": "dev",
+      "path": "api/src/RMMS.Service.Api/Domains/Report/Services/ReportService.cs",
+      "sha1": "22befbb47cb4177ef97715c87822ca72365ccf1f",
+      "anchors": [
+        "public async Task<ReportPagedResult<ReportAssetRowDto>> GetAssetsAsync(",
+        "public async Task<ReportMaintenanceSummaryPagedResult> GetMaintenanceSummaryAsync(",
+        "private static IEnumerable<ReportMaintenanceSummaryRowDto> FilterMaintenanceSummaries(",
+        "private static ReportMaintenanceSummaryKpiDto BuildMaintenanceSummaryKpis("
+      ],
+      "span": 23
+    },
+    {
+      "repo": "Linm.RMMS.WebService",
+      "branch": "dev",
+      "path": "api/src/RMMS.Service.Api/Domains/Report/Services/ReportService.DemoLive.cs",
+      "sha1": "056a70915b03020e9b39f0415283d08746d5b1a9",
+      "anchors": [
+        "private async Task<List<ReportMaintenanceSummaryRowDto>> LoadMaintenanceSummaryRowsAsync(",
+        "private async Task<List<WorkOrderEntity>> LoadWorkOrderEntitiesAsync(",
+        "private static ReportMaintenanceSummaryRowDto MapMaintenanceSummaryRow(",
+        "private static (string Status, string Label) MapWorkStatus(",
+        "private static (string Type, string Label) MapWorkType("
+      ],
+      "span": 24
+    },
+    {
+      "repo": "Linm.RMMS.WebService",
+      "branch": "dev",
+      "path": "api/src/RMMS.Service.Api/Domains/Report/Services/ReportService.AssetsLive.cs",
+      "sha1": "3c4dde0774177e97f344099a9b48f2e2f5bc12d9",
+      "anchors": [
+        "private async Task<List<ReportAssetRowDto>> LoadAssetRowsAsync("
+      ],
+      "span": 24
+    }
+  ],
+  "watchDirs": [
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsPhReportStat",
+      "files": ["ReportStatListPage.tsx", "lookupStatic.ts", "paths.ts", "styles.module.css"]
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsPhReportPeriod",
+      "files": ["paths.ts"]
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsPhReportSudden",
+      "files": ["paths.ts"]
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsPhReportChart",
+      "files": ["paths.ts"]
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsPhReportInspect",
+      "files": ["paths.ts"]
+    }
+  ],
+  "sourceCommit": {
+    "Linm.Web.RMMS.Mobile": "25b30a4522c921e402e614777b0d5322176010a9",
+    "Linm.RMMS.WebService": "28e3db69356c1ce6cb0ca0608b1b1a14b20874d5"
+  },
+  "fresh": true,
+  "skillVersion": "R1",
+  "updatedAt": "2026-12-05T05:12:44Z"
+}
