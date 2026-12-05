@@ -391,6 +391,8 @@
       "/tan-suat"
     ],
     "mfe": "Linm.Web.RMMS.Mobile",
+    "slug": "web-rmms-mobile-e",
+    "specsDir": "specs/web-rmms-mobile-e",
     "menuPath": [
       "cuc › Trang Chủ (hub Cục) › Tuần kiểm › Báo cáo › Tần suất",
       "quan-ly › Hoạt động › Tuần kiểm (tab vai tk) › Báo cáo › Tần suất",

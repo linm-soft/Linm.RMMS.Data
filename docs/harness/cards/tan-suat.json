@@ -1,0 +1,295 @@
+{
+  "schemaVersion": "2",
+  "skillId": "gen-feature-harness",
+  "alias": "tan-suat",
+  "slug": "web-rmms-mobile-e",
+  "title": "Tần suất",
+  "lane": "web",
+  "formType": "list",
+  "domain": "patrol",
+  "layers": {
+    "L1_context": {
+      "exist": true,
+      "path": "docs/context/features/web-rmms-mobile-e.md"
+    },
+    "L2_demo": {
+      "exist": false,
+      "path": null
+    },
+    "L3_specs": {
+      "exist": true,
+      "path": "specs/web-rmms-mobile-e",
+      "status": "done",
+      "prototype": "specs/web-rmms-mobile-e/ui/prototype/index.html"
+    },
+    "L4_app": {
+      "exist": true,
+      "mfe": "Linm.Web.RMMS.Mobile",
+      "pages": [
+        "src/pages/WebRmmsMobileE/WebRmmsMobileELayout.tsx",
+        "src/pages/WebRmmsMobileE/FrequencyPlanListPage.tsx"
+      ],
+      "services": [
+        "src/services/patrol/endpoint.ts",
+        "src/services/patrol/lookupStatic.ts",
+        "src/services/patrol/types.ts",
+        "src/pages/WebRmmsMobileE/paths.ts"
+      ]
+    },
+    "L5_state": {
+      "exist": true,
+      "statusMd": "specs/web-rmms-mobile-e/STATUS.md",
+      "store": null
+    },
+    "L6_api": {
+      "exist": true,
+      "backend": "Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/Patrol/Controllers/PatrolFrequencyPlansController.cs · Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/Patrol/Services/PatrolFrequencyPlanService.cs",
+      "prefix": "api/v1/"
+    }
+  },
+  "urls": {
+    "mfeStdUrl": null,
+    "reviewUrl": null,
+    "mfeStdRoute": "/tan-suat"
+  },
+  "integrate": [
+    {
+      "uiCallSite": "src/pages/WebRmmsMobileE/FrequencyPlanListPage.tsx:37",
+      "apiRoute": "api/v1/patrol/frequency-plans",
+      "method": "GET"
+    }
+  ],
+  "card": {
+    "summary": "Màn chỉ đọc «Kế hoạch tần suất» (/tan-suat, TK-07) cho cán bộ tuần kiểm / quản lý: mỗi tuyến đang hoạt động một thẻ — tên tuyến · chip Đủ/Thiếu · km đầu–cuối (từ cột KM GIS) · cấp đường + quy tắc chữ · số ca tuần đường hôm nay / yêu cầu · số đợt tuần kiểm tuần này / yêu cầu. Mọi số do BE đếm từ phiên tuần (bỏ phiên tạm dừng); FE không lọc, không phân trang, chỉ có nút Làm mới.",
+    "routes": [
+      {
+        "route": "/tan-suat (layout)",
+        "page": "src/pages/WebRmmsMobileE/WebRmmsMobileELayout.tsx:6",
+        "children": [
+          "src/index.tsx:1473"
+        ]
+      },
+      {
+        "route": "/tan-suat",
+        "page": "src/pages/WebRmmsMobileE/FrequencyPlanListPage.tsx:24",
+        "children": [
+          "src/pages/WebRmmsMobileE/FrequencyPlanListPage.tsx:62",
+          "src/pages/WebRmmsMobileE/FrequencyPlanListPage.tsx:89",
+          "src/pages/WebRmmsMobileE/FrequencyPlanListPage.tsx:103"
+        ]
+      }
+    ],
+    "dataFlow": [
+      {
+        "step": 1,
+        "trigger": "mở /tan-suat · bấm «Làm mới» trên header",
+        "apiRoute": "api/v1/patrol/frequency-plans?page=1&pageSize=50",
+        "method": "GET",
+        "evidence": "src/pages/WebRmmsMobileE/FrequencyPlanListPage.tsx:37"
+      }
+    ],
+    "rules": [
+      {
+        "kind": "permission",
+        "text": "FE: màn không kiểm token / permission; route nằm thẳng dưới shell \"/\" không có cổng đăng nhập — khách gọi API lỗi thì hiện thông báo lỗi",
+        "evidence": "src/index.tsx:1473"
+      },
+      {
+        "kind": "permission",
+        "text": "BE: GET cần rmms-field:patrol-sessions:read | rmms-mobile:patrol:read | rmms-mobile:inspect:read (Any)",
+        "evidence": "api/src/RMMS.Service.Api/Domains/Patrol/Controllers/PatrolFrequencyPlansController.cs:24"
+      },
+      {
+        "kind": "permission",
+        "text": "BE phạm vi: IPatrolDataScope.RestrictsRoutes → chỉ trả tuyến có Code hoặc Name được phép",
+        "evidence": "api/src/RMMS.Service.Api/Domains/Patrol/Services/PatrolFrequencyPlanService.cs:58"
+      },
+      {
+        "kind": "permission",
+        "text": "Lối vào: hub Tuần kiểm › Báo cáo › «Tần suất»; deep link /tuan-kiem?group=tan-suat chuyển thẳng /tan-suat; ô «Tần suất» trong lưới việc của chi tiết đợt (luôn hiện, kể cả khi không ghi điểm); menu module Cục inspect «Tần suất»",
+        "evidence": "src/pages/WebRmmsMobileA/InspectHubPage.tsx:482"
+      },
+      {
+        "kind": "state",
+        "text": "Ngày tính = asOfDate (mặc định ngày UTC hiện tại); tuần = thứ Hai của asOfDate → +6 ngày. FE không gửi asOfDate / weekStart / routeCode",
+        "evidence": "api/src/RMMS.Service.Api/Domains/Patrol/Services/PatrolFrequencyPlanService.cs:46"
+      },
+      {
+        "kind": "state",
+        "text": "Đếm phiên IsActive, không IsPaused, RouteCode khớp: ca tuần đường/ngày = PatrolType «Tuần đường» có PlannedDate = asOf; đợt tuần kiểm/tuần = PatrolType «Tuần kiểm» trong tuần",
+        "evidence": "api/src/RMMS.Service.Api/Domains/Patrol/Services/PatrolFrequencyPlanService.cs:112"
+      },
+      {
+        "kind": "state",
+        "text": "Yêu cầu lấy từ PatrolFrequencyRules đang hoạt động theo RoadClass của tuyến; tuyến không có cấp đường → không có quy tắc, FE hiện «— cấp đường»",
+        "evidence": "api/src/RMMS.Service.Api/Domains/Patrol/Services/PatrolFrequencyPlanService.cs:96"
+      },
+      {
+        "kind": "state",
+        "text": "coverageStatus: không có yêu cầu nào → thieu; có → du khi mọi yêu cầu có giá trị đều đạt, ngược lại thieu. Nhãn FE: thieu=«Thiếu», du=«Đủ»",
+        "evidence": "api/src/RMMS.Service.Api/Domains/Patrol/Services/PatrolFrequencyPlanService.cs:184"
+      },
+      {
+        "kind": "state",
+        "text": "Km đầu–cuối = min/max KmFrom của pin GIS loại KM_POST theo tên tuyến chuẩn hoá; không có → bỏ dòng km",
+        "evidence": "api/src/RMMS.Service.Api/Domains/Patrol/Services/PatrolFrequencyPlanService.cs:198"
+      },
+      {
+        "kind": "validation",
+        "text": "BE pageSize ∈ {20, 50, 100, 200}, khác → 50; page < 1 → 1. FE luôn page=1, pageSize=50, không phân trang",
+        "evidence": "api/src/RMMS.Service.Api/Domains/Patrol/Services/PatrolFrequencyPlanService.cs:43"
+      }
+    ],
+    "native": {
+      "screens": [
+        {
+          "screen": "FrequencyPlanListPage",
+          "blocks": [
+            "Header(title Kế hoạch tần suất · action Làm mới)",
+            "Loading",
+            "ErrorText",
+            "EmptyState(Chưa có kế hoạch)",
+            "List(Card: tên tuyến · chip Đủ/Thiếu · km · cấp đường + quy tắc · ca TĐ/ngày · đợt TK/tuần)"
+          ],
+          "mapRef": "docs/html-to-native-map.md"
+        }
+      ],
+      "nativeOnly": []
+    }
+  },
+  "sources": [
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsMobileE/FrequencyPlanListPage.tsx",
+      "sha1": "18f3dd21cf1ac61548a614021600105edd45adef"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsMobileE/WebRmmsMobileELayout.tsx",
+      "sha1": "2447c5b1a2a90c402582c0e78329b9f00919ddfa"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsMobileE/paths.ts",
+      "sha1": "c570489caa5d0cc7c18347b2d9c1ce5ea999073b"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/index.tsx",
+      "sha1": "4db85b6ce48f9c311011957a1d6d199aba485bb9",
+      "anchors": [
+        "<Route path=\"tan-suat\" element={<WebRmmsMobileELayout />}>"
+      ],
+      "span": 3
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/services/patrol/endpoint.ts",
+      "sha1": "0964228d0d69ea618bbbc7cd4b28e371b61ca356",
+      "anchors": [
+        "const FREQUENCY_PLAN_BASE = '/patrol/frequency-plans';"
+      ],
+      "span": 15
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/services/patrol/lookupStatic.ts",
+      "sha1": "fab7ff8611e68adfd66938b970514a85a9cf8969",
+      "anchors": [
+        "export const COVERAGE_STATUS_LOOKUP_STATIC",
+        "export const ROAD_CLASS_LOOKUP_STATIC"
+      ],
+      "span": 8
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/services/patrol/types.ts",
+      "sha1": "4588b494155df6bcffb242fed1c71eb00f47bedc",
+      "anchors": [
+        "export type PatrolFrequencyPlanDto = {"
+      ],
+      "span": 16
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsMobileA/InspectHubPage.tsx",
+      "sha1": "e53df4573084089d41bb2df8c62a9eaf34ef9856",
+      "anchors": [
+        "if (group === 'tan-suat') {",
+        "testId: 'row-inspect-frequency',"
+      ],
+      "span": 5
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsMobileA/inspectGroups.ts",
+      "sha1": "3bea04ac0b050227c2c93603bbcfc92a5d36825f",
+      "anchors": [
+        "export const FREQUENCY_PATH = '/tan-suat';",
+        "if (group === 'tan-suat') return FREQUENCY_PATH;"
+      ],
+      "span": 1
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsMobileA/PatrolDetailPage.tsx",
+      "sha1": "ddb5cbee5a8af894c9c6b24df9c9e5914870ddf4",
+      "anchors": [
+        "(group) => showCheckIn || group.id === 'nhat-ky' || group.id === 'tan-suat',"
+      ],
+      "span": 1
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsCuc/moduleMenu.ts",
+      "sha1": "0838f7de80f48640a16353a1e1ab75d95faa797d",
+      "anchors": [
+        "item('inspect', 'frequency', 'Tần suất', TAN_SUAT"
+      ],
+      "span": 1
+    },
+    {
+      "repo": "Linm.RMMS.WebService",
+      "branch": "dev",
+      "path": "api/src/RMMS.Service.Api/Domains/Patrol/Controllers/PatrolFrequencyPlansController.cs",
+      "sha1": "3cd5a8024dd66e01e63a33c6c0523e06b130bea3"
+    },
+    {
+      "repo": "Linm.RMMS.WebService",
+      "branch": "dev",
+      "path": "api/src/RMMS.Service.Api/Domains/Patrol/Services/PatrolFrequencyPlanService.cs",
+      "sha1": "b4dc9a2739664bdfa02892a1de1ba3879fba528f"
+    }
+  ],
+  "watchDirs": [
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsMobileE",
+      "files": [
+        "FrequencyPlanListPage.tsx",
+        "WebRmmsMobileELayout.tsx",
+        "index.ts",
+        "paths.ts"
+      ]
+    }
+  ],
+  "sourceCommit": {
+    "Linm.Web.RMMS.Mobile": "05f52c85fc38087eb69ee09e3169cc4eae406172",
+    "Linm.RMMS.WebService": "766fc2d7e438d4f7ed143ce6e046b0021f945aba"
+  },
+  "fresh": true,
+  "skillVersion": "R1",
+  "updatedAt": "2026-12-05T03:43:29Z"
+}
