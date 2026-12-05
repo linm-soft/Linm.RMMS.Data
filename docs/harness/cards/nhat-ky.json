@@ -1,0 +1,153 @@
+{
+  "schemaVersion": "2",
+  "skillId": "gen-feature-harness",
+  "alias": "nhat-ky",
+  "slug": "web-rmms-mobile-b",
+  "title": "Sổ nhật ký",
+  "lane": "web",
+  "formType": "list",
+  "domain": "patrol",
+  "layers": {
+    "L1_context": {
+      "exist": true,
+      "path": "docs/context/features/web-rmms-mobile-b.md"
+    },
+    "L2_demo": {
+      "exist": false,
+      "path": null
+    },
+    "L3_specs": {
+      "exist": true,
+      "path": "specs/web-rmms-mobile-b",
+      "status": "done",
+      "prototype": "specs/web-rmms-mobile-b/ui/prototype/index.html"
+    },
+    "L4_app": {
+      "exist": true,
+      "mfe": "Linm.Web.RMMS.Mobile",
+      "pages": [
+        "src/pages/WebRmmsMobileB/WebRmmsMobileBLayout.tsx",
+        "src/pages/WebRmmsMobileB/JournalEntryPage.tsx",
+        "src/pages/WebRmmsMobileB/JournalListPage.tsx",
+        "src/pages/WebRmmsMobileB/JournalFormPage.tsx",
+        "src/pages/WebRmmsMobileB/aliasRedirects.tsx"
+      ],
+      "services": [
+        "src/services/patrol/endpoint.ts",
+        "src/services/patrol/lookupStatic.ts",
+        "src/services/patrol/types.ts",
+        "src/pages/WebRmmsMobileB/camJournalAccess.ts",
+        "src/pages/WebRmmsMobileB/lookupStatic.ts",
+        "src/pages/WebRmmsMobileB/paths.ts"
+      ]
+    },
+    "L5_state": {
+      "exist": true,
+      "statusMd": "specs/web-rmms-mobile-b/STATUS.md",
+      "store": null
+    },
+    "L6_api": {
+      "exist": true,
+      "backend": "Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/Patrol/Controllers/PatrolJournalLinesController.cs · Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/Patrol/Controllers/PatrolSessionsController.cs · Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/Patrol/Services/PatrolJournalLineService.cs",
+      "prefix": "api/v1/"
+    }
+  },
+  "urls": {
+    "mfeStdUrl": null,
+    "reviewUrl": null,
+    "mfeStdRoute": "/nhat-ky"
+  },
+  "integrate": [
+    { "uiCallSite": "src/pages/WebRmmsMobileB/JournalEntryPage.tsx:25", "apiRoute": "api/v1/patrol/sessions", "method": "GET" },
+    { "uiCallSite": "src/pages/WebRmmsMobileB/JournalListPage.tsx:56", "apiRoute": "api/v1/patrol/sessions/{id}", "method": "GET" },
+    { "uiCallSite": "src/pages/WebRmmsMobileB/JournalListPage.tsx:57", "apiRoute": "api/v1/patrol/sessions/{id}/journal-lines", "method": "GET" },
+    { "uiCallSite": "src/pages/WebRmmsMobileB/JournalFormPage.tsx:203", "apiRoute": "api/v1/patrol/sessions/{id}", "method": "GET" },
+    { "uiCallSite": "src/pages/WebRmmsMobileB/JournalFormPage.tsx:226", "apiRoute": "api/v1/patrol/journal-lines/{id}", "method": "GET" },
+    { "uiCallSite": "src/pages/WebRmmsMobileB/JournalFormPage.tsx:419", "apiRoute": "api/v1/patrol/journal-lines", "method": "POST" },
+    { "uiCallSite": "src/pages/WebRmmsMobileB/JournalFormPage.tsx:413", "apiRoute": "api/v1/patrol/journal-lines/{id}", "method": "PUT" }
+  ],
+  "card": {
+    "summary": "Sổ nhật ký theo một ca tuần đường: /nhat-ky tự tìm ca tuần đường đang mở của chính mình rồi chuyển sang sổ của ca (TD-04, danh sách dòng mới nhất trước); từ sổ «Thêm dòng» / bấm dòng mở form ghi / sửa dòng (TD-05: giờ · GPS bắt buộc · lý trình · chiều · thời tiết · loại · diễn biến bắt buộc · trường riêng theo loại / thời tiết · ảnh · xử lý tại chỗ · báo tuần kiểm · đề nghị biên bản · trạng thái). Dùng: nhân viên tuần đường; không có journal:write chỉ xem (cổng quyền UI đang tắt).",
+    "routes": [
+      { "route": "/nhat-ky (layout)", "page": "src/pages/WebRmmsMobileB/WebRmmsMobileBLayout.tsx:6", "children": ["src/index.tsx:1453"] },
+      { "route": "/nhat-ky", "page": "src/pages/WebRmmsMobileB/JournalEntryPage.tsx:15", "children": ["src/pages/WebRmmsMobileB/JournalEntryPage.tsx:52"] },
+      { "route": "/nhat-ky/:sessionId", "page": "src/pages/WebRmmsMobileB/JournalListPage.tsx:35", "children": ["src/pages/WebRmmsMobileB/JournalListPage.tsx:79", "src/pages/WebRmmsMobileB/JournalListPage.tsx:107", "src/pages/WebRmmsMobileB/JournalListPage.tsx:171"] },
+      { "route": "/nhat-ky/:sessionId/moi", "page": "src/pages/WebRmmsMobileB/JournalFormPage.tsx:94", "children": ["src/pages/WebRmmsMobileB/JournalFormPage.tsx:780", "src/pages/WebRmmsMobileB/JournalFormPage.tsx:942"] },
+      { "route": "/nhat-ky/:sessionId/:lineId", "page": "src/pages/WebRmmsMobileB/JournalFormPage.tsx:96", "children": [] },
+      { "route": "/web-rmms-cam-journal", "page": "src/pages/WebRmmsMobileB/aliasRedirects.tsx:6", "children": ["src/index.tsx:1451"] }
+    ],
+    "dataFlow": [
+      { "step": 1, "trigger": "mở /nhat-ky → tìm ca Tuần đường đang tuần (audience=self) → redirect /nhat-ky/{id}", "apiRoute": "api/v1/patrol/sessions?status=Đang tuần&audience=self&page=1&pageSize=50", "method": "GET", "evidence": "src/pages/WebRmmsMobileB/JournalEntryPage.tsx:25" },
+      { "step": 2, "trigger": "mở sổ /nhat-ky/:sessionId — lấy mã ca", "apiRoute": "api/v1/patrol/sessions/{id}", "method": "GET", "evidence": "src/pages/WebRmmsMobileB/JournalListPage.tsx:56" },
+      { "step": 3, "trigger": "mở sổ /nhat-ky/:sessionId — danh sách dòng (At giảm dần)", "apiRoute": "api/v1/patrol/sessions/{id}/journal-lines?page=1&pageSize=50", "method": "GET", "evidence": "src/pages/WebRmmsMobileB/JournalListPage.tsx:57" },
+      { "step": 4, "trigger": "mở form — người ghi / tuyến / chiều mặc định từ ca", "apiRoute": "api/v1/patrol/sessions/{id}", "method": "GET", "evidence": "src/pages/WebRmmsMobileB/JournalFormPage.tsx:203" },
+      { "step": 5, "trigger": "mở form sửa — đổ dữ liệu dòng", "apiRoute": "api/v1/patrol/journal-lines/{id}", "method": "GET", "evidence": "src/pages/WebRmmsMobileB/JournalFormPage.tsx:226" },
+      { "step": 6, "trigger": "bấm Lưu (tạo)", "apiRoute": "api/v1/patrol/journal-lines", "method": "POST", "evidence": "src/pages/WebRmmsMobileB/JournalFormPage.tsx:419" },
+      { "step": 7, "trigger": "bấm Lưu (sửa)", "apiRoute": "api/v1/patrol/journal-lines/{id}", "method": "PUT", "evidence": "src/pages/WebRmmsMobileB/JournalFormPage.tsx:413" }
+    ],
+    "rules": [
+      { "kind": "permission", "text": "FE: camJournalAccess → write khi giữ rmms-mobile:journal:write, còn lại view (banner chế độ xem, ẩn Thêm dòng / Lưu, trường read-only); hiện UI_PERMISSION_OFF = true nên luôn write", "evidence": "src/pages/WebRmmsMobileB/camJournalAccess.ts:8" },
+      { "kind": "permission", "text": "BE: sổ dòng của ca + GET dòng cần rmms-field:patrol-sessions:read | rmms-mobile:journal:read; POST/PUT cần rmms-field:patrol-sessions:write | rmms-mobile:journal:write | rmms-mobile:book:sign (Any); list/chi tiết ca cần patrol-sessions:read | patrol:read | supervise:read", "evidence": "api/src/RMMS.Service.Api/Domains/Patrol/Controllers/PatrolJournalLinesController.cs:95" },
+      { "kind": "permission", "text": "BE phạm vi: ca IsActive + IPatrolDataScope.AllowsActor; không thấy → 404; dòng thuộc đơn vị khác trong allowed_company_ids → 403; tạo dòng phải cùng CompanyCode", "evidence": "api/src/RMMS.Service.Api/Domains/Patrol/Services/PatrolJournalLineService.cs:450" },
+      { "kind": "state", "text": "Ca đã ký sổ (PatrolSignDocuments Signed) → tạo / sửa dòng lỗi «Ca đã ký. Không sửa sổ.»; FE không kiểm trước", "evidence": "api/src/RMMS.Service.Api/Domains/Patrol/Services/PatrolSignBookStore.cs:14" },
+      { "kind": "state", "text": "/nhat-ky lấy ca Tuần đường đầu tiên trong 50 ca Đang tuần của mình; không có → «Chưa có ca» + nút Về tuần đường", "evidence": "src/pages/WebRmmsMobileB/JournalEntryPage.tsx:31" },
+      { "kind": "state", "text": "Trường theo loại/thời tiết: hangMuc khi kcht · tình trạng vụ + lý do + đề nghị BB khi hanh-lang · khối ngập khi weather lu/bao hoặc hangMuc ngam · khối tai nạn khi tngt; BE xoá trường không khớp (ApplyPl8)", "evidence": "src/pages/WebRmmsMobileB/JournalFormPage.tsx:358" },
+      { "kind": "state", "text": "BE gán UserId/EmployeeCode của ca cho dòng; UserName = request, rỗng thì tên trên ca", "evidence": "api/src/RMMS.Service.Api/Domains/Patrol/Services/PatrolJournalLineService.cs:258" },
+      { "kind": "required", "text": "FE chặn Lưu khi thiếu GPS, thiếu diễn biến, hoặc hanh-lang + chua-lap mà chưa chọn lý do; nút Lưu chỉ khoá khi đang lưu / ảnh đang upload", "evidence": "src/pages/WebRmmsMobileB/JournalFormPage.tsx:360" },
+      { "kind": "required", "text": "Lý trình bắt buộc khi profile.routeRequired", "evidence": "src/pages/WebRmmsMobileB/JournalFormPage.tsx:558" },
+      { "kind": "validation", "text": "BE ValidateWrite: toạ độ hợp lệ khác (0,0) · diễn biến · direction/weather/kind/status trong tập cho phép · reportedTo chỉ tuan-kiem", "evidence": "api/src/RMMS.Service.Api/Domains/Patrol/Services/PatrolJournalLineService.cs:413" },
+      { "kind": "validation", "text": "BE: sketchNote / trường tai nạn ≤ 500 · floodSpeed ≤ 64 · floodCause ≤ 200 · số không âm · mediaIds guid ≤ 10", "evidence": "api/src/RMMS.Service.Api/Domains/Patrol/Services/PatrolJournalLineService.cs:529" },
+      { "kind": "validation", "text": "BE pageSize ∈ {20, 50, 100, 200}, khác → 50; FE luôn trang 1 / 50 dòng, không phân trang", "evidence": "api/src/RMMS.Service.Api/Domains/Patrol/Services/PatrolJournalLineService.cs:87" }
+    ],
+    "native": {
+      "screens": [
+        { "screen": "JournalEntryPage", "blocks": ["Loading", "EmptyState(Chưa có ca + Button Về tuần đường)", "ErrorText"], "mapRef": "docs/html-to-native-map.md" },
+        { "screen": "JournalListPage", "blocks": ["Header(title Sổ nhật ký · action +)", "InfoBanner(chế độ xem)", "Meta(Ca {mã})", "Loading", "ErrorText", "EmptyState(Chưa ghi việc)", "List(Card: loại · chip trạng thái · giờ · người ghi · lý trình · diễn biến rút gọn)", "BottomDock(Thêm dòng)"], "mapRef": "docs/html-to-native-map.md" },
+        { "screen": "JournalFormPage", "blocks": ["Header(Ghi nhật ký / Sửa dòng · Back leave-guard)", "InfoBanner(chế độ xem)", "ErrorBanner", "DateTimeField(Giờ)", "ReadOnlyField(Người ghi)", "GpsField", "RouteChainageField", "Select(Chiều)", "Select(Thời tiết)", "Select(Loại)", "Select(Hạng mục) khi kcht", "FloodGroup", "TextArea(Diễn biến*)", "TextArea(Vị trí, kích thước)", "AccidentGroup khi tngt", "PhotoCapture(≤10)", "Toggle(Xử lý tại chỗ)+Input", "Button(Báo tuần kiểm)+DateTimeField", "CaseGroup khi hanh-lang", "ReadOnlyField(Người ký)", "Select(Trạng thái)", "BottomDock(Huỷ · Lưu)", "LeaveConfirmModal"], "mapRef": "docs/html-to-native-map.md" }
+      ],
+      "nativeOnly": ["gps", "camera", "os-permission"]
+    }
+  },
+  "sources": [
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsMobileB/JournalEntryPage.tsx", "sha1": "db41a065f83692d98c114689104b76f3eafb8692" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsMobileB/JournalListPage.tsx", "sha1": "d905447a436eadf13aabe9b28884e05c3b96372d" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsMobileB/JournalFormPage.tsx", "sha1": "35aaa1d7a249b33e57471c41435cb6b294fed5b5" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsMobileB/WebRmmsMobileBLayout.tsx", "sha1": "e69c2d4fe2cbf34e464264966d046e73f77bb1ba" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsMobileB/paths.ts", "sha1": "bb506128d82ea5f9b75f2970efef57d2c96e9c50" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsMobileB/camJournalAccess.ts", "sha1": "af6ca04f951c0016fccc18924c69661cf7160573" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsMobileB/lookupStatic.ts", "sha1": "6b7a0a602dc4294bb13fcfbeb7c5ce9b4cd0ff13" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsMobileB/aliasRedirects.tsx", "sha1": "dd9c0334efd5fd31baa86f4bfe31b60d019dc317" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsMobileB/index.ts", "sha1": "cf7473888fd8ea7e9f35bee59e7d30ebff11d09b" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/index.tsx", "sha1": "b4eaa6adcdc177b24dde7bbda6a9f66d997f134f", "anchors": ["<Route path=\"nhat-ky\" element={<WebRmmsMobileBLayout />}>"], "span": 6 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/patrol/endpoint.ts", "sha1": "a53a867352482fd8f1fd76c44789bb8d91d19f3d", "anchors": ["const JOURNAL_BASE = '/patrol/journal-lines';", "getJournalLines: async (", "const res = await apiClient.get<BffResponse<PatrolJournalLineDto>>(`${JOURNAL_BASE}/${id}`);", "create: async (body: CreatePatrolJournalLineRequest) => {", "update: async (id: string, body: UpdatePatrolJournalLineRequest) => {"], "span": 10 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/patrol/lookupStatic.ts", "sha1": "8981dacac9393dcc490ba5afeb95ef34a2576f44", "anchors": ["export const DIRECTION_LOOKUP_STATIC", "export const WEATHER_LOOKUP_STATIC", "export const JOURNAL_KIND_LOOKUP_STATIC", "export const JOURNAL_CASE_LOOKUP_STATIC", "export const JOURNAL_CASE_REASON_LOOKUP_STATIC", "export const JOURNAL_HANGMUC_LOOKUP_STATIC", "export const JOURNAL_STATUS_LOOKUP_STATIC", "export const REPORTED_TO_LOOKUP_STATIC"], "span": 12 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/patrol/types.ts", "sha1": "32705239e8066e85411e25b45c600a161ac099bf", "anchors": ["export type PatrolJournalLineDto = {"], "span": 54 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/auth/rmmsMobilePerm.ts", "sha1": "990d263976806398045e67915ec13364a5a40e02", "anchors": ["journalWrite: 'rmms-mobile:journal:write',"], "span": 1 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/auth/uiPermission.ts", "sha1": "212f38cc2b1091b3b9cc724808218e1ce8a8f96f", "anchors": ["export const UI_PERMISSION_OFF = true;"], "span": 1 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/router/appBack.ts", "sha1": "5c629fecbcfd73b079742b12e166fcd10c42acd9", "anchors": ["['/nhat-ky/:sessionId', entry()],"], "span": 3 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsShell/tabBarRules.ts", "sha1": "ec5967a0e47c286a0f9179efe36146140df2a429", "anchors": ["['/nhat-ky/:sessionId', 'JournalListPage · dock Thêm dòng'],"], "span": 1 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsShell/WebRmmsShellLayout.tsx", "sha1": "32175907efaefe3c74457a6c1735ba222da5fc8c", "anchors": ["'/nhat-ky',"], "span": 1 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsBienBan/paths.ts", "sha1": "5ab0e96a4651a5b9f6d8878f3d17c4ff580d8c78", "anchors": ["export const PEER_JOURNAL = (sessionId: string, lineId: string) =>"], "span": 2 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsBienBan/BienBanCreateTdPage.tsx", "sha1": "6c352c001948ab68fd08ad26f05df3a3d060edab", "anchors": ["navigate(paths.peerJournal(parent.sessionId, parent.id))"], "span": 1 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsMobileC/paths.ts", "sha1": "26e50f3d1429b610b080ae39ea2b59a05038cc48", "anchors": ["peerJournal: (roadSessionId: string) =>"], "span": 1 },
+    { "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/Patrol/Controllers/PatrolJournalLinesController.cs", "sha1": "f8fd3b032f634b183fe67a079ac1ae5c7faa54b0", "anchors": ["[RequirePermission(\"rmms-field:patrol-sessions:read\", \"rmms-mobile:journal:read\", MatchMode = PermissionMatchMode.Any)]", "[RequirePermission(\"rmms-field:patrol-sessions:write\", \"rmms-mobile:journal:write\", \"rmms-mobile:book:sign\", MatchMode = PermissionMatchMode.Any)]"], "span": 2 },
+    { "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/Patrol/Controllers/PatrolSessionsController.cs", "sha1": "4d648ecad65f4559983e87b4ec668b66ce54fc5a", "anchors": ["/// <summary>Journal sổ TD-04"], "span": 3 },
+    { "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/Patrol/Services/PatrolJournalLineService.cs", "sha1": "90bd68f964004decdbe53399aebfd6a6cef36ca2", "anchors": ["private static readonly int[] AllowedPageSizes = [20, 50, 100, 200];", "public async Task<PatrolJournalLineDto?> CreateAsync(", "public async Task<PatrolJournalLineDto?> UpdateAsync(", "private static void ValidateWrite(", "entity.SketchNote = Clip(sketchNote, 500", "private static string? EncodeMediaIds(List<string>? ids)"], "span": 80 },
+    { "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/Patrol/Services/PatrolSignBookStore.cs", "sha1": "5ae5281abf136689d719bd299561a76a935df71c", "anchors": ["public static async Task EnsureOpenAsync(AppDbContext db, Guid sessionId, CancellationToken ct)"], "span": 8 }
+  ],
+  "watchDirs": [
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsMobileB",
+      "files": ["JournalEntryPage.tsx", "JournalFormPage.tsx", "JournalListPage.tsx", "WebRmmsMobileBLayout.tsx", "aliasRedirects.tsx", "camJournalAccess.ts", "index.ts", "lookupStatic.ts", "paths.ts"]
+    }
+  ],
+  "sourceCommit": {
+    "Linm.Web.RMMS.Mobile": "05f52c85fc38087eb69ee09e3169cc4eae406172",
+    "Linm.RMMS.WebService": "766fc2d7e438d4f7ed143ce6e046b0021f945aba"
+  },
+  "fresh": true,
+  "skillVersion": "R1",
+  "updatedAt": "2026-12-05T03:53:58Z"
+}

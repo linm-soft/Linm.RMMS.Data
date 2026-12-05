@@ -406,6 +406,8 @@
     "routes": [
       "/nhat-ky"
     ],
-    "mfe": "Linm.Web.RMMS.Mobile"
+    "mfe": "Linm.Web.RMMS.Mobile",
+    "slug": "web-rmms-mobile-b",
+    "specsDir": "specs/web-rmms-mobile-b"
   }
 ]
