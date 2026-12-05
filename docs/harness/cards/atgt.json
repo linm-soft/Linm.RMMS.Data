@@ -1,0 +1,258 @@
+{
+  "schemaVersion": "2",
+  "skillId": "gen-feature-harness",
+  "alias": "atgt",
+  "title": "An toàn giao thông",
+  "lane": "web",
+  "formType": "hub",
+  "domain": "safety",
+  "layers": {
+    "L1_context": {
+      "exist": false,
+      "path": null
+    },
+    "L2_demo": {
+      "exist": false,
+      "path": null
+    },
+    "L3_specs": {
+      "exist": false,
+      "path": null,
+      "status": "missing",
+      "prototype": null
+    },
+    "L4_app": {
+      "exist": true,
+      "mfe": "Linm.Web.RMMS.Mobile",
+      "pages": [
+        "src/pages/WebRmmsActivity/SafetyHubPage.tsx",
+        "src/pages/WebRmmsActivity/HubCards.tsx"
+      ],
+      "services": [
+        "src/pages/WebRmmsActivity/lookupStatic.ts",
+        "src/pages/WebRmmsPhSafetyResult/paths.ts"
+      ]
+    },
+    "L5_state": {
+      "exist": true,
+      "statusMd": null,
+      "store": "query param ?focus (không store)"
+    },
+    "L6_api": {
+      "exist": false,
+      "backend": null,
+      "prefix": "api/v1/"
+    }
+  },
+  "urls": {
+    "mfeStdUrl": null,
+    "reviewUrl": null,
+    "mfeStdRoute": "/atgt"
+  },
+  "integrate": [],
+  "card": {
+    "summary": "Hub «An toàn giao thông» (/atgt) cho người đã đăng nhập, mở từ ô safety trên /dbvn: ảnh banner safety + 2 dòng Báo cáo An toàn giao thông · Kết quả xử lý. Cả 2 dòng đang là placeholder («Chưa có màn hình.»), không bấm được, không gọi API. ?focus=<key> làm nổi + cuộn tới một dòng. Màn đích /atgt/ket-qua chỉ là hằng listDeferred, chưa mount; dòng Báo cáo chưa có thư mục stub.",
+    "routes": [
+      {
+        "route": "/atgt",
+        "page": "src/pages/WebRmmsActivity/SafetyHubPage.tsx:11",
+        "children": [
+          "src/index.tsx:824",
+          "src/pages/WebRmmsActivity/HubCards.tsx:123",
+          "src/pages/WebRmmsActivity/HubCards.tsx:161"
+        ]
+      }
+    ],
+    "dataFlow": [
+      {
+        "step": 1,
+        "trigger": "mở /atgt → nhãn useFormOptions('web-rmms-activity') + fallback ACTIVITY_LOOKUP_STATIC; không gọi API riêng",
+        "apiRoute": null,
+        "method": null,
+        "evidence": "src/pages/WebRmmsActivity/HubCards.tsx:67"
+      },
+      {
+        "step": 2,
+        "trigger": "?focus=safetyReport|report|safetyResult|result → titleKey focus; khác → không focus",
+        "apiRoute": null,
+        "method": null,
+        "evidence": "src/pages/WebRmmsActivity/SafetyHubPage.tsx:5"
+      },
+      {
+        "step": 3,
+        "trigger": "dòng focus: data-focus=1 + ref → scrollIntoView (nearest, smooth)",
+        "apiRoute": null,
+        "method": null,
+        "evidence": "src/pages/WebRmmsActivity/SafetyHubPage.tsx:17"
+      },
+      {
+        "step": 4,
+        "trigger": "bấm dòng → không làm gì (article data-placeholder=1, không có to)",
+        "apiRoute": null,
+        "method": null,
+        "evidence": "src/pages/WebRmmsActivity/HubCards.tsx:215"
+      }
+    ],
+    "rules": [
+      {
+        "kind": "permission",
+        "text": "Khách (không access token) → Navigate /dang-nhap?next=/atgt… (replace, giữ query); FE không kiểm permission code / vai trên màn",
+        "evidence": "src/pages/WebRmmsActivity/HubCards.tsx:145"
+      },
+      {
+        "kind": "state",
+        "text": "Cả 2 dòng không có to → hiện «Chưa có màn hình.» và render article placeholder",
+        "evidence": "src/pages/WebRmmsActivity/HubCards.tsx:190"
+      },
+      {
+        "kind": "state",
+        "text": "Màn đích /atgt/ket-qua: hằng listDeferred «Deferred P1 — do not mount», safetyResultPaths không được import ở đâu; dòng Báo cáo (web-rmms-ph-safety-report) chưa có thư mục stub",
+        "evidence": "src/pages/WebRmmsPhSafetyResult/paths.ts:13"
+      },
+      {
+        "kind": "state",
+        "text": "Back header → /dbvn ('atgt' thuộc ACTIVITY_CHILD); bảng back shell ['/atgt', '/dbvn']",
+        "evidence": "src/pages/WebRmmsActivity/HubCards.tsx:72"
+      },
+      {
+        "kind": "state",
+        "text": "Shell: /atgt thuộc ACTIVITY_ROOTS → layout hoạt động, tab Trang chủ sáng",
+        "evidence": "src/pages/WebRmmsShell/WebRmmsShellLayout.tsx:65"
+      },
+      {
+        "kind": "state",
+        "text": "Khi thêm to cho dòng, dòng thành InAppLink và ref focus không còn được gắn (chỉ nhánh article gắn ref)",
+        "evidence": "src/pages/WebRmmsActivity/HubCards.tsx:224"
+      }
+    ],
+    "native": {
+      "screens": [
+        {
+          "screen": "SafetyHubPage",
+          "blocks": [
+            "Header(back → /dbvn · tiêu đề «An toàn giao thông»)",
+            "Ảnh banner safety (ẩn khi lỗi tải)",
+            "List chồng lên ảnh (Row ×2: icon · tiêu đề · mô tả · «Chưa có màn hình.» · chevron — placeholder/disabled)",
+            "Deep link focus → highlight + cuộn tới dòng"
+          ],
+          "mapRef": "docs/html-to-native-map.md"
+        }
+      ],
+      "nativeOnly": []
+    }
+  },
+  "sources": [
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsActivity/SafetyHubPage.tsx",
+      "sha1": "854fc0394fd4e19a60e2113a8c522acc14e66853"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsPhSafetyResult/paths.ts",
+      "sha1": "a9e502ba25cfadcf09263be5435cdb203a3bb722"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/index.tsx",
+      "sha1": "7221bcd91358d4f7a33cc0bf1ff4b86212108980",
+      "anchors": [
+        "element={<SafetyHubPage />}"
+      ],
+      "span": 1
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsActivity/HubCards.tsx",
+      "sha1": "46d1bb67918eb1e3bef5982576e614174658ad08",
+      "anchors": [
+        "function guestLoginTo(",
+        "const ACTIVITY_CHILD = [",
+        "export function ActivityScreen({",
+        "export function RowList({"
+      ],
+      "span": 72
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsActivity/lookupStatic.ts",
+      "sha1": "43005e10bc8f12dd47cf72119418ae95678b7a11",
+      "anchors": [
+        "{ value: 'placeholder',",
+        "{ value: 'rootSafety',",
+        "{ value: 'safetyTitle',"
+      ],
+      "span": 5
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsActivity/activity.module.css",
+      "sha1": "b7a3c1af564535dd88e306a5aeb1b5dc58b9d652",
+      "anchors": [
+        ".row[data-focus='1'] {"
+      ],
+      "span": 5
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsCuc/CucHomePage.tsx",
+      "sha1": "1b8157d6beddaa557fdd1ff314ead6745a7b0cde",
+      "anchors": [
+        "{ id: 'safety', titleKey: 'rootSafety'"
+      ],
+      "span": 1
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsShell/WebRmmsShellLayout.tsx",
+      "sha1": "bf30396d24b0fd6411d51c9260464fef1278d068",
+      "anchors": [
+        "const ACTIVITY_ROOTS = ["
+      ],
+      "span": 9
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/router/appBack.ts",
+      "sha1": "cc6500ddd3601fbacc2f291c3ceb9b0f9005dfea",
+      "anchors": [
+        "['/atgt', '/dbvn'],"
+      ],
+      "span": 1
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/dev/devRoutes.ts",
+      "sha1": "cd73a5474758752d5dba16e480c89ab5d42a5ab4",
+      "anchors": [
+        "url: '/atgt?focus=safetyReport',",
+        "url: '/atgt?focus=safetyResult',"
+      ],
+      "span": 1
+    }
+  ],
+  "watchDirs": [
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsPhSafetyResult",
+      "files": ["paths.ts"]
+    }
+  ],
+  "sourceCommit": {
+    "Linm.Web.RMMS.Mobile": "25b30a4522c921e402e614777b0d5322176010a9"
+  },
+  "fresh": true,
+  "skillVersion": "R1",
+  "updatedAt": "2026-12-05T05:05:50Z"
+}
