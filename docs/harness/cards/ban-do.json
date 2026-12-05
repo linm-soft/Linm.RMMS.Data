@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "2",
+  "skillId": "gen-feature-harness",
+  "alias": "ban-do",
+  "slug": "web-rmms-gis",
+  "title": "Bản đồ tài sản (bản đồ GIS · lọc loại tài sản · tìm · ?focus= tài sản)",
+  "lane": "web",
+  "formType": "map",
+  "domain": "gis",
+  "layers": {
+    "L1_context": { "exist": true, "path": "docs/context/features/web-rmms-gis.md" },
+    "L2_demo": { "exist": false, "path": null },
+    "L3_specs": { "exist": true, "path": "specs/web-rmms-gis", "status": "done", "prototype": "specs/web-rmms-gis/ui/prototype/index.html" },
+    "L4_app": {
+      "exist": true,
+      "mfe": "Linm.Web.RMMS.Mobile",
+      "pages": [
+        "src/pages/WebRmmsGis/WebRmmsGisLayout.tsx",
+        "src/pages/WebRmmsGis/GisMapPage.tsx"
+      ],
+      "services": [
+        "src/services/gis/endpoint.ts",
+        "src/services/gis/loadCheckedType.ts",
+        "src/services/assetList/endpoint.ts"
+      ]
+    },
+    "L5_state": { "exist": true, "statusMd": "specs/web-rmms-gis/STATUS.md", "store": "state cục bộ GisMapPage (không Redux slice riêng) · ?focus= / ?search= trên URL · cache lớp theo khóa search|type|zoom|bbox (typeCacheRef)" },
+    "L6_api": { "exist": true, "backend": "Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/Gis/Controllers/GisMapController.cs", "prefix": "api/v1/" }
+  },
+  "urls": { "mfeStdUrl": null, "reviewUrl": null, "mfeStdRoute": "/ban-do" },
+  "integrate": [
+    { "uiCallSite": "src/pages/WebRmmsGis/GisMapPage.tsx:2243", "apiRoute": "api/v1/gis/summary-by-type", "method": "GET" },
+    { "uiCallSite": "src/services/gis/loadCheckedType.ts:37", "apiRoute": "api/v1/gis/clusters?layer=&zoom=&bbox=", "method": "GET" },
+    { "uiCallSite": "src/services/gis/loadCheckedType.ts:43", "apiRoute": "api/v1/gis/geojson/{type}?bbox=&lod=detail&search=&skip=&take=300", "method": "GET" },
+    { "uiCallSite": "src/pages/WebRmmsGis/GisMapPage.tsx:1103", "apiRoute": "api/v1/gis/geojson/tuyen-duong?lod=corridor&search=&take=500", "method": "GET" },
+    { "uiCallSite": "src/pages/WebRmmsGis/GisMapPage.tsx:1760", "apiRoute": "api/v1/asset/road-assets/{id}", "method": "GET" }
+  ],
+  "card": {
+    "summary": "Bản đồ GIS tài sản trên web mobile (/ban-do, alias /gis). Mở từ hub Tài sản «Xem bản đồ», chi tiết tài sản «Xem trên bản đồ» (?focus={id}) và dashboard tài sản Giám sát. Bản đồ nền VnClipMap (Tiêu chuẩn / Vệ tinh) + Vị trí của tôi; nút header «Lọc» mở sheet chọn loại tài sản (summary-by-type) và lớp Tuyến đường; loại được tick tải cụm (zoom ≤ 8) hoặc pin chi tiết theo khung nhìn; bấm pin → sheet tài sản → «Xem chi tiết» /tai-san/danh-sach?id=. Chỉ đọc, không vẽ / CRUD. GisMapPage còn được nhúng ở /cuc/mang-luoi (card mang-luoi), /van-de?view=map (card van-de) và /cuc/ban-do-so với props khác — card này chỉ mô tả nhánh /ban-do (không props).",
+    "routes": [
+      { "route": "/ban-do (?focus={assetId} · ?search=)", "page": "src/pages/WebRmmsGis/GisMapPage.tsx:573", "children": ["src/pages/WebRmmsGis/WebRmmsGisLayout.tsx:8", "src/map/gisClipStack VnClipMap (GisMapPage.tsx:2799)"] },
+      { "route": "/gis (redirect → /ban-do, giữ query)", "page": "src/index.tsx:1357", "children": ["src/pages/WebRmmsGis/aliasRedirects.tsx:8"] }
+    ],
+    "dataFlow": [
+      { "step": 1, "trigger": "mở /ban-do: khách (không token) → khối «Đăng nhập để xem bản đồ tài sản» + nút /dang-nhap; có token → bản đồ nền, chưa tải lớp nào (không loại nào được tick, routeOn=false)", "apiRoute": "—", "method": "—", "evidence": "src/pages/WebRmmsGis/GisMapPage.tsx:2573" },
+      { "step": 2, "trigger": "bấm header «Lọc» lần đầu → sheet «Loại tài sản»: loại có count > 0, sắp giảm dần theo count", "apiRoute": "api/v1/gis/summary-by-type", "method": "GET", "evidence": "src/pages/WebRmmsGis/GisMapPage.tsx:2236" },
+      { "step": 3, "trigger": "tick loại tài sản: zoom ≤ 8 → cụm theo loại; zoom > 8 → pin lod=detail trong bbox, trang 300, tối đa ~900; tải lại khi pan/zoom (debounce 320 ms) hoặc đổi ô tìm", "apiRoute": "api/v1/gis/clusters · api/v1/gis/geojson/{type}", "method": "GET", "evidence": "src/services/gis/loadCheckedType.ts:31" },
+      { "step": 4, "trigger": "tick «Tuyến đường» trong sheet Lọc → tải lớp hành lang tuyến (search = ô tìm đã debounce)", "apiRoute": "api/v1/gis/geojson/tuyen-duong?lod=corridor&take=500", "method": "GET", "evidence": "src/pages/WebRmmsGis/GisMapPage.tsx:1091" },
+      { "step": 5, "trigger": "gõ ô «Tìm trên bản đồ…» (debounce 320 ms) → xóa cache, tải lại các loại đang tick với search", "apiRoute": "api/v1/gis/geojson/{type}?search=", "method": "GET", "evidence": "src/pages/WebRmmsGis/GisMapPage.tsx:808" },
+      { "step": 6, "trigger": "bấm pin tài sản (Leaflet marker) → sheet GIS-09 (Tên · Mã TS · Trạng thái · Cập nhật · KM · Định vị · Tuyến) → «Xem chi tiết» → /tai-san/danh-sach?id={id}", "apiRoute": "—", "method": "—", "evidence": "src/pages/WebRmmsGis/GisMapPage.tsx:1463" },
+      { "step": 7, "trigger": "?focus={id} (từ chi tiết tài sản) khi map sẵn sàng + có token → tải tài sản, đặt pin, flyTo zoom 14, mở sheet; thiếu tọa độ / lỗi → toast «Thiếu tọa độ…» + fit toàn bản đồ", "apiRoute": "api/v1/asset/road-assets/{id}", "method": "GET", "evidence": "src/pages/WebRmmsGis/GisMapPage.tsx:1753" },
+      { "step": 8, "trigger": "header «☰ Danh sách» → /tai-san/danh-sach; chip Tiêu chuẩn / Vệ tinh đổi nền; «Vị trí của tôi» → locateUserOnMap (GPS trình duyệt)", "apiRoute": "—", "method": "—", "evidence": "src/pages/WebRmmsGis/GisMapPage.tsx:2547" }
+    ],
+    "rules": [
+      { "kind": "permission", "text": "FE: chỉ kiểm hasAccessToken; khách thấy khối «Đăng nhập» (→ /dang-nhap), không gọi API lớp; không kiểm permission code. Route nằm dưới WebRmmsShellLayout, không có guard riêng", "evidence": "src/pages/WebRmmsGis/GisMapPage.tsx:592" },
+      { "kind": "permission", "text": "BE api/v1/gis/* (summary-by-type · clusters · geojson/{layer}) không có attribute quyền — chỉ cần JWT theo FallbackPolicy toàn cục", "evidence": "api/src/RMMS.Service.Api/Domains/Gis/Controllers/GisMapController.cs:10" },
+      { "kind": "permission", "text": "BE road-assets/{id} (?focus=) cần rmms-asset:road-assets:read | rmms-mobile:asset:read", "evidence": "api/src/RMMS.Service.Api/Domains/Asset/Controllers/RoadAssetsController.cs:65" },
+      { "kind": "state", "text": "Nhánh /ban-do (phonePublic=false): legend cố định 'ts' (setLegend không được gọi), chip «Tài sản» GIS-08 chỉ hiển thị; lớp Sự cố không có nút bật (scOn chỉ đổi ở chip phone)", "evidence": "src/pages/WebRmmsGis/GisMapPage.tsx:639" },
+      { "kind": "state", "text": "Theo code, layer hành lang tuyến chỉ visible khi routeOn && (phonePublic || legend all|corridor) → ở /ban-do tick «Tuyến đường» vẫn tải geojson nhưng layer đặt visibility none", "evidence": "src/pages/WebRmmsGis/GisMapPage.tsx:1612" },
+      { "kind": "state", "text": "Sheet tài sản: «Xem chi tiết» disabled khi pin không có id (vd cụm)", "evidence": "src/pages/WebRmmsGis/GisMapPage.tsx:3016" },
+      { "kind": "state", "text": "Ngưỡng cụm: zoom ≤ 8 (CLUSTER_MAX_ZOOM) → clusters; > 8 → pin chi tiết phân trang 300, dừng ở 900", "evidence": "src/services/gis/loadCheckedType.ts:5" },
+      { "kind": "validation", "text": "Gợi ý tìm (search-suggest) · tab Bản đồ số / Cao tốc · chip Lớp / Dữ liệu / Cầu yếu / Sự cố · sheet đoạn tuyến chỉ chạy khi phonePublic — không có ở /ban-do", "evidence": "src/pages/WebRmmsGis/GisMapPage.tsx:2586" }
+    ],
+    "native": {
+      "screens": [
+        { "screen": "GisMapPage (/ban-do)", "blocks": ["Header shell «Bản đồ tài sản» + action ☰ Danh sách · Lọc", "Khối khách + Đăng nhập", "Search input «Tìm trên bản đồ…»", "Map canvas (nền vector + pin tài sản / cụm)", "Retry bar «Thử lại»", "Empty hint", "Chip row nền: Tiêu chuẩn · Vệ tinh · Vị trí của tôi", "Chip legend «Tài sản»", "Bottom sheet tài sản (Đóng · Xem chi tiết + 7 dòng)", "Bottom sheet Lọc: checkbox Tuyến đường + danh sách loại (icon · tên · số lượng) + skeleton"], "mapRef": "docs/html-to-native-map.md" }
+      ],
+      "nativeOnly": ["bản đồ native (pin + cụm theo zoom, bbox khung nhìn)", "GPS — Vị trí của tôi", "deep link /gis?focus={id} → /ban-do"]
+    }
+  },
+  "sources": [
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsGis/GisMapPage.tsx", "sha1": "09daf9e930d97773b7a7582b153085f89eea7329" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsGis/WebRmmsGisLayout.tsx", "sha1": "febcea50ad1d6f88630882c7cc8df8fefd03d18b" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsGis/paths.ts", "sha1": "8147b2f389e76d6f6942cd0cbe4767215915838b" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsGis/aliasRedirects.tsx", "sha1": "454ced91c6875814c6bdf82d4ef409f8839bc19e" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/gis/loadCheckedType.ts", "sha1": "07aa89eaecf27611c65db85e2d61746e886436b2" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/gis/endpoint.ts", "sha1": "ab008113eef74690b35393854fd742e980ea8e70", "anchors": ["const BASE = '/gis';", "getSummaryByType: async (zoneOrgCode?: string)", "getClusters: async (params: {", "getGeoJson: async ("], "span": 22 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/assetList/endpoint.ts", "sha1": "e55bc23d8326828ebc03b5b2cbb95050f12527b1", "anchors": ["async fetchById(id: string): Promise<RoadAssetDto> {"], "span": 10 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/index.tsx", "sha1": "c08b1084e2b31df7c0de41961eeab3264977c2b8", "anchors": ["<Route path=\"ban-do\" element={<WebRmmsGisLayout />}>", "<Route path=\"gis\" element={<GisAliasRedirect />} />"], "span": 3 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsAssetHub/paths.ts", "sha1": "2ff8d5a992f71b4ccd5e2076a178ebefb16857b3", "anchors": ["gis: '/ban-do',"], "span": 1 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsAssetHub/AssetHubPage.tsx", "sha1": "9db74aa49f268f7e8b5cf43c56296517abb3502f", "anchors": ["onClick={() => navigate(paths.gis)}"], "span": 1 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsAssetList/paths.ts", "sha1": "d48464fe6d2c086ae65bf5919fe893401d3512a2", "anchors": ["export const GIS = '/ban-do';", "gisFocus: (id: string) =>"], "span": 1 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsSupervise/SuperviseAssetDashPage.tsx", "sha1": "0512b78d55b18a52f5739389d1c631a8a59e3dc4", "anchors": ["onClick={() => navigate(GIS_BASE)}"], "span": 1 },
+    { "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/Gis/Controllers/GisMapController.cs", "sha1": "22513cf26229495f89ee59b52520f3d892211836", "anchors": ["// Auth: JWT required by the global FallbackPolicy", "[HttpGet(\"summary-by-type\")]", "[HttpGet(\"clusters\")]", "[HttpGet(\"geojson/{layer}\")]"], "span": 1 },
+    { "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/Asset/Controllers/RoadAssetsController.cs", "sha1": "f8e9a9f598735195f03296d52fd0996e82abc93f", "anchors": ["[HttpGet(\"{id:guid}\")]"], "span": 5 }
+  ],
+  "watchDirs": [
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsGis", "files": ["GisMapPage.tsx", "PhoneMapPanels.tsx", "RouteSegmentSheet.tsx", "RouteStrip.tsx", "SearchSuggestList.tsx", "StraightPlanPrintModal.tsx", "StraightPlanView.tsx", "WebRmmsGisLayout.tsx", "aliasRedirects.tsx", "assetTypeLabels.ts", "index.ts", "lookupStatic.ts", "netSearchModel.test.ts", "netSearchModel.ts", "paths.ts", "pinPositionModel.test.ts", "pinPositionModel.ts", "routeBaseChords.test.ts", "routeBaseLayer.test.ts", "routeBaseLayer.ts", "routePointModel.test.ts", "routePointModel.ts", "searchSuggestModel.test.ts", "searchSuggestModel.ts", "segmentFormat.test.ts", "segmentFormat.ts", "segmentLayer.test.ts", "segmentLayer.ts", "segmentSheetModel.test.ts", "segmentSheetModel.ts", "straightPlanModel.test.ts", "straightPlanModel.ts", "styles.module.css"] }
+  ],
+  "sourceCommit": {
+    "Linm.Web.RMMS.Mobile": "05f52c85fc38087eb69ee09e3169cc4eae406172",
+    "Linm.RMMS.WebService": "766fc2d7e438d4f7ed143ce6e046b0021f945aba"
+  },
+  "fresh": true,
+  "skillVersion": "R1",
+  "updatedAt": "2026-12-05T03:04:18Z"
+}
