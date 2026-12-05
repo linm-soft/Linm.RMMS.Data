@@ -1,0 +1,237 @@
+{
+  "schemaVersion": "2",
+  "skillId": "gen-feature-harness",
+  "alias": "ke-hoach",
+  "title": "Kế hoạch bảo trì",
+  "lane": "web",
+  "formType": "hub",
+  "domain": "maintenance",
+  "layers": {
+    "L1_context": {
+      "exist": true,
+      "path": "docs/context/features/web-rmms-ph-plan-info.md"
+    },
+    "L2_demo": {
+      "exist": false,
+      "path": null
+    },
+    "L3_specs": {
+      "exist": true,
+      "path": "specs/web-rmms-ph-plan-info",
+      "status": "qa / await_confirm (STATUS còn ghi route cũ /cuc/ke-hoach/thong-tin — GAP-HARNESS-02)",
+      "prototype": "specs/web-rmms-ph-plan-info/ui/prototype/index.html"
+    },
+    "L4_app": {
+      "exist": true,
+      "mfe": "Linm.Web.RMMS.Mobile",
+      "pages": [
+        "src/pages/WebRmmsActivity/PlanHubPage.tsx",
+        "src/pages/WebRmmsPhPlanInfo/PlanInfoListPage.tsx",
+        "src/pages/WebRmmsPhPlanInfo/PlanInfoDetailPage.tsx"
+      ],
+      "services": [
+        "src/services/patrol/endpoint.ts",
+        "src/pages/WebRmmsPhPlanInfo/paths.ts",
+        "src/pages/WebRmmsPhPlanInfo/lookupStatic.ts",
+        "src/pages/WebRmmsActivity/HubCards.tsx",
+        "src/pages/WebRmmsActivity/lookupStatic.ts"
+      ]
+    },
+    "L5_state": {
+      "exist": true,
+      "statusMd": "specs/web-rmms-ph-plan-info/STATUS.md",
+      "store": null
+    },
+    "L6_api": {
+      "exist": true,
+      "backend": "Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/Maintenance/Controllers/WorkOrdersController.cs",
+      "prefix": "api/v1/"
+    }
+  },
+  "urls": {
+    "mfeStdUrl": null,
+    "reviewUrl": "specs/web-rmms-ph-plan-info/ui/prototype/index.html",
+    "mfeStdRoute": "/ke-hoach"
+  },
+  "integrate": [
+    {
+      "uiCallSite": "src/pages/WebRmmsPhPlanInfo/PlanInfoListPage.tsx:80",
+      "apiRoute": "api/v1/maintenance/work-orders",
+      "method": "GET"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsPhPlanInfo/PlanInfoDetailPage.tsx:82",
+      "apiRoute": "api/v1/maintenance/work-orders/{id}",
+      "method": "GET"
+    }
+  ],
+  "card": {
+    "summary": "Hub «Kế hoạch bảo trì» (/ke-hoach, ô đầu của /dbvn) cho người đã đăng nhập: dòng «Thông tin chung» mở danh sách chỉ đọc /ke-hoach/thong-tin (công việc bảo trì trong phạm vi người gọi, tìm + phân trang) và chi tiết /ke-hoach/thong-tin/:id; 4 khu (Khu QLĐB 1–4) dạng accordion, mỗi khu 3 dòng Bảo dưỡng thường xuyên · Sửa chữa định kỳ · Sửa chữa đột xuất — hiện đều là placeholder «Chưa có màn hình.». Không có thao tác ghi.",
+    "routes": [
+      {
+        "route": "/ke-hoach",
+        "page": "src/pages/WebRmmsActivity/PlanHubPage.tsx:93",
+        "children": [
+          "src/index.tsx:791",
+          "src/pages/WebRmmsActivity/HubCards.tsx:123",
+          "src/pages/WebRmmsActivity/PlanHubPage.tsx:167",
+          "src/pages/WebRmmsActivity/PlanHubPage.tsx:179"
+        ]
+      },
+      {
+        "route": "/ke-hoach/thong-tin",
+        "page": "src/pages/WebRmmsPhPlanInfo/PlanInfoListPage.tsx:56",
+        "children": [
+          "src/index.tsx:796",
+          "src/pages/WebRmmsPhPlanInfo/PlanInfoListPage.tsx:130",
+          "src/pages/WebRmmsPhPlanInfo/PlanInfoListPage.tsx:185",
+          "src/pages/WebRmmsPhPlanInfo/PlanInfoListPage.tsx:217"
+        ]
+      },
+      {
+        "route": "/ke-hoach/thong-tin/:id",
+        "page": "src/pages/WebRmmsPhPlanInfo/PlanInfoDetailPage.tsx:59",
+        "children": [
+          "src/index.tsx:792",
+          "src/pages/WebRmmsPhPlanInfo/PlanInfoDetailPage.tsx:49",
+          "src/pages/WebRmmsPhPlanInfo/PlanInfoDetailPage.tsx:137"
+        ]
+      }
+    ],
+    "dataFlow": [
+      {
+        "step": 1,
+        "trigger": "mở /ke-hoach",
+        "apiRoute": "không gọi API — hub tĩnh, ?focus= chỉ mở khu + cuộn tới dòng",
+        "method": "NONE",
+        "evidence": "src/pages/WebRmmsActivity/PlanHubPage.tsx:98"
+      },
+      {
+        "step": 2,
+        "trigger": "bấm «Thông tin chung»",
+        "apiRoute": "điều hướng /ke-hoach/thong-tin",
+        "method": "NAV",
+        "evidence": "src/pages/WebRmmsActivity/PlanHubPage.tsx:167"
+      },
+      {
+        "step": 3,
+        "trigger": "mở danh sách / Tìm / đổi trang / Thử lại",
+        "apiRoute": "api/v1/maintenance/work-orders",
+        "method": "GET",
+        "evidence": "src/services/patrol/endpoint.ts:636"
+      },
+      {
+        "step": 4,
+        "trigger": "bấm dòng",
+        "apiRoute": "điều hướng /ke-hoach/thong-tin/:id",
+        "method": "NAV",
+        "evidence": "src/pages/WebRmmsPhPlanInfo/PlanInfoListPage.tsx:192"
+      },
+      {
+        "step": 5,
+        "trigger": "mở chi tiết",
+        "apiRoute": "api/v1/maintenance/work-orders/{id}",
+        "method": "GET",
+        "evidence": "src/services/patrol/endpoint.ts:648"
+      }
+    ],
+    "rules": [
+      {
+        "kind": "permission",
+        "text": "Hub: khách (không access token) → /dang-nhap?next=<path+search> (replace); FE không kiểm permission code",
+        "evidence": "src/pages/WebRmmsActivity/HubCards.tsx:62"
+      },
+      {
+        "kind": "permission",
+        "text": "Danh sách / chi tiết: khách → /dang-nhap?next=/ke-hoach/thong-tin (luôn về danh sách)",
+        "evidence": "src/pages/WebRmmsPhPlanInfo/PlanInfoListPage.tsx:115"
+      },
+      {
+        "kind": "permission",
+        "text": "BE list + detail cần rmms-field:work-orders:read | rmms-mobile:work:read (Any)",
+        "evidence": "api/src/RMMS.Service.Api/Domains/Maintenance/Controllers/WorkOrdersController.cs:24"
+      },
+      {
+        "kind": "permission",
+        "text": "Phạm vi dữ liệu: xem hệ thống → cả công ty; tuần đường (segment) → chính mình + người trong grant, không việc chưa giao; còn lại → người trong grant + việc chưa giao (khi có grant)",
+        "evidence": "api/src/RMMS.Service.Api/Domains/Maintenance/Services/WorkOrderService.cs:973"
+      },
+      {
+        "kind": "permission",
+        "text": "Chi tiết khác công ty (claim allowed company) → 403; ngoài phạm vi → null → 404",
+        "evidence": "api/src/RMMS.Service.Api/Domains/Maintenance/Services/WorkOrderService.cs:246"
+      },
+      {
+        "kind": "state",
+        "text": "Hub: mỗi lúc mở 1 khu (mặc định Khu 1; ?focus=planZone{2,3,4}{Routine,Periodic,Sudden} mở khu tương ứng); 12 dòng con là placeholder, không bấm được",
+        "evidence": "src/pages/WebRmmsActivity/PlanHubPage.tsx:113"
+      },
+      {
+        "kind": "state",
+        "text": "Danh sách chỉ đọc: không lọc workType/status, sắp DueAt giảm dần; Tìm chỉ áp dụng khi submit, về trang 1",
+        "evidence": "src/pages/WebRmmsPhPlanInfo/PlanInfoListPage.tsx:134"
+      },
+      {
+        "kind": "validation",
+        "text": "pageSize BE chỉ nhận 50/100/200/500 — FE gửi 20 → BE dùng 50",
+        "evidence": "api/src/RMMS.Service.Api/Domains/Maintenance/Services/WorkOrderService.cs:85"
+      },
+      {
+        "kind": "validation",
+        "text": "Chi tiết: id rỗng → «Không tìm thấy kế hoạch.» không gọi API; BE route {id:guid}",
+        "evidence": "src/pages/WebRmmsPhPlanInfo/PlanInfoDetailPage.tsx:73"
+      }
+    ],
+    "native": {
+      "screens": [
+        {
+          "screen": "PlanHubPage",
+          "blocks": ["Header(back → /dbvn)", "RowLink «Thông tin chung»", "Accordion ×4 khu (1 mở)", "PlaceholderRow ×3 mỗi khu"],
+          "mapRef": "docs/html-to-native-map.md"
+        },
+        {
+          "screen": "PlanInfoListPage",
+          "blocks": ["Header(back → /ke-hoach)", "SearchBar + nút Tìm", "List Card (mã · tiêu đề · chip loại · chip trạng thái · tuyến · hạn · tiến độ)", "Empty/Error + Thử lại", "Pager ‹ Trang x/y ›"],
+          "mapRef": "docs/html-to-native-map.md"
+        },
+        {
+          "screen": "PlanInfoDetailPage",
+          "blocks": ["Header(back → /ke-hoach/thong-tin)", "Card 10 field chỉ đọc", "Empty + Thử lại"],
+          "mapRef": "docs/html-to-native-map.md"
+        }
+      ],
+      "nativeOnly": []
+    }
+  },
+  "sources": [
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsActivity/PlanHubPage.tsx", "sha1": "a7ed0088683daf2035bf08e7dd8534c7df568926" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsPhPlanInfo/PlanInfoListPage.tsx", "sha1": "87d44baea4fedc902523e63584eeee40f595c758" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsPhPlanInfo/PlanInfoDetailPage.tsx", "sha1": "3e4461c5cd9504c32e35c0613da1ccc4ebfbdf83" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsPhPlanInfo/paths.ts", "sha1": "ae577dc318119db0524890e96ea5cf7a5da7bf52" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsPhPlanInfo/lookupStatic.ts", "sha1": "d44e1569a2289ad254dbebf146734883c038386a" },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/index.tsx", "sha1": "17d4935fb9e6d7ed0012b2dbee3553c42d83db98", "anchors": ["<Route path=\"ke-hoach\" element={<PlanHubPage />} />"], "span": 6 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsActivity/HubCards.tsx", "sha1": "8af5cef87547863f94ec7e6d64dc6424d6bec9c3", "anchors": ["function guestLoginTo(", "export function useActivityLabel()", "const ACTIVITY_CHILD = [", "export function ActivityScreen({"], "span": 37 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsActivity/lookupStatic.ts", "sha1": "1e630e56498635c175ffefc7a945099d6cf46fa3", "anchors": ["{ value: 'planTitle'", "{ value: 'placeholder'"], "span": 9 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/router/appBack.ts", "sha1": "03c682da825405b8f8121fced7cf5a3d24ccc02b", "anchors": ["['/ke-hoach', '/dbvn'],"], "span": 3 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsShell/WebRmmsShellLayout.tsx", "sha1": "bf30396d24b0fd6411d51c9260464fef1278d068", "anchors": ["const ACTIVITY_ROOTS = ["], "span": 9 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/pages/WebRmmsCuc/CucHomePage.tsx", "sha1": "4bd19d9cee33d3b99c03ea12131cfbdefe878829", "anchors": ["{ id: 'plan',"], "span": 1 },
+    { "repo": "Linm.Web.RMMS.Mobile", "branch": "dev", "path": "src/services/patrol/endpoint.ts", "sha1": "b3ede7915bc02cf51d171736f3743e6a8d70df60", "anchors": ["const WO_BASE = '/maintenance/work-orders';", "export const maintenanceWorkOrdersEndpoint = {"], "span": 29 },
+    { "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/Maintenance/Controllers/WorkOrdersController.cs", "sha1": "7cbadea8d590bc6e899121e24ae37c6d64375eed", "anchors": ["[Route(\"api/v1/maintenance/work-orders\")]", "[RequirePermission(\"rmms-field:work-orders:read\", \"rmms-mobile:work:read\", MatchMode = PermissionMatchMode.Any)]"], "span": 19 },
+    { "repo": "Linm.RMMS.WebService", "branch": "dev", "path": "api/src/RMMS.Service.Api/Domains/Maintenance/Services/WorkOrderService.cs", "sha1": "82e7157125dccfd0e9cfe4158987e7d3defbd7b8", "anchors": ["private static readonly int[] AllowedPageSizes", "public async Task<WorkOrderPagedResult> GetListAsync(", "public async Task<WorkOrderDto?> GetByIdAsync(", "private async Task<AssigneeScopeKeys> ScopeKeysAsync("], "span": 137 }
+  ],
+  "watchDirs": [
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsPhPlanInfo",
+      "files": ["PlanInfoDetailPage.tsx", "PlanInfoListPage.tsx", "index.ts", "lookupStatic.ts", "paths.ts", "styles.module.css"]
+    }
+  ],
+  "sourceCommit": {
+    "Linm.Web.RMMS.Mobile": "05f52c85fc38087eb69ee09e3169cc4eae406172",
+    "Linm.RMMS.WebService": "766fc2d7e438d4f7ed143ce6e046b0021f945aba"
+  },
+  "fresh": true,
+  "skillVersion": "R1",
+  "updatedAt": "2026-12-05T04:44:43Z"
+}
