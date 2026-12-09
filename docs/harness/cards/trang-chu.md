@@ -4,6 +4,7 @@
 > MFE = `Linm.Web.RMMS.Mobile` (`dev`). Path `src/…` tương đối MFE. Không có controller BE riêng (L6 không có).
 > slug `web-rmms-home` (context `docs/context/features/web-rmms-home.md` · specs `specs/web-rmms-home`) · chưa có `hangMucCode` trong `features.json`.
 > Phạm vi card: route `/trang-chu` + mọi chỗ coi nó là «trang chủ» (route index, đích sau đăng nhập, back, tab Trang Chủ, URL `/m/…`). **Nội dung màn** là `PublicHomePage` dùng chung với `/cuc` — chi tiết 3 cửa và các màn con `/cuc/*` xem card [`cuc`](cuc.md); trang chủ offline xem card [`luu-tru`](luu-tru.md).
+> ⚠ **2026-12-05:** vai Cục (`cuc`), view v2 và mọi route alias **đã xóa khỏi code** (MFE + BE; DB không đổi, view `cuc` cũ đọc thành `quan-ly`). Route `/cuc/*` cũ đổi thành route thật (`/dbvn`, `/tuan/*`, `/bao-cao/*`, `/khu/:k`, `/tai-san/kho`, `/nghiem-thu/phieu`…). Đoạn nào dưới đây nhắc vai Cục / v2 / alias / route `/cuc/*` là **cũ** — card đang stale, chờ dựng lại.
 
 ## 1. Tóm tắt
 `/trang-chu` là đích mặc định của app web mobile: route index `/`, đích sau đăng nhập ở chế độ `default`, đích back khi màn không có cha. Từ 2026-12-02 màn này render **cùng `PublicHomePage` của Cục như `/cuc`** (nền sky, logo Cục + AI-RMMS, 3 cửa Thông tin · Hoạt động · Đường dây nóng), bọc `OfflineHomeGate` (mất mạng + có token → trang chủ offline). Khách và cán bộ đều vào được; màn không gọi API riêng. `HomePage` cũ (`WebRmmsHome`: hero, lưới ô, ví tài sản) vẫn còn trong code nhưng **không gắn route**.

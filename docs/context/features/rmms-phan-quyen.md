@@ -1,124 +1,100 @@
 # Phân quyền data RMMS — Feature Context
 
-> **Slug:** `rmms-phan-quyen` · **Module:** Patrol / Auth · **Phase:** support (data scope tuần đường)  
+> **Slug:** `rmms-phan-quyen` · **Module:** Patrol / Integration · **Phase:** support (data scope tuần đường, tuần kiểm, sự cố, công việc)  
 > **Status:** Context · ref khi implement phân quyền RMMS  
-> **Chốt:** 2026-09-28 · chức danh catalog LEAD thấy member cùng phòng ban · bản ghi nối `UserId` + mã nhân viên · không khớp họ tên  
-> **Menu user:** [`users.md`](users.md) · chức danh [`job-title.md`](job-title.md)  
-> **Checker:** [`phan-quyen/index.html`](../../../phan-quyen/index.html) (mở file, click một người → member được xem)
+> **Chốt:** 2026-12-05 · viết lại theo code `PatrolDataScopeService.ResolveAsync` · phạm vi lấy từ **một nguồn** (chức danh hoặc ô xem tài khoản) và chỉ khi «Tôi là quản lý» · thêm chế độ «Xem theo tuyến quản lý» · bản ghi vẫn nối `UserId` + mã nhân viên  
+> **Thay bản 2026-09-28:** luật «LEAD thấy TECH/PATROL cùng phòng ban» và «khối văn phòng cho trưởng/phó VP» **không còn** quyết định phạm vi (`VisibleToLead`, `PatrolOrgBlock`, `PatrolJobTier` không được gọi khi tính phạm vi).  
+> **Menu user:** [`users.md`](users.md) · chức danh [`job-title.md`](job-title.md) · trang sơ đồ: `/integration/so-do-cap`  
+> **Sơ đồ (prototype review):** https://claude.ai/artifact/P1w2kZKCWstnNyCZa6PZdD
 
-## 1. Hai lớp
+## 1. Ba lớp độc lập
 
-| Lớp | SSOT | Việc |
-|-----|------|------|
-| Menu | Auth package `MANAGER-RMMS` / `RMMS-TDTK` / `ADMIN-RMMS` | App được vào |
-| Data list | Bảng `rmms_job_titles` (`titleGroup`) + phòng ban `SourceUnit` + `UserId` / `EmployeeCode` | Ai thấy tuần đường, tuần kiểm, chấm công, nhật ký, phát hiện, sự cố |
+| Lớp | SSOT | Quyết định |
+|-----|------|-----------|
+| Phạm vi dữ liệu | `PatrolDataScope.cs` · `DataScopeRules.cs` · cột trên `rmms_users` + `rmms_job_titles` | Thấy bản ghi của **ai** |
+| Quyền thao tác | Gói quyền Auth, mã `rmms-mobile:*` (`RmmsMobileRoleCatalog.cs`) | Được **làm gì** trên bản ghi thấy được (`incident:assign` giao việc · `finding:confirm` đánh giá · `book:sign` ký sổ…) |
+| View điện thoại | Chức danh `EnabledViewCodes` / `ViewCode` (`RoleCapsResolver.cs`) | Tab nào hiện: `tuan-duong` · `tuan-kiem` · `quan-ly`. Mã cũ `cuc` · `ql-hat` · `hat` · `nghiem-thu` đọc thành `quan-ly` |
 
-Package không quyết định danh sách data. `MANAGER-RMMS` không có nghĩa thấy mọi nhân viên.
+Gói quyền không mở rộng phạm vi. `MANAGER-RMMS` không phải admin.
 
-`ManagedUserIdsCsv` là UI gán cán bộ. Filter data không đọc cột này.
+## 2. Ai thấy data — thứ tự `ResolveAsync`
 
-`RequirePermission` trên controller patrol vẫn là stub. Data scope chạy trong service.
+Dừng ở bước đầu tiên khớp. Tính một lần mỗi request (cache trong service).
 
-## 2. Ai thấy data
+| # | Điều kiện | Thấy |
+|---|-----------|------|
+| 0 | Chưa đăng nhập · không khớp `AppUser` | Không thấy dòng nào (không khớp `AppUser` → chỉ chính mình theo claim) |
+| 1 | Admin nền tảng (role Admin, đăng nhập nền tảng) hoặc Admin hệ thống (role Admin, gói `ADMIN` / `ADMIN-RMMS`) | Toàn bộ · Giám sát nhóm theo `khu` |
+| 2 | Tài khoản bật **«Xem theo tuyến quản lý»** (`ViewByManagedRoutes`) | Người có đoạn làm việc chồng đoạn quản lý của mình · chỉ tuyến + km đó · chỉ bản ghi có `CreatedAt` trong thời gian quản lý. Bỏ qua chức danh và ô xem |
+| 3 | Không bật **«Tôi là quản lý»** (`IsDeclaredManager`) | Không có mức → sang #5 |
+| 4 | Bật «Tôi là quản lý» → mức xem từ **một nguồn** `DataScopeSource`: `Title` = chức danh (`AllowUserDataAccess` + `UserDataAccess`) · `Account` = ô `ViewAllSystem/Org/Khu/VanPhong/PhongBan`. Không OR hai nguồn | `System` = cả công ty. Còn lại OR: cùng văn phòng · cùng khu · cùng tổ chức · cùng phòng ban (khóa rỗng không thêm ai). Mức rộng nhất quyết định nhóm Giám sát |
+| 5 | Không mức nào | Chỉ bản ghi của mình (`SegmentScoped`) trên tuyến đoạn được giao |
+| + | Bật «Tôi là quản lý» | Cộng người trong `ManagedUserIdsCsv` và người họ quản lý (đệ quy tối đa 8 cấp), không giới hạn thời gian, áp cả sau #2 |
 
-Code: `PatrolDataScope.BuildAsync`. Catalog đọc `rmms_job_titles` (`JobTitleCatalog.FromRows`). Bảng trống thì mới fallback map tĩnh trong `JobTitleCatalog.cs`.
+Mức `UserDataAccess`: `None` · `PhongBan` · `VanPhong` · `Khu` · `Org` · `System` (enum `JobTitleUserDataAccess`).
 
-Khớp người đăng nhập bằng username, email, họ tên, `Phone`, mã `Code`, claim `full_name` và `employee_id`. JWT `Name` là số điện thoại.
+### Gợi ý cấu hình theo chức vụ (chưa đối chiếu dữ liệu thật)
 
-| Người gọi | Thấy |
-|-----------|------|
-| JWT role Admin / Administrator, hoặc package `ADMIN` / `ADMIN-RMMS` | Cả công ty |
-| Mã `TRUONG-VP` / `PHO-TRUONG-VP` | Bản thân + TECH/PATROL trong cùng khối VP (`PatrolOrgBlock`) |
-| `titleGroup` LEAD khác | Bản thân + TECH/PATROL cùng phòng ban (`SourceUnit`) |
-| TECH / PATROL | Chỉ bản thân |
-| Chưa đăng nhập, hoặc đăng nhập không khớp `AppUser` | Không thấy dòng nào |
-
-LEAD không thấy LEAD cùng cấp. Phòng ban là chuỗi cột nguồn trong file nhân sự (ví dụ `II VĂN PHÒNG QLĐBI.2`, `VII QUỐC LỘ 5`), không phải `OrgCode` VP-I.4.
-
-Seed cuc-01 trên checker: 188 người · 86 LEAD · 102 TECH/PATROL · 6 trưởng/phó văn phòng · 80 LEAD có danh sách member.
+| Chức vụ (sơ đồ 4 tầng) | Cấu hình phạm vi | View |
+|------------------------|------------------|------|
+| Nhân viên tuần đường | Không «Tôi là quản lý» → của mình | Tuần đường |
+| Hạt trưởng / Tổ trưởng BDTX | «Tôi là quản lý» + `PhongBan`, hoặc khai báo người quản lý | Quản lý (+ Tuần đường) |
+| Cán bộ tuần kiểm (Văn phòng QLĐB) | «Tôi là quản lý» + `VanPhong`, hoặc «Xem theo tuyến quản lý» | Tuần kiểm |
+| Trưởng Văn phòng QLĐB | «Tôi là quản lý» + `VanPhong` | Quản lý |
+| Lãnh đạo Khu · Phòng QLBT | «Tôi là quản lý» + `Khu` | Quản lý |
+| Lãnh đạo Cục | «Tôi là quản lý» + `Org` hoặc `System` (view Cục đã bỏ 2026-12-05) | Quản lý |
 
 ## 3. Khóa bản ghi — không khớp tên
 
-Tuần đường, tuần kiểm, chấm công, nhật ký, sự cố lưu:
+Bản ghi lưu `UserId` (`AppUser.Id`) và `EmployeeCode` (`AppUser.Code`). List/get so hai cột này; `AssigneeCode` chỉ là fallback hàng cũ. Ghi qua `RequireActorAsync`: mã nhân viên → username → user gọi; người ngoài phạm vi → `ArgumentException`. Họ tên chỉ là nhãn.
 
-| Cột | Nghĩa |
-|-----|--------|
-| `UserId` | `AppUser.Id` |
-| `EmployeeCode` | `AppUser.Code` (`RMMS-VPI2-013`) |
-
-List/get so `UserId` hoặc `EmployeeCode`. `AssigneeCode` chỉ là fallback khi hàng test cũ chưa có `EmployeeCode` và giá trị đó đúng mã nhân viên.
-
-Tạo/sửa gọi `RequireActorAsync`: tìm theo mã nhân viên, rồi username đăng nhập. Không tìm theo họ tên. Không thấy người, hoặc người ngoài grant → `ArgumentException`.
-
-Họ tên trên form là nhãn. Ba họ tên trùng trong seed cuc-01 nên không được dùng làm khóa.
+**Phạm vi đi theo người ghi, không theo đơn vị.** Cột `ZoneOrgCode` / `VpOrgCode` trên sự cố, nghiệm thu không dùng để lọc phạm vi. Nhân viên chuyển văn phòng → dữ liệu cũ hiện theo văn phòng mới (trừ chế độ tuyến quản lý có mốc thời gian).
 
 ## 4. Chức danh và phòng ban
 
-Nguồn chuỗi chức danh: Excel `data-import/cuc-01/ds-nhan-su-rmms` và checker `phan-quyen/index.html`. Mã nằm ở [`../seed/job-title-seed.json`](../seed/job-title-seed.json) (23 mã). Bốn mã bổ sung từ file, không đặt tên mới:
-
-| Chuỗi trong file | Mã | Nhóm |
-|------------------|----|------|
-| Phụ trách hồ sơ bảo trì | `PHU-TRACH-HO-SO` | TECH |
-| Phụ trách phòng dự án/ Phụ trách chung | `PHU-TRACH-DU-AN` | LEAD |
-| Trưởng ban GS/Phụ trách trạm thu phí BOT | `TRUONG-BAN-GS` | LEAD |
-| Tuần điện Đội bảo trì số 01 / 05 | `TUAN-DIEN` | PATROL |
-
-Admin:
-
 | Việc | Trang |
 |------|--------|
-| Chức danh | `/mas/chuc-vu` |
-| Nhân viên + chức vụ + phòng ban | `/integration/users` |
+| Chức danh: mức xem, view, xác nhận tuyến/tổ chức | `/mas/chuc-vu` · phone `/cau-hinh-chuc-vu` |
+| Nhân viên: «Tôi là quản lý», nguồn phạm vi, ô xem, tuyến quản lý, người quản lý | `/integration/users` |
+| Sơ đồ đơn vị + người | `/integration/so-do-cap` |
 
-`SourceUnit` trên `rmms_users` là phòng ban. Auth lưu cùng chuỗi ở `DepartmentName`, mã chức danh ở `JobTitleCode`, tên hiển thị ở `Position`.
+`titleGroup` (LEAD · TECH · PATROL) còn dùng cho view mặc định (`RoleCapsResolver`) và xác nhận tuyến (`RouteConfirmRules`), **không** dùng tính phạm vi.
 
-## 5. Block văn phòng
+## 5. Bề mặt dùng chung phạm vi
 
-Chỉ trưởng / phó văn phòng dùng block. Người sort theo số cuối mã (`RMMS-VPI1-001`) rồi `PatrolOrgBlock.Assign` theo `SourceUnit`.
+`IPatrolDataScope` được inject ở: `PatrolSessionService` · `PatrolJournalLineService` · `PatrolFindingService` · `PatrolPetitionService` · `PatrolSignBookService` · `PatrolDutyShiftService` · `PatrolFrequencyPlanService` · `PatrolBcThService` · `IncidentRecordService` · `WorkOrderService` (nghiệm thu qua `IWorkOrderScopeQuery`) · `NghiemThuService` · `NghiemThuDefectService` · `AttendanceLogService` · `GisService` · `RoadAssetService` · `ManagedRouteService`.
 
-1. `SourceUnit` có QLĐB + La Mã + `.n` → `VP-{I|II|III|IV}.{n}`.
-2. `OrgCode` là `VP-*` khác VP vừa gặp → giữ `OrgCode`.
-3. La Mã đầu `I`–`IV` → `VP-I.{n}` (nhà thầu).
-4. Không La Mã và `OrgCode` bắt đầu `VP-` → block = `OrgCode`.
+Endpoint hỗ trợ: `GET api/v1/patrol/data-scope/visible-routes` · `managed-assets` · `route-allowed`. User: `GET app-users/{id}/managed-tree` · `managed-by-title` · `managed-routes` · `managed-routes/convert-preview` (`BeforeCount` = phạm vi cũ theo mức xem + người khai báo).
 
-`OrgCode` CSV của nhà thầu có thể vẫn là VP office. Scope đi theo `SourceUnit`.
+**Sơ đồ cấp (2026-12-05):** `GET api/v1/integration/users/{id}/data-scope` (`UserDataScopeDto`) · `GET api/v1/integration/users/headcount?level=&key=&name=` (`UserHeadcountDto`), BFF `web-bff/api/v1/integration/users/...`. Tính bằng `IPatrolDataScope.ResolveForUserAsync` (chung thân `BuildAsync` qua `BuildForAsync`) + `UserDataScopeSummary`.
+- `visibleCount` = người active (gồm ẩn khỏi tìm kiếm), trừ chính user, `HasActor` khớp — bỏ qua thời gian quản lý. Admin chỉ nhận qua role / gói trên dòng user.
+- `units[]` (view người) đếm **đúng khóa của `ViewScopePeople`**: Tổ chức `OrgCode` · Khu `KhuCode` · Văn phòng `VanPhong` · Phòng ban `DepartmentId` (không có `DepartmentId` → không có ô Phòng ban) · Hệ thống = mọi người.
+- `headcount` (nút cây Khu / Văn phòng) khớp lỏng như cây xếp người: Văn phòng = `VanPhong` (mã hoặc tên) hoặc `OrgCode` = mã VP. Nút phòng ban giả trên cây đếm ở FE từ thành viên đã xếp dưới nút (`countDeptMembers`), không gọi API.
+- «Quản lý» khi đếm đơn vị = `IsDeclaredManager` hoặc `ManagedUserIdsCsv` có ≥1 id active khác chính mình (khớp cây Sơ đồ cấp).
 
-## 6. Bề mặt đã lọc
+## 6. Gap
 
-| Service | List / get | Ghi ngoài grant |
-|---------|------------|-----------------|
-| `PatrolSessionService` | `Where(access)` · ẩn thì null | `ArgumentException` |
-| `AttendanceLogService` | cùng | cùng |
-| `PatrolJournalLineService` | theo session · dòng copy `UserId` + `EmployeeCode` từ session | cùng |
-| `PatrolFindingService` | theo session | cùng |
-| `IncidentRecordService` | `Where(access)` · get ẩn thì null | create gắn assignee bằng mã nhân viên |
+| Mã | Gap |
+|----|-----|
+| ~~`GAP-PQ-01`~~ | **Đã có 2026-12-05:** `users/{id}/data-scope` (§5) |
+| ~~`GAP-PQ-02`~~ | **Đã có 2026-12-05:** `users/headcount` theo khóa mức (§5); cây `org-units/tree` vẫn không trả số |
+| `GAP-PQ-03` | Chú thích `PatrolAccess` còn ghi «Không bật ô xem: LEAD thấy khối chức danh» nhưng `VisibleToLead` không được gọi — cần chốt: sửa chú thích hay khôi phục luật |
+| `GAP-PQ-04` | Phạm vi theo người ghi, không theo đơn vị sở hữu bản ghi (§3) — cần chốt nghiệp vụ khi nhân sự chuyển đơn vị |
 
-Check-in là con của session. `ListAssignableAsync` trả đúng tập grant, người gọi đứng đầu.
-
-Km trên `rmms_user_route_segments` vẫn là phân công tuyến. List data **không** lọc theo km.
-
-Ngoài phạm vi: báo cáo, tài sản, camera. Đừng gắn filter này khi chưa có chốt mới.
-
-## 7. Code và seed
+## 7. Code
 
 | Việc | Path |
 |------|------|
-| Filter | `Linm.RMMS.WebService/.../Patrol/Services/PatrolDataScope.cs` |
-| Catalog runtime | `Domains/Integration/JobTitleCatalog.cs` |
-| Import chức danh | `JobTitleCatalogHandler` · catalog `job_titles` · `job_titles.csv` |
-| Import nhân sự | `AppUserCatalogHandler` · cột `job_title_code` · `source_unit` |
-| Bảng chức danh | `rmms_job_titles` · seed cũ `20260918194928_Seed_RmmsJobTitles` (19 mã) · 4 mã mới vào bằng import |
-| Cột actor | `20260927165358_Schema_PatrolActorLink` trên session, attendance, journal, incident |
-| Auth mã chức danh | `20260927171406_Schema_UserJobTitleCode` · `cuc01_staff.csv` cột `jobTitleCode` |
-| Manifest | cuc-01 `importVersion` **6** · Auth users `importVersion` **4** |
-| Backfill hàng test | `Linm.RMMS.WebService/local-script/link-patrol-actor.sql` (mã NV hoặc username, không họ tên) |
-| Checker | `Linm.RMMS.Data/phan-quyen/index.html` |
-
-Chưa apply migration thì API mới không chạy được trên DB cũ. Restart API sau apply để import version 6 ghi `rmms_job_titles` và `job_title_code`.
+| Phạm vi | `Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/Patrol/Services/PatrolDataScope.cs` |
+| Luật mức xem một nguồn | `.../Patrol/Services/DataScopeRules.cs` |
+| Tuyến quản lý | `.../Integration/ManagedRoutes/*` |
+| Mã quyền | `.../Integration/RmmsMobileRoleCatalog.cs` |
+| View | `.../Integration/RoleCapsResolver.cs` |
+| Chức danh | `rmms_job_titles` · `JobTitleEntity.AllowUserDataAccess` / `UserDataAccess` / `EnabledViewCodes` |
 
 ## 8. Khi implement tiếp
 
-- Đọc file này trước khi thêm filter.
-- Khóa bản ghi là `UserId` và `EmployeeCode`. Không thêm nhánh so họ tên.
-- Sửa luật LEAD / phòng ban thì sửa `PatrolDataScope` và checker HTML cùng lúc.
-- Chức danh mới lấy từ file nhân sự hoặc `/mas/chuc-vu`, rồi vào `job-title-seed.json` và `job_titles.csv`.
+- Đọc file này trước khi thêm filter. Thêm bảng mới có dữ liệu theo người → dùng `IPatrolDataScope`, không tự viết luật.
+- Khóa bản ghi là `UserId` + `EmployeeCode`. Không thêm nhánh so họ tên.
+- Đổi thứ tự / luật trong `ResolveAsync` → sửa §2 và trang `/integration/so-do-cap` cùng lúc.
+- Checker cũ `Linm.RMMS.Data/phan-quyen/index.html` mô tả luật 09/2026 — không dùng để kiểm luật hiện tại.

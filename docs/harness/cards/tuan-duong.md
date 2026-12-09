@@ -3,6 +3,7 @@
 > schemaVersion 2 · updatedAt 2026-12-04T16:51:42Z · status fresh · lane web
 > MFE = `Linm.Web.RMMS.Mobile` (`dev`) · BE = `Linm.RMMS.WebService` (`dev`). Path `src/…` tương đối MFE; path `api/…` tương đối BE.
 > slug `web-rmms-field` · hạng mục Hợp đồng `04` (Tuần đường / tuần kiểm) · specs `specs/web-rmms-field/` (STATUS `done`, route chuẩn cũ `/web-rmms-field`).
+> ⚠ **2026-12-05:** vai Cục (`cuc`), view v2 và mọi route alias **đã xóa khỏi code** (MFE + BE; DB không đổi, view `cuc` cũ đọc thành `quan-ly`). Route `/cuc/*` cũ đổi thành route thật (`/dbvn`, `/tuan/*`, `/bao-cao/*`, `/khu/:k`, `/tai-san/kho`, `/nghiem-thu/phieu`…). Đoạn nào dưới đây nhắc vai Cục / v2 / alias / route `/cuc/*` là **cũ** — card đang stale, chờ dựng lại.
 
 ## 1. Tóm tắt
 Hub Tuần đường `/tuan-duong` của web mobile RMMS: nhân viên tuần đường **mở ca** (tuyến + lý trình + chiều + giờ ca) hoặc **«Bắt đầu ca»** từ tuyến được giao, **ghi điểm tuần** (GPS + cột KM + thời tiết + sự cố + ảnh; offline được; Lưu tự mở ca theo tuyến khi chưa có ca), vào **«Ca đang tuần»** (tab Thao tác · Chi tiết ca), **kết ca / bàn giao / tạm dừng**. Báo cáo: Danh sách sự cố · Nhật ký tuần đường (Mẫu 2, in sổ) · Bản đồ ca. Vai Cục mở `/tuan-duong` bị chuyển sang `/cuc/bao-cao/tuan-duong`.

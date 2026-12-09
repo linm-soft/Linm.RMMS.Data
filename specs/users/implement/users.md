@@ -102,6 +102,14 @@ View `UsersFormPage`: **Đổi mã**. **Tạo mã mới** gọi `NextPersonnelCo
 
 Danh sách nhân sự: `AppUserDto.OrgConfirmedAt` (không thêm migration) cho cột **Thời gian xác nhận quản lý**, format bằng `formatRouteConfirmedAt`, trống khi null. `OrgConfirmSlideout` bind `GET users/org-confirms?divergentOnly=true`, `GET users/{id}/org-confirms` và `POST users/{id}/org-confirms/apply` (lỗi 422 hiện message của API; thành công tải lại danh sách). `divergent` lấy từ API, cấm tính lại trên client. Nhãn `userDataAccess`: PhongBan, VanPhong, Khu, Org, System. Phone dùng `/toi/to-chuc` và `/toi/to-chuc/xac-nhan`. Chưa có `OrgConfirmedAt` thì shell tự mở form, cùng luật xác nhận tuyến: người không phải quản lý luôn vào, quản lý chỉ khi chức vụ bật `RequireOrgConfirm`. Hồ sơ nhân sự chỉ đổi khi admin áp dụng dòng lệch chưa ghi.
 
+### Lọc theo cột lệch và ghi cả danh sách (2026-12-07)
+
+`GET users/org-confirms` trả thêm `divergentFields` và `needsReview` cho từng người. Khóa cột: `org`, `khu`, `office`, `department`, `managerOff` (quản lý sang không quản lý), `managerOn` (không quản lý sang quản lý), `directManager`, `scopeSource`. Đổi cờ quản lý tính là một cột: quản lý trực tiếp và nguồn phạm vi xem đổi theo, không liệt kê lại. Luật ở `OrgConfirmRules.DivergentFields` · `NeedsReview` · `ListApplicable`.
+
+Slideout: mỗi cột có người lệch là một chip kèm số người. Chọn chip thì chỉ hiện người lệch đúng các cột đã chọn (không lệch cột nào khác). API trả thêm `changes` (`field`, `from`, `to`): giá trị hồ sơ (cũ) và giá trị xác nhận (mới) theo tên hiển thị, mỗi dòng danh sách hiện «cột: cũ → mới». Đổi cờ quản lý kèm thêm dòng quản lý trực tiếp. Nút **Xem trước N người sẽ ghi** chỉ có khi đã chọn chip và có quyền ghi: danh sách thu lại đúng N người sẽ ghi (không gồm người **Cần xem**), ẩn chip và ô tìm, rồi mới tới **Xác nhận ghi N người** hoặc **Quay lại**. Gọi `POST users/org-confirms/apply-list` body `{ userIds, fields }`, quyền `rmms-integration:users:write`.
+
+`managerOn` và `scopeSource` mở rộng phạm vi xem nên gắn nhãn **Cần xem**: không bao giờ ghi theo danh sách, admin bấm **Xem** rồi ghi từng người. API kiểm lại từng người lúc ghi: cần xem, lệch ngoài `fields`, hoặc văn phòng · khu · quản lý không còn hợp lệ thì bỏ qua và trả lý do trong `skipped`, người khác vẫn được ghi.
+
 ## Delta — import ô không bắt buộc + thêm tuyến (2026-12-03)
 
 | id | status | notes |

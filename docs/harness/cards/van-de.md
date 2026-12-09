@@ -3,6 +3,7 @@
 > schemaVersion 2 · updatedAt 2026-12-05T02:35:51Z · status fresh · lane web
 > MFE = `Linm.Web.RMMS.Mobile` (`dev`) · BE = `Linm.RMMS.WebService` (`dev`). Path `src/…` tương đối MFE; path `api/…` tương đối BE.
 > slug `web-rmms-incident` (context `docs/context/features/web-rmms-incident.md` · specs `specs/web-rmms-incident`) · `hangMucCode` `06`.
+> ⚠ **2026-12-05:** vai Cục (`cuc`), view v2 và mọi route alias **đã xóa khỏi code** (MFE + BE; DB không đổi, view `cuc` cũ đọc thành `quan-ly`). Route `/cuc/*` cũ đổi thành route thật (`/dbvn`, `/tuan/*`, `/bao-cao/*`, `/khu/:k`, `/tai-san/kho`, `/nghiem-thu/phieu`…). Đoạn nào dưới đây nhắc vai Cục / v2 / alias / route `/cuc/*` là **cũ** — card đang stale, chờ dựng lại.
 
 ## 1. Tóm tắt
 Tính năng «Vấn đề» gồm 4 màn trong `/van-de`. **Danh sách** sự cố: mặc định lọc hôm nay (giờ ICT); có chip trạng thái / mức độ, sheet lọc (tuyến · loại · trạng thái · khoảng ngày), nhóm theo đơn vị và tab «Bản đồ sự cố». **Chi tiết** `/van-de/:id`: thông tin, ảnh có ghim; nút Trao đổi · Ước lượng · Giao việc xử lý · Đóng sự cố. **Tạo** `/van-de/moi`: form `IncidentCreatePage`, chi tiết ở card [`phan-anh`](phan-anh.md). **Mẫu kiểm tra** `/van-de/checklist`: cấu hình hạng mục theo loại tài sản. Lối vào chính là hub «Vấn đề và công việc» (tab shell «Vấn đề»). Người đăng nhập đọc theo phạm vi dữ liệu. Tạo cần `rmms-mobile:incident:create`, giao việc cần `incident:assign`; v1 đang bật `UI_PERMISSION_OFF` nên FE mở hết.

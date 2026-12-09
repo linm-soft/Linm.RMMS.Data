@@ -48,6 +48,11 @@ DOMAIN-MAP **Integration** · **cấm** `open-api` · **cấm** `api/v1/rmms/*`
 | packageHint | LOOKUP | `MANAGER-RMMS` (LEAD) · `RMMS-TDTK` (TECH/PATROL) — **gợi ý**, Auth package vẫn SSOT |
 | legacyAliases | Text/tags | Chuỗi Excel lệch chính tả |
 | isActive | Switch | |
+| enabledViewCodes · viewCode | Checkbox Bật + radio Mặc định (init-data `views`) | Convert từ phone «Cấu hình chức vụ» (2026-12-05) |
+| requireRouteConfirm · requireOrgConfirm | Checkbox | Bắt buộc xác nhận đoạn tuyến / tổ chức |
+| allowUserDataAccess · userDataAccess | Checkbox + Select | `None` · `PhongBan` · `VanPhong` · `Khu` · `Org` · `System` |
+
+**Web desktop (chốt 2026-12-05):** mở rộng màn Master `/mas/chuc-vu` (list + slideout 2 section) — **không** tạo màn ở Integration. Form context: `MFE-Source/Linm.Web.RMMS.Master/docs/context/master/job-title.md`. Màn phone `/cau-hinh-chuc-vu` **đã gỡ** (user chọn dọn) — cấu hình chức vụ chỉ còn trên web Master.
 
 ## 5. Map quyền (không invent package Cục/VP)
 
@@ -79,7 +84,7 @@ Menu **không** theo node Cục/VP. Org scope = `OrgCode` trên `/mas/co-cau-tc`
 | GAP-JOB-01 | ~80 chuỗi Excel → gom alias (Tuần kiềm, Hạt Trưởng, PGĐ, Giám đốc điều hành Unicode) |
 | GAP-JOB-02 | AppUser.JobTitle đang **free text** — migrate sang `jobTitleCode` + staff SearchInput |
 | GAP-JOB-03 | `RMMS-INTERNAL` / `RMMS-CONTRACTOR` (Permission.Job) **chưa** seed Auth — không gắn vào seed này |
-| GAP-JOB-04 | Menu `RMMS-TDTK` không có `/mas/chuc-vu` — chỉ MANAGER-RMMS / ADMIN-RMMS (peer org-unit) |
+| ~~GAP-JOB-04~~ | fixed 2026-12-05 — Auth set `rmms`: leaf `rmms-master-chuc-vu` «Chức vụ» `/mas/chuc-vu` dưới L1 «18. Open API & tích hợp» (cạnh Danh sách nhân sự) · gói MANAGER-RMMS · ADMIN-RMMS · ADMIN · menu gate `rmms-integration:job-titles:read` |
 | GAP-JOB-05 | Seed JSON **có** · **chưa** entity/`job_titles.csv`/CatalogHandler/API live — chưa import DB |
 | GAP-JOB-06 | Home ProfileTab + Auth Position free text — switch user chưa lookup catalog |
 

@@ -4,6 +4,7 @@
 > MFE = `Linm.Web.RMMS.Mobile` (`dev`) · BE = `Linm.RMMS.WebService` (`dev`). Path `src/…` tương đối MFE; path `api/…` tương đối BE.
 > slug `web-rmms-layout` (context `docs/context/features/web-rmms-layout.md` · specs `specs/web-rmms-layout`) · hạng mục Hợp đồng: chưa xác định (bỏ `hangMucCode`).
 > Phạm vi card: `/cuc` + màn công khai (`WebRmmsCucPublic`) + màn riêng Cục (`WebRmmsCuc`). **Ngoài card:** `/cuc/ban-do-so` (`WebRmmsPhMap`), `/cuc/ke-hoach*`, `/cuc/tai-san*`, `/cuc/quan-ly-tai-san`, `/cuc/tuan*`, `/cuc/nghiem-thu*`, `/cuc/thien-tai`, `/cuc/atgt`, `/cuc/bao-cao` (`ReportHubPage`), `/cuc/bao-cao/thong-ke`, `/cuc/bao-cao/nhat-ky-tuan-kiem` — hub phân hệ, mở bằng card riêng khi có.
+> ⚠ **2026-12-05:** vai Cục (`cuc`), view v2 và mọi route alias **đã xóa khỏi code** (MFE + BE; DB không đổi, view `cuc` cũ đọc thành `quan-ly`). Route `/cuc/*` cũ đổi thành route thật (`/dbvn`, `/tuan/*`, `/bao-cao/*`, `/khu/:k`, `/tai-san/kho`, `/nghiem-thu/phieu`…). Đoạn nào dưới đây nhắc vai Cục / v2 / alias / route `/cuc/*` là **cũ** — card đang stale, chờ dựng lại.
 
 ## 1. Tóm tắt
 Cửa vào của Cục Đường bộ trên web mobile RMMS: trang chủ công khai `/cuc` (3 cửa Thông tin · Hoạt động · Đường dây nóng — cũng là nội dung `/trang-chu`), tra cứu mạng lưới tuyến (bản đồ + danh sách + chi tiết, chỉ đọc), hub hoạt động Cục `/cuc/dbvn` (7 ô phân hệ), bảng Khu `/cuc/bao-cao/khu` → bảng một Khu (hạ tầng + vận hành), và menu «view Cục» `/cuc/bao-cao/:mod`.

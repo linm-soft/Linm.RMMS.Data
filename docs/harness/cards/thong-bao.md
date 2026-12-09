@@ -3,6 +3,7 @@
 > schemaVersion 2 · updatedAt 2026-12-05T01:53:14Z · status fresh · lane web
 > MFE = `Linm.Web.RMMS.Mobile` (`dev`) · BE = `Linm.RMMS.WebService` (`dev`). Path `src/…` tương đối MFE; path `api/…` tương đối BE.
 > slug `web-rmms-ops` (context `docs/context/features/web-rmms-ops.md` · specs `specs/web-rmms-ops`) · hangMucCode `09`.
+> ⚠ **2026-12-05:** vai Cục (`cuc`), view v2 và mọi route alias **đã xóa khỏi code** (MFE + BE; DB không đổi, view `cuc` cũ đọc thành `quan-ly`). Route `/cuc/*` cũ đổi thành route thật (`/dbvn`, `/tuan/*`, `/bao-cao/*`, `/khu/:k`, `/tai-san/kho`, `/nghiem-thu/phieu`…). Đoạn nào dưới đây nhắc vai Cục / v2 / alias / route `/cuc/*` là **cũ** — card đang stale, chờ dựng lại.
 
 ## 1. Tóm tắt
 Màn «Thông báo» (`/thong-bao`, alias cũ `/ops`) là hộp thư của web mobile. Người đã đăng nhập thấy 50 thông báo mới nhất: tiêu đề, chấm «Chưa đọc», chip mức ưu tiên / loại, giờ gửi. Bấm dòng chưa đọc để đánh dấu đã đọc; chưa có màn chi tiết. Chuông trên header shell và hàng «Thông báo» ở tab Tôi hiện số chưa đọc, bấm vào thì mở màn này.

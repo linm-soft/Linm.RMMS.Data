@@ -3,6 +3,7 @@
 > schemaVersion 2 · updatedAt 2026-12-02T18:21:02Z · status fresh · lane web
 > MFE = `Linm.Web.RMMS.Mobile` (`feat/osm-route-mapref`) · BE = `Linm.RMMS.WebService` (`feat/osm-route-mapref`). Path `src/…` · `docs/plan/…` tương đối MFE; path `api/…` tương đối BE.
 > slug `web-rmms-hub-hoat-dong` · hạng mục Hợp đồng `04` (Tuần đường / tuần kiểm). Spec: `docs/plan/hub-hoat-dong/ux-design.md` (§9 = trạng thái đã implement) + `plan.md`. Prototype phương án B: `claude.ai/artifact/FPXAAfvkpboBSYC7ncryLm`.
+> ⚠ **2026-12-05:** vai Cục (`cuc`), view v2 và mọi route alias **đã xóa khỏi code** (MFE + BE; DB không đổi, view `cuc` cũ đọc thành `quan-ly`). Route `/cuc/*` cũ đổi thành route thật (`/dbvn`, `/tuan/*`, `/bao-cao/*`, `/khu/:k`, `/tai-san/kho`, `/nghiem-thu/phieu`…). Đoạn nào dưới đây nhắc vai Cục / v2 / alias / route `/cuc/*` là **cũ** — card đang stale, chờ dựng lại.
 
 ## 1. Tóm tắt
 Hub «Hoạt động» `/cong-tac` là **tab 2 thanh đáy** của web mobile RMMS: mỗi vai một tab (Tuần đường · Tuần kiểm · Quản lý), chỉ hiện vai user có, mở sẵn vai mặc định hoặc `?vai=td|tk|ql`. Tab TD / TK tái dùng thân hub cũ (`layout="role-tab"`); tab QL gồm Nhân sự ca hôm nay, Sổ cần tôi ký (Mẫu 2 · 1 · 3 · 8), Đã xử lý, Giám sát. Nhóm «Chung» (Lưu trữ · Chấm công) nằm dưới mọi tab.

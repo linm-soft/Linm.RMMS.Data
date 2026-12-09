@@ -1,0 +1,281 @@
+{
+  "schemaVersion": "2",
+  "skillId": "gen-feature-harness",
+  "alias": "tuan",
+  "title": "Hoạt động Tuần đường và Tuần kiểm đường bộ",
+  "lane": "web",
+  "formType": "hub",
+  "domain": "patrol",
+  "layers": {
+    "L1_context": {
+      "exist": false,
+      "path": null
+    },
+    "L2_demo": {
+      "exist": false,
+      "path": null
+    },
+    "L3_specs": {
+      "exist": false,
+      "path": null,
+      "status": "missing",
+      "prototype": null
+    },
+    "L4_app": {
+      "exist": true,
+      "mfe": "Linm.Web.RMMS.Mobile",
+      "pages": [
+        "src/pages/WebRmmsActivity/PatrolActivityPage.tsx",
+        "src/pages/WebRmmsActivity/HubCards.tsx"
+      ],
+      "services": [
+        "src/pages/WebRmmsActivity/cellTargets.ts",
+        "src/pages/WebRmmsActivity/cellTargetMap.ts",
+        "src/pages/WebRmmsActivity/lookupStatic.ts",
+        "src/services/auth/useRoleGateProfile.ts",
+        "src/services/auth/viewRoleRules.ts",
+        "src/services/auth/roleGate.ts"
+      ]
+    },
+    "L5_state": {
+      "exist": true,
+      "statusMd": null,
+      "store": "src/services/auth/useRoleGateProfile.ts (hồ sơ vai dùng chung, không store riêng của màn)"
+    },
+    "L6_api": {
+      "exist": true,
+      "backend": "Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/Integration/Controllers/AppUsersController.cs",
+      "prefix": "api/v1/"
+    }
+  },
+  "urls": {
+    "mfeStdUrl": null,
+    "reviewUrl": null,
+    "mfeStdRoute": "/tuan"
+  },
+  "integrate": [
+    {
+      "uiCallSite": "src/services/auth/roleGate.ts:264",
+      "apiRoute": "api/v1/auth/profile",
+      "method": "GET"
+    }
+  ],
+  "card": {
+    "summary": "Màn hub «Hoạt động Tuần đường và Tuần kiểm đường bộ» (/tuan) cho người đã đăng nhập: 3 ô ảnh — Tuần đường · Tuần kiểm · Vấn đề và công việc. Đích ô Tuần đường / Tuần kiểm theo vai đang xem: vai tuần đường / tuần kiểm → hub hiện trường (/tuan-duong, /tuan-kiem); vai khác → hub giám sát chỉ xem (/tuan/tuan-duong, /tuan/tuan-kiem). Ô Vấn đề luôn mở /tuan/van-de-cong-viec. Màn không gọi API riêng — chỉ đọc hồ sơ vai dùng chung.",
+    "routes": [
+      {
+        "route": "/tuan",
+        "page": "src/pages/WebRmmsActivity/PatrolActivityPage.tsx:6",
+        "children": [
+          "src/index.tsx:819",
+          "src/pages/WebRmmsActivity/HubCards.tsx:123",
+          "src/pages/WebRmmsActivity/HubCards.tsx:308"
+        ]
+      }
+    ],
+    "dataFlow": [
+      {
+        "step": 1,
+        "trigger": "mở /tuan (có token) → hồ sơ vai dùng chung (cache một request cho shell và trang con)",
+        "apiRoute": "api/v1/auth/profile",
+        "method": "GET",
+        "evidence": "src/services/auth/roleGate.ts:264"
+      },
+      {
+        "step": 2,
+        "trigger": "profile → resolveMenuMode → cellAudience (field | supervise) → đích ô patrolRoad / patrolInspect; issueHub cố định",
+        "apiRoute": null,
+        "method": null,
+        "evidence": "src/pages/WebRmmsActivity/cellTargets.ts:8"
+      },
+      {
+        "step": 3,
+        "trigger": "bấm ô → InAppLink tới đích (không gọi API)",
+        "apiRoute": null,
+        "method": null,
+        "evidence": "src/pages/WebRmmsActivity/HubCards.tsx:331"
+      }
+    ],
+    "rules": [
+      {
+        "kind": "permission",
+        "text": "Khách (không access token) → Navigate /dang-nhap?next=/tuan (replace)",
+        "evidence": "src/pages/WebRmmsActivity/HubCards.tsx:145"
+      },
+      {
+        "kind": "permission",
+        "text": "FE không kiểm permission code trên màn; ô Vấn đề luôn hiện (showIssue = true); profile lấy ở PatrolActivityPage nhưng không dùng",
+        "evidence": "src/pages/WebRmmsActivity/PatrolActivityPage.tsx:13"
+      },
+      {
+        "kind": "state",
+        "text": "Đích ô Tuần đường / Tuần kiểm: mode tuan-duong | tuan-kiem → field (/tuan-duong, /tuan-kiem); mode khác (quan-ly, default) → supervise (/tuan/tuan-duong, /tuan/tuan-kiem — hub chỉ xem)",
+        "evidence": "src/pages/WebRmmsActivity/cellTargetMap.ts:57"
+      },
+      {
+        "kind": "state",
+        "text": "Mode: không được chọn vai → menuModeFromCaps(roleCaps); phiên admin (canPickRole) → viewRole đã chọn, mặc định tuan-duong",
+        "evidence": "src/services/auth/viewRoleRules.ts:111"
+      },
+      {
+        "kind": "state",
+        "text": "Khi hồ sơ vai chưa tải xong (profile EMPTY, roleCaps rỗng) → mode default → ô trỏ hub giám sát /tuan/*; đổi sang hub hiện trường khi hồ sơ về",
+        "evidence": "src/services/auth/useRoleGateProfile.ts:27"
+      },
+      {
+        "kind": "state",
+        "text": "Back header → /dbvn ('tuan' thuộc ACTIVITY_CHILD); tiêu đề shell = patrolTitle",
+        "evidence": "src/pages/WebRmmsActivity/HubCards.tsx:72"
+      },
+      {
+        "kind": "state",
+        "text": "Shell: /tuan (và /tuan/*) thuộc ACTIVITY_ROOTS → layout hoạt động, tab Trang chủ sáng",
+        "evidence": "src/pages/WebRmmsShell/WebRmmsShellLayout.tsx:65"
+      }
+    ],
+    "native": {
+      "screens": [
+        {
+          "screen": "PatrolActivityPage",
+          "blocks": [
+            "Header(back → /dbvn · tiêu đề «Hoạt động Tuần đường và Tuần kiểm đường bộ»)",
+            "List(ShotRow ×3: ảnh 276×216 · tiêu đề · mô tả · chevron — Tuần đường · Tuần kiểm · Vấn đề và công việc)"
+          ],
+          "mapRef": "docs/html-to-native-map.md"
+        }
+      ],
+      "nativeOnly": []
+    }
+  },
+  "sources": [
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsActivity/PatrolActivityPage.tsx",
+      "sha1": "8bd7df30be6d2e4eba8436fb646e077bccaa3b80"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/index.tsx",
+      "sha1": "b9971e2b9daa850ffd45146772018a0a88a1016c",
+      "anchors": [
+        "element={<PatrolActivityPage />}"
+      ],
+      "span": 1
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsActivity/HubCards.tsx",
+      "sha1": "60c7cd9a3b4397c57c90ec167e6ea84f66110201",
+      "anchors": [
+        "function guestLoginTo(",
+        "const ACTIVITY_CHILD = [",
+        "export function ActivityScreen({",
+        "export function ShotList({"
+      ],
+      "span": 37
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsActivity/cellTargetMap.ts",
+      "sha1": "885de63dd4fc035a3baccf911905681484d448f2",
+      "anchors": [
+        "patrolRoad: { supervise: '/tuan/tuan-duong', field: '/tuan-duong' },",
+        "patrolInspect: { supervise: '/tuan/tuan-kiem', field: '/tuan-kiem' },",
+        "issueHub: '/tuan/van-de-cong-viec',",
+        "export function cellAudience(mode: MenuMode): CellAudience {"
+      ],
+      "span": 8
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsActivity/cellTargets.ts",
+      "sha1": "fe1d7d8924c1425d2f103af91722759e598a7e49",
+      "anchors": [
+        "export function useCellTarget()"
+      ],
+      "span": 5
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsActivity/lookupStatic.ts",
+      "sha1": "3a22a6d51f5d24e5be3dbb89cc5637faedab92a6",
+      "anchors": [
+        "{ value: 'patrolTitle',"
+      ],
+      "span": 7
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/services/auth/viewRoleRules.ts",
+      "sha1": "1635605e062dea9eb44582cbdfa64911be059b00",
+      "anchors": [
+        "export function menuModeFromCaps(caps: RoleCaps): MenuMode {"
+      ],
+      "span": 16
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/services/auth/useRoleGateProfile.ts",
+      "sha1": "b8172264d03b39ac4027f9f3e5c8a9e3c54f0c15",
+      "anchors": [
+        "const EMPTY: EffectiveRoleProfile = {"
+      ],
+      "span": 25
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/services/auth/roleGate.ts",
+      "sha1": "d05900f3157b9c31d2c23d41b5671d99806c241c",
+      "anchors": [
+        "async function fetchRoleGateDto()"
+      ],
+      "span": 5
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsCuc/CucHomePage.tsx",
+      "sha1": "2a3ad5afb0b7db53b6f3ddd22ff0634bddf85e1b",
+      "anchors": [
+        "{ id: 'patrol', titleKey: 'rootPatrol'"
+      ],
+      "span": 1
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "dev",
+      "path": "src/pages/WebRmmsShell/WebRmmsShellLayout.tsx",
+      "sha1": "bf30396d24b0fd6411d51c9260464fef1278d068",
+      "anchors": [
+        "const ACTIVITY_ROOTS = ["
+      ],
+      "span": 9
+    },
+    {
+      "repo": "Linm.RMMS.WebService",
+      "branch": "dev",
+      "path": "api/src/RMMS.Service.Api/Domains/Integration/Controllers/AppUsersController.cs",
+      "sha1": "57dda538665bddfb60bebfd2ac405ca5b8e5b77f",
+      "anchors": [
+        "GetMe(CancellationToken ct = default)"
+      ],
+      "span": 11
+    }
+  ],
+  "sourceCommit": {
+    "Linm.Web.RMMS.Mobile": "05f52c85fc38087eb69ee09e3169cc4eae406172",
+    "Linm.RMMS.WebService": "766fc2d7e438d4f7ed143ce6e046b0021f945aba"
+  },
+  "fresh": true,
+  "skillVersion": "R1",
+  "updatedAt": "2026-12-05T04:33:10Z"
+}

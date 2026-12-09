@@ -4,6 +4,7 @@
 > MFE = `Linm.Web.RMMS.Mobile` (`dev`) · BE = `Linm.RMMS.WebService` (`dev`). Path `src/…` tương đối MFE; path `api/…` tương đối BE.
 > slug `web-rmms-work` (context `docs/context/features/web-rmms-work.md` · specs `specs/web-rmms-work`) · chưa có `hangMucCode` trong `features.json`.
 > Phạm vi card: `/cong-viec` (danh sách · chi tiết `:id` · form giao việc `?mode=assign`). Màn con `/cong-viec/tien-do` · `/nhat-ky` · `/trao-doi` là tính năng riêng (`WebRmmsMntProgress` · `WebRmmsMntLog` · `WebRmmsMntChat`) — card này chỉ ghi lối sang.
+> ⚠ **2026-12-05:** vai Cục (`cuc`), view v2 và mọi route alias **đã xóa khỏi code** (MFE + BE; DB không đổi, view `cuc` cũ đọc thành `quan-ly`). Route `/cuc/*` cũ đổi thành route thật (`/dbvn`, `/tuan/*`, `/bao-cao/*`, `/khu/:k`, `/tai-san/kho`, `/nghiem-thu/phieu`…). Đoạn nào dưới đây nhắc vai Cục / v2 / alias / route `/cuc/*` là **cũ** — card đang stale, chờ dựng lại.
 
 ## 1. Tóm tắt
 Danh sách công việc bảo dưỡng (work order) cho nhân viên / quản lý đã đăng nhập: lọc theo tuyến + khoảng ngày (mặc định hôm nay, ICT), chip trạng thái, ô tìm, dải nhóm theo đơn vị (Khu / Văn phòng / Phòng). Bấm thẻ → chi tiết (hạn, tiến độ, người được giao, sự cố nguồn, tiến trình) với dock nút sang Trao đổi / Cập nhật trạng thái / Nhật ký / Ước lượng. Quản lý có quyền giao việc mở form «Giao việc» (`?mode=assign`) từ một sự cố hoặc một ca tuần đường. Tab «Công việc» trên thanh tab dưới.

@@ -3,6 +3,7 @@
 > schemaVersion 2 · updatedAt 2026-12-04T16:34:58Z · status fresh · lane web
 > MFE = `Linm.Web.RMMS.Mobile` (`dev`) · BE = `Linm.RMMS.WebService` (`dev`). Path `src/…` tương đối MFE; path `api/…` tương đối BE.
 > slug `tuan-kiem-context` · hạng mục Hợp đồng `04` (Tuần đường / tuần kiểm). Không có `specs/` cho alias này.
+> ⚠ **2026-12-05:** vai Cục (`cuc`), view v2 và mọi route alias **đã xóa khỏi code** (MFE + BE; DB không đổi, view `cuc` cũ đọc thành `quan-ly`). Route `/cuc/*` cũ đổi thành route thật (`/dbvn`, `/tuan/*`, `/bao-cao/*`, `/khu/:k`, `/tai-san/kho`, `/nghiem-thu/phieu`…). Đoạn nào dưới đây nhắc vai Cục / v2 / alias / route `/cuc/*` là **cũ** — card đang stale, chờ dựng lại.
 
 ## 1. Tóm tắt
 Hub Tuần kiểm `/tuan-kiem` của web mobile RMMS: nhân viên tuần kiểm **mở đợt** (tuyến + lý trình + hình thức + ca), **ghi điểm tuần**, vào «Ca đang kiểm» với **6 việc tuần kiểm** (Bảo vệ kết cấu · Hư hỏng · ATGT · Nhật ký Mẫu 1 · Tần suất · Tạm dừng), ghi phát hiện và **sổ nhật ký tuần kiểm**; quản lý (`isDeclaredManager`) **ký sổ cuối tuần**. Vai Cục mở `/tuan-kiem` bị chuyển sang `/cuc/bao-cao/tuan-kiem`.

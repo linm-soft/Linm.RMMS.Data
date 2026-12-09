@@ -3,6 +3,7 @@
 > schemaVersion 2 · updatedAt 2026-12-05T01:28:42Z · status fresh · lane web
 > MFE = `Linm.Web.RMMS.Mobile` (`dev`) · BE = `Linm.RMMS.WebService` (`dev`). Path `src/…` tương đối MFE; path `api/…` tương đối BE.
 > slug `web-rmms-offline` (context `docs/context/features/web-rmms-offline.md` · specs `specs/web-rmms-offline`) · chưa có `hangMucCode` trong `features.json`.
+> ⚠ **2026-12-05:** vai Cục (`cuc`), view v2 và mọi route alias **đã xóa khỏi code** (MFE + BE; DB không đổi, view `cuc` cũ đọc thành `quan-ly`). Route `/cuc/*` cũ đổi thành route thật (`/dbvn`, `/tuan/*`, `/bao-cao/*`, `/khu/:k`, `/tai-san/kho`, `/nghiem-thu/phieu`…). Đoạn nào dưới đây nhắc vai Cục / v2 / alias / route `/cuc/*` là **cũ** — card đang stale, chờ dựng lại.
 
 ## 1. Tóm tắt
 Màn «Dữ liệu lưu trữ» (`/luu-tru`) cho nhân viên đã đăng nhập: xem và xử lý hàng đợi các bản ghi **điểm tuần** / **sự cố** đã lưu trên máy khi mất sóng, tách theo từng tài khoản. Có 3 nhóm: «Cần xử lý» (server từ chối, hoặc bản cũ v1), «Đang chờ», «Đã gửi» (nhật ký chỉ lưu trên máy). Nút «Đồng bộ» ở header; mỗi thẻ có Sửa và gửi lại / Gửi lại / Gửi vào ca khác / Xoá. Shell tự đồng bộ ở nền. Cùng thư mục có **trang chủ offline** thay `/trang-chu` và `/cuc` khi mất mạng và đã đăng nhập.

@@ -73,6 +73,8 @@ Hub Field + mở ca tuần đường + check-in + lịch sử ca + hub / mở đ
 
 Áp cho mọi màn của app `Linm.Web.RMMS.Mobile` (v1, `VITE_ENABLE_VIEW_V2=false`). SSOT là code + test, không chép luật sang màn.
 
+> **2026-12-05:** view v2, vai Cục (`cuc`) và mọi route alias **đã xóa khỏi code** — app một bản, vai: tuần đường · tuần kiểm · quản lý; route = URL (`/cuc/x` → `/x`, `/cuc/{khu}` → `/khu/{khu}`). Chi tiết: `docs/plan/drop-cuc-v2/plan.md` (repo MFE).
+
 | Chủ đề | Luật | SSOT (repo app) |
 |--------|------|-----------------|
 | URL không tiền tố `/cuc` | Chỉ đổi thanh địa chỉ, route trong app giữ `/cuc/*`. Trùng: kho `/m/tai-san/kho`, phiếu `/m/nghiem-thu/phieu/…`, khu `/m/khu/{khuKey}`, trang chủ Cục giữ `/m/cuc`. `/m/cuc/*` cũ vẫn mở + tự thay địa chỉ. Đường khách thêm `/m/duong-day-nong` (GHA `VITE_RMMS_MOBILE_GUEST_PATHS`) | `src/router/cucPublicPaths.ts` |

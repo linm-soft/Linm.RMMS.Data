@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-RMMS - Giới thiệu hệ thống quản lý bảo trì đường bộ thông minh</title>
+<link rel="icon" type="image/svg+xml" href="/icons/logo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/logo.png">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<meta name="description" content="RMMS (Road Maintenance Management System): Số hóa hạ tầng - Tối ưu ngân sách - Kiến tạo giao thông bền vững.">
+<meta property="og:title" content="RMMS - Hệ thống quản lý bảo trì đường bộ thông minh">
+<meta property="og:description" content="Số hóa hạ tầng - Tối ưu ngân sách - Kiến tạo giao thông bền vững">
+<meta property="og:image" content="img/poster.png">
+<meta name="theme-color" content="#3aadee">
+<style>
+:root{
+  /* Màu gốc lấy từ trang đăng nhập rmms.vn: nền 135deg #b4f5bd -> #3aadee, nút #2563eb */
+  --grad:linear-gradient(135deg,#b4f5bd 0%,#3aadee 100%);
+  --navy:#0b1f3a; --blue:#2563eb; --blue2:#3aadee; --sky:#e8f2fc; --amber:#f5a524;
+  --ink:#14213a; --muted:#5b6b84; --line:#dfe6f0; --bg:#f6f8fb;
+  --r:14px; --shadow:0 10px 30px rgba(11,31,58,.10);
+  --font:"Segoe UI","Be Vietnam Pro",system-ui,-apple-system,Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;font-family:var(--font);color:var(--ink);background:#fff;line-height:1.55;font-size:16px}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{line-height:1.2;margin:0;overflow-wrap:anywhere}
+figure{margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+
+.top{background:var(--grad);color:var(--navy);padding-bottom:150px}
+.nav{display:flex;align-items:center;gap:26px;padding:16px 0}
+.logo{font-weight:800;font-size:22px;letter-spacing:.02em;display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo img{width:48px;height:48px;border-radius:12px;background:#fff;padding:5px;box-shadow:0 4px 14px rgba(11,31,58,.14)}
+.links{display:flex;gap:22px;margin-left:auto;font-size:15px;font-weight:600}
+.links a{text-decoration:none;color:var(--navy);opacity:.8}
+.links a:hover{opacity:1}
+.heroA{text-align:center;padding:40px 0 36px}
+.heroA h1{font-size:46px;max-width:900px;margin:12px auto 14px}
+.heroA .slogan{font-size:20px;color:var(--navy);font-weight:600;margin:0}
+.heroA .eyebrow{color:#0b3c8c}
+.vwrap{max-width:1040px;margin:-130px auto 0;padding:0 24px;position:relative}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:600;text-decoration:none;border-radius:10px;padding:11px 18px;border:1px solid transparent;cursor:pointer}
+.btn.pri{background:var(--amber);color:#1b1b1f}
+.btn.blue{background:var(--blue);color:#fff}
+.btn.ghost{border-color:currentColor;background:transparent}
+
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin:0}
+.hero{display:grid;grid-template-columns:5fr 7fr;gap:44px;align-items:center;padding:52px 0 72px}
+.hero>*{min-width:0}
+.hero h1{font-size:40px;margin:12px 0 14px}
+.slogan{font-size:19px;color:var(--blue);font-weight:600;margin:0 0 16px}
+.hero p.desc{color:var(--muted);margin:0 0 22px}
+.hero .btns{display:flex;gap:10px;flex-wrap:wrap}
+.video{background:#000;border-radius:var(--r);overflow:hidden;box-shadow:0 24px 60px rgba(11,31,58,.30);aspect-ratio:16/9}
+.video video{width:100%;height:100%;display:block;object-fit:contain;background:#000}
+.heroband{border-bottom:1px solid var(--line)}
+
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:36px;font-size:18px;margin-top:56px}
+.intro p{margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:30px;color:var(--blue);line-height:1.1;margin-bottom:8px}
+.stat strong{display:block;margin-bottom:4px}
+.stat span{color:var(--muted);font-size:15px}
+.intro2{max-width:860px;font-size:18px;margin:44px 0 0}
+
+.sec{padding:76px 0}
+.sec h2{font-size:32px;margin:8px 0 0}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:34px}
+.tab{font:inherit;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;color:var(--ink)}
+.tab small{display:block;font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--muted)}
+.tab b{font-size:15px}
+.tab{position:relative;overflow:hidden}
+.tab[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tab[aria-selected="true"] small{color:#b4f5bd}
+/* thanh chạy: báo thời gian còn lại trước khi tự chuyển khối */
+.tab::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--grad)}
+.auto .tab[aria-selected="true"]::after{animation:run var(--slide,7s) linear forwards}
+.auto.paused .tab[aria-selected="true"]::after{animation-play-state:paused}
+@keyframes run{to{width:100%}}
+.sechead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+/* icon trạng thái trên thẻ đang mở: đang chạy (tam giác) / đã dừng (hai vạch) */
+.tab .st{position:absolute;top:12px;right:12px;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.16);display:none;place-items:center}
+.tab[aria-selected="true"] .st{display:grid}
+.tab .st svg{width:11px;height:11px;fill:#fff}
+.tab .st .i-pause{display:none}
+.stopped .tab .st .i-run{display:none}
+.stopped .tab .st .i-pause{display:block}
+.stopped .tab .st{background:var(--amber)}
+.stopped .tab .st svg{fill:#1b1b1f}
+.tab b{display:block;padding-right:26px}
+.panel{cursor:pointer}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.panel{animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.panel{display:grid;grid-template-columns:5fr 7fr;gap:36px;align-items:start;margin-top:22px;background:var(--bg);border-radius:var(--r);padding:30px}
+.panel>*{min-width:0}
+.panel[hidden]{display:none}
+.panel h3{font-size:14px;letter-spacing:.06em;color:var(--blue);margin-bottom:8px}
+.panel .lead{margin:0 0 20px;font-size:17px;font-weight:600}
+.items{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.items li{display:flex;gap:12px}
+.items b{display:block}
+.items span.d{color:var(--muted);font-size:15px}
+.num{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 6px;border-radius:8px;background:var(--sky);color:var(--blue);font-weight:700;font-size:13px;flex:none}
+.media{display:flex;gap:18px;justify-content:center;align-items:flex-start}
+.shot{flex:1 1 220px;min-width:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;box-shadow:var(--shadow)}
+.shot .chrome{height:26px;background:#eef2f7;border-bottom:1px solid var(--line);display:flex;gap:6px;align-items:center;padding:0 10px}
+.shot .chrome i{width:9px;height:9px;border-radius:50%;background:#c9d2df}
+.shot figcaption{font-size:13px;color:var(--muted);padding:9px 12px;border-top:1px solid var(--line)}
+.phone{width:220px;flex:none;border:8px solid #111827;border-radius:30px;overflow:hidden;box-shadow:var(--shadow);background:#111827}
+/* không có JS: hiện đủ 4 khối */
+.nojs .tabs{display:none}
+
+.tech{background:var(--bg)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:34px}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:26px;background:#fff}
+.card h3{font-size:18px;margin-bottom:10px}
+.card p{margin:0;color:var(--muted)}
+.card .ic{width:44px;height:44px;border-radius:12px;background:var(--sky);color:var(--blue);display:grid;place-items:center;font-weight:800;margin-bottom:16px}
+
+.ctabox{background:var(--grad);color:var(--navy);border-radius:22px;padding:48px;display:grid;grid-template-columns:1fr auto;gap:36px;align-items:center}
+.ctabox h2{margin:0 0 14px}
+.meta{display:grid;gap:10px;font-size:16px}
+.meta small{display:block;opacity:.75;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.hot{font-size:44px;font-weight:800;text-decoration:none;display:inline-block;color:var(--navy);line-height:1.1;margin:4px 0 14px}
+.ctabox .btns{display:flex;gap:12px;flex-wrap:wrap}
+.foot{background:#081629;color:#9fb0c9;font-size:14px;padding:22px 0}
+.foot .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
+
+@media (max-width:1000px){
+  .panel{grid-template-columns:1fr}
+  .tabs{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:700px){
+  .wrap{padding:0 16px}
+  .links{display:none}
+  .nav .btn{margin-left:auto;padding:9px 12px;font-size:14px}
+  .logo img{width:40px;height:40px}
+  .top{padding-bottom:90px}
+  .heroA{padding:18px 0 26px}
+  .heroA h1{font-size:27px}
+  .heroA .slogan{font-size:16px}
+  .vwrap{margin-top:-74px;padding:0 12px}
+  .intro{grid-template-columns:1fr;gap:16px;font-size:16.5px;margin-top:36px}
+  .stats,.cards{grid-template-columns:1fr}
+  .sec{padding:48px 0}
+  .sec h2{font-size:24px}
+  .panel{padding:18px}
+  .tab{padding:12px}
+  .tab b{font-size:13.5px}
+  .media{flex-wrap:wrap}
+  .phone{width:190px}
+  .ctabox{grid-template-columns:1fr;padding:28px;gap:24px}
+  .hot{font-size:34px}
+  .ctabox .btn{flex:1 1 100%}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.panel{animation:none}}
+</style>
+</head>
+<body class="nojs">
+
+<header class="top">
+  <div class="wrap nav">
+    <a class="logo" href="#"><img src="img/logo-512.png" width="48" height="48" alt="">RMMS</a>
+    <nav class="links" aria-label="Mục trên trang">
+      <a href="#gioi-thieu">Giới thiệu</a><a href="#phan-he">18 phân hệ</a><a href="#cong-nghe">Công nghệ</a>
+    </nav>
+    <a class="btn blue" href="#lien-he">Liên hệ tư vấn</a>
+  </div>
+  <div class="wrap heroA">
+    <p class="eyebrow">Road Maintenance Management System</p>
+    <h1>HỆ THỐNG QUẢN LÝ BẢO TRÌ ĐƯỜNG BỘ THÔNG MINH (RMMS)</h1>
+    <p class="slogan">Số hóa hạ tầng - Tối ưu ngân sách - Kiến tạo giao thông bền vững</p>
+  </div>
+</header>
+
+<main>
+<div class="vwrap"><div class="video">
+  <video controls preload="none" playsinline poster="img/poster.png" aria-label="Video giới thiệu RMMS">
+    <source src="video/RMMS_v4-720p.mp4" type="video/mp4">
+  </video>
+</div></div>
+
+<section id="gioi-thieu"><div class="wrap">
+  <div class="intro">
+    <p>RMMS (Road Maintenance Management System) là nền tảng công nghệ toàn diện giúp cơ quan quản lý và đơn vị vận hành chuyển đổi số triệt để công tác quản lý, giám sát và bảo trì kết cấu hạ tầng giao thông đường bộ.</p>
+    <p>Kết hợp giữa Bản đồ số (WebGIS), Ứng dụng di động (Mobile App) và Mô hình phân tích kinh tế - kỹ thuật (HDM-4), RMMS biến dữ liệu hiện trường thành quyết định đầu tư chính xác, minh bạch và kịp thời.</p>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>100%</b><strong>100% Số hóa</strong><span>Quản lý tập trung toàn bộ lý lịch tuyến đường và tài sản gắn liền.</span></div>
+    <div class="stat"><b>15% - 25%</b><strong>Tiết kiệm 15% - 25% ngân sách</strong><span>Chuyển dịch từ sửa chữa bị động sang bảo trì phòng ngừa.</span></div>
+    <div class="stat"><b>Thời gian thực</b><strong>Giám sát thời gian thực</strong><span>Kết nối trực tiếp từ hiện trường tuần đường đến trung tâm điều hành.</span></div>
+  </div>
+</div></section>
+
+<section class="sec" id="phan-he"><div class="wrap" id="slider">
+  <div class="sechead"><div><p class="eyebrow">Phân hệ</p>
+  <h2>Hệ sinh thái 18 phân hệ toàn diện</h2></div>
+  <span class="sr" id="autostate" role="status"></span></div>
+
+  <div class="tabs" role="tablist" aria-label="Bốn khối phân hệ">
+    <button class="tab" role="tab" id="t1" aria-controls="p1" aria-selected="true"><small>KHỐI 1</small><b>DỮ LIỆU HẠ TẦNG &amp; TÀI SẢN</b></button>
+    <button class="tab" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1"><small>KHỐI 2</small><b>KHẢO SÁT &amp; GIÁM SÁT HIỆN TRƯỜNG</b></button>
+    <button class="tab" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1"><small>KHỐI 3</small><b>PHÂN TÍCH, TỐI ƯU &amp; LẬP KẾ HOẠCH</b></button>
+    <button class="tab" role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1"><small>KHỐI 4</small><b>THỰC THI, ĐIỀU HÀNH &amp; BÁO CÁO</b></button>
+  </div>
+
+  <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1">
+    <div>
+      <h3>KHỐI 1: DỮ LIỆU HẠ TẦNG &amp; TÀI SẢN</h3>
+      <p class="lead">Nền tảng số hóa toàn bộ tài sản đường bộ trên bản đồ trực quan.</p>
+      <ul class="items">
+        <li><span class="num">1</span><div><b>Mạng lưới &amp; Lý lịch tuyến</b><span class="d">Số hóa thông số kỹ thuật, cấp đường, lý trình và lịch sử nâng cấp.</span></div></li>
+        <li><span class="num">2</span><div><b>Kết cấu áo đường</b><span class="d">Quản lý chi tiết các lớp vật liệu, chiều dày và năng lực chịu tải.</span></div></li>
+        <li><span class="num">3</span><div><b>Tài sản &amp; An toàn giao thông</b><span class="d">Kiểm kê biển báo, hộ lan, cọc tiêu, vạch sơn và hành lang tuyến.</span></div></li>
+        <li><span class="num">4</span><div><b>Công trình trên tuyến</b><span class="d">Quản lý hồ sơ kỹ thuật, lịch sử kiểm định cầu, cống, hầm chui.</span></div></li>
+        <li><span class="num">5</span><div><b>Bản đồ số WebGIS</b><span class="d">Trực quan hóa toàn bộ mạng lưới, tài sản và hiện trạng hư hỏng trên bản đồ địa lý.</span></div></li>
+      </ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><div class="chrome" aria-hidden="true"><i></i><i></i><i></i></div><img src="img/ket-cau-ha-tang.png" width="2880" height="1800" loading="lazy" alt="Màn Hạng mục kết cấu hạ tầng với số lượng từng loại tài sản"><figcaption>Hạng mục kết cấu hạ tầng</figcaption></figure>
+      <figure class="shot"><div class="chrome" aria-hidden="true"><i></i><i></i><i></i></div><img src="img/ban-do-webgis.png" width="2880" height="1800" loading="lazy" alt="Màn bản đồ số với các lớp tài sản đường bộ"><figcaption>Bản đồ số WebGIS</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2">
+    <div>
+      <h3>KHỐI 2: KHẢO SÁT &amp; GIÁM SÁT HIỆN TRƯỜNG</h3>
+      <p class="lead">Thu thập dữ liệu chuẩn xác, tự động hóa công tác tuần đường.</p>
+      <ul class="items">
+        <li><span class="num">6</span><div><b>Điều tra lưu lượng xe</b><span class="d">Phân tích dữ liệu đếm xe (AADT) và tải trọng trục tiêu chuẩn (ESAL).</span></div></li>
+        <li><span class="num">7</span><div><b>Khảo sát tình trạng mặt đường</b><span class="d">Đánh giá chất lượng qua các chỉ số quốc tế (IRI, Rutting, PCI).</span></div></li>
+        <li><span class="num">8</span><div><b>Mobile App Tuần đường</b><span class="d">Ghi nhận hư hỏng, chụp ảnh gắn tọa độ GPS trực tiếp tại hiện trường.</span></div></li>
+        <li><span class="num">9</span><div><b>Điểm đen &amp; Tai nạn giao thông</b><span class="d">Khoanh vùng điểm đen, phân tích nguyên nhân và đề xuất xử lý.</span></div></li>
+      </ul>
+    </div>
+    <div class="media">
+      <figure class="phone"><img src="img/tuan-duong-mobile.png" width="1179" height="2556" loading="lazy" alt="Ứng dụng di động: bản đồ các ca tuần đường trong ngày với điểm tuần và sự cố"></figure>
+      <figure class="shot"><div class="chrome" aria-hidden="true"><i></i><i></i><i></i></div><img src="img/su-co.png" width="2880" height="1800" loading="lazy" alt="Màn danh sách sự cố ghi nhận từ hiện trường"><figcaption>Danh sách sự cố hiện trường</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3">
+    <div>
+      <h3>KHỐI 3: PHÂN TÍCH, TỐI ƯU &amp; LẬP KẾ HOẠCH</h3>
+      <p class="lead">Ra quyết định bảo trì dựa trên dữ liệu khoa học và hiệu quả kinh tế.</p>
+      <ul class="items">
+        <li><span class="num">10</span><div><b>Dự báo xuống cấp</b><span class="d">Mô phỏng tốc độ hư hỏng mặt đường theo tải trọng xe và thời tiết.</span></div></li>
+        <li><span class="num">11</span><div><b>Tích hợp HDM-4</b><span class="d">Phân tích hiệu quả kinh tế - kỹ thuật (NPV, IRR) cho từng kịch bản bảo trì.</span></div></li>
+        <li><span class="num">12</span><div><b>Lập kế hoạch bảo trì</b><span class="d">Tự động sắp xếp thứ tự ưu tiên cho kế hoạch trung hạn và hàng năm.</span></div></li>
+        <li><span class="num">13</span><div><b>Ngân sách &amp; Dự toán</b><span class="d">Phân bổ nguồn vốn và tính toán khái toán theo định mức hiện hành.</span></div></li>
+      </ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><div class="chrome" aria-hidden="true"><i></i><i></i><i></i></div><img src="img/du-bao-bao-tri.png" width="2880" height="1800" loading="lazy" alt="Màn danh sách đoạn tuyến xếp theo thứ tự ưu tiên bảo trì"><figcaption>Danh sách ưu tiên dự báo bảo trì</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4">
+    <div>
+      <h3>KHỐI 4: THỰC THI, ĐIỀU HÀNH &amp; BÁO CÁO</h3>
+      <p class="lead">Kiểm soát chặt chẽ tiến độ, chất lượng và ngân sách giải ngân.</p>
+      <ul class="items">
+        <li><span class="num">14</span><div><b>Bảo dưỡng thường xuyên</b><span class="d">Giao việc, giám sát và nghiệm thu khối lượng duy tu định kỳ.</span></div></li>
+        <li><span class="num">15</span><div><b>Hợp đồng &amp; Nhà thầu</b><span class="d">Theo dõi tiến độ thi công, giải ngân và đánh giá năng lực nhà thầu.</span></div></li>
+        <li><span class="num">16</span><div><b>Sự cố khẩn cấp &amp; Thiên tai</b><span class="d">Cảnh báo nhanh sạt lở, ngập lụt và điều phối khắc phục bước 1.</span></div></li>
+        <li><span class="num">17</span><div><b>Báo cáo thông minh (BI Dashboard)</b><span class="d">Biểu đồ trực quan theo thời gian thực, xuất báo cáo chuẩn Bộ/Sở GTVT.</span></div></li>
+        <li><span class="num">18</span><div><b>Quản trị &amp; Bảo mật</b><span class="d">Phân quyền linh hoạt đa cấp (Trung ương - Tỉnh - Hạt), sao lưu tự động.</span></div></li>
+      </ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><div class="chrome" aria-hidden="true"><i></i><i></i><i></i></div><img src="img/bao-tri.png" width="2880" height="1800" loading="lazy" alt="Màn danh sách công việc sửa chữa, bảo trì theo tuyến, đội thực hiện, hạn và tiến độ"><figcaption>Lập lịch sửa chữa / bảo trì</figcaption></figure>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec tech" id="cong-nghe"><div class="wrap">
+  <p class="eyebrow">Công nghệ</p>
+  <h2>Lợi thế công nghệ &amp; Tiêu chuẩn đáp ứng</h2>
+  <div class="cards">
+    <div class="card"><div class="ic" aria-hidden="true">01</div><h3>Kiến trúc triển khai</h3><p>Nền tảng Web-based &amp; Mobile App (iOS/Android); linh hoạt triển khai Cloud hoặc On-premise.</p></div>
+    <div class="card"><div class="ic" aria-hidden="true">02</div><h3>Chuẩn hóa kỹ thuật</h3><p>Tuân thủ đầy đủ TCVN ngành đường bộ và chuẩn quản lý của Ngân hàng Thế giới (World Bank).</p></div>
+    <div class="card"><div class="ic" aria-hidden="true">03</div><h3>Khả năng tích hợp (Open API)</h3><p>Sẵn sàng kết nối thiết bị đo tự động: xe khảo sát đa năng, trạm cân tải trọng, camera AI &amp; cảm biến IoT.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="lien-he"><div class="wrap"><div class="ctabox">
+  <div>
+    <h2>Liên hệ tư vấn giải pháp</h2>
+    <div class="meta">
+      <div><small>Đơn vị phát triển &amp; Triển khai</small>Công ty cổ phần công nghệ và thương mại Miền Trung</div>
+      <div><small>Website</small>rmms.vn</div>
+    </div>
+  </div>
+  <div>
+    <div class="meta"><small>Hotline tư vấn giải pháp</small></div>
+    <a class="hot" href="tel:02383588668">02383.588.668</a>
+    <div class="btns"><a class="btn blue" href="tel:02383588668">Gọi tư vấn</a><a class="btn ghost" href="mailto:info.jcnet@gmail.com">info.jcnet@gmail.com</a></div>
+  </div>
+</div></div></section>
+</main>
+
+<footer class="foot"><div class="wrap"><span>RMMS - Công ty cổ phần công nghệ và thương mại Miền Trung</span><span>rmms.vn</span></div></footer>
+
+<script>
+(function(){
+  document.body.classList.remove('nojs');
+  var tabs=[].slice.call(document.querySelectorAll('.tab'));
+  function pick(t,focus){
+    tabs.forEach(function(x){
+      var on=x===t; x.setAttribute('aria-selected',on); x.tabIndex=on?0:-1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden=!on;
+    });
+    if(focus) t.focus();
+  }
+  /* Tự chuyển khối (7 giây / khối). Chỉ dừng khi người xem bấm vào thẻ khối hoặc vào nội dung; bấm lần nữa để chạy tiếp.
+     Icon trên thẻ đang mở báo trạng thái: tam giác = đang chạy, hai vạch = đã dừng. Rê chuột không làm dừng.
+     Mặc định dừng khi máy bật giảm chuyển động. Ngoài ra tạm nghỉ khi khối ra khỏi màn hình hoặc tab trình duyệt bị ẩn. */
+  var SLIDE=7000, box=document.getElementById('slider'), say=document.getElementById('autostate');
+  var on=!matchMedia('(prefers-reduced-motion: reduce)').matches, seen=false, timer=null;
+  box.style.setProperty('--slide',SLIDE+'ms');
+  tabs.forEach(function(t){
+    t.insertAdjacentHTML('beforeend','<span class="st" aria-hidden="true"><svg class="i-run" viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z"/></svg><svg class="i-pause" viewBox="0 0 12 12"><path d="M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z"/></svg></span>');
+  });
+  function cur(){return tabs.findIndex(function(t){return t.getAttribute('aria-selected')==='true'})}
+  function running(){return on&&seen&&!document.hidden}
+  function restart(){
+    clearTimeout(timer);
+    var t=tabs[cur()]; t.style.animation='none'; void t.offsetWidth; t.style.animation='';
+    sync();
+  }
+  function sync(){
+    clearTimeout(timer);
+    box.classList.add('auto');
+    box.classList.toggle('stopped',!on);
+    box.classList.toggle('paused',!running());
+    if(running()) timer=setTimeout(function(){pick(tabs[(cur()+1)%tabs.length]);restart()},SLIDE);
+  }
+  function setOn(v){on=v;say.textContent=on?'Đang tự chạy qua các khối':'Đã dừng tự chạy';restart()}
+
+  tabs.forEach(function(t,i){
+    t.title='Bấm để dừng hoặc chạy tiếp';
+    t.addEventListener('click',function(){
+      if(t.getAttribute('aria-selected')==='true') setOn(!on);   // thẻ đang mở: dừng / chạy tiếp
+      else {pick(t);setOn(false)}                                 // thẻ khác: mở khối đó và dừng
+    });
+    t.addEventListener('keydown',function(e){
+      if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();pick(tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length],true);setOn(false)}
+    });
+  });
+  [].forEach.call(document.querySelectorAll('.panel'),function(p){
+    p.title='Bấm để dừng hoặc chạy tiếp';
+    p.addEventListener('click',function(){ if(!String(getSelection())) setOn(!on) });   // đang bôi chữ thì không đổi trạng thái
+  });
+  pick(tabs[0]);
+  document.addEventListener('visibilitychange',restart);
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){seen=es[0].isIntersecting;restart()},{threshold:.35}).observe(box);
+  } else seen=true;
+  sync();
+})();
+</script>
+</body>
+</html>

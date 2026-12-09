@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hướng dẫn sử dụng RMMS</title>
+<title>AI-RMMS - Hướng dẫn sử dụng RMMS</title>
+<link rel="icon" type="image/svg+xml" href="/icons/logo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/logo.png">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
 <style>
 :root{--brand:#086a9a;--brand-d:#0b3a52;--bg:#f2f2f7;--line:#e5e5ea;--mute:#6b6b72;--ink:#1c1c1e}
 *{box-sizing:border-box}
@@ -55,6 +58,11 @@ ul.roles{list-style:none;margin:0;padding:0;background:#fff;border:1px solid var
 .ri{width:42px;height:42px;border-radius:12px;color:#fff;display:grid;place-items:center;font-size:21px;flex:none}
 .rt{min-width:0}.rt b{display:block;font-size:1rem}.rt span{font-size:.85rem;color:var(--mute)}
 .role .soon{margin-left:auto}
+.role.has{align-items:flex-start}
+.rt b a{color:inherit;text-decoration:none}.rt b a:hover{color:var(--brand)}
+.rt .tag{font-size:.72rem;color:var(--brand);margin-left:6px;vertical-align:2px}
+.rt .chips{margin-top:8px}.rt .chip{font-size:.8rem;padding:4px 10px}
+.rt .more{font-size:.88rem;margin-top:8px}
 footer{max-width:980px;margin:0 auto;padding:0 18px 30px;font-size:.85rem;color:var(--mute)}
 dialog{border:0;padding:0;width:100vw;height:100vh;max-width:100vw;max-height:100vh;margin:0;background:#fff}
 dialog::backdrop{background:#fff}
@@ -109,8 +117,8 @@ dialog::backdrop{background:#fff}
   <section id="vai-tro">
     <h2>Làm việc theo vai trò<span class="acts"><button type="button" class="copy" data-qr="vai-tro"><svg class="i"><use href="#qr"/></svg><span class="t">Mã QR</span></button><button type="button" class="copy" data-copy="vai-tro"><svg class="i"><use href="#link"/></svg><span class="t">Sao chép liên kết</span></button></span></h2>
     <ul class="roles">
-<li class="role muted"><span class="ri" style="background:#F03C30"><svg class="i"><use href="#pin"/></svg></span><span class="rt"><b>Tuần đường</b><span>Ca tuần, ghi điểm tuần, ghi nhận hư hỏng</span></span><span class="soon">Đang soạn</span></li>
-<li class="role muted"><span class="ri" style="background:#0C84C0"><svg class="i"><use href="#list"/></svg></span><span class="rt"><b>Tuần kiểm</b><span>Đợt tuần kiểm, phiếu phát hiện, sổ nhật ký</span></span><span class="soon">Đang soạn</span></li>
+<li class="role has"><span class="ri" style="background:#F03C30"><svg class="i"><use href="#pin"/></svg></span><div class="rt"><b><a href="tuan-duong/">Tuần đường</a> <span class="tag">Có video</span></b><span>Mở ca, ghi điểm tuần kèm ảnh, kết ca, xem và in nhật ký</span><div class="chips"><a class="chip" href="tuan-duong/#vao-viec">Vào việc</a><a class="chip" href="tuan-duong/#mo-ca-giao">Mở ca theo tuyến được giao</a><a class="chip" href="tuan-duong/#mo-ca-moi">Mở ca tuyến mới</a><a class="chip" href="tuan-duong/#diem-tuan">Ghi điểm tuần</a><a class="chip" href="tuan-duong/#ket-ca">Cuối ngày kết ca</a><a class="chip" href="tuan-duong/#nhat-ky">Xem và in nhật ký</a></div><a class="more" href="tuan-duong/">Xem hướng dẫn <svg class="i"><use href="#chev"/></svg></a></div></li>
+<li class="role has"><span class="ri" style="background:#0C84C0"><svg class="i"><use href="#list"/></svg></span><div class="rt"><b><a href="tuan-kiem/">Tuần kiểm</a> <span class="tag">Có video</span></b><span>Mở đợt, ghi điểm tuần, lập phiếu phát hiện, sổ Mẫu 1, giám sát, đánh giá, kết đợt</span><div class="chips"><a class="chip" href="tuan-kiem/#vao-viec">Vào việc</a><a class="chip" href="tuan-kiem/#mo-dot">Mở đợt</a><a class="chip" href="tuan-kiem/#diem-tuan">Ghi điểm tuần</a><a class="chip" href="tuan-kiem/#nhom-viec">Sáu nhóm việc</a><a class="chip" href="tuan-kiem/#phieu">Lập phiếu phát hiện</a><a class="chip" href="tuan-kiem/#so">Sổ nhật ký tuần kiểm</a><a class="chip" href="tuan-kiem/#giam-sat">Giám sát tuần đường</a><a class="chip" href="tuan-kiem/#danh-gia">Đánh giá công việc</a><a class="chip" href="tuan-kiem/#ket-dot">Kết đợt</a></div><a class="more" href="tuan-kiem/">Xem hướng dẫn <svg class="i"><use href="#chev"/></svg></a></div></li>
 <li class="role muted"><span class="ri" style="background:#086A9A"><svg class="i"><use href="#user"/></svg></span><span class="rt"><b>Quản lý</b><span>Tổ trưởng, hạt trưởng, văn phòng, Cục</span></span><span class="soon">Đang soạn</span></li>
     </ul>
   </section>

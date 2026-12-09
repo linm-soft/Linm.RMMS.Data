@@ -4,6 +4,7 @@
 > MFE = `Linm.Web.RMMS.Mobile` (`dev`) · BE = `Linm.RMMS.WebService` (`dev`). Path `src/…` tương đối MFE; path `api/…` tương đối BE.
 > slug `web-rmms-asset-hub` (context `docs/context/features/web-rmms-asset-hub.md` · specs `specs/web-rmms-asset-hub`) · hangMucCode: chưa khớp rõ (thư mục `docs/tinh-nang/01-asset/` có nhưng không nhắc `/tai-san`) → bỏ trống.
 > Phạm vi card: `/tai-san` + 5 màn con `/tai-san/{ket-cau,danh-sach,thu-thap,ai,dieu-chinh}` + alias `/asset*`. **Ngoài card:** `/cuc/tai-san*` + `/cuc/quan-ly-tai-san` (`WebRmmsActivity` / `WebRmmsPhAssetSearch`), `/giam-sat/tai-san` → card `giam-sat`, `/ban-do` (GIS).
+> ⚠ **2026-12-05:** vai Cục (`cuc`), view v2 và mọi route alias **đã xóa khỏi code** (MFE + BE; DB không đổi, view `cuc` cũ đọc thành `quan-ly`). Route `/cuc/*` cũ đổi thành route thật (`/dbvn`, `/tuan/*`, `/bao-cao/*`, `/khu/:k`, `/tai-san/kho`, `/nghiem-thu/phieu`…). Đoạn nào dưới đây nhắc vai Cục / v2 / alias / route `/cuc/*` là **cũ** — card đang stale, chờ dựng lại.
 
 ## 1. Tóm tắt
 «Tài sản» là kho tài sản hiện trường của web mobile, mở từ «Quản lý tài sản» (`/cuc/quan-ly-tai-san`). Hub `/tai-san` có ô hồ sơ (tên tuyến đầu tiên + số loại tài sản), 5 ô điều hướng, hàng «Xem bản đồ» và danh sách đề xuất AI đang chờ xác nhận. Từ hub, nhân viên đã đăng nhập có thể: tra loại tài sản, xem danh sách và chi tiết (chỉ đọc), thêm tài sản thủ công, nhận diện tài sản từ ảnh rồi xác nhận / bỏ qua bản nháp, và bớt tài sản (xóa mềm).

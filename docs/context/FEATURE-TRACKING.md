@@ -3,7 +3,8 @@
 > **SSOT theo dõi.** Backlog mô tả: [`features/README.md`](features/README.md). Pipeline scan: [`implement-status.json`](implement-status.json) (có thể lệch — **ưu tiên** `specs/{slug}/STATUS.md`).  
 > **HĐ:** `37001-08/2026-LIC/LINM-JNET` · PL01 P1 CAPEX 900tr (A 450 + B 300 + C 150). Spec: [`Linm.RMMS.Contract/analy/PROMPT-SPEC-P1-P2-PHU-LUC-RELEASE.md`](../../../Linm.RMMS.Contract/analy/PROMPT-SPEC-P1-P2-PHU-LUC-RELEASE.md).  
 > **Demo hub:** `Linm.RMMS.Demo` · `npm run start:std` → http://localhost:5180 · catalog [`demoCatalog.ts`](../../../Linm.RMMS.Demo/src/demoCatalog.ts).  
-> **Cập nhật:** 2026-12-03 · `/hey-linm` `feature_context` `web-rmms-mobile-a` §7: shell phone — URL bỏ `/cuc`, ô Views chỉ admin, bảng back, ẩn tab màn có nút, giữ vị trí cuộn, thanh nút form dính đáy — [ctx](features/web-rmms-mobile-a.md)  
+> **Cập nhật:** 2026-12-05 · `/hey-linm` `feature_context` `rmms-phan-quyen`: viết lại theo `ResolveAsync` — admin → tuyến quản lý → «Tôi là quản lý» + mức xem một nguồn (chức danh | tài khoản) → của mình · cộng người khai báo quản lý · luật LEAD/khối VP cũ không còn dùng · gap `GAP-PQ-01..04` (API phạm vi user, số người trên cây đơn vị) — [ctx](features/rmms-phan-quyen.md)  
+> **Prior:** 2026-12-03 · `/hey-linm` `feature_context` `web-rmms-mobile-a` §7: shell phone — URL bỏ `/cuc`, ô Views chỉ admin, bảng back, ẩn tab màn có nút, giữ vị trí cuộn, thanh nút form dính đáy — [ctx](features/web-rmms-mobile-a.md)  
 > **Prior:** 2026-12-03 · `/hey-linm` `feature_context` `web-rmms-hub-hoat-dong`: hub «Hoạt động» `/cong-tac` bản final (phương án B, tab vai TĐ/TK/QL, tên sổ theo mẫu Cục 08/2026, hub cũ vẫn chạy) — [ctx](features/web-rmms-hub-hoat-dong.md) · harness `cong-tac`  
 > **Prior:** 2026-11-15 · `/hey-linm` `feature_context` `incident-create`: hạng mục kiểm tra hoặc Hư hỏng khác, một trong hai · dấu `*` còn luôn hiện (`GAP-MOB-INC-CREATE-CHK-02`) — [incident-create](features/incident-create.md)  
 > **Prior:** 2026-11-03 · tuần đường và tuần kiểm ở `Linm.RMMS.WebService`. Tài sản sang `Linm.RMMS.AssetService`, drop bảng host, import lại từ file. Camera copy rồi mới drop — [rmms-split-service](features/rmms-split-service.md)  
@@ -279,7 +280,7 @@
 | `web-rmms-photo-geo` | Overlay chụp ảnh có tọa độ | — | support | `done` / `done` | none | [ctx](features/web-rmms-photo-geo.md) | [ST](../../specs/web-rmms-photo-geo/STATUS.md) |
 | `web-rmms-bien-ban` | Đề nghị lập biên bản | — | support | `done` / `done` | none | [ctx](features/web-rmms-bien-ban.md) | [ST](../../specs/web-rmms-bien-ban/STATUS.md) |
 | `web-rmms-ui-align` | Align UI Home · tab · Field theo prototype iOS | — | support | `done` / `done` | none | [ctx](features/web-rmms-ui-align.md) | [ST](../../specs/web-rmms-ui-align/STATUS.md) |
-| `rmms-phan-quyen` | Phân quyền data tuần đường | — | support | `dev` / `done` | none | [ctx](features/rmms-phan-quyen.md) | — |
+| `rmms-phan-quyen` | Phân quyền data tuần đường · phạm vi theo chức vụ | — | support | `dev` / `done` | `GAP-PQ-01..04` | [ctx](features/rmms-phan-quyen.md) | — |
 | `gps-route-capture` | Fill tuyến theo GPS | — | P1 | `context` / `draft` | none | [ctx](features/gps-route-capture.md) | — |
 | `lin-image-view-capture` | LinImageView và capture ảnh | — | P1 | `context` / `draft` | none | [ctx](features/lin-image-view-capture.md) | — |
 | `train-capture-guide` | Hướng dẫn chụp ảnh train | — | P1 | `dev` / `in_progress` | none | [ctx](features/train-capture-guide.md) | [ST](../../specs/train-capture-guide/STATUS.md) |

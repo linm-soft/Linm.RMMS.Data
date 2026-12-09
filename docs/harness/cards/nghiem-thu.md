@@ -3,6 +3,7 @@
 > schemaVersion 2 · updatedAt 2026-12-05T01:37:03Z · status fresh · lane web
 > MFE = `Linm.Web.RMMS.Mobile` (`dev`) · BE = `Linm.RMMS.WebService` (`dev`). Path `src/…` tương đối MFE; path `api/…` tương đối BE.
 > slug `web-rmms-nghiem-thu` (context `docs/context/features/web-rmms-nghiem-thu.md` · specs `specs/web-rmms-nghiem-thu`) · chưa có `hangMucCode` trong `features.json`.
+> ⚠ **2026-12-05:** vai Cục (`cuc`), view v2 và mọi route alias **đã xóa khỏi code** (MFE + BE; DB không đổi, view `cuc` cũ đọc thành `quan-ly`). Route `/cuc/*` cũ đổi thành route thật (`/dbvn`, `/tuan/*`, `/bao-cao/*`, `/khu/:k`, `/tai-san/kho`, `/nghiem-thu/phieu`…). Đoạn nào dưới đây nhắc vai Cục / v2 / alias / route `/cuc/*` là **cũ** — card đang stale, chờ dựng lại.
 
 ## 1. Tóm tắt
 Màn «Nghiệm thu» (`/nghiem-thu`): danh sách phiếu theo **tháng** (tóm tắt tổng / không đạt / chưa ký, nhóm «Cần ký», lọc trạng thái · loại · tuyến, tìm kiếm) và form nhiều bước lập phiếu **2 loại**: **BDTX** (bước Thông tin) và **Công việc** (chọn phiếu giao việc đã hoàn thành) → **Kiểm tra** (chấm từng tiêu chí của mẫu, chọn kết quả) → **Ký số** (PIN + hash). Phiếu đã ký chỉ xem; tiêu chí «Không đạt» sinh **tồn tại** hạn 5 ngày, bổ sung ảnh sau khắc phục và xác nhận đã khắc phục. Người có `acceptance:write` lập / ký; `acceptance:read` chỉ xem.

@@ -4,6 +4,7 @@
 > MFE = `Linm.Web.RMMS.Mobile` (`dev`) · BE = `Linm.RMMS.WebService` (`dev`). Path `src/…` tương đối MFE; path `api/…` tương đối BE.
 > slug `web-rmms-ph-net` (context `docs/context/features/web-rmms-ph-net.md` · specs `specs/web-rmms-ph-net`) · hạng mục Hợp đồng: chưa xác định (bỏ `hangMucCode`).
 > Card `cuc` có 2 dòng tóm tắt về màn này; card này đi sâu hơn (cả nhánh bản đồ `GisMapPage variant="net"`). Bản đồ số `/cuc/ban-do-so` (cùng `GisMapPage`, variant `asset`) **ngoài card**.
+> ⚠ **2026-12-05:** vai Cục (`cuc`), view v2 và mọi route alias **đã xóa khỏi code** (MFE + BE; DB không đổi, view `cuc` cũ đọc thành `quan-ly`). Route `/cuc/*` cũ đổi thành route thật (`/dbvn`, `/tuan/*`, `/bao-cao/*`, `/khu/:k`, `/tai-san/kho`, `/nghiem-thu/phieu`…). Đoạn nào dưới đây nhắc vai Cục / v2 / alias / route `/cuc/*` là **cũ** — card đang stale, chờ dựng lại.
 
 ## 1. Tóm tắt
 Tra cứu mạng lưới tuyến đường bộ, **chỉ đọc**, cho cán bộ đã đăng nhập — mở từ Cục › Thông tin › «Mạng lưới». Mặc định là bản đồ tuyến (tìm tuyến / lý trình / đoạn tuyến, chạm tuyến để xem điểm, thẻ tuyến kèm danh sách đoạn); nút «Danh sách» chuyển sang danh mục tuyến `road-routes` có tìm + phân trang; bấm một dòng mở chi tiết tuyến.

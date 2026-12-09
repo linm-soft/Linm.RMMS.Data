@@ -1,0 +1,45 @@
+HỆ THỐNG QUẢN LÝ BẢO TRÌ ĐƯỜNG BỘ THÔNG MINH (RMMS)
+Số hóa hạ tầng – Tối ưu ngân sách – Kiến tạo giao thông bền vững
+1. Giới thiệu chung (Trang mở đầu)
+RMMS (Road Maintenance Management System) là nền tảng công nghệ toàn diện giúp cơ quan quản lý và đơn vị vận hành chuyển đổi số triệt để công tác quản lý, giám sát và bảo trì kết cấu hạ tầng giao thông đường bộ.
+Kết hợp giữa Bản đồ số (WebGIS), Ứng dụng di động (Mobile App) và Mô hình phân tích kinh tế – kỹ thuật (HDM-4), RMMS biến dữ liệu hiện trường thành quyết định đầu tư chính xác, minh bạch và kịp thời.
+ * 100% Số hóa: Quản lý tập trung toàn bộ lý lịch tuyến đường và tài sản gắn liền.
+ * Tiết kiệm 15% – 25% ngân sách: Chuyển dịch từ sửa chữa bị động sang bảo trì phòng ngừa.
+ * Giám sát thời gian thực: Kết nối trực tiếp từ hiện trường tuần đường đến trung tâm điều hành.
+2. Hệ sinh thái 18 phân hệ toàn diện (Trang giữa – Layout 4 cột/khối)
+KHỐI 1: DỮ LIỆU HẠ TẦNG & TÀI SẢN
+Nền tảng số hóa toàn bộ tài sản đường bộ trên bản đồ trực quan.
+ * Mạng lưới & Lý lịch tuyến: Số hóa thông số kỹ thuật, cấp đường, lý trình và lịch sử nâng cấp.
+ * Kết cấu áo đường: Quản lý chi tiết các lớp vật liệu, chiều dày và năng lực chịu tải.
+ * Tài sản & An toàn giao thông: Kiểm kê biển báo, hộ lan, cọc tiêu, vạch sơn và hành lang tuyến.
+ * Công trình trên tuyến: Quản lý hồ sơ kỹ thuật, lịch sử kiểm định cầu, cống, hầm chui.
+ * Bản đồ số WebGIS: Trực quan hóa toàn bộ mạng lưới, tài sản và hiện trạng hư hỏng trên bản đồ địa lý.
+KHỐI 2: KHẢO SÁT & GIÁM SÁT HIỆN TRƯỜNG
+Thu thập dữ liệu chuẩn xác, tự động hóa công tác tuần đường.
+6. Điều tra lưu lượng xe: Phân tích dữ liệu đếm xe (AADT) và tải trọng trục tiêu chuẩn (ESAL).
+7. Khảo sát tình trạng mặt đường: Đánh giá chất lượng qua các chỉ số quốc tế (IRI, Rutting, PCI).
+8. Mobile App Tuần đường: Ghi nhận hư hỏng, chụp ảnh gắn tọa độ GPS trực tiếp tại hiện trường.
+9. Điểm đen & Tai nạn giao thông: Khoanh vùng điểm đen, phân tích nguyên nhân và đề xuất xử lý.
+KHỐI 3: PHÂN TÍCH, TỐI ƯU & LẬP KẾ HOẠCH
+Ra quyết định bảo trì dựa trên dữ liệu khoa học và hiệu quả kinh tế.
+10. Dự báo xuống cấp: Mô phỏng tốc độ hư hỏng mặt đường theo tải trọng xe và thời tiết.
+11. Tích hợp HDM-4: Phân tích hiệu quả kinh tế – kỹ thuật (NPV, IRR) cho từng kịch bản bảo trì.
+12. Lập kế hoạch bảo trì: Tự động sắp xếp thứ tự ưu tiên cho kế hoạch trung hạn và hàng năm.
+13. Ngân sách & Dự toán: Phân bổ nguồn vốn và tính toán khái toán theo định mức hiện hành.
+KHỐI 4: THỰC THI, ĐIỀU HÀNH & BÁO CÁO
+Kiểm soát chặt chẽ tiến độ, chất lượng và ngân sách giải ngân.
+14. Bảo dưỡng thường xuyên: Giao việc, giám sát và nghiệm thu khối lượng duy tu định kỳ.
+15. Hợp đồng & Nhà thầu: Theo dõi tiến độ thi công, giải ngân và đánh giá năng lực nhà thầu.
+16. Sự cố khẩn cấp & Thiên tai: Cảnh báo nhanh sạt lở, ngập lụt và điều phối khắc phục bước 1.
+17. Báo cáo thông minh (BI Dashboard): Biểu đồ trực quan theo thời gian thực, xuất báo cáo chuẩn Bộ/Sở GTVT.
+18. Quản trị & Bảo mật: Phân quyền linh hoạt đa cấp (Trung ương – Tỉnh – Hạt), sao lưu tự động.
+3. Lợi thế công nghệ & Tiêu chuẩn đáp ứng (Trang cuối)
+| Hạng mục | Năng lực đáp ứng |
+|---|---|
+| Kiến trúc triển khai | Nền tảng Web-based & Mobile App (iOS/Android); linh hoạt triển khai Cloud hoặc On-premise. |
+| Chuẩn hóa kỹ thuật | Tuân thủ đầy đủ TCVN ngành đường bộ và chuẩn quản lý của Ngân hàng Thế giới (World Bank). |
+| Khả năng tích hợp (Open API) | Sẵn sàng kết nối thiết bị đo tự động: xe khảo sát đa năng, trạm cân tải trọng, camera AI & cảm biến IoT. |
+4. Thông tin liên hệ (Chân trang Brochure)
+ * Đơn vị phát triển & Triển khai: Công ty cổ phần công nghệ và thương mại Miền Trung
+ * Hotline tư vấn giải pháp: 02383.588.668
+ * Email info.jcnet@gmail.com Website: rmms.vn
