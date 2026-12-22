@@ -28,24 +28,27 @@
       "pages": [
         "src/pages/WebRmmsWork/WorkListPage.tsx",
         "src/pages/WebRmmsWork/WorkDetailPage.tsx",
-        "src/pages/WebRmmsWork/AssignFormPage.tsx"
+        "src/pages/WebRmmsWork/AssignFormPage.tsx",
+        "src/pages/WebRmmsWork/DueExtensionListPage.tsx"
       ],
       "services": [
         "src/services/patrol/endpoint.ts",
         "src/services/patrol/lookups.ts",
         "src/services/incident/endpoint.ts",
         "src/services/damageName/endpoint.ts",
-        "src/services/measureUnit/endpoint.ts"
+        "src/services/measureUnit/endpoint.ts",
+        "src/services/auth/apiGate.ts",
+        "src/services/auth/menuAccess.ts"
       ]
     },
     "L5_state": {
       "exist": true,
       "statusMd": "specs/web-rmms-work/STATUS.md",
-      "store": "sessionStorage rmms.work.listFilter (src/pages/WebRmmsWork/WorkListPage.tsx:35)"
+      "store": "sessionStorage rmms.work.listFilter (src/pages/WebRmmsWork/WorkListPage.tsx:38) · useFormDraft assign:* (src/pages/WebRmmsWork/AssignFormPage.tsx:177)"
     },
     "L6_api": {
       "exist": true,
-      "backend": "Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/Maintenance/Controllers/WorkOrdersController.cs · Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/Patrol/Services/PatrolUserFilter.cs · Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/IssueHub/CarryOverRules.cs · Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/Maintenance/Controllers/DamageNamesController.cs · Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/Maintenance/Controllers/MeasureUnitsController.cs · Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/Incident/Controllers/IncidentsController.cs · Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/Patrol/Controllers/PatrolSessionsController.cs · Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/Integration/Controllers/RoadRoutesController.cs",
+      "backend": "Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/Maintenance/Controllers/WorkOrdersController.cs · Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/Maintenance/Controllers/WorkOrderDueExtensionsController.cs · Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/Maintenance/Services/WorkOrderService.cs · Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/Maintenance/Services/WorkOrderDueExtensionService.cs · Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/Maintenance/Services/WorkOrderActionRules.cs · Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/Patrol/Services/PatrolUserFilter.cs · Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/IssueHub/CarryOverRules.cs · Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/Maintenance/Controllers/DamageNamesController.cs · Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/Maintenance/Controllers/MeasureUnitsController.cs · Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/Incident/Controllers/IncidentsController.cs · Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/Patrol/Controllers/PatrolSessionsController.cs · Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/Patrol/Controllers/PatrolFindingsController.cs · Linm.RMMS.WebService/api/src/RMMS.Service.Api/Domains/Integration/Controllers/RoadRoutesController.cs",
       "prefix": "api/v1/"
     }
   },
@@ -56,32 +59,72 @@
   },
   "integrate": [
     {
-      "uiCallSite": "src/pages/WebRmmsWork/WorkListPage.tsx:217",
+      "uiCallSite": "src/pages/WebRmmsWork/WorkListPage.tsx:220",
       "apiRoute": "api/v1/maintenance/work-orders",
       "method": "GET"
     },
     {
-      "uiCallSite": "src/pages/WebRmmsWork/WorkListPage.tsx:288",
+      "uiCallSite": "src/pages/WebRmmsWork/WorkListPage.tsx:291",
       "apiRoute": "api/v1/integration/road-routes/search",
       "method": "GET"
     },
     {
-      "uiCallSite": "src/pages/WebRmmsWork/WorkDetailPage.tsx:62",
+      "uiCallSite": "src/pages/WebRmmsWork/WorkDetailPage.tsx:90",
       "apiRoute": "api/v1/maintenance/work-orders/{id}",
       "method": "GET"
     },
     {
-      "uiCallSite": "src/pages/WebRmmsWork/useAssignFormLoad.ts:52",
+      "uiCallSite": "src/pages/WebRmmsWork/WorkDetailPage.tsx:120",
+      "apiRoute": "api/v1/maintenance/work-orders/{id}/due-extensions",
+      "method": "GET"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsWork/WorkDetailPage.tsx:289",
+      "apiRoute": "api/v1/maintenance/work-orders/{id}/due-extensions",
+      "method": "POST"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsWork/WorkDetailPage.tsx:307",
+      "apiRoute": "api/v1/maintenance/work-orders/due-extensions/{extensionId}/decide",
+      "method": "POST"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsWork/DueExtensionListPage.tsx:79",
+      "apiRoute": "api/v1/maintenance/work-orders/due-extensions/{extensionId}/decide",
+      "method": "POST"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsWork/DueExtensionListPage.tsx:46",
+      "apiRoute": "api/v1/maintenance/work-orders/due-extensions",
+      "method": "GET"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsWork/WorkDetailPage.tsx:355",
+      "apiRoute": "api/v1/maintenance/work-orders/{id}/forward",
+      "method": "POST"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsWork/WorkDetailPage.tsx:359",
+      "apiRoute": "api/v1/maintenance/work-orders/{id}/claim",
+      "method": "POST"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsWork/useAssignFormLoad.ts:60",
       "apiRoute": "api/v1/incident/incidents/{id}",
       "method": "GET"
     },
     {
-      "uiCallSite": "src/pages/WebRmmsWork/useAssignFormLoad.ts:53",
+      "uiCallSite": "src/pages/WebRmmsWork/useAssignFormLoad.ts:61",
       "apiRoute": "api/v1/maintenance/work-orders/assign-seed",
       "method": "GET"
     },
     {
-      "uiCallSite": "src/pages/WebRmmsWork/useAssignFormLoad.ts:96",
+      "uiCallSite": "src/pages/WebRmmsWork/useAssignFormLoad.ts:104",
+      "apiRoute": "api/v1/patrol/findings/{id}",
+      "method": "GET"
+    },
+    {
+      "uiCallSite": "src/pages/WebRmmsWork/useAssignFormLoad.ts:131",
       "apiRoute": "api/v1/patrol/sessions/{id}",
       "method": "GET"
     },
@@ -111,307 +154,416 @@
       "method": "GET"
     },
     {
-      "uiCallSite": "src/pages/WebRmmsWork/AssignFormPage.tsx:237",
+      "uiCallSite": "src/pages/WebRmmsWork/AssignFormPage.tsx:293",
       "apiRoute": "api/v1/maintenance/work-orders/assign",
       "method": "POST"
     },
     {
-      "uiCallSite": "src/pages/WebRmmsWork/AssignFormPage.tsx:242",
+      "uiCallSite": "src/pages/WebRmmsWork/AssignFormPage.tsx:298",
       "apiRoute": "api/v1/incident/incidents/{id}/assign",
       "method": "POST"
     }
   ],
   "card": {
-    "summary": "Danh sách công việc bảo dưỡng (work order) cho người đã đăng nhập: lọc tuyến + người được giao việc + khoảng ngày (mặc định hôm nay ICT), chip trạng thái, tìm, nhóm theo đơn vị, nút «Tải thêm (n)». Khi khoảng lọc có hôm nay, việc chưa xong từ các ngày trước vẫn nằm trong danh sách (việc tồn, carry). Chi tiết: hạn, tiến độ, người được giao, hạng mục cần làm, sự cố nguồn, tiến trình, dock sang Trao đổi / Cập nhật trạng thái / Nhật ký / Giao việc xử lý. Người có quyền giao việc mở form Giao việc (?mode=assign) từ sự cố, từ ca tuần đường hoặc giao trực tiếp không gắn nguồn: giao chung một việc hoặc giao riêng từng hạng mục. Tab «Công việc» trên thanh tab dưới.",
+    "summary": "Danh sách công việc bảo dưỡng (lọc tuyến + người được giao + khoảng ngày ICT, chip trạng thái, ô tìm, dải nhóm, Tải thêm, việc tồn khi khoảng lọc có hôm nay) · chi tiết theo phương án B (Trao đổi trên header shell; thanh đáy ≤ 2 nút chọn bằng dockActions; Xin gia hạn dưới dòng hạn, Chuyển tiếp / Nhận việc dưới người được giao; lịch sử gia hạn) · form Giao việc (?mode=assign) từ sự cố, ca tuần, dòng tuần kiểm hoặc trực tiếp (mặc định việc Kiểm tra) · màn Đề nghị gia hạn /tuan-kiem/gia-han dùng code của thư mục này.",
     "routes": [
       {
         "route": "/cong-viec",
-        "page": "src/pages/WebRmmsWork/WorkListPage.tsx:118",
+        "page": "src/pages/WebRmmsWork/WorkListPage.tsx:121",
         "children": [
-          "src/pages/WebRmmsWork/WorkListPage.tsx:357",
-          "src/pages/WebRmmsWork/WorkListPage.tsx:384",
-          "src/pages/WebRmmsWork/WorkListPage.tsx:393",
-          "src/pages/WebRmmsWork/WorkListPage.tsx:418",
-          "src/pages/WebRmmsWork/WorkListPage.tsx:468",
+          "src/pages/WebRmmsWork/WorkListPage.tsx:360",
+          "src/pages/WebRmmsWork/WorkListPage.tsx:387",
+          "src/pages/WebRmmsWork/WorkListPage.tsx:396",
+          "src/pages/WebRmmsWork/WorkListPage.tsx:421",
+          "src/pages/WebRmmsWork/WorkListPage.tsx:471",
           "src/pages/WebRmmsWork/workFacts.tsx:118",
-          "src/pages/WebRmmsWork/WorkListPage.tsx:583",
-          "src/pages/WebRmmsWork/WorkListPage.tsx:597",
-          "src/pages/WebRmmsWork/WorkListPage.tsx:635"
+          "src/pages/WebRmmsWork/WorkListPage.tsx:586",
+          "src/pages/WebRmmsWork/WorkListPage.tsx:600",
+          "src/pages/WebRmmsWork/WorkListPage.tsx:638"
         ]
       },
       {
-        "route": "/cong-viec?mode=assign[&incidentId=|&reportId=]",
-        "page": "src/pages/WebRmmsWork/AssignFormPage.tsx:113",
+        "route": "/cong-viec?mode=assign[&incidentId=|&reportId=|&findingId=]",
+        "page": "src/pages/WebRmmsWork/AssignFormPage.tsx:122",
         "children": [
-          "src/pages/WebRmmsWork/WorkListPage.tsx:349",
-          "src/pages/WebRmmsWork/useAssignFormLoad.ts:17",
-          "src/pages/WebRmmsWork/assignIncidentCard.ts:35",
+          "src/pages/WebRmmsWork/WorkListPage.tsx:352",
+          "src/pages/WebRmmsWork/useAssignFormLoad.ts:23",
+          "src/pages/WebRmmsWork/AssignTypeField.tsx:7",
           "src/pages/WebRmmsWork/AssignModeField.tsx:10",
           "src/pages/WebRmmsWork/AssignItemCard.tsx:59",
           "src/pages/WebRmmsWork/AssignPartyFields.tsx:39",
-          "src/pages/WebRmmsWork/AssignDueBox.tsx:28",
-          "src/pages/WebRmmsWork/AssignFormPage.tsx:286",
-          "src/pages/WebRmmsWork/AssignFormPage.tsx:435"
+          "src/pages/WebRmmsWork/AssignDueBox.tsx:29",
+          "src/pages/WebRmmsWork/AssignFormPage.tsx:343",
+          "src/pages/WebRmmsWork/AssignFormPage.tsx:482",
+          "src/pages/WebRmmsWork/AssignFormPage.tsx:557"
         ]
       },
       {
         "route": "/cong-viec/:id",
-        "page": "src/pages/WebRmmsWork/WorkDetailPage.tsx:37",
+        "page": "src/pages/WebRmmsWork/WorkDetailPage.tsx:56",
         "children": [
-          "src/pages/WebRmmsWork/WorkDetailPage.tsx:132",
-          "src/pages/WebRmmsWork/WorkDetailPage.tsx:223",
-          "src/pages/WebRmmsWork/WorkDetailPage.tsx:241",
-          "src/pages/WebRmmsWork/WorkDetailPage.tsx:285",
-          "src/pages/WebRmmsWork/WorkDetailPage.tsx:303"
+          "src/pages/WebRmmsWork/WorkDetailPage.tsx:191",
+          "src/pages/WebRmmsWork/WorkDetailPage.tsx:379",
+          "src/pages/WebRmmsWork/WorkDetailPage.tsx:431",
+          "src/pages/WebRmmsWork/WorkDetailPage.tsx:488",
+          "src/pages/WebRmmsWork/WorkDetailPage.tsx:497",
+          "src/pages/WebRmmsWork/WorkDetailPage.tsx:515",
+          "src/pages/WebRmmsWork/WorkDetailPage.tsx:559",
+          "src/pages/WebRmmsWork/WorkDetailPage.tsx:577",
+          "src/pages/WebRmmsWork/WorkDetailPage.tsx:587",
+          "src/pages/WebRmmsWork/WorkDetailPage.tsx:612",
+          "src/pages/WebRmmsWork/WorkDetailPage.tsx:630",
+          "src/pages/WebRmmsWork/WorkDetailPage.tsx:649",
+          "src/pages/WebRmmsWork/WorkForwardSheet.tsx:22",
+          "src/pages/WebRmmsWork/DueExtensionParts.tsx:75",
+          "src/pages/WebRmmsWork/DueExtensionParts.tsx:156",
+          "src/pages/WebRmmsWork/DueExtensionParts.tsx:272"
+        ]
+      },
+      {
+        "route": "/tuan-kiem/gia-han",
+        "page": "src/pages/WebRmmsWork/DueExtensionListPage.tsx:23",
+        "children": [
+          "src/index.tsx:1010",
+          "src/pages/WebRmmsWork/DueExtensionListPage.tsx:105",
+          "src/pages/WebRmmsWork/DueExtensionListPage.tsx:121",
+          "src/pages/WebRmmsWork/DueExtensionListPage.tsx:143"
         ]
       }
     ],
     "dataFlow": [
       {
         "step": 1,
-        "trigger": "open list: read filter sessionStorage rmms.work.listFilter (route, assignee user/userCode/userLabel, from/to default today ICT, group); URL group/from/to override, status/overdue seed the chip",
+        "trigger": "open list: filter from sessionStorage rmms.work.listFilter; URL group/from/to override; status/overdue seed the chip",
         "apiRoute": null,
         "method": null,
-        "evidence": "src/pages/WebRmmsWork/WorkListPage.tsx:138"
+        "evidence": "src/pages/WebRmmsWork/WorkListPage.tsx:141"
       },
       {
         "step": 2,
-        "trigger": "open list / change filter, chip, search (debounce 300ms) — always sends carry=1, page 1, pageSize 50; user=<username> when an assignee is picked",
+        "trigger": "online load page 1 (carry=1, user when picked)",
         "apiRoute": "api/v1/maintenance/work-orders",
         "method": "GET",
-        "evidence": "src/pages/WebRmmsWork/WorkListPage.tsx:217"
+        "evidence": "src/pages/WebRmmsWork/WorkListPage.tsx:220"
       },
       {
         "step": 3,
-        "trigger": "tap «Tải thêm (n)» (shown while items < totalCount): same query, page + 1, rows appended",
+        "trigger": "Tải thêm (n): page+1 appended, summary from page 1",
         "apiRoute": "api/v1/maintenance/work-orders",
         "method": "GET",
-        "evidence": "src/pages/WebRmmsWork/WorkListPage.tsx:589"
+        "evidence": "src/pages/WebRmmsWork/WorkListPage.tsx:586"
       },
       {
         "step": 4,
-        "trigger": "open list: route catalog for filter sheet",
+        "trigger": "route options for filter sheet",
         "apiRoute": "api/v1/integration/road-routes/search",
         "method": "GET",
-        "evidence": "src/pages/WebRmmsWork/WorkListPage.tsx:288"
+        "evidence": "src/pages/WebRmmsWork/WorkListPage.tsx:291"
       },
       {
         "step": 5,
-        "trigger": "filter sheet «Người được giao việc»: type in SearchInput (nothing typed -> no call, shows «Gõ để tìm kiếm»); pick -> draft, «Áp dụng» saves + reloads, «Hôm nay» clears",
+        "trigger": "filter «Người được giao việc»: no call until typing",
         "apiRoute": "api/v1/maintenance/work-orders/assign-recipients",
         "method": "GET",
-        "evidence": "src/pages/WebRmmsWork/WorkListPage.tsx:637"
+        "evidence": "src/pages/WebRmmsWork/WorkListPage.tsx:638"
       },
       {
         "step": 6,
-        "trigger": "tap card -> /cong-viec/{id}",
+        "trigger": "tap card → detail with flags canChat/canProgress/canAssign/canReview/canForward/canClaim/canRequestExtension",
         "apiRoute": "api/v1/maintenance/work-orders/{id}",
         "method": "GET",
-        "evidence": "src/pages/WebRmmsWork/WorkDetailPage.tsx:62"
+        "evidence": "src/pages/WebRmmsWork/WorkDetailPage.tsx:90"
       },
       {
         "step": 7,
-        "trigger": "action buttons -> /cong-viec/trao-doi|tien-do|nhat-ky?id= · «Giao việc xử lý» -> /cong-viec?incidentId=&mode=assign (only when the work has an incident)",
-        "apiRoute": null,
-        "method": null,
-        "evidence": "src/pages/WebRmmsWork/paths.ts:13"
+        "trigger": "detail: due-extension history (error → hidden, button not blocked)",
+        "apiRoute": "api/v1/maintenance/work-orders/{id}/due-extensions",
+        "method": "GET",
+        "evidence": "src/pages/WebRmmsWork/WorkDetailPage.tsx:120"
       },
       {
         "step": 8,
-        "trigger": "assign form with incidentId: load incident (parallel with seed)",
-        "apiRoute": "api/v1/incident/incidents/{id}",
-        "method": "GET",
-        "evidence": "src/pages/WebRmmsWork/useAssignFormLoad.ts:52"
+        "trigger": "header Trao đổi (btn-mnt-detail-chat) → /cong-viec/trao-doi?id=; dock Cập nhật → tien-do, Nhật ký → nhat-ky, Giao việc xử lý → form of the incident",
+        "apiRoute": null,
+        "method": null,
+        "evidence": "src/pages/WebRmmsWork/WorkDetailPage.tsx:191"
       },
       {
         "step": 9,
-        "trigger": "assign form with incidentId: seed items + detectedAt + qty/unit of newest patrol finding (first card only)",
-        "apiRoute": "api/v1/maintenance/work-orders/assign-seed",
-        "method": "GET",
-        "evidence": "src/pages/WebRmmsWork/useAssignFormLoad.ts:53"
+        "trigger": "Chuyển tiếp sheet → forward (recipient required)",
+        "apiRoute": "api/v1/maintenance/work-orders/{id}/forward",
+        "method": "POST",
+        "evidence": "src/pages/WebRmmsWork/WorkDetailPage.tsx:355"
       },
       {
         "step": 10,
-        "trigger": "assign form with reportId: load patrol session",
-        "apiRoute": "api/v1/patrol/sessions/{id}",
-        "method": "GET",
-        "evidence": "src/pages/WebRmmsWork/useAssignFormLoad.ts:96"
+        "trigger": "Nhận việc (no confirm)",
+        "apiRoute": "api/v1/maintenance/work-orders/{id}/claim",
+        "method": "POST",
+        "evidence": "src/pages/WebRmmsWork/WorkDetailPage.tsx:359"
       },
       {
         "step": 11,
-        "trigger": "assign form direct (no incidentId, no reportId): no load call, one empty card, due base = form open time, route field shown",
-        "apiRoute": null,
-        "method": null,
-        "evidence": "src/pages/WebRmmsWork/AssignFormPage.tsx:124"
+        "trigger": "Xin gia hạn sheet {reasonGroup, reason, newDueAt}",
+        "apiRoute": "api/v1/maintenance/work-orders/{id}/due-extensions",
+        "method": "POST",
+        "evidence": "src/pages/WebRmmsWork/WorkDetailPage.tsx:289"
       },
       {
         "step": 12,
-        "trigger": "type in Hạng mục (search / add, with lineCode)",
-        "apiRoute": "api/v1/maintenance/damage-names",
-        "method": "GET",
-        "evidence": "src/shared/damageName/DamageNameField.tsx:96"
+        "trigger": "Duyệt / Từ chối {approve, note}",
+        "apiRoute": "api/v1/maintenance/work-orders/due-extensions/{extensionId}/decide",
+        "method": "POST",
+        "evidence": "src/pages/WebRmmsWork/WorkDetailPage.tsx:307"
       },
       {
         "step": 13,
-        "trigger": "type in Đơn vị tính",
-        "apiRoute": "api/v1/maintenance/measure-units",
+        "trigger": "/tuan-kiem/gia-han list by status",
+        "apiRoute": "api/v1/maintenance/work-orders/due-extensions",
         "method": "GET",
-        "evidence": "src/services/measureUnit/endpoint.ts:22"
+        "evidence": "src/pages/WebRmmsWork/DueExtensionListPage.tsx:46"
       },
       {
         "step": 14,
-        "trigger": "type in Người nhận (optional departmentId)",
-        "apiRoute": "api/v1/maintenance/work-orders/assign-recipients",
+        "trigger": "assign from incident: incident",
+        "apiRoute": "api/v1/incident/incidents/{id}",
         "method": "GET",
-        "evidence": "src/services/patrol/lookups.ts:387"
+        "evidence": "src/pages/WebRmmsWork/useAssignFormLoad.ts:60"
       },
       {
         "step": 15,
-        "trigger": "type in Tổ/Đơn vị bảo dưỡng",
+        "trigger": "assign from incident: seed",
+        "apiRoute": "api/v1/maintenance/work-orders/assign-seed",
+        "method": "GET",
+        "evidence": "src/pages/WebRmmsWork/useAssignFormLoad.ts:61"
+      },
+      {
+        "step": 16,
+        "trigger": "assign from finding (findingId)",
+        "apiRoute": "api/v1/patrol/findings/{id}",
+        "method": "GET",
+        "evidence": "src/pages/WebRmmsWork/useAssignFormLoad.ts:104"
+      },
+      {
+        "step": 17,
+        "trigger": "assign from report",
+        "apiRoute": "api/v1/patrol/sessions/{id}",
+        "method": "GET",
+        "evidence": "src/pages/WebRmmsWork/useAssignFormLoad.ts:131"
+      },
+      {
+        "step": 18,
+        "trigger": "direct assign: no load call, due base = form open, workType inspect",
+        "apiRoute": null,
+        "method": null,
+        "evidence": "src/pages/WebRmmsWork/AssignFormPage.tsx:141"
+      },
+      {
+        "step": 19,
+        "trigger": "pick damage name (search / create)",
+        "apiRoute": "api/v1/maintenance/damage-names",
+        "method": "GET",
+        "evidence": "src/pages/WebRmmsWork/AssignItemCard.tsx:78"
+      },
+      {
+        "step": 20,
+        "trigger": "pick unit",
+        "apiRoute": "api/v1/maintenance/measure-units",
+        "method": "GET",
+        "evidence": "src/pages/WebRmmsWork/AssignItemCard.tsx:131"
+      },
+      {
+        "step": 21,
+        "trigger": "pick recipient / team",
         "apiRoute": "api/v1/maintenance/work-orders/assign-departments",
         "method": "GET",
         "evidence": "src/services/patrol/lookups.ts:433"
       },
       {
-        "step": 16,
-        "trigger": "tap Giao (joint: 1 order, split: 1 order per card)",
+        "step": 22,
+        "trigger": "submit assign {incidentId?, routeName, mode, workType?, description, note, allowSelf?, findingId?, mediaIds?, orders[]}",
         "apiRoute": "api/v1/maintenance/work-orders/assign",
         "method": "POST",
-        "evidence": "src/pages/WebRmmsWork/AssignFormPage.tsx:237"
+        "evidence": "src/pages/WebRmmsWork/AssignFormPage.tsx:293"
       },
       {
-        "step": 17,
-        "trigger": "after assign when incidentId (first order recipient, error swallowed)",
+        "step": 23,
+        "trigger": "then assign the incident (errors swallowed)",
         "apiRoute": "api/v1/incident/incidents/{id}/assign",
         "method": "POST",
-        "evidence": "src/pages/WebRmmsWork/AssignFormPage.tsx:242"
+        "evidence": "src/pages/WebRmmsWork/AssignFormPage.tsx:298"
       }
     ],
     "rules": [
       {
         "kind": "permission",
-        "text": "UI_PERMISSION_OFF = true: list coi mọi người giao được việc, không chỉ xem; chi tiết bỏ qua cờ canChat/canProgress/canAssign của server; form giao mở cho mọi người",
-        "evidence": "src/services/auth/uiPermission.ts:6"
+        "text": "UI_PERMISSION_OFF = false (since 2026-12-22): buttons follow codes the API accepts (apiGate), menus follow the package (menuAccess)",
+        "evidence": "src/services/auth/uiPermission.ts:5"
       },
       {
         "kind": "permission",
-        "text": "Khi tắt cờ: giao việc = có rmms-mobile:incident:assign; chỉ xem = mọi mã quyền đều kết thúc :read",
-        "evidence": "src/services/auth/rmmsMobilePerm.ts:44"
+        "text": "Tab / root /cong-viec: menu rmms-mobile-cong-viec needs rmms-mobile:work:read (+ package menuItems when present); blocked root → home; /cong-viec/:id is not a menu root",
+        "evidence": "src/services/auth/menuAccess.ts:23"
       },
       {
         "kind": "permission",
-        "text": "Chưa thấy trong code cổng khách / kiểm tra token ở /cong-viec",
-        "evidence": "src/pages/WebRmmsWork/WorkListPage.tsx:201"
+        "text": "Read-only = every code ends with :read → list hides chat/progress/assign; detail keeps only Nhật ký when done",
+        "evidence": "src/services/auth/rmmsMobilePerm.ts:46"
       },
       {
         "kind": "permission",
-        "text": "BE list/chi tiết: rmms-field:work-orders:read | rmms-mobile:work:read",
+        "text": "FE assign (hub row + form) = incident:assign AND one of work-orders:write | work:complete | work:book",
+        "evidence": "src/pages/WebRmmsIncident/camIncidentAccess.ts:19"
+      },
+      {
+        "kind": "permission",
+        "text": "BE list/detail/extension reads: work-orders:read | work:read; assign-*: work-orders:write | work:complete | work:book; forward adds incident:assign; claim: work-orders:write | incident:assign",
         "evidence": "api/src/RMMS.Service.Api/Domains/Maintenance/Controllers/WorkOrdersController.cs:66"
       },
       {
         "kind": "permission",
-        "text": "BE assign-seed / assign-recipients / assign-departments / POST assign / POST tạo: rmms-field:work-orders:write | rmms-mobile:work:complete | rmms-mobile:work:book (FE mở form theo incident:assign; ô lọc «Người được giao việc» của list cũng gọi assign-recipients)",
-        "evidence": "api/src/RMMS.Service.Api/Domains/Maintenance/Controllers/WorkOrdersController.cs:157"
+        "text": "Due extension: ask endpoint write|complete|book|incident:assign, decide adds finding:confirm + work-order:approve-extension",
+        "evidence": "api/src/RMMS.Service.Api/Domains/Maintenance/Controllers/WorkOrderDueExtensionsController.cs:57"
       },
       {
         "kind": "permission",
-        "text": "BE giao sự cố: rmms-mobile:incident:assign",
-        "evidence": "api/src/RMMS.Service.Api/Domains/Incident/Controllers/IncidentsController.cs:190"
+        "text": "Caller flags: assign = incident:assign or unrestricted; read-only = all :read; review = finding:confirm",
+        "evidence": "api/src/RMMS.Service.Api/Domains/Maintenance/Services/WorkOrderActionRules.cs:23"
       },
       {
         "kind": "permission",
-        "text": "Phạm vi BE: xem hệ thống -> cả công ty; trưởng nhóm -> việc của người trong grant + chưa giao; phạm vi đoạn tuyến -> mình + grant, không gồm chưa giao. Ngoài phạm vi -> 404; khác đơn vị ngoài allowed_company_ids -> 403",
-        "evidence": "api/src/RMMS.Service.Api/Domains/Maintenance/Services/WorkOrderService.cs:1297"
+        "text": "canChat = assignee | incident reporter | may assign; canProgress = assignee, open, not awaiting review; canAssign = may assign, open",
+        "evidence": "api/src/RMMS.Service.Api/Domains/Maintenance/Services/WorkOrderActionRules.cs:36"
+      },
+      {
+        "kind": "permission",
+        "text": "canForward = may assign + status new (holding the work is not enough)",
+        "evidence": "api/src/RMMS.Service.Api/Domains/Maintenance/Services/WorkOrderActionRules.cs:79"
+      },
+      {
+        "kind": "permission",
+        "text": "canRequestExtension = assignee (unrestricted admin too) + status new/in_progress",
+        "evidence": "api/src/RMMS.Service.Api/Domains/Maintenance/Services/WorkOrderActionRules.cs:90"
+      },
+      {
+        "kind": "permission",
+        "text": "canClaim = may assign + status new + not already theirs",
+        "evidence": "api/src/RMMS.Service.Api/Domains/Maintenance/Services/WorkOrderActionRules.cs:104"
+      },
+      {
+        "kind": "permission",
+        "text": "Other company → canAssign/canReview/canForward/canClaim/canRequestExtension false",
+        "evidence": "api/src/RMMS.Service.Api/Domains/Maintenance/Services/WorkOrderService.cs:315"
       },
       {
         "kind": "state",
-        "text": "Lọc «Người được giao việc» (query user = username): chỉ thu hẹp trong phạm vi người xem; khớp UserId, hoặc EmployeeCode / AssigneeCode = mã nhân viên, hoặc AssigneeCode = username (không phân biệt hoa thường); không so AssigneeName; áp trước khi dựng dải nhóm và đếm totalCount",
+        "text": "Detail buttons: chat by canChat (header); progress open (awaiting_review → canReview); assign canAssign + open + has incident; forward canForward; claim canClaim + new; ext canRequestExtension + new/in_progress + no pending; log when done",
+        "evidence": "src/pages/WebRmmsWork/WorkDetailPage.tsx:168"
+      },
+      {
+        "kind": "state",
+        "text": "Phương án B dockActions(on, prefer?): order progress·assign·forward·claim·ext; primary = prefer → assign → first; secondary = next; extra ext → due block, forward/claim → assignee block; prefer progress at awaiting_review",
+        "evidence": "src/pages/WebRmmsWork/workDetailView.ts:102"
+      },
+      {
+        "kind": "state",
+        "text": "List card buttons: chat unless read-only (no canChat), progress unless done/cancelled, log when done, assign when not read-only and has incidentId; no forward/claim/ext on list",
+        "evidence": "src/pages/WebRmmsWork/WorkListPage.tsx:473"
+      },
+      {
+        "kind": "validation",
+        "text": "Forward: 404 out of scope; 403 not new / no right; recipient required; not self; not current holder",
+        "evidence": "api/src/RMMS.Service.Api/Domains/Maintenance/Services/WorkOrderService.cs:775"
+      },
+      {
+        "kind": "validation",
+        "text": "Ask extension: only assignee (403), new/in_progress, one pending per work, group in 5 values, reason 1–1000, new due after current",
+        "evidence": "api/src/RMMS.Service.Api/Domains/Maintenance/Services/WorkOrderDueExtensionService.cs:137"
+      },
+      {
+        "kind": "validation",
+        "text": "Decide: pending only; admin | finding:confirm | approve-extension code | manager of assignee/requester; not own; reject needs note; approve sets DueAt and clears overdue marks",
+        "evidence": "api/src/RMMS.Service.Api/Domains/Maintenance/Services/WorkOrderDueExtensionService.cs:182"
+      },
+      {
+        "kind": "permission",
+        "text": "Scope: unrestricted all; segment-scoped self + grants (no unassigned); else grants (+ unassigned); plus followed work (assigner, incident reporter, patrol of source finding; WorkOrderFollow:FollowersSeeWork default on)",
+        "evidence": "api/src/RMMS.Service.Api/Domains/Maintenance/Services/WorkOrderService.cs:1674"
+      },
+      {
+        "kind": "state",
+        "text": "Assignee filter user only narrows the scope; matches UserId/EmployeeCode/AssigneeCode (no name)",
         "evidence": "api/src/RMMS.Service.Api/Domains/Patrol/Services/PatrolUserFilter.cs:51"
       },
       {
         "kind": "state",
-        "text": "FE lọc người: nháp trong sheet, «Áp dụng» ghi sessionStorage, «Hôm nay» bỏ lọc người; URL group/from/to không đè người đã lưu",
-        "evidence": "src/pages/WebRmmsWork/WorkListPage.tsx:298"
+        "text": "Carry-over only when fromDate present and today (ICT) in range",
+        "evidence": "api/src/RMMS.Service.Api/Domains/IssueHub/CarryOverRules.cs:26"
       },
       {
         "kind": "state",
-        "text": "Việc tồn (carry): chỉ khi query carry=1|true, có fromDate và hôm nay (ICT) nằm trong khoảng lọc; khi đó việc chưa done/cancelled bỏ qua mốc DueAt >= từ (vẫn cần CreatedAt < đến+1). Khoảng lọc trong quá khứ -> không đổi",
-        "evidence": "api/src/RMMS.Service.Api/Domains/IssueHub/CarryOverRules.cs:60"
-      },
-      {
-        "kind": "state",
-        "text": "Cửa sổ ngày mặc định: DueAt >= từ và CreatedAt < đến+1 (ICT)",
-        "evidence": "api/src/RMMS.Service.Api/Domains/Maintenance/Services/WorkOrderService.cs:138"
-      },
-      {
-        "kind": "state",
-        "text": "overdue=1: bỏ status, áp cửa sổ ngày (kèm việc tồn) rồi DueAt < đến+1 (ICT) và chưa done/cancelled; thiếu toDate -> rỗng",
-        "evidence": "api/src/RMMS.Service.Api/Domains/Maintenance/Services/WorkOrderService.cs:141"
-      },
-      {
-        "kind": "state",
-        "text": "Số đếm hub issue-hub/counts dùng cùng cửa sổ + carry (không nhận user)",
-        "evidence": "api/src/RMMS.Service.Api/Domains/Maintenance/Services/WorkOrderService.cs:1164"
+        "text": "Overdue chip: cutoff = end of «Đến» day but never later than now; missing toDate → empty; hub count same cutoff",
+        "evidence": "api/src/RMMS.Service.Api/Domains/Cuc/CucDashboardRules.cs:75"
       },
       {
         "kind": "validation",
-        "text": "BE list: pageSize 50/100/200/500 (khác -> 50); status/workType lạ -> 422; tuyến khớp mã hoặc tên; sắp DueAt giảm rồi Id giảm (ổn định giữa các trang)",
-        "evidence": "api/src/RMMS.Service.Api/Domains/Maintenance/Services/WorkOrderService.cs:88"
-      },
-      {
-        "kind": "state",
-        "text": "FE «Tải thêm (n)» hiện khi items.length < totalCount; n = totalCount - đã tải",
-        "evidence": "src/pages/WebRmmsWork/WorkListPage.tsx:583"
-      },
-      {
-        "kind": "state",
-        "text": "Cờ server: chỉ xem tắt hết; canProgress = người được giao, chưa đóng, không chờ đánh giá; canAssign = có incident:assign (hoặc xem hệ thống), chưa đóng; canChat = người được giao | người báo | có quyền giao; canReview = awaiting_review + finding:confirm + không phải việc mình",
-        "evidence": "api/src/RMMS.Service.Api/Domains/Maintenance/Services/WorkOrderActionRules.cs:36"
-      },
-      {
-        "kind": "state",
-        "text": "Nút chi tiết: Trao đổi theo canChat; Cập nhật khi chưa đóng (chờ đánh giá -> chỉ khi canReview); Giao việc xử lý khi chưa đóng và việc có sự cố (-> form giao của sự cố); Nhật ký khi done; chỉ xem -> chỉ Nhật ký khi done",
-        "evidence": "src/pages/WebRmmsWork/workDetailView.ts:59"
-      },
-      {
-        "kind": "state",
-        "text": "Nút thẻ list: Trao đổi ẩn khi chỉ xem; Cập nhật khi không done/cancelled; Nhật ký khi done; «Giao việc xử lý» (-> form giao của sự cố) khi không chỉ xem và việc có incidentId",
-        "evidence": "src/pages/WebRmmsWork/WorkListPage.tsx:470"
-      },
-      {
-        "kind": "permission",
-        "text": "Hàng «Giao việc xử lý» chỉ khi canAssign; có incidentId -> form giao cho sự cố, không -> form giao trực tiếp /cong-viec?mode=assign",
-        "evidence": "src/pages/WebRmmsWork/WorkListPage.tsx:330"
-      },
-      {
-        "kind": "permission",
-        "text": "Form giao không có quyền -> toast «Không có quyền giao việc.» + replace /cong-viec",
-        "evidence": "src/pages/WebRmmsWork/AssignFormPage.tsx:162"
+        "text": "List: pageSize 50/100/200/500; bad status/workType → 422; sort DueAt desc then Id desc",
+        "evidence": "api/src/RMMS.Service.Api/Domains/Maintenance/Services/WorkOrderService.cs:96"
       },
       {
         "kind": "required",
-        "text": "Khóa nút Giao theo thứ tự: hạng mục -> Trường hợp (khi nhiều mức) -> khối lượng hợp lệ -> đơn vị tính khi có khối lượng -> Người nhận -> Tổ/Đơn vị bảo dưỡng -> Hạn (giao riêng: từng thẻ) -> tuyến + cột Km đầu. Lý do hiện trên dock, không toast. Thiếu nguồn không còn khóa (giao trực tiếp)",
-        "evidence": "src/pages/WebRmmsWork/assignForm.ts:135"
+        "text": "Assign lock order: inspect → content, person, team, due; else item, case, qty, unit, person/team/due (per card when split); then route + Km",
+        "evidence": "src/pages/WebRmmsWork/assignForm.ts:153"
       },
       {
         "kind": "state",
-        "text": "Hạn = mốc + thời gian cho phép của mức đã chọn (mốc = lúc phát hiện; giao trực tiếp = lúc mở form); giao chung lấy hạn sớm nhất; không có thời gian cho phép -> người giao nhập; sửa được; hạn đã qua vẫn giao được, hiện «Quá hạn»",
-        "evidence": "src/pages/WebRmmsWork/assignForm.ts:79"
+        "text": "Work type only without incident (direct default inspect, finding default repair); inspect hides mode and items, due input open",
+        "evidence": "src/pages/WebRmmsWork/AssignFormPage.tsx:147"
       },
       {
         "kind": "state",
-        "text": "«Cách giao» mặc định giao chung, chỉ hiện khi >= 2 hạng mục; giao chung -> 1 việc, giao riêng -> mỗi thẻ 1 việc",
-        "evidence": "src/pages/WebRmmsWork/AssignFormPage.tsx:315"
+        "text": "Due = base + allowed minutes; base = detected (incident/finding) or form open (direct); joint = earliest; Sửa hạn overrides",
+        "evidence": "src/pages/WebRmmsWork/assignForm.ts:85"
+      },
+      {
+        "kind": "state",
+        "text": "Segment toggle: unchecked clears end point and omits lyTrinhDen",
+        "evidence": "src/pages/WebRmmsWork/AssignFormPage.tsx:350"
       },
       {
         "kind": "validation",
-        "text": "BE POST assign (422, không tạo việc nào): mode joint|split; tuyến; giao chung đúng 1 việc; <= 50 việc; mỗi việc cần tiêu đề, mã người nhận, Tổ/Đơn vị, hạn, >= 1 hạng mục (giao riêng đúng 1); khối lượng kèm đơn vị đang hoạt động; người nhận tìm được theo mã / username; không giao cho chính mình; incidentId không bắt buộc",
-        "evidence": "api/src/RMMS.Service.Api/Domains/Maintenance/Services/WorkOrderService.cs:482"
+        "text": "allowSelf only for a caller who may assign (403); otherwise self-assign → 422",
+        "evidence": "api/src/RMMS.Service.Api/Domains/Maintenance/Services/WorkOrderService.cs:373"
       },
       {
         "kind": "validation",
-        "text": "BE POST tạo thường: tuyến, loại, trạng thái, hạn bắt buộc; workType ∈ repair|inspect|emergency; status ∈ new|in_progress|awaiting_review|done|cancelled; tiến độ 0–100 -> 422",
-        "evidence": "api/src/RMMS.Service.Api/Domains/Maintenance/Services/WorkOrderService.cs:1263"
+        "text": "POST assign 422: mode joint|split, route, joint = 1 order, ≤ 50, title/assignee/team/due, ≥ 1 check except inspect, split = 1 check, incident → repair, qty with active unit, mediaIds guid ≤ 10, findingId in scope",
+        "evidence": "api/src/RMMS.Service.Api/Domains/Maintenance/Services/WorkOrderService.cs:565"
+      },
+      {
+        "kind": "validation",
+        "text": "POST create: route/type/status/due required; enums; progress 0–100",
+        "evidence": "api/src/RMMS.Service.Api/Domains/Maintenance/Services/WorkOrderService.cs:1640"
+      },
+      {
+        "kind": "state",
+        "text": "Status names one table FE + BE: new Chờ xử lý · in_progress Đang xử lý · awaiting_review Chờ đánh giá · done Đã hoàn thành · cancelled Đã hủy · other Chưa phân loại",
+        "evidence": "api/src/RMMS.Service.Api/Domains/Maintenance/Services/WorkOrderStatusRules.cs:18"
+      },
+      {
+        "kind": "state",
+        "text": "Overdue reminder job: default on, 15 min, new/in_progress, due within 7 days, once per due to assignee + assigner; escalate to manager after 24 h",
+        "evidence": "api/src/RMMS.Service.Api/Domains/Maintenance/Services/WorkOrderOverdueReminder.cs:10"
+      },
+      {
+        "kind": "validation",
+        "text": "Off-site photo (progress screen): reason ≤ 500, performedAt not future, not before previous milestone; list flag HasOffSitePhoto not used by FE",
+        "evidence": "api/src/RMMS.Service.Api/Domains/Maintenance/Services/WorkOrderOffSiteRules.cs:9"
+      },
+      {
+        "kind": "state",
+        "text": "Leave dirty form → LeaveConfirmModal (leaving clears the draft)",
+        "evidence": "src/pages/WebRmmsWork/AssignFormPage.tsx:193"
       }
     ],
     "native": {
@@ -420,201 +572,252 @@
           "screen": "WorkListPage",
           "blocks": [
             "Header (tiêu đề + action Lọc)",
-            "ManagerFilterBand (badge gồm tên người đang lọc · nhóm Khu/Văn phòng/Phòng)",
+            "ManagerFilterBand",
             "SearchInput",
-            "Chip row (Tất cả TT · Chờ xử lý · Đang xử lý · Đã hoàn thành · Quá hạn)",
-            "ScopeNote (incidentId)",
+            "Chip row trạng thái + Quá hạn",
+            "ScopeNote",
             "HubRow «Giao việc xử lý»",
-            "List card (tiêu đề · đơn vị · Tuyến/Lý trình · người · SĐT gọi · thời gian giao · hạn Còn/Quá hạn · tình trạng · icon actions)",
+            "List card (… Người giao … icon actions)",
             "Loading",
             "EmptyState",
             "Button «Tải thêm (n)»",
-            "BottomSheet Bộ lọc (Select tuyến · SearchInput «Người được giao việc»: chưa gõ hiện «Gõ để tìm kiếm», có nút xóa · DatePicker Từ/Đến · Hôm nay/Áp dụng)"
+            "BottomSheet Bộ lọc (Select tuyến · SearchInput người được giao · DatePicker Từ/Đến · Hôm nay/Áp dụng)"
           ],
           "mapRef": "docs/html-to-native-map.md"
         },
         {
           "screen": "WorkDetailPage",
           "blocks": [
-            "SummaryCard (mã · chip trạng thái · tiêu đề · vị trí · Hạn + pill · Giao lúc · ProgressBar · người + SĐT + nút gọi)",
-            "SectionLabel «Hạng mục cần làm» + danh sách hạng mục (tên · dòng kiểm tra · khối lượng)",
-            "SectionLabel «Thông tin vấn đề» + IncidentListCard",
-            "SectionLabel «Tiến trình xử lý» + Timeline",
+            "Header action «Trao đổi» (canChat)",
+            "SummaryCard (mã · trạng thái · loại · tiêu đề · vị trí · hạn + pill · [Xin gia hạn] · Giao lúc · Người giao · ProgressBar · người được giao + gọi · [Chuyển tiếp / Nhận việc])",
+            "Hạng mục cần làm",
+            "IncidentListCard",
+            "Ảnh giao kèm",
+            "Timeline",
+            "Lịch sử gia hạn (DueExtensionCard + Duyệt/Từ chối)",
             "WatchOnly note",
-            "ActionDock (phụ: Cập nhật · Giao việc xử lý (khi việc có sự cố) · Nhật ký; chính: Trao đổi)"
+            "ActionDock ≤ 2 + Nhật ký (dockActions)",
+            "Dialog Chuyển tiếp",
+            "Dialog Xin gia hạn",
+            "Dialog Duyệt/Từ chối"
           ],
           "mapRef": "docs/html-to-native-map.md"
         },
         {
           "screen": "AssignFormPage",
           "blocks": [
-            "Từ sự cố: IncidentListCard sự cố + link «Sửa tuyến, lý trình»",
-            "Từ báo cáo ca: dòng nguồn · Giao trực tiếp: SectionLabel «Tuyến, lý trình»",
-            "RouteChainageField (tuyến + km đầu-cuối; hiện sẵn khi không có sự cố)",
-            "Radio «Cách giao» (Giao chung / Giao riêng từng hạng mục, khi >= 2 hạng mục)",
-            "Card Hạng mục cần làm (SearchInput Hạng mục thêm/xóa · chip Trường hợp · Khối lượng + SearchInput Đơn vị tính · Thời gian cho phép)",
-            "DueBox (mốc tính · Hạn xử lý · Quá hạn · Sửa hạn -> DateTime)",
-            "SearchInput Người nhận (chưa gõ hiện «Gõ để tìm kiếm»)",
-            "SearchInput Tổ/Đơn vị bảo dưỡng (tự điền)",
+            "IncidentListCard + Sửa tuyến, lý trình (từ sự cố)",
+            "Loại việc 3 cột (không có sự cố)",
+            "Thẻ dòng tuần kiểm (findingId)",
+            "RouteChainageField + Đoạn lý trình",
+            "Nội dung công việc (việc kiểm tra)",
+            "Cách giao (≥ 2 hạng mục)",
+            "Thẻ hạng mục",
+            "Hạn và người nhận",
             "TextArea Ghi chú",
-            "LockReason text",
-            "Dock Hủy/Giao {n} việc",
+            "Lock reason",
+            "Dock Hủy / Giao {n} việc",
             "LeaveConfirm dialog"
+          ],
+          "mapRef": "docs/html-to-native-map.md"
+        },
+        {
+          "screen": "DueExtensionListPage",
+          "blocks": [
+            "Chip row pending/approved/rejected/all",
+            "DueExtensionCard list + Mở công việc",
+            "Xem thêm",
+            "Dialog Duyệt/Từ chối"
           ],
           "mapRef": "docs/html-to-native-map.md"
         }
       ],
       "nativeOnly": [
-        "tel: gọi người được giao",
-        "online/offline",
-        "timer đếm hạn + refresh khi foreground",
-        "DateTime picker giờ máy"
+        "tel: call to assignee (workFacts.tsx:151, WorkDetailPage.tsx:474)",
+        "online/offline listener (WorkListPage.tsx:182)",
+        "due timer + refresh on foreground (workFacts.tsx:57)",
+        "device DateTime picker for due / new due (AssignDueBox.tsx:86, DueExtensionParts.tsx:245)",
+        "local form draft (AssignFormPage.tsx:176)"
       ]
     }
   },
   "sources": [
     {
       "repo": "Linm.Web.RMMS.Mobile",
-      "branch": "dev",
+      "branch": "fix-cuc-12",
       "path": "src/pages/WebRmmsWork/WorkListPage.tsx",
-      "sha1": "67cb62b8c9566719036d3871a6ef8f0915beabfb"
+      "sha1": "ccef3c8250ab3550395deaf15619f04a0179b92b"
     },
     {
       "repo": "Linm.Web.RMMS.Mobile",
-      "branch": "dev",
+      "branch": "fix-cuc-12",
       "path": "src/pages/WebRmmsWork/WorkDetailPage.tsx",
-      "sha1": "f2a485a611a5f3534a1a5619c530bda5bad29fef"
+      "sha1": "d4a2f7ccb1c9ba7672a5cae90f85f654d3b8dcfa"
     },
     {
       "repo": "Linm.Web.RMMS.Mobile",
-      "branch": "dev",
+      "branch": "fix-cuc-12",
       "path": "src/pages/WebRmmsWork/AssignFormPage.tsx",
-      "sha1": "9ff4e7450e002efb84bdaf483f9947a2049784c1"
+      "sha1": "e0dfe9164eded22baccfba3a983bddba65f906ff"
     },
     {
       "repo": "Linm.Web.RMMS.Mobile",
-      "branch": "dev",
+      "branch": "fix-cuc-12",
       "path": "src/pages/WebRmmsWork/useAssignFormLoad.ts",
-      "sha1": "7f76fc2d323522ed7e2c0548045cdeef083876b4"
+      "sha1": "c9f613a8f54952ca546f7b5636395f4f70b6625d"
     },
     {
       "repo": "Linm.Web.RMMS.Mobile",
-      "branch": "dev",
+      "branch": "fix-cuc-12",
       "path": "src/pages/WebRmmsWork/assignForm.ts",
-      "sha1": "dff1b82ccb1584abb5bfb00dcea3f169a880b181"
+      "sha1": "f7a2dc1182ddf8fc2a532c7c437dd87e2b3959f6"
     },
     {
       "repo": "Linm.Web.RMMS.Mobile",
-      "branch": "dev",
+      "branch": "fix-cuc-12",
       "path": "src/pages/WebRmmsWork/AssignItemCard.tsx",
       "sha1": "685390459253ac74b3db19728f1513907fd9f93a"
     },
     {
       "repo": "Linm.Web.RMMS.Mobile",
-      "branch": "dev",
+      "branch": "fix-cuc-12",
       "path": "src/pages/WebRmmsWork/AssignModeField.tsx",
       "sha1": "aa4440faee4dfaaf45fe661ddd6d1c05e0d2a6c1"
     },
     {
       "repo": "Linm.Web.RMMS.Mobile",
-      "branch": "dev",
+      "branch": "fix-cuc-12",
       "path": "src/pages/WebRmmsWork/AssignPartyFields.tsx",
       "sha1": "542ab05bbaf7c27163a5fa75870bb60434c3047c"
     },
     {
       "repo": "Linm.Web.RMMS.Mobile",
-      "branch": "dev",
+      "branch": "fix-cuc-12",
       "path": "src/pages/WebRmmsWork/AssignDueBox.tsx",
-      "sha1": "54de722d9ff51381159098bde52ea82aad30a7d0"
+      "sha1": "bf692f0fd74ec70decfe14fa6dc6966eb8e53cf4"
     },
     {
       "repo": "Linm.Web.RMMS.Mobile",
-      "branch": "dev",
+      "branch": "fix-cuc-12",
+      "path": "src/pages/WebRmmsWork/AssignTypeField.tsx",
+      "sha1": "8cdbb2f3b4267266351de5110012e091554e6dbb"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "fix-cuc-12",
       "path": "src/pages/WebRmmsWork/assignIncidentCard.ts",
       "sha1": "6b02333db2fab12edcd7f562536df8fcb90d4cea"
     },
     {
       "repo": "Linm.Web.RMMS.Mobile",
-      "branch": "dev",
+      "branch": "fix-cuc-12",
+      "path": "src/pages/WebRmmsWork/WorkForwardSheet.tsx",
+      "sha1": "6704c7bc586ce22daa908262c104a45c537ee7de"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "fix-cuc-12",
+      "path": "src/pages/WebRmmsWork/DueExtensionParts.tsx",
+      "sha1": "bfab12d8a5e5f4d328a0820c7fa5ae5ecff43d6b"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "fix-cuc-12",
+      "path": "src/pages/WebRmmsWork/DueExtensionListPage.tsx",
+      "sha1": "b91b308ffe6f2d87d5f8307bc5368eab1dff8ce3"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "fix-cuc-12",
+      "path": "src/pages/WebRmmsWork/dueExtension.ts",
+      "sha1": "e532346e22c06b3e98c4aee3b5876297744e40a7"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "fix-cuc-12",
       "path": "src/pages/WebRmmsWork/WorkOrderMiniCard.tsx",
-      "sha1": "e6f6cb298122d9d19749bcd1895065517610193a"
+      "sha1": "b2e8464bb1f31d48f36fadaae01f68fadd5315f9"
     },
     {
       "repo": "Linm.Web.RMMS.Mobile",
-      "branch": "dev",
+      "branch": "fix-cuc-12",
       "path": "src/pages/WebRmmsWork/workFacts.tsx",
-      "sha1": "806911c2b95b86a65a71d98cc80906c6b3a4d43d"
+      "sha1": "9bd881cd9eca8676a6dd7c1a55649610433fecd5"
     },
     {
       "repo": "Linm.Web.RMMS.Mobile",
-      "branch": "dev",
+      "branch": "fix-cuc-12",
       "path": "src/pages/WebRmmsWork/workDetailView.ts",
-      "sha1": "5e9853c25de0eaeb0776b237122a79d39d356c80"
+      "sha1": "9cc72ad1b9398f92d4067d8384094ea58a1043a5"
     },
     {
       "repo": "Linm.Web.RMMS.Mobile",
-      "branch": "dev",
+      "branch": "fix-cuc-12",
+      "path": "src/pages/WebRmmsWork/workDetailView.test.ts",
+      "sha1": "4b535c5fcabafa0e65bc1b9b53f82f7bcfb4706c"
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "fix-cuc-12",
       "path": "src/pages/WebRmmsWork/paths.ts",
       "sha1": "c92383b157bbb9668d45190536686c038a263fe1"
     },
     {
       "repo": "Linm.Web.RMMS.Mobile",
-      "branch": "dev",
+      "branch": "fix-cuc-12",
       "path": "src/pages/WebRmmsWork/WebRmmsWorkLayout.tsx",
       "sha1": "3404218f643d5a3d5c59351d87af76aebee82843"
     },
     {
       "repo": "Linm.Web.RMMS.Mobile",
-      "branch": "dev",
+      "branch": "fix-cuc-12",
       "path": "src/pages/WebRmmsWork/tt41HangMuc.ts",
       "sha1": "f24f1403297bdc71aad891acdbb0e1b13e8209ec"
     },
     {
       "repo": "Linm.Web.RMMS.Mobile",
-      "branch": "dev",
+      "branch": "fix-cuc-12",
       "path": "src/pages/WebRmmsWork/WorkPeerPages.tsx",
       "sha1": "3c37aa1c45fa23628f1dcecd771f093214bee384"
     },
     {
       "repo": "Linm.Web.RMMS.Mobile",
-      "branch": "dev",
+      "branch": "fix-cuc-12",
       "path": "src/pages/WebRmmsWork/index.ts",
       "sha1": "d270ebcb545c772123d3ac4d2ad00f361160bd9f"
     },
     {
       "repo": "Linm.Web.RMMS.Mobile",
-      "branch": "dev",
+      "branch": "fix-cuc-12",
       "path": "src/pages/WebRmmsWork/lookupStatic.ts",
-      "anchors": [
-        "'work.filter.user",
-        "'assign.assigneeIdle'"
-      ],
-      "span": 1,
-      "sha1": "8b52a00f722ede9d37642767ac84616f9d56ec55"
+      "sha1": "40a7c95f544f62d4395225ce3452f8cf53e1d590"
     },
     {
       "repo": "Linm.Web.RMMS.Mobile",
-      "branch": "dev",
+      "branch": "fix-cuc-12",
       "path": "src/index.tsx",
-      "sha1": "6ac4838efb30f418a8dfc6619c59789fb2a1f735",
+      "sha1": "85cab08b09d683eb4cd8625fa5a060e08b3ddb79",
       "anchors": [
-        "path=\"cong-viec\" element={<WebRmmsWorkLayout />}"
+        "path=\"cong-viec\" element={<WebRmmsWorkLayout />}",
+        "<Route path=\"tuan-kiem/gia-han\" element={<DueExtensionListPage />} />"
       ],
       "span": 4
     },
     {
       "repo": "Linm.Web.RMMS.Mobile",
-      "branch": "dev",
+      "branch": "fix-cuc-12",
       "path": "src/services/patrol/endpoint.ts",
-      "sha1": "21fcaac762997d4263cceb714d302758d328346f",
+      "sha1": "7e22d73dd01feca41a70d89932bfc6b01fcb41a3",
       "anchors": [
-        "export type WorkOrderListQuery = {"
+        "export type WorkOrderListQuery = {",
+        "const res = await apiClient.get<BffResponse<WorkOrderDto>>(`${WO_BASE}/${id}`);",
+        "forward: async (id: string, body: ForwardWorkOrderRequest) => {"
       ],
-      "span": 105
+      "span": 55
     },
     {
       "repo": "Linm.Web.RMMS.Mobile",
-      "branch": "dev",
+      "branch": "fix-cuc-12",
       "path": "src/services/incident/endpoint.ts",
       "sha1": "4cb46cc0b27dcf018c41c4a267327924a9774b1c",
       "anchors": [
@@ -624,7 +827,7 @@
     },
     {
       "repo": "Linm.Web.RMMS.Mobile",
-      "branch": "dev",
+      "branch": "fix-cuc-12",
       "path": "src/services/patrol/lookups.ts",
       "sha1": "df5636596fd17b32f5d6e418ed278d2f42f15669",
       "anchors": [
@@ -637,7 +840,7 @@
     },
     {
       "repo": "Linm.Web.RMMS.Mobile",
-      "branch": "dev",
+      "branch": "fix-cuc-12",
       "path": "src/services/issueHub/endpoint.ts",
       "sha1": "ece35341d4ee31c161c1a9510bbf359f13b4109a",
       "anchors": [
@@ -647,7 +850,7 @@
     },
     {
       "repo": "Linm.Web.RMMS.Mobile",
-      "branch": "dev",
+      "branch": "fix-cuc-12",
       "path": "src/services/measureUnit/endpoint.ts",
       "sha1": "d848d329ef52ddbf21474240410e824dc1030d5f",
       "anchors": [
@@ -657,7 +860,7 @@
     },
     {
       "repo": "Linm.Web.RMMS.Mobile",
-      "branch": "dev",
+      "branch": "fix-cuc-12",
       "path": "src/services/damageName/endpoint.ts",
       "sha1": "09fd3ab88baabb524f313a6d69a620794176e564",
       "anchors": [
@@ -667,7 +870,7 @@
     },
     {
       "repo": "Linm.Web.RMMS.Mobile",
-      "branch": "dev",
+      "branch": "fix-cuc-12",
       "path": "src/shared/damageName/DamageNameField.tsx",
       "sha1": "c207531639338ff349899d064b0b6c54b209b9d0",
       "anchors": [
@@ -678,9 +881,19 @@
     },
     {
       "repo": "Linm.Web.RMMS.Mobile",
-      "branch": "dev",
+      "branch": "fix-cuc-12",
+      "path": "src/shared/work/workStatus.ts",
+      "sha1": "4f82d18fee767c5d3a29733a6f136d1d993aafb7",
+      "anchors": [
+        "export const WORK_STATUS_OPTIONS"
+      ],
+      "span": 9
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "fix-cuc-12",
       "path": "src/services/auth/uiPermission.ts",
-      "sha1": "212f38cc2b1091b3b9cc724808218e1ce8a8f96f",
+      "sha1": "3b3f32c30e17215af3289fa6bfe9ea8ed6d8ff97",
       "anchors": [
         "export const UI_PERMISSION_OFF"
       ],
@@ -688,19 +901,51 @@
     },
     {
       "repo": "Linm.Web.RMMS.Mobile",
-      "branch": "dev",
+      "branch": "fix-cuc-12",
       "path": "src/services/auth/rmmsMobilePerm.ts",
-      "sha1": "dee76953b4f27ce4f27c197375f93b3131a29334",
+      "sha1": "f0774aa71d51a92d17ae2667cd2eba158bdf73cb",
       "anchors": [
         "incidentAssign: 'rmms-mobile:incident:assign'",
-        "export function holdsPerm",
         "export function isReadOnlyPerms"
       ],
       "span": 4
     },
     {
       "repo": "Linm.Web.RMMS.Mobile",
-      "branch": "dev",
+      "branch": "fix-cuc-12",
+      "path": "src/services/auth/apiGate.ts",
+      "sha1": "dbda032130976587400bd6cdc6466d527806dfa2",
+      "anchors": [
+        "workAssign: ['rmms-field:work-orders:write'",
+        "incidentAssign: ['rmms-mobile:incident:assign']",
+        "export function canCall("
+      ],
+      "span": 7
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "fix-cuc-12",
+      "path": "src/services/auth/menuAccess.ts",
+      "sha1": "febdc36d4d20f404fa2a2afd3738ff3390b97274",
+      "anchors": [
+        "{ id: 'rmms-mobile-cong-viec'",
+        "export function menuAllows("
+      ],
+      "span": 12
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "fix-cuc-12",
+      "path": "src/pages/WebRmmsIncident/camIncidentAccess.ts",
+      "sha1": "cda7caa77341ec6a1a8849ffba9b26211d724752",
+      "anchors": [
+        "export function camIncidentCanAssign("
+      ],
+      "span": 4
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "fix-cuc-12",
       "path": "src/router/appBack.ts",
       "sha1": "c1afc16c634c1acc296efed80e66c865b4d92805",
       "anchors": [
@@ -710,7 +955,7 @@
     },
     {
       "repo": "Linm.Web.RMMS.Mobile",
-      "branch": "dev",
+      "branch": "fix-cuc-12",
       "path": "src/pages/WebRmmsShell/tabBarRules.ts",
       "sha1": "fbb2807487944e2a1be64585d22b1946e3996094",
       "anchors": [
@@ -722,18 +967,30 @@
     },
     {
       "repo": "Linm.Web.RMMS.Mobile",
-      "branch": "dev",
+      "branch": "fix-cuc-12",
       "path": "src/pages/WebRmmsShell/WebRmmsShellLayout.tsx",
-      "sha1": "37ec274c357ac237a4d9fa543dbc523187863cd7",
+      "sha1": "d691f42c327888220fb95ba88f55e8c5fb473f32",
       "anchors": [
         "id: 'tabWork'",
-        "if (tab === 'work') return under(pathname, paths.work)"
+        "if (tab === 'work') return under(pathname, paths.work)",
+        "tabWork: ['rmms-mobile-cong-viec']",
+        "menuBlocksPath(caps, path)"
       ],
       "span": 3
     },
     {
       "repo": "Linm.Web.RMMS.Mobile",
-      "branch": "dev",
+      "branch": "fix-cuc-12",
+      "path": "src/pages/WebRmmsShell/useShellHeader.ts",
+      "sha1": "a491131be96128ae11962d654f76cc641d64f6ce",
+      "anchors": [
+        "export function useShellHeaderActions("
+      ],
+      "span": 6
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "fix-cuc-12",
       "path": "src/pages/WebRmmsShell/paths.ts",
       "sha1": "d02d85b318b5b181b664c34d910092e4c5915e69",
       "anchors": [
@@ -743,7 +1000,7 @@
     },
     {
       "repo": "Linm.Web.RMMS.Mobile",
-      "branch": "dev",
+      "branch": "fix-cuc-12",
       "path": "src/pages/WebRmmsIncident/paths.ts",
       "sha1": "02a615b22d353c7e478787c60bd17f41d05379d6",
       "anchors": [
@@ -753,17 +1010,28 @@
     },
     {
       "repo": "Linm.Web.RMMS.Mobile",
-      "branch": "dev",
+      "branch": "fix-cuc-12",
       "path": "src/pages/WebRmmsMobileA/paths.ts",
-      "sha1": "f246a5e54ef8ad0acef58d5e29f98c05489c323c",
+      "sha1": "083138422e65c9ebd89b7535d811652f9cbe2d57",
       "anchors": [
-        "assignWork: (sessionId: string) =>"
+        "assignWork: (sessionId: string) =>",
+        "inspectExtensions: '/tuan-kiem/gia-han',"
       ],
       "span": 2
     },
     {
       "repo": "Linm.Web.RMMS.Mobile",
-      "branch": "dev",
+      "branch": "fix-cuc-12",
+      "path": "src/pages/WebRmmsMobileA/InspectHubPage.tsx",
+      "sha1": "2bcdf84ea09845eb5e5ea1d7c06e0251aa6863e6",
+      "anchors": [
+        "to: paths.inspectExtensions,"
+      ],
+      "span": 1
+    },
+    {
+      "repo": "Linm.Web.RMMS.Mobile",
+      "branch": "fix-cuc-12",
       "path": "src/pages/WebRmmsCuc/dashboardLinks.ts",
       "sha1": "48edeaedf26b2dda0314a5128866a29f6fcfee1c",
       "anchors": [
@@ -773,7 +1041,7 @@
     },
     {
       "repo": "Linm.Web.RMMS.Mobile",
-      "branch": "dev",
+      "branch": "fix-cuc-12",
       "path": "src/pages/WebRmmsIssueHub/paths.ts",
       "sha1": "61fb9e71d3c63ff77f73714b93b05b202d0552d8",
       "anchors": [
@@ -785,7 +1053,7 @@
     },
     {
       "repo": "Linm.Web.RMMS.Mobile",
-      "branch": "dev",
+      "branch": "fix-cuc-12",
       "path": "src/pages/WebRmmsIssueHub/IssueHubPage.tsx",
       "sha1": "cd10ed6a5466e4cfd1bbfb307a14dfaeb986d2bb",
       "anchors": [
@@ -797,17 +1065,18 @@
     },
     {
       "repo": "Linm.Web.RMMS.Mobile",
-      "branch": "dev",
+      "branch": "fix-cuc-12",
       "path": "src/pages/WebRmmsQuanLy/InspectRequestPage.tsx",
-      "sha1": "d239bd8b434baca3b1e6dbbed5367f40f92b55b4",
+      "sha1": "c953aa9f5d40c77334ddb68685b9b2433cb8a038",
       "anchors": [
-        "'/cong-viec?mode=assign'"
+        "? `/cong-viec/${row.workOrderId}`",
+        ": `/cong-viec?mode=assign&findingId=${encodeURIComponent(row.id)}`"
       ],
       "span": 1
     },
     {
       "repo": "Linm.Web.RMMS.Mobile",
-      "branch": "dev",
+      "branch": "fix-cuc-12",
       "path": "src/pages/WebRmmsIncident/IncidentDetailPage.tsx",
       "sha1": "6da77274dea8ac8be2a82349992b86a896bf7ee6",
       "anchors": [
@@ -819,13 +1088,55 @@
       "repo": "Linm.RMMS.WebService",
       "branch": "dev",
       "path": "api/src/RMMS.Service.Api/Domains/Maintenance/Services/WorkOrderActionRules.cs",
-      "sha1": "1b1ac5212bcedeba9b4b6a2c31eb8f08a811bab4"
+      "sha1": "5f1a598f61f1f73b441304ff86285a74e8e349fa"
     },
     {
       "repo": "Linm.RMMS.WebService",
       "branch": "dev",
       "path": "api/src/RMMS.Service.Api/Domains/Maintenance/Services/WorkOrderAssignService.cs",
-      "sha1": "a295fe0e7cc070df12b93c1f29a2b19d5b517fe6"
+      "sha1": "c7718781ce4662158d53f4c69e205b952f21e48f"
+    },
+    {
+      "repo": "Linm.RMMS.WebService",
+      "branch": "dev",
+      "path": "api/src/RMMS.Service.Api/Domains/Maintenance/Services/WorkOrderDueExtensionService.cs",
+      "sha1": "51b94faff91048b8d5b4d8391bc24bed31e30231"
+    },
+    {
+      "repo": "Linm.RMMS.WebService",
+      "branch": "dev",
+      "path": "api/src/RMMS.Service.Api/Domains/Maintenance/Controllers/WorkOrderDueExtensionsController.cs",
+      "sha1": "0d0ae09361e409586716ba337c85f214fbf07cf2"
+    },
+    {
+      "repo": "Linm.RMMS.WebService",
+      "branch": "dev",
+      "path": "api/src/RMMS.Service.Api/Domains/Maintenance/Services/WorkOrderStatusRules.cs",
+      "sha1": "d88bede160646da393eb96031af9f0f6a1ea2aeb"
+    },
+    {
+      "repo": "Linm.RMMS.WebService",
+      "branch": "dev",
+      "path": "api/src/RMMS.Service.Api/Domains/Maintenance/Services/WorkOrderOffSiteRules.cs",
+      "sha1": "827d5d00fd48c0b0203289869552f9ed446c00a5"
+    },
+    {
+      "repo": "Linm.RMMS.WebService",
+      "branch": "dev",
+      "path": "api/src/RMMS.Service.Api/Domains/Maintenance/Services/WorkOrderFollowers.cs",
+      "sha1": "4e726e6e61b65fdb98c5e02b75667843381f640a"
+    },
+    {
+      "repo": "Linm.RMMS.WebService",
+      "branch": "dev",
+      "path": "api/src/RMMS.Service.Api/Domains/Maintenance/Services/WorkOrderOverdueReminder.cs",
+      "sha1": "9e915dffed1b0c955c22d9c5d31b93a689315a06"
+    },
+    {
+      "repo": "Linm.RMMS.WebService",
+      "branch": "dev",
+      "path": "api/tests/RMMS.Service.Api.Tests/WorkOrderAssigneeFilterTests.cs",
+      "sha1": "ffd64f54f33001f065b9530ad9bd32f4dcea79fd"
     },
     {
       "repo": "Linm.RMMS.WebService",
@@ -853,10 +1164,11 @@
       "repo": "Linm.RMMS.WebService",
       "branch": "dev",
       "path": "api/src/RMMS.Service.Api/Domains/Cuc/CucDashboardRules.cs",
-      "sha1": "c1436ba64bfbad387b9fc7dfc4d9e16803b54e53",
+      "sha1": "eab575d83e369ef7843ac86c0d18b636ea93f2e7",
       "anchors": [
         "public static DateTime RangeEndExclusiveUtc(",
-        "public static bool TryListOverdueEnd("
+        "public static bool TryListOverdueEnd(",
+        "public static bool TryListOverdueCutoff("
       ],
       "span": 10
     },
@@ -864,56 +1176,53 @@
       "repo": "Linm.RMMS.WebService",
       "branch": "dev",
       "path": "api/src/RMMS.Service.Api/Domains/Maintenance/Controllers/WorkOrdersController.cs",
-      "sha1": "828810c3bb72b04811a84899a490f1eb6b9799dc",
+      "sha1": "65e1c9ce6c855f19fca3d41e887d03ea86b91453",
       "anchors": [
-        "[Route(\"api/v1/maintenance/work-orders\")]"
+        "[Route(\"api/v1/maintenance/work-orders\")]",
+        "public async Task<ActionResult<ApiResponse<WorkOrderPagedResult>>> GetList(",
+        "[HttpPost(\"assign\")]"
+      ],
+      "span": 70
+    },
+    {
+      "repo": "Linm.RMMS.WebService",
+      "branch": "dev",
+      "path": "api/src/RMMS.Service.Api/Domains/Maintenance/Services/WorkOrderService.cs",
+      "sha1": "bafb21efe5d9d3c50c9e968f5caa1d385f9ac8a0",
+      "anchors": [
+        "private static readonly int[] AllowedPageSizes",
+        "public async Task<WorkOrderPagedResult> GetListAsync(",
+        "public async Task<WorkOrderDto?> GetByIdAsync(",
+        "public async Task<IReadOnlyList<WorkOrderDto>> AssignAsync(",
+        "private static void ValidateAssign(",
+        "public async Task<WorkOrderDto?> ForwardAsync(",
+        "public async Task<WorkOrderCountsDto> GetCountsAsync(",
+        "private static void ValidateRequired(",
+        "private async Task<AssigneeScopeKeys> ScopeKeysAsync(",
+        "private static (DateTime? FromUtc, DateTime? ToExclusiveUtc) ResolveIctRange("
       ],
       "span": 160
     },
     {
       "repo": "Linm.RMMS.WebService",
       "branch": "dev",
-      "path": "api/src/RMMS.Service.Api/Domains/Maintenance/Services/WorkOrderService.cs",
-      "sha1": "95e57d475116f455418bcfd33164afae3dbec458",
-      "anchors": [
-        "private static readonly int[] AllowedPageSizes",
-        "public async Task<WorkOrderPagedResult> GetListAsync(",
-        "private async Task<SuperviseSummaryResult> BuildOrgAsync(",
-        "public async Task<WorkOrderDto?> GetByIdAsync(",
-        "public async Task<IReadOnlyList<WorkOrderDto>> AssignAsync(",
-        "private static void ValidateAssign(",
-        "public async Task<WorkOrderCountsDto> GetCountsAsync(",
-        "private async Task<AssigneeScopeKeys> ScopeKeysAsync(",
-        "private static (DateTime? FromUtc, DateTime? ToExclusiveUtc) ResolveIctRange("
-      ],
-      "span": 146
-    },
-    {
-      "repo": "Linm.RMMS.WebService",
-      "branch": "dev",
       "path": "api/src/RMMS.Service.Api/Domains/Maintenance/Services/IWorkOrderService.cs",
+      "sha1": "a9968bf3e77a1bd5999bcbc8fc7ba6074c1a5a41",
       "anchors": [
         "Task<WorkOrderPagedResult> GetListAsync("
       ],
-      "span": 17,
-      "sha1": "1c5ae14bf7a271f69a7992cfe30df29bc856a4e8"
+      "span": 50
     },
     {
       "repo": "Linm.RMMS.WebService",
       "branch": "dev",
       "path": "api/src/RMMS.Service.Api/Domains/Patrol/Services/PatrolUserFilter.cs",
+      "sha1": "8414dd0bb5804b91452334f25a0f6235e60a85a6",
       "anchors": [
         "public static async Task<PatrolUserKey?> ResolveAsync(",
         "public IQueryable<WorkOrderEntity> WorkOrders("
       ],
-      "span": 13,
-      "sha1": "8414dd0bb5804b91452334f25a0f6235e60a85a6"
-    },
-    {
-      "repo": "Linm.RMMS.WebService",
-      "branch": "dev",
-      "path": "api/tests/RMMS.Service.Api.Tests/WorkOrderAssigneeFilterTests.cs",
-      "sha1": "ffd64f54f33001f065b9530ad9bd32f4dcea79fd"
+      "span": 13
     },
     {
       "repo": "Linm.RMMS.WebService",
@@ -949,30 +1258,52 @@
       "repo": "Linm.RMMS.WebService",
       "branch": "dev",
       "path": "api/domains/maintenance/LINM.RMMS.Maintenance.Models/DTOs/WorkOrderAssignDtos.cs",
-      "sha1": "8d20664e484cec124adef9cb6fd44e827a7f59aa",
+      "sha1": "dcbb985c59014a438033a235cf0d07e4b95439ad",
       "anchors": [
-        "public sealed class AssignSeedDto"
+        "public sealed class AssignSeedDto",
+        "public sealed class AssignWorkOrdersRequest"
       ],
-      "span": 15
+      "span": 31
+    },
+    {
+      "repo": "Linm.RMMS.WebService",
+      "branch": "dev",
+      "path": "api/domains/maintenance/LINM.RMMS.Maintenance.Models/DTOs/WorkOrderDtos.cs",
+      "sha1": "040725b78d91b456fee5b2132dfd464c9813ef77",
+      "anchors": [
+        "public bool? CanForward { get; set; }"
+      ],
+      "span": 6
     },
     {
       "repo": "Linm.RMMS.WebService",
       "branch": "dev",
       "path": "api/src/RMMS.Service.Api/Domains/Incident/Controllers/IncidentsController.cs",
-      "sha1": "046fd359e7b810ba420ade770258ebb028b2b409",
+      "sha1": "f1e7af076b925d037b851785af8e8040a6bfdacc",
       "anchors": [
         "[HttpPost(\"{id:guid}/assign\")]"
       ],
-      "span": 5
+      "span": 6
     },
     {
       "repo": "Linm.RMMS.WebService",
       "branch": "dev",
       "path": "api/src/RMMS.Service.Api/Domains/Patrol/Controllers/PatrolSessionsController.cs",
-      "sha1": "f0b5b0a80fc2bee527ccae64c7cef38d2acbbed6",
+      "sha1": "7497088bb742fbbc5940193a6c0b55a3a67e9a7c",
       "anchors": [
         "[HttpGet(\"{id:guid}\")]",
         "[RequirePermission(\"rmms-field:patrol-sessions:read\", \"rmms-mobile:patrol:read\", \"rmms-mobile:supervise:read\""
+      ],
+      "span": 1
+    },
+    {
+      "repo": "Linm.RMMS.WebService",
+      "branch": "dev",
+      "path": "api/src/RMMS.Service.Api/Domains/Patrol/Controllers/PatrolFindingsController.cs",
+      "sha1": "faf01a99b029883940dbcc050f6271a8125eeab4",
+      "anchors": [
+        "[Route(\"api/v1/patrol/findings\")]",
+        "[RequirePermission(\"rmms-field:patrol-sessions:read\", \"rmms-mobile:finding:read\", \"rmms-mobile:inspect:read\""
       ],
       "span": 1
     },
@@ -992,7 +1323,7 @@
   "watchDirs": [
     {
       "repo": "Linm.Web.RMMS.Mobile",
-      "branch": "dev",
+      "branch": "fix-cuc-12",
       "path": "src/pages/WebRmmsWork",
       "files": [
         "AssignDueBox.tsx",
@@ -1000,14 +1331,20 @@
         "AssignItemCard.tsx",
         "AssignModeField.tsx",
         "AssignPartyFields.tsx",
+        "AssignTypeField.tsx",
+        "DueExtensionListPage.tsx",
+        "DueExtensionParts.tsx",
         "WebRmmsWorkLayout.tsx",
         "WorkDetailPage.tsx",
+        "WorkForwardSheet.tsx",
         "WorkListPage.tsx",
         "WorkOrderMiniCard.tsx",
         "WorkPeerPages.tsx",
         "assignForm.test.ts",
         "assignForm.ts",
         "assignIncidentCard.ts",
+        "dueExtension.test.ts",
+        "dueExtension.ts",
         "index.ts",
         "lookupStatic.ts",
         "paths.ts",
@@ -1021,10 +1358,10 @@
     }
   ],
   "sourceCommit": {
-    "Linm.Web.RMMS.Mobile": "91ee01eafbdca0767cea158d68877fd42a6d3aa6",
-    "Linm.RMMS.WebService": "8e79a2b2818f6228f4d7ee909ac92ced937efd89"
+    "Linm.Web.RMMS.Mobile": "ac7efe30d050f02fdc9b3743666aa90da88c1b44",
+    "Linm.RMMS.WebService": "68a8fe320a434e938fcdf1cc181be6217fbe1f08"
   },
   "fresh": true,
   "skillVersion": "R1",
-  "updatedAt": "2026-12-17T18:09:08Z"
+  "updatedAt": "2026-12-22T17:04:39Z"
 }
