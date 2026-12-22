@@ -46,6 +46,8 @@ Form **Giao việc xử lý** trên **chi tiết sự cố** và **báo cáo ca*
 | Nghiệm thu | **no** | chỉ xem RO |
 | `MANAGER-RMMS` (Đội trưởng / Trưởng VP) | **no** giao việc | giữ package; không = QL_HAT |
 
+**Nút màn chi tiết `/cong-viec/:id` (chốt 22/12/2026, `docs/plan/web-rmms-giao-viec-ql-hat/ux-design-detail-actions.md`):** Chuyển tiếp chỉ `incident:assign` (việc `new`) · Xin gia hạn chỉ người được giao (cờ `canRequestExtension`) · Trao đổi ở header · thanh đáy ≤ 2 nút, nút dư cạnh hạn / người được giao.
+
 ## 5. Form giao — fields
 
 > Viết lại 2026-12-11 theo `docs/plan/web-rmms-giao-viec-ql-hat/ux-design-assign-form.md` §3 (luật đã chốt với user 11/12) và §7 (seed). **Trạng thái:** đã code ở MFE `Linm.Web.RMMS.Mobile` + BE `Linm.RMMS.WebService`, **chưa commit**, **chưa chạy thử trên trình duyệt**, migration `Schema_AssignFormChecks` **chưa áp vào DB nào**. Chưa phát hành.
