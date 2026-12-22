@@ -100,6 +100,12 @@
 - GET `incidents/{id}` hiện không có `reporterName` / `phone`. Tên trên payload là `assigneeName`. Phone là `rmms_users.Phone`, trả về `reporterPhone` khi khớp `userId` hoặc `employeeCode` / `assigneeCode`. UI tên: `reporterName` hoặc `assigneeName`.
 - Verify: `yarn typecheck` trong `Linm.Web.RMMS.Mobile` · `dotnet build` API.
 
+## Notes — ẩn người xử lý khi chưa phân công (2026-12-20)
+
+- Chi tiết: dòng **Người xử lý** bind `handlerName`, không còn bind `assigneeName`. Rỗng thì ẩn dòng.
+- API tính `handlerName` trên `IncidentDto` (`IncidentStatusRules.HandlerName`): status `new` → null · các status khác → `AssigneeName`. Không đổi DB, `assigneeName` giữ nguyên cho người phát hiện và màn khác.
+- Verify: `yarn typecheck` trong `Linm.Web.RMMS.Mobile` · `dotnet build` API · `dotnet test --filter IncidentStatusRulesTests`.
+
 ## Notes — chi tiết lý trình (2026-10-07)
 
 - Chi tiết bind `chainageSpanText(kmStart, kmEnd)` rồi `chainageKmOnly`, cùng list. Số `numeric(12,3)` không bị `isChainage` loại thành `—`.
@@ -133,3 +139,7 @@ Ghi sự cố: checkbox «Đã giải quyết / xử lý tại chỗ». Bật th
 - Create/Update sự cố không đối chiếu `RoadRoutes` · mọi mã tuyến đều lưu được
 - Peer INC-V/C/E full screens OOS
 - Header list: Khu quản lý → Văn phòng → Phòng/Công ty. `summary` tính trước `group`. Thẻ hiện khu, văn phòng, tên phòng/công ty. Bỏ banner QL_HAT.
+- Chi tiết (phương án B): `IncidentDetailPage` chỉ ghép kit `shared/detail` (`DetailSummary` · `DetailView columns=2` · `DetailChip` · `DetailTimeline`) + `WorkOrderMiniCard`; luật hiển thị ở `incidentDetailRules.ts`. Ảnh dùng `RouteCaptureControl` `mode=view photoOnly`. Công việc đọc `work-orders?incidentId=`; lọc theo sự cố thì BE trả đủ mốc bắt đầu / kết thúc / đánh giá. Không đọc được danh sách công việc → ẩn mục, server chặn đóng (422 → toast).
+- BE: `rmms_incident_statuses` (migration `Schema_IncidentStatuses`) ghi `create` · `assign` · `close` · `reopen` cùng lần lưu với đổi trạng thái. `POST …/reopen` · `GET …/history`. `close` trả 422 khi đã đóng hoặc còn công việc chưa `done` / `cancelled`. Quyền đóng / mở lại / lịch sử = quyền xem.
+- Quay lại từ `/cong-viec/:id` về trang đã mở nó (sự cố), mặc định `/cong-viec`.
+- Việc tồn (2026-12-17): list gửi `carry=1` (trừ danh sách theo đợt `?sessionId`). Khoảng lọc chứa hôm nay ICT → BE lấy thêm sự cố `new` / `in_progress` có `RequestedAt` trước `fromDate`, đánh dấu `carried`; thẻ hiện «Tồn từ dd/MM» (`incident.card.carried`). Khoảng lọc nằm hẳn trong quá khứ không đổi. Luật: `Domains/IssueHub/CarryOverRules.cs`. Hub `issue-hub/counts` gửi cùng cờ. Tab bản đồ gửi cùng cờ tới `gis/geojson/incidents`. List có nút «Tải thêm (n)» theo `totalCount`. Hub «Vấn đề và công việc» chưa có thư mục specs riêng — luật đếm ghi ở `docs/context/features/web-rmms-incident.md` § Việc tồn. Verify: `dotnet test` (1114 pass) · `yarn typecheck`.

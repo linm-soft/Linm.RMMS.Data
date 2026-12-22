@@ -6,7 +6,7 @@
 > Phạm vi card: màn hub `/atgt` (2 dòng, **cả 2 đều placeholder** — chưa có màn đích). Nhóm `atgt` của tuần kiểm (báo tai nạn / điểm tiềm ẩn — card `tuan-kiem`) và ô «Hệ thống ATGT» của tài sản (`/tai-san?focus=assetAtgt`) là tính năng khác, ngoài card.
 
 ## 1. Tóm tắt
-Hub «An toàn giao thông» cho người đã đăng nhập, mở từ ô `safety` trên `/dbvn`: ảnh banner ATGT + 2 dòng — **Báo cáo An toàn giao thông** · **Kết quả xử lý**. Hiện mọi dòng là placeholder («Chưa có màn hình.»), không bấm được, không gọi API. `?focus=<key>` làm nổi + cuộn tới một dòng.
+Hub «An toàn giao thông» cho người đã đăng nhập, mở từ ô `safety` trên `/dbvn`: ảnh banner ATGT + 2 dòng — **Báo cáo An toàn giao thông** · **Kết quả xử lý**. Hiện mọi dòng là placeholder («Tính năng đang phát triển.»), không bấm được, không gọi API. `?focus=<key>` làm nổi + cuộn tới một dòng.
 
 ## 2. Màn & route
 Route `atgt` dưới `WebRmmsShellLayout` — `src/index.tsx:824` (shell cha `:774`, lazy import `:192`–`:193`). Lối vào: ô `safety` «An toàn giao thông» trên `/dbvn` (`CucHomePage`) — `src/pages/WebRmmsCuc/CucHomePage.tsx:19`.
@@ -36,7 +36,7 @@ State giữa màn: không — chỉ query param `focus`.
 
 ## 4. Quyền & luật nghiệp vụ
 - Thấy màn: khách (không access token) → `Navigate` `/dang-nhap?next=/atgt…` (replace, giữ cả `?focus`) — `HubCards.tsx:62`–`:65`, `:145`–`:146`. FE **không** kiểm permission code / vai trên màn; mọi vai đã đăng nhập thấy giống nhau.
-- Dòng không có `to` → hiện dòng phụ «Chưa có màn hình.» (`placeholder`) — `HubCards.tsx:173`, `:190`; nhãn `lookupStatic.ts:8`.
+- Dòng không có `to` → hiện dòng phụ «Tính năng đang phát triển.» (`placeholder`) — `HubCards.tsx:173`, `:190`; nhãn `lookupStatic.ts:8`.
 - Shell: `/atgt` thuộc `ACTIVITY_ROOTS` → layout hoạt động, tab Trang chủ sáng — `src/pages/WebRmmsShell/WebRmmsShellLayout.tsx:65`–`:73`.
 - Lưu ý từ code (chưa có trong LEARNINGS):
   - `icon="shield"` truyền vào `ActivityScreen` nhưng component không dùng prop `icon` (chỉ khai trong type) — `SafetyHubPage.tsx:29`, `HubCards.tsx:123`–`:132`.
@@ -47,7 +47,7 @@ State giữa màn: không — chỉ query param `focus`.
 Bảng component web → native: xem [`docs/html-to-native-map.md`](../../html-to-native-map.md) (link, không copy).
 
 Cây block `SafetyHubPage`:
-- Header (back → `/dbvn` · tiêu đề «An toàn giao thông») → Ảnh banner `safety` (ẩn khi lỗi tải) → List chồng lên ảnh (Row ×2: icon · tiêu đề · mô tả · «Chưa có màn hình.» · chevron; trạng thái disabled/placeholder) · deep link `focus` → highlight + cuộn tới dòng
+- Header (back → `/dbvn` · tiêu đề «An toàn giao thông») → Ảnh banner `safety` (ẩn khi lỗi tải) → List chồng lên ảnh (Row ×2: icon · tiêu đề · mô tả · «Tính năng đang phát triển.» · chevron; trạng thái disabled/placeholder) · deep link `focus` → highlight + cuộn tới dòng
 
 Native-only: không — màn điều hướng thuần, chưa có dữ liệu.
 

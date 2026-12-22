@@ -202,6 +202,12 @@ Thẻ bấm vào mở chi tiết `/cong-viec/:id`. Mỗi thẻ hiện tuyến, l
 
 Header danh sách: ba cột Khu quản lý, Văn phòng, Phòng/Công ty.
 
+## Notes — giao việc có khối lượng + đơn vị tính (2026-12-17)
+
+Từ vấn đề, «Giao việc xử lý» mở thẳng form giao việc, không qua bước ước lượng. Mỗi hạng mục giao có thể kèm khối lượng (số, tùy chọn) và đơn vị tính chọn từ danh mục; có số thì bắt buộc có đơn vị. Chi tiết công việc có mục «Hạng mục cần làm». Thiết kế: `docs/plan/web-rmms-giao-viec-ql-hat/ux-design-qty-unit.md` · kế hoạch: `docs/plan/web-rmms-giao-viec-ql-hat/implement-plan-qty-unit.md`.
+
+Giao trực tiếp (`/cong-viec?mode=assign`, 18/12/2026): form có ô «Loại việc» Kiểm tra · Sửa chữa · Khẩn cấp. «Kiểm tra» chỉ cần «Nội dung công việc», không có hạng mục và khối lượng; hai loại kia giữ thẻ hạng mục. Chi tiết công việc hiện nhãn loại việc cạnh trạng thái. Thiết kế: `docs/plan/web-rmms-giao-viec-ql-hat/ux-design-giao-truc-tiep.md`.
+
 ## Version meta (REQUIRED)
 
 | Field | Value |

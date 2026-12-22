@@ -47,7 +47,7 @@ State giữa màn: không — hub chỉ query `focus`; màn Thống kê giữ b�
 - BE: `GET api/v1/report/assets` và `maintenance-summary` **không** có attribute quyền — `ReportQueryController.cs:8`–`:10`, `:19`, `:584`; chỉ 2 action khác trong controller có `[RequirePermission("rmms-report:reports:read")]` — `:204`, `:222`. `maintenance-summary` không đi qua lọc tuyến / vùng (`ResolveHubRouteFilterAsync`), `assets` có — `ReportService.cs:408`–`:416`, `:871`–`:886`. Lọc theo công ty: chưa thấy trong code đã đọc.
 - KPI tính trên **toàn bộ** dòng sau lọc, không chỉ trang hiện tại: Tổng · Mới (`new`) · Đang làm (`in_progress`) · Xong (`done`) · Hủy (`cancelled`) · Khẩn (`workType == emergency`) — `ReportService.cs:1134`–`:1143`.
 - Lọc BE: `workType` (`all`/rỗng = bỏ lọc) so khớp không phân biệt hoa thường; tìm trong mã · tiêu đề · tuyến · đội · người nhận · incidentId; sắp `Day` giảm dần rồi `Code` — `ReportService.cs:1111`–`:1132`. Giá trị FE `repair|inspect|emergency` — `ReportStatListPage.tsx:238`–`:247` — khớp `MapWorkType` — `ReportService.DemoLive.cs:594`–`:600`.
-- Ô placeholder → dòng phụ «Chưa có màn hình.» — `HubCards.tsx:244`, `:256`; nhãn `lookupStatic.ts:8`.
+- Ô placeholder → dòng phụ «Tính năng đang phát triển.» — `HubCards.tsx:244`, `:256`; nhãn `lookupStatic.ts:8`.
 - Back: `/bao-cao` → `/dbvn`; `/bao-cao/thong-ke` · `/khu` · `/nhat-ky-tuan-kiem` · `/:mod` → `/bao-cao` — `src/router/appBack.ts:64`–`:69`; header hub dùng `useActivityBase` (`'bao-cao'` thuộc `ACTIVITY_CHILD`) — `HubCards.tsx:72`–`:80`, `:144`. Slug phân hệ lạ → về `/bao-cao` — `src/pages/WebRmmsCuc/CucModuleMenuPage.tsx:49`.
 - Shell: `/bao-cao` thuộc `ACTIVITY_ROOTS` → layout hoạt động — `src/pages/WebRmmsShell/WebRmmsShellLayout.tsx:65`–`:73`.
 - Lưu ý từ code (chưa có trong LEARNINGS):
@@ -60,7 +60,7 @@ State giữa màn: không — hub chỉ query `focus`; màn Thống kê giữ b�
 Bảng component web → native: xem [`docs/html-to-native-map.md`](../../html-to-native-map.md) (link, không copy).
 
 Cây block `ReportHubPage`:
-- Header (back → `/dbvn` · «Báo cáo, thống kê») → GroupLabel «Giám sát và báo cáo theo phân hệ» → List 3 Row (icon · tiêu đề · mô tả · chevron) → GroupLabel «Báo cáo chung» → Grid 2×2 Tile (icon · tiêu đề · «Chưa có màn hình.» khi placeholder) · deep link `focus` → highlight (+ cuộn khi ô placeholder)
+- Header (back → `/dbvn` · «Báo cáo, thống kê») → GroupLabel «Giám sát và báo cáo theo phân hệ» → List 3 Row (icon · tiêu đề · mô tả · chevron) → GroupLabel «Báo cáo chung» → Grid 2×2 Tile (icon · tiêu đề · «Tính năng đang phát triển.» khi placeholder) · deep link `focus` → highlight (+ cuộn khi ô placeholder)
 
 Cây block `ReportStatListPage`:
 - Header (back → `/bao-cao` · «Thống kê, tổng hợp») → KPI grid 6 ô → SearchBar + nút Tìm → hàng lọc (2 DatePicker + Select loại việc) → Section «Tổng hợp bảo trì»: List Card (mã · tiêu đề · 2 chip · dòng phụ) + trạng thái loading / lỗi + Thử lại / rỗng → Pager ‹ Trang x/y › → Section «Tài sản»: List Card

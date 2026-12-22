@@ -308,7 +308,7 @@ Empty: «Chưa có tồn tại trong đợt».
 | Vị trí | yes | `trai` `phai` `tim` `hanh-lang` `hai-ben` |
 | Hạng mục | yes | nền, mặt, cầu, cống, hầm, thoát nước, ATGT, hộ lan, biển, dải phân cách, thiết bị, thi công |
 | Mô tả | yes | |
-| Khối lượng ước tính | no | text + đơn vị |
+| Khối lượng ước tính | no | số + đơn vị tính (danh mục) |
 | Phạm vi | yes | `bdtx` \| `vuot-bdtx` |
 | Ảnh hiện trường | no | `mediaIds` |
 | GPS | yes | lat lng accuracy · deny chặn Lưu |

@@ -20,7 +20,7 @@
 | Mục tiêu | Màn **Chi tiết** vấn đề: mã · badge mức×TT · loại · vị trí · định vị (readonly) · CTA giao việc / bản đồ / đóng |
 | Persona | Tuần đường · tuần kiểm · hiện trường |
 | Entry | List card / `#i-list` · sau Create `go('incident-detail')` |
-| DoD P1 | Dual `#sc-incident-detail` · GET by id · POST close · nav estimate/gis-map · demo fallback · **cấm** mfeStdUrl · **cấm** invent `incident-detail` path · **cấm** sửa định vị / xóa hẳn |
+| DoD P1 | Dual `#sc-incident-detail` · GET by id · POST close · nav giao việc/gis-map · demo fallback · **cấm** mfeStdUrl · **cấm** invent `incident-detail` path · **cấm** sửa định vị / xóa hẳn |
 
 ## 2. Design / UI
 
@@ -29,7 +29,7 @@
 | Screen | Full detail | `DES-MOB-INC-DETAIL` | Title iOS «Chi tiết» / Android «Chi tiết sự cố» · back list |
 | Hero | Mã + badge | — | `Code` · Severity×Status |
 | Rows | ListRow group | — | Loại · Vị trí ghim · Định vị · (Android) Nguồn |
-| Primary | Giao việc xử lý | — | → `estimate` |
+| Primary | Giao việc xử lý | — | → form giao việc (`/cong-viec?incidentId=…&mode=assign`) |
 | Secondary | Xem trên bản đồ · Đóng sự cố | — | map nav · POST close |
 
 **Không** gộp: `#sc-incident-list` · `#sc-inc-form` · `#sheet-incident` · chat/comment · web Kind D slideout full.
@@ -41,8 +41,10 @@
 | Method | `{BffPrefix}` path | Downstream | Status |
 |--------|-------------------|------------|--------|
 | GET | `incident/incidents/{id}` | `IncidentsController.GetById` | **Live** — detail bind |
-| POST | `incident/incidents/{id}/close` | `Close` | **Live** — Đóng sự cố |
-| POST | `incident/incidents/{id}/assign` | `Assign` | **Live** — **OUT** CTA P1 (nav estimate) |
+| POST | `incident/incidents/{id}/close` | `Close` | **Live** — Đóng sự cố · quyền = quyền xem · **422** «Sự cố đã đóng» / «Còn {n} công việc chưa hoàn thành» |
+| POST | `incident/incidents/{id}/reopen` | `Reopen` | **Live** — Mở lại sự cố · có công việc → `in_progress`, không có → `new` · **422** «Sự cố chưa đóng» |
+| GET | `incident/incidents/{id}/history` | `GetHistory` | **Live** — lịch sử `rmms_incident_statuses` (`create` · `assign` · `close` · `reopen`), cũ → mới |
+| POST | `incident/incidents/{id}/assign` | `Assign` | **Live** — **OUT** CTA P1 (không còn nav estimate — nút «Giao việc xử lý» mở form giao việc) |
 | PUT/DELETE | `incident/incidents/{id}` | Update/Delete | **OUT** — không sửa định vị / không xóa |
 
 App base: `{BffBase}/mobile-bff/api/v1`. **Cấm** app `:5101` · invent `api/v1/incident-detail`.
@@ -55,7 +57,7 @@ App base: `{BffBase}/mobile-bff/api/v1`. **Cấm** app `:5101` · invent `api/v1
 |------|---------|
 | `incident-list` | Parent / back |
 | `incident-create` | Entry sau Create |
-| `estimate` | CTA Giao việc xử lý |
+| `estimate` | không còn lối vào từ chi tiết (từ 17/12/2026) |
 | `gis-map` | CTA Xem trên bản đồ |
 | `incident-chat` | OUT P1 detail |
 | `#sheet-incident` | OUT |

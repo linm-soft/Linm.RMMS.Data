@@ -39,6 +39,8 @@
 | `shift.day` / `shift.night` | Ca ngày / Ca đêm · kết thúc sáng hôm sau |
 | `shift.kindDay` / `shift.kindNight` | Ca ngày · %s – %s · %s / Ca đêm · kết thúc %s ngày %s · %s |
 | `shift.err.missing` / `shift.err.same` / `shift.err.past` | Nhập giờ bắt đầu và kết thúc. / Giờ kết thúc phải khác giờ bắt đầu. / Giờ kết thúc ca đã qua, chọn lại giờ ca. |
+| `shift.confirmNightTitle` / `shift.confirmNight` | Mở ca đêm? / Ca bắt đầu %s ngày %s, kết thúc %s ngày %s (ngày hôm sau). Mở ca này? |
+| `shift.confirmNightYes` / `shift.confirmNightNo` | Mở ca / Chọn lại |
 | `shift.auto` / `shift.autoHint` | Tự kết thúc ca khi hết giờ / Quá giờ sẽ hỏi «Kết ca / Giữ ca mở». Không trả lời trong 30 phút thì tự kết ca. |
 | `hub.shiftEyebrow` | Ca %s – %s · mở %s |
 | `shift.badge.overdue` / `shift.badge.overtime` | Quá giờ +%s / Tăng ca +%s |
@@ -60,7 +62,8 @@ Thời lượng / phút: `fmtDur` → `"8 giờ"`, `"7 giờ 30'"`; phút quá g
 ## Review Focus
 
 1. **Ca đêm mở sau nửa đêm** (22:00–06:00 mở 00:30 ICT) → `ShiftEndsAt` = 06:00 ICT cùng sáng, không trễ 24 h — test Task 1 + Task 5.
-2. **Mở ca khi giờ kết thúc đã qua** (07:00–17:00 mở 18:00) → BE 400 `shift.err.past`, FE khoá nút Mở ca — test Task 1 + Task 5, wiring Task 3/6.
+2. **Mở ca khi giờ kết thúc đã qua** (chỉ ca ngày, vd 07:00–17:00 mở 18:00) → BE 400 `shift.err.past`, FE khoá nút Mở ca — test Task 1 + Task 5, wiring Task 3/6.
+2a. **Ca đêm mở ban ngày** (22:00–06:00 mở 10:00 ICT 21/12, hoặc 06:00/06:30) → khung gần nhất (đêm hôm trước) đã hết thì lấy ca đêm kế tiếp: 22:00 21/12 → 06:00 22/12, **không** báo `past`. FE hỏi xác nhận «Mở ca đêm?» trước khi lưu — test Task 1 + Task 5, wiring Task 6 (ux-design §3.1, user chốt 2026-12-21).
 3. **«Giữ ca mở» / PUT mở lại gửi muộn sau khi job đã tự kết** → 409, UI tải lại ca và hiện thẻ đã kết — test Task 1 (`KeepOpenCheck`), wiring Task 3/7.
 4. **Ca tạm dừng quá giờ** → không tự kết; tiếp tục ca → mốc 30' tính từ `ResumedAt` — test Task 1.
 5. **Ca cũ không có giờ ca** (`shiftStart == null`) → không đỏ, không tự kết, eyebrow cũ «Ca đang tuần · mở HH:mm» — test Task 1 + Task 5.
@@ -96,6 +99,7 @@ public sealed record RecentShiftTime(string Start, string End, int Count, bool I
   - `Window_day_shift_opened_before_start` — 07:00–15:00 mở 06:55 ICT 27/11 → start 07:00 27/11, end 15:00 27/11.
   - `Window_night_shift_opened_after_midnight` — 22:00–06:00 mở 00:30 ICT 28/11 → start 22:00 27/11, end 06:00 28/11.
   - `Window_night_shift_opened_evening` — 22:00–06:00 mở 21:55 ICT 27/11 → end 06:00 28/11.
+  - `Window_night_shift_opened_daytime_is_tonight_not_last_night` — 22:00–06:00 mở 10:00 ICT 21/12 → start 22:00 21/12, end 06:00 22/12; `ValidateForCreate` lúc 10:00 và 06:00 ICT 21/12 không ném.
   - `Window_tie_picks_earlier_start` — 00:00–08:00 mở 12:00 ICT 27/11 (cách 12 h hai phía) → start 00:00 27/11.
   - `Validate_rejects_missing_one_side` — (07:00, null) → `ArgumentException` message `"Nhập giờ bắt đầu và kết thúc."`; (null, null) → không ném.
   - `Validate_rejects_same_time` — message `"Giờ kết thúc phải khác giờ bắt đầu."`.
@@ -105,7 +109,7 @@ public sealed record RecentShiftTime(string Start, string End, int Count, bool I
   - `CanKeepOpen_cases` — autoEndedAt set → `AutoEnded` (kể cả status "Hoàn thành"); chưa quá giờ → `NotEligible`; tick false → `NotEligible`; đã giữ → `NotEligible`; hợp lệ → `Ok`.
   - `GroupRecent_groups_in_first_seen_order` — [15–21, 15–21, 07–15, 22–06, 15–21] → [(15:00,21:00,3,true), (07:00,15:00,1,false), (22:00,06:00,1,false)]; rỗng → rỗng.
 - [ ] **Step 2: Chạy, xác nhận FAIL** — `dotnet test api/tests/RMMS.Service.Api.Tests --filter PatrolShiftRulesTests` → lỗi biên dịch `PatrolShiftRules` chưa có.
-- [ ] **Step 3: Implement** `PatrolShiftRules`. `Window`: đổi `openedUtc` sang ICT, thử 3 ứng viên ngày (d-1, d, d+1) tại `start`, chọn |ứng viên − giờ mở| nhỏ nhất (hoà → sớm hơn); `end = startCandidate + duration` (`duration = end − start`, cộng 24 h nếu `IsNight`); trả về UTC. `ValidateForCreate` dùng `Window(start,end,nowUtc).EndsAtUtc <= nowUtc` → past. Mốc `ShouldAutoEnd`: `max(endsAt, resumedAt ?? endsAt) + grace <= now`. Status / type so sánh `Trim()` + Ordinal, dùng hằng ở `PatrolSessionClose`.
+- [ ] **Step 3: Implement** `PatrolShiftRules`. `Window`: đổi `openedUtc` sang ICT, thử 3 ứng viên ngày (d-1, d, d+1) tại `start`, chọn |ứng viên − giờ mở| nhỏ nhất (hoà → sớm hơn); `end = startCandidate + duration` (`duration = end − start`, cộng 24 h nếu `IsNight`); `IsNight` mà `end <= giờ mở` → cộng 1 ngày cho ứng viên (ca đêm kế tiếp); trả về UTC. `ValidateForCreate` dùng `Window(start,end,nowUtc).EndsAtUtc <= nowUtc` → past. Mốc `ShouldAutoEnd`: `max(endsAt, resumedAt ?? endsAt) + grace <= now`. Status / type so sánh `Trim()` + Ordinal, dùng hằng ở `PatrolSessionClose`.
 - [ ] **Step 4: Chạy lại** — cùng lệnh → PASS toàn bộ.
 
 ---
@@ -209,6 +213,8 @@ export function shiftState(s: Pick<PatrolSessionDto,'status'|'patrolType'|'isPau
 
 - [ ] **Step 1: Test thất bại** (`node:test` + `assert/strict`, như `boardCard.test.ts`). Dùng ISO có offset `+07:00`.
   - `shiftWindow` night after midnight: `('22:00','06:00', 2026-11-28T00:30+07:00)` → endsAt `2026-11-28T06:00+07:00`.
+  - `shiftWindow` night opened daytime: `('22:00','06:00', 2026-12-21T10:00+07:00)` → startsAt `2026-12-21T22:00+07:00`, endsAt `2026-12-22T06:00+07:00`; mở `06:30` → endsAt `2026-12-22T06:00+07:00`.
+  - `shiftFormError('22:00','06:00', …)` lúc `10:00` / `06:00` ICT 21/12 → `null` (ca đêm không bao giờ `'past'`).
   - `shiftFormError`: `('07:00','17:00', 18:00+07:00)` → `'past'`; `('07:00','07:00')` → `'same'`; `('', '06:00')` → `'missing'`; hợp lệ → `null`.
   - `fmtDur(480)==='8 giờ'`, `fmtDur(450)==="7 giờ 30'"`, `fmtMinutes(12)==="12'"`, `fmtMinutes(65)==="1 giờ 05'"`.
   - `shiftState`: không `shiftEndsAt` → `none`; status `'Hoàn thành'` → `none`; trước giờ → `normal` remaining 25; quá 12' + tick + `autoEndAfter` → `overdueAsk`; quá + tick false → `overdueWarn`; quá + `patrolType 'Tuần kiểm'` → `overdueWarn`; quá + `isPaused` → `overduePaused`; `overtimeConfirmedAt` set → `overtime` overMin tính từ `shiftEndsAt` (45 khi now = end+45').
@@ -240,8 +246,8 @@ export function useNowMinute(): Date; // setInterval 60 s + clearInterval
 ```
 
 - [ ] **Step 1:** `ShiftPicker` đúng khung **Mở ca B**: thẻ trắng viền `#cfe4f2`, tiêu đề `shift.pick` (hoặc `shift.titleFirst` khi `recent` rỗng) + chip «Mới»; có `recent` → dòng radio 56 px mỗi cặp (`HH:mm – HH:mm` + «(+1)» nếu đêm; phụ đề `shift.day`/`shift.night` + ` · ` + `shift.recent`; nhãn `shift.last` nếu `isLast`), dòng cuối `shift.custom` mở 2 ô `type="time"`; `recent` rỗng → chỉ `shift.firstHint` + 2 ô giờ (không radio, không «Giờ khác…»). Dưới ô giờ: nhãn loại ca (`shift.kindDay`/`kindNight`, ngày kết thúc từ `shiftWindow`) hoặc lỗi (`shift.err.*`). `showAutoEnd` → checkbox `shift.auto` + `shift.autoHint`. `data-testid`: `${testId}-shift-row-${i}`, `-shift-custom`, `-shift-start`, `-shift-end`, `-shift-auto`.
-- [ ] **Step 2:** `OpenPatrolPage`: lấy `recentShiftTimes`/`lastAutoEndEnabled` từ `getStartOptions` đang gọi; mặc định chọn dòng `isLast`, `autoEnd = lastAutoEndEnabled ?? true`. Đặt `ShiftPicker` sau ô «Ngày», trước «Loại / trạng thái» (như prototype). Submit gửi `shiftStart`, `shiftEnd`, `autoEndEnabled`; nút Mở ca `disabled` khi `shiftFormError(...) !== null` (tính với `useNowMinute()`); 400 từ BE hiện qua cơ chế lỗi form hiện có. Đánh dấu `dirty` khi đổi.
-- [ ] **Step 3:** `OpenInspectPage`: cùng `ShiftPicker`, `showAutoEnd={false}`, gửi `autoEndEnabled: false`.
+- [ ] **Step 2:** `OpenPatrolPage`: lấy `recentShiftTimes`/`lastAutoEndEnabled` từ `getStartOptions` đang gọi; mặc định chọn dòng `isLast`, `autoEnd = lastAutoEndEnabled ?? true`. Đặt `ShiftPicker` sau ô «Ngày», trước «Loại / trạng thái» (như prototype). Submit gửi `shiftStart`, `shiftEnd`, `autoEndEnabled`; nút Mở ca `disabled` khi `shiftFormError(...) !== null` (tính với `useNowMinute()`); ca đêm (`shiftKind === 'night'`) → `await confirmNightShift(alert.showAlert, start, end, new Date())` (`shared/shift/shiftLabels.ts`, nhãn `shift.confirmNight*`) trước khi lưu, «Chọn lại» / đóng hộp → dừng; 400 từ BE hiện qua cơ chế lỗi form hiện có. Đánh dấu `dirty` khi đổi.
+- [ ] **Step 3:** `OpenInspectPage`: cùng `ShiftPicker`, `showAutoEnd={false}`, gửi `autoEndEnabled: false`; cùng bước xác nhận ca đêm như Step 2.
 - [ ] **Step 4:** `yarn typecheck` → 0 lỗi.
 
 ---

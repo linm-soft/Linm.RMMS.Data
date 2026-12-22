@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-RMMS - Lưu, đồng bộ và đổi tài khoản</title>
+<link rel="icon" type="image/svg+xml" href="/icons/logo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/logo.png">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<style>
+:root{--ink:#14202e;--mute:#5b6b7c;--brand:#1479c4;--brand-d:#0d5a96;--line:#dbe6f1;--bg:#f4f8fc;--warn:#f39a1e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg);margin:0;padding:20px;line-height:1.55}
+main{max-width:940px;margin:0 auto}
+h1{font-size:28px;margin:0 0 6px}
+.home{display:inline-flex;align-items:center;gap:4px;font-size:14px;font-weight:600;color:var(--brand);text-decoration:none;margin:0 0 6px}
+.home svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.lead{color:var(--mute);margin:0 0 12px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;border-bottom:1px solid var(--line)}
+.toc{display:flex;gap:8px;flex-wrap:wrap}
+.toc a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 14px 5px 6px}
+.sn{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:14px;flex:none}
+.sec{margin-top:26px}
+.sec h2{font-size:23px;margin:0 0 4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sec h2 a{color:inherit;text-decoration:none}
+.sec h2 .sn{width:32px;height:32px;font-size:16px}
+.copy{margin-left:auto;font:inherit;font-size:14px;font-weight:600;color:var(--brand-d);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
+.copy.done{color:#1f7a45;border-color:#1f9d55}
+.sub{color:var(--mute);font-weight:600;margin:14px 0 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:12px 0;break-inside:avoid}
+.card p{margin:6px 0}
+.card ol,.card ul{margin:6px 0;padding-left:22px}
+.card li{margin:5px 0}
+.tip{background:#fff8ec;border:1.5px solid var(--warn);border-radius:14px;padding:14px 16px;margin:12px 0}
+.tip b{display:block;font-size:17px;margin-bottom:4px}
+.tip p{margin:4px 0}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#eef4fa;font-weight:700}
+@media(max-width:680px){body{padding:12px}html{scroll-padding-top:16px}.bar{position:static}.copy{margin-left:0}}
+@media print{body{background:#fff;padding:0}.home,.bar,.copy{display:none!important}}
+</style>
+</head>
+<body>
+<main>
+<a class="home" href="../"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Trang chủ hướng dẫn</a>
+<h1>Lưu, đồng bộ và đổi tài khoản</h1>
+<p class="lead">Dành cho tuần đường và tuần kiểm dùng RMMS trên điện thoại (rmms.vn/m). Nêu rõ khi nào bản ghi đã được lưu, cách làm việc lúc mất sóng, và việc cần làm trước khi đăng xuất hoặc đổi tài khoản.</p>
+
+<div class="bar">
+  <nav class="toc" aria-label="Mục">
+    <a href="#da-luu"><span class="sn">1</span>Khi nào là đã lưu</a>
+    <a href="#roi-man"><span class="sn">2</span>Câu hỏi khi rời màn</a>
+    <a href="#mat-song"><span class="sn">3</span>Làm việc khi mất sóng</a>
+    <a href="#doi-tai-khoan"><span class="sn">4</span>Trước khi đăng xuất, đổi tài khoản</a>
+    <a href="#bao-thieu"><span class="sn">5</span>Khi vẫn thấy thiếu dữ liệu</a>
+  </nav>
+</div>
+
+<section class="sec" id="da-luu">
+  <h2><span class="sn">1</span><a href="#da-luu">Khi nào bản ghi được coi là đã lưu</a><button type="button" class="copy" data-copy="da-luu">Sao chép liên kết</button></h2>
+  <div class="card">
+    <p><b>Mục đích:</b> phân biệt nội dung đang nhập, bản ghi còn nằm trên máy và bản ghi đã lên hệ thống.</p>
+    <p>Nội dung đang nhập trên màn chưa phải là đã lưu. Bản ghi chỉ được lưu sau khi bấm nút lưu ở cuối màn và ứng dụng hiện thông báo.</p>
+    <div class="tw">
+    <table>
+      <tr><th>Màn</th><th>Nút lưu</th><th>Thông báo: đã lên hệ thống</th><th>Thông báo: mới lưu trên máy, chờ gửi</th></tr>
+      <tr>
+        <td>«Ghi điểm tuần»</td>
+        <td>«Ghi nhận điểm tuần». Lúc mất sóng nút ghi «Lưu (chờ đồng bộ)».</td>
+        <td>«Đã ghi điểm tuần · điểm tuần thứ …»</td>
+        <td>«Mất sóng — đã lưu vào hàng đợi đồng bộ.» hoặc «Đã lưu vào hàng đợi — đang đồng bộ.»</td>
+      </tr>
+      <tr>
+        <td>«Ghi sự cố»</td>
+        <td>«Tạo vấn đề»</td>
+        <td>«Đã tạo vấn đề»</td>
+        <td>«Mất sóng — đã lưu sự cố, chờ đồng bộ.» hoặc «Đã lưu sự cố, đang đồng bộ ảnh.»</td>
+      </tr>
+    </table>
+    </div>
+    <ul>
+      <li>Thông báo có chữ «hàng đợi» hoặc «chờ đồng bộ»: bản ghi mới nằm trên máy, chưa có trên hệ thống. Xem mục 3 để kiểm tra đã gửi chưa.</li>
+      <li>Thông báo lỗi như «Không ghi được điểm tuần. Thử lại.», «Không lưu được vào hàng chờ. Thử lại.», «Không tạo vấn đề được. Thử lại.»: bản ghi chưa được lưu. Không rời màn. Kiểm tra lại rồi bấm nút lưu lần nữa.</li>
+      <li>Chưa thấy thông báo nào sau khi bấm nút lưu: chưa coi là đã lưu.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="roi-man">
+  <h2><span class="sn">2</span><a href="#roi-man">Câu hỏi khi rời màn</a><button type="button" class="copy" data-copy="roi-man">Sao chép liên kết</button></h2>
+  <div class="card">
+    <p><b>Mục đích:</b> tránh mất nội dung đã nhập mà chưa lưu.</p>
+    <p>Khi màn đã có nội dung nhập hoặc sửa mà chưa lưu, bấm quay lại thì ứng dụng hỏi trước khi rời. Câu hỏi này là lời nhắc: rời màn lúc này thì phần chưa lưu sẽ mất.</p>
+    <div class="tw">
+    <table>
+      <tr><th>Màn</th><th>Câu hỏi</th><th>Nút ở lại, giữ nội dung</th><th>Nút rời màn, bỏ nội dung</th></tr>
+      <tr>
+        <td>«Ghi điểm tuần»</td>
+        <td>«Bỏ thay đổi?» - «Nội dung chưa lưu sẽ mất.»</td>
+        <td>«Tiếp tục sửa»</td>
+        <td>«Bỏ thay đổi»</td>
+      </tr>
+      <tr>
+        <td>«Ghi sự cố»</td>
+        <td>«Rời form?» - «Sự cố chưa gửi. Rời trang sẽ mất thay đổi chưa lưu.»</td>
+        <td>«Ở lại»</td>
+        <td>«Rời đi»</td>
+      </tr>
+      <tr>
+        <td>«Mở ca», «Thêm ca», «Mở đợt», «Ghi nhật ký», «Sửa dòng», «Lập phiếu», «Sửa phiếu», «Chi tiết phiếu», «Đối chiếu nhật ký», màn kết ca, «Tạo kiến nghị», «Đề nghị từ tuần đường», «Đề nghị từ tuần kiểm»</td>
+        <td>«Rời trang?» - «Thay đổi chưa lưu sẽ mất.»</td>
+        <td>«Ở lại»</td>
+        <td>«Rời»</td>
+      </tr>
+    </table>
+    </div>
+    <p><b>Cách thực hiện:</b></p>
+    <ol>
+      <li>Muốn giữ nội dung: bấm nút ở lại («Tiếp tục sửa» hoặc «Ở lại»).</li>
+      <li>Bấm nút lưu ở cuối màn. Chờ thông báo đã lưu như ở mục 1.</li>
+      <li>Sau đó mới rời màn.</li>
+    </ol>
+    <p>Chỉ bấm nút rời («Bỏ thay đổi», «Rời đi», «Rời») khi chắc chắn không cần nội dung vừa nhập. Sau khi bấm, phần chưa lưu bị bỏ đúng như câu hỏi đã báo.</p>
+  </div>
+</section>
+
+<section class="sec" id="mat-song">
+  <h2><span class="sn">3</span><a href="#mat-song">Làm việc khi mất sóng và kiểm tra đã gửi hết</a><button type="button" class="copy" data-copy="mat-song">Sao chép liên kết</button></h2>
+  <div class="card">
+    <p><b>Mục đích:</b> vẫn ghi được ở nơi không có mạng, và biết chắc mọi bản ghi đã lên hệ thống.</p>
+    <p class="sub">Ghi được gì khi mất sóng</p>
+    <ul>
+      <li>Điểm tuần của tuần đường và tuần kiểm, ở màn «Ghi điểm tuần».</li>
+      <li>Sự cố, ở màn «Ghi sự cố».</li>
+      <li>Điểm tuần lưu lúc mất sóng cần ít nhất một ảnh. Thiếu ảnh, ứng dụng báo «Offline cần ít nhất một ảnh.».</li>
+      <li>Các việc khác cần có mạng mới làm được.</li>
+    </ul>
+    <p>Bản ghi và ảnh lưu lúc mất sóng nằm trên chính điện thoại đó, trong ứng dụng. Lúc này hệ thống chưa có bản ghi, người khác chưa xem được.</p>
+    <p class="sub">Ứng dụng gửi khi nào</p>
+    <ul>
+      <li>Khi có mạng trở lại và ứng dụng đang mở, ứng dụng tự gửi, bản ghi cũ gửi trước. Không cần bấm gì.</li>
+      <li>Gửi xong, ứng dụng báo «Đã đồng bộ …» kèm số bản ghi.</li>
+      <li>Muốn gửi ngay: mở «Lưu trữ», bấm «Đồng bộ».</li>
+      <li>Về nơi có sóng thì mở ứng dụng và để mở cho đến khi gửi xong.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <p><b>Cách thực hiện - kiểm tra đã gửi hết:</b></p>
+    <ol>
+      <li>Mở màn làm việc Tuần đường hoặc Tuần kiểm. Tìm ô «Lưu trữ», ở nhóm «Chung» hoặc «Khác».</li>
+      <li>Đọc dòng chữ nhỏ dưới «Lưu trữ»:
+        <ul>
+          <li>«Chưa có bản ghi chờ gửi»: đã gửi hết.</li>
+          <li>«… bản ghi chờ đồng bộ»: còn bản ghi chưa gửi.</li>
+          <li>«… bản ghi cần xử lý»: có bản ghi hệ thống không nhận, cần xem lại.</li>
+        </ul>
+      </li>
+      <li>Bấm «Lưu trữ» để mở màn «Dữ liệu lưu trữ». Màn này chia nhóm «Cần xử lý», «Đang chờ», «Đã gửi».</li>
+      <li>Còn nhóm «Đang chờ»: ra nơi có sóng, bấm «Đồng bộ» ở đầu màn. Lúc chưa có mạng, nút không bấm được và màn ghi «Chưa có mạng».</li>
+      <li>Có nhóm «Cần xử lý»: đọc dòng «Lỗi: …» của từng bản ghi rồi chọn một nút:
+        <ul>
+          <li>«Sửa và gửi lại»: mở lại điểm tuần để sửa rồi lưu.</li>
+          <li>«Gửi lại»: gửi lại như cũ.</li>
+          <li>«Gửi vào ca khác»: chỉ hiện khi lỗi liên quan đến ca.</li>
+          <li>«Xoá»: bỏ bản ghi. Ứng dụng hỏi «Xoá bản ghi này khỏi hàng đợi? Bản ghi chưa gửi sẽ mất.». Chỉ xoá khi chắc chắn không cần bản ghi đó.</li>
+        </ul>
+        Bản ghi là sự cố chỉ có «Gửi lại» và «Xoá». Bản ghi ở nhóm «Cần xử lý» không tự gửi lại, phải xử lý bằng một trong các nút trên.
+      </li>
+      <li>Đã gửi hết khi màn ghi «Không có dữ liệu chờ gửi».</li>
+    </ol>
+    <p>Cách xem khác: vào tab «Tôi», dòng «Hàng đợi mất sóng» ghi số bản ghi đang chờ. Bấm vào dòng đó cũng mở màn «Dữ liệu lưu trữ».</p>
+    <p>Nhóm «Đã gửi» dùng để đối chiếu: mỗi bản ghi có giờ lưu trên máy và giờ đã gửi. Nhóm này giữ 50 bản ghi gần nhất trong 7 ngày, chỉ trên máy này.</p>
+    <p>Ứng dụng báo «Phiên đăng nhập hết hạn — đăng nhập lại để đồng bộ.»: đăng nhập lại bằng đúng tài khoản đã ghi. Bản ghi vẫn chờ trên máy và được gửi sau khi đăng nhập lại.</p>
+  </div>
+</section>
+
+<section class="sec" id="doi-tai-khoan">
+  <h2><span class="sn">4</span><a href="#doi-tai-khoan">Trước khi đăng xuất, đổi tài khoản, đưa máy cho người khác, xoá dữ liệu trình duyệt</a><button type="button" class="copy" data-copy="doi-tai-khoan">Sao chép liên kết</button></h2>
+  <div class="tip">
+    <b>Gửi hết bản ghi trước, rồi mới làm các việc này</b>
+    <p>Bản ghi chờ gửi chỉ nằm trên điện thoại đã ghi và chỉ gửi được bằng tài khoản đã ghi nó.</p>
+  </div>
+  <div class="card">
+    <p><b>Cách thực hiện:</b></p>
+    <ol>
+      <li>Ra nơi có sóng. Mở «Lưu trữ», bấm «Đồng bộ».</li>
+      <li>Chờ đến khi màn ghi «Không có dữ liệu chờ gửi». Nhóm «Cần xử lý» cũng phải hết.</li>
+      <li>Sau đó mới vào tab «Tôi», bấm «Đăng xuất».</li>
+    </ol>
+    <p class="sub">Hộp «Đăng xuất?» khi còn bản ghi chưa gửi</p>
+    <p>Ứng dụng cảnh báo: «Còn … bản ghi chưa đồng bộ. Nếu tài khoản khác đăng nhập trên máy này, các bản ghi đó sẽ bị xoá.»</p>
+    <ul>
+      <li>«Đồng bộ trước»: đóng hộp và mở màn «Dữ liệu lưu trữ» để gửi. Nên chọn nút này.</li>
+      <li>«Hủy»: đóng hộp, không đăng xuất.</li>
+      <li>«Vẫn đăng xuất»: đăng xuất dù còn bản ghi chưa gửi.</li>
+    </ul>
+    <p class="sub">Điều xảy ra với bản ghi chưa gửi</p>
+    <div class="tw">
+    <table>
+      <tr><th>Việc đã làm</th><th>Bản ghi chưa gửi</th></tr>
+      <tr><td>Đăng xuất, sau đó đăng nhập lại đúng tài khoản đó trên đúng máy đó</td><td>Còn trên máy. Ứng dụng gửi tiếp khi có mạng.</td></tr>
+      <tr><td>Đã đăng xuất, chưa đăng nhập lại</td><td>Còn trên máy nhưng không được gửi.</td></tr>
+      <tr><td>Tài khoản khác đăng nhập trên máy đó</td><td>Bị xoá khỏi máy, kể cả ảnh chờ gửi và nhóm «Đã gửi» của tài khoản trước. Không lấy lại được.</td></tr>
+      <tr><td>Xoá dữ liệu trình duyệt, dữ liệu trang web</td><td>Bị xoá khỏi máy. Không lấy lại được.</td></tr>
+      <tr><td>Đăng nhập tài khoản đó trên điện thoại khác</td><td>Không có trên máy mới. Bản ghi vẫn nằm ở máy cũ.</td></tr>
+    </table>
+    </div>
+    <ul>
+      <li>Đưa máy cho người khác dùng: gửi hết, đăng xuất, rồi mới đưa. Mỗi người đăng nhập bằng tài khoản riêng.</li>
+      <li>Chưa gửi hết thì không xoá dữ liệu trình duyệt và không gỡ biểu tượng RMMS(m) khỏi màn hình chính.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="bao-thieu">
+  <h2><span class="sn">5</span><a href="#bao-thieu">Khi vẫn thấy thiếu dữ liệu</a><button type="button" class="copy" data-copy="bao-thieu">Sao chép liên kết</button></h2>
+  <div class="card">
+    <p><b>Mục đích:</b> tự kiểm tra trước, và gửi đủ thông tin để đơn vị tra được bản ghi.</p>
+    <p><b>Cách thực hiện:</b></p>
+    <ol>
+      <li>Dùng đúng điện thoại và đúng tài khoản đã ghi. Mở «Lưu trữ».</li>
+      <li>Bản ghi nằm ở nhóm «Đang chờ»: chưa gửi. Ra nơi có sóng, bấm «Đồng bộ».</li>
+      <li>Bản ghi nằm ở nhóm «Cần xử lý»: hệ thống chưa nhận. Xử lý theo dòng «Lỗi: …» như ở mục 3.</li>
+      <li>Bản ghi nằm ở nhóm «Đã gửi»: đã lên hệ thống. Xem lại khoảng ngày đang lọc ở danh sách hoặc nhật ký.</li>
+      <li>Không thấy ở nhóm nào: báo cho quản trị đơn vị, kèm thông tin dưới đây.</li>
+    </ol>
+    <p class="sub">Thông tin cần gửi kèm</p>
+    <ul>
+      <li>Tài khoản đăng nhập đã dùng để ghi.</li>
+      <li>Ngày, giờ ghi.</li>
+      <li>Tuyến và lý trình.</li>
+      <li>Màn đã thao tác: «Ghi điểm tuần», «Ghi sự cố» hoặc màn khác.</li>
+      <li>Lúc lưu có mạng hay mất sóng, và thông báo ứng dụng hiện sau khi bấm nút lưu.</li>
+      <li>Sau khi ghi có đăng xuất, đổi tài khoản, đổi máy hoặc xoá dữ liệu trình duyệt không.</li>
+      <li>Ảnh chụp màn «Dữ liệu lưu trữ» và dòng «Phiên bản» ở cuối tab «Tôi».</li>
+    </ul>
+    <p>Trong lúc chờ trả lời: không xoá bản ghi trong «Lưu trữ», không đăng xuất, không xoá dữ liệu trình duyệt.</p>
+  </div>
+  <div class="card">
+    <p class="sub" style="margin-top:0">Hai trường hợp dữ liệu không còn do thao tác</p>
+    <ul>
+      <li>Rời màn khi chưa bấm nút lưu, sau khi ứng dụng đã hỏi và người dùng chọn nút rời (mục 2).</li>
+      <li>Đăng xuất khi còn bản ghi chưa gửi, sau đó tài khoản khác đăng nhập trên máy đó, dù hộp «Đăng xuất?» đã cảnh báo (mục 4).</li>
+    </ul>
+    <p>Hai trường hợp này phần mềm chạy đúng như đã báo trên màn. Làm theo mục 1 đến mục 4 để tránh.</p>
+  </div>
+</section>
+</main>
+<script>
+// Mở từ file (xem thử) thì liên kết gửi đi phải là địa chỉ trên web.
+var PUBLIC_URL = 'https://rmms.vn/hdsd/luu-dong-bo/';
+var BASE = location.protocol === 'file:' ? PUBLIC_URL : location.origin + location.pathname;
+function copyText(text) {
+  var legacy = function () {
+    var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } finally { ta.remove(); }
+  };
+  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).catch(legacy);
+  legacy();
+  return Promise.resolve();
+}
+document.addEventListener('click', function (e) {
+  var cp = e.target.closest('.copy');
+  if (!cp) return;
+  copyText(BASE + '#' + cp.dataset.copy).then(function () {
+    cp.classList.add('done'); cp.textContent = 'Đã sao chép';
+    setTimeout(function () { cp.classList.remove('done'); cp.textContent = 'Sao chép liên kết'; }, 1600);
+  });
+});
+</script>
+</body>
+</html>

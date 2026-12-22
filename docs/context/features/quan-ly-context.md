@@ -63,3 +63,14 @@ Công thức tiền Mục IV, màn chấm 100 điểm, route mới, app native, 
 | GAP-QL-04 | View `hat` bật cả tuần đường và tuần kiểm trên một phiên |
 
 Chi tiết id: `common/skill/implement-quan-ly-context/example/roles.md`.
+
+## 7. Sổ Mẫu 8 — nguồn dòng (2026-12-17)
+
+Sổ «Ghi chép kết quả BDTX» (`/tuan/tuan-kiem/so-sach/ket-qua-bdtx`, Mẫu 08 QĐ 1072) chỉ gồm việc được đánh dấu **BDTX** ở form «Ghi sự cố» (`Kind = Bdtx`):
+
+| Nguồn | Điều kiện | API |
+|-------|-----------|-----|
+| Công việc | đã xong · sự cố gốc `Kind = Bdtx` | `GET api/v1/maintenance/work-orders?status=done&incidentKind=Bdtx&bookRecorded=` · ghi `POST …/work-orders/{id}/book-record` |
+| Sự cố | `Kind = Bdtx` · `completed` hoặc `closed` · không có công việc (công việc đã huỷ không tính) | `GET api/v1/incident/incidents/bdtx-book?bookRecorded=` · ghi `POST …/incidents/{id}/book-record` (quyền `rmms-mobile:work:book`) |
+
+Cột «Công việc thực hiện» của dòng sự cố = các hạng mục BDTX đã chọn. «Kết quả chủ yếu» điền sẵn từ kết quả xử lý tại chỗ. Cột ghi sổ của sự cố: `SolutionSummary` · `BookResult` · `BookRecordedAt` · `BookRecordedBy` (`Schema_IncidentBookRecord`). Số «Sổ cần tôi ký» Mẫu 8 đếm cùng hai nguồn. Công việc không gắn sự cố BDTX không còn trong sổ. Luật: `BdtxBookRules.cs` (BE) · `bdtxBook` trong `src/services/quanLy/endpoint.ts` (MFE).

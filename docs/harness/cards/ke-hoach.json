@@ -66,7 +66,7 @@
     }
   ],
   "card": {
-    "summary": "Hub «Kế hoạch bảo trì» (/ke-hoach, ô đầu của /dbvn) cho người đã đăng nhập: dòng «Thông tin chung» mở danh sách chỉ đọc /ke-hoach/thong-tin (công việc bảo trì trong phạm vi người gọi, tìm + phân trang) và chi tiết /ke-hoach/thong-tin/:id; 4 khu (Khu QLĐB 1–4) dạng accordion, mỗi khu 3 dòng Bảo dưỡng thường xuyên · Sửa chữa định kỳ · Sửa chữa đột xuất — hiện đều là placeholder «Chưa có màn hình.». Không có thao tác ghi.",
+    "summary": "Hub «Kế hoạch bảo trì» (/ke-hoach, ô đầu của /dbvn) cho người đã đăng nhập: dòng «Thông tin chung» mở danh sách chỉ đọc /ke-hoach/thong-tin (công việc bảo trì trong phạm vi người gọi, tìm + phân trang) và chi tiết /ke-hoach/thong-tin/:id; 4 khu (Khu QLĐB 1–4) dạng accordion, mỗi khu 3 dòng Bảo dưỡng thường xuyên · Sửa chữa định kỳ · Sửa chữa đột xuất — hiện đều là placeholder «Tính năng đang phát triển.». Không có thao tác ghi.",
     "routes": [
       {
         "route": "/ke-hoach",

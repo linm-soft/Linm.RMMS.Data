@@ -145,7 +145,7 @@
       },
       {
         "kind": "state",
-        "text": "Báo cáo định kỳ / Báo cáo đột xuất không có to → «Chưa có màn hình.»; màn đích /bao-cao/dinh-ky, /dot-xuat, /bieu-do chỉ là hằng listDeferred «Deferred P1 — do not mount», không file nào import",
+        "text": "Báo cáo định kỳ / Báo cáo đột xuất không có to → «Tính năng đang phát triển.»; màn đích /bao-cao/dinh-ky, /dot-xuat, /bieu-do chỉ là hằng listDeferred «Deferred P1 — do not mount», không file nào import",
         "evidence": "src/pages/WebRmmsPhReportPeriod/paths.ts:17"
       },
       {
@@ -181,7 +181,7 @@
           "blocks": [
             "Header(back → /dbvn · tiêu đề «Báo cáo, thống kê»)",
             "GroupLabel «Giám sát và báo cáo theo phân hệ» + List 3 Row (icon · tiêu đề · mô tả · chevron) → menu phân hệ",
-            "GroupLabel «Báo cáo chung» + Grid 2×2 Tile (icon · tiêu đề · «Chưa có màn hình.» khi placeholder)",
+            "GroupLabel «Báo cáo chung» + Grid 2×2 Tile (icon · tiêu đề · «Tính năng đang phát triển.» khi placeholder)",
             "Deep link focus → highlight (+ cuộn khi ô placeholder)"
           ],
           "mapRef": "docs/html-to-native-map.md"

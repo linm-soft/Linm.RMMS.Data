@@ -33,7 +33,7 @@
 | Severity | Select | — | Nghiêm trọng · Cao (default) · Trung bình · Thấp |
 | Description | Textarea | — | placeholder «Mô tả hiện trường…» |
 | Primary | Submit | — | «Tạo vấn đề» → toast SC-* · `go('incident-detail')` |
-| Secondary | Routes / offline | — | «Thu thập bằng camera» → `cam-patrol` · «Giao việc xử lý» → `estimate` · «Lưu nháp mất sóng» |
+| Secondary | Routes / offline | — | «Thu thập bằng camera» → `cam-patrol` · «Giao việc xử lý» → form giao việc · «Lưu nháp mất sóng» |
 
 **Không** gộp: `#sheet-incident` (`DES-MOB-INC-CREATE-SHEET` «Tạo sự cố») · `field-reflect` · `incident-list` CRUD · web list Kind F.
 
@@ -71,7 +71,7 @@ Required Create body (live validate): `Title` · `RouteName` · `IncidentType` (
 | `incident-list` | FAB entry · tab Vấn đề |
 | `asset-hub` / asset-types | Pick gate trước form |
 | `cam-patrol` | Secondary CTA · shared_action |
-| `estimate` | Secondary «Giao việc xử lý» · sibling |
+| `estimate` | Không còn là đích của «Giao việc xử lý» (nay → form giao việc) · sibling |
 | `patrol-offline` | Nháp mất sóng |
 | `field-reflect` | Form phản ánh tay — **OUT** |
 | `#sheet-incident` | Sheet nhanh «Tạo sự cố» — **OUT** pack này |

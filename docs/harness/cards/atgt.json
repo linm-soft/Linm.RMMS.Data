@@ -51,7 +51,7 @@
   },
   "integrate": [],
   "card": {
-    "summary": "Hub «An toàn giao thông» (/atgt) cho người đã đăng nhập, mở từ ô safety trên /dbvn: ảnh banner safety + 2 dòng Báo cáo An toàn giao thông · Kết quả xử lý. Cả 2 dòng đang là placeholder («Chưa có màn hình.»), không bấm được, không gọi API. ?focus=<key> làm nổi + cuộn tới một dòng. Màn đích /atgt/ket-qua chỉ là hằng listDeferred, chưa mount; dòng Báo cáo chưa có thư mục stub.",
+    "summary": "Hub «An toàn giao thông» (/atgt) cho người đã đăng nhập, mở từ ô safety trên /dbvn: ảnh banner safety + 2 dòng Báo cáo An toàn giao thông · Kết quả xử lý. Cả 2 dòng đang là placeholder («Tính năng đang phát triển.»), không bấm được, không gọi API. ?focus=<key> làm nổi + cuộn tới một dòng. Màn đích /atgt/ket-qua chỉ là hằng listDeferred, chưa mount; dòng Báo cáo chưa có thư mục stub.",
     "routes": [
       {
         "route": "/atgt",
@@ -101,7 +101,7 @@
       },
       {
         "kind": "state",
-        "text": "Cả 2 dòng không có to → hiện «Chưa có màn hình.» và render article placeholder",
+        "text": "Cả 2 dòng không có to → hiện «Tính năng đang phát triển.» và render article placeholder",
         "evidence": "src/pages/WebRmmsActivity/HubCards.tsx:190"
       },
       {
@@ -132,7 +132,7 @@
           "blocks": [
             "Header(back → /dbvn · tiêu đề «An toàn giao thông»)",
             "Ảnh banner safety (ẩn khi lỗi tải)",
-            "List chồng lên ảnh (Row ×2: icon · tiêu đề · mô tả · «Chưa có màn hình.» · chevron — placeholder/disabled)",
+            "List chồng lên ảnh (Row ×2: icon · tiêu đề · mô tả · «Tính năng đang phát triển.» · chevron — placeholder/disabled)",
             "Deep link focus → highlight + cuộn tới dòng"
           ],
           "mapRef": "docs/html-to-native-map.md"

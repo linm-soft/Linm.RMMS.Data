@@ -157,3 +157,5 @@ Khớp DA controlHint + PO delta — UNCLEAR=none. Zones/kit/copy **không** đ�
 
 ---
 <!-- Version meta: skillId=agent-design-mobile skillVersion=2026.08.25.01 schemaVersion=1 workflowVersion=2026.08.25.01 rulesVersion=2026.08.29.4 versionGate=rechecked contentHash=sha256:patrol-checkin-control-hint-20260912-edit -->
+
+> **2026-12-21 · /ux-design «Hiện trường» (web mobile, C2):** Thời tiết = Nắng · Mưa · Không mưa · Khác, «Khác» mở Mù · Bão · Lũ; `khong-mua` vào danh mục chung `PatrolWeatherCatalog` (7 mã). Vị trí trên mặt cắt = hình mặt đường 44px (Trái · Dải phân cách giữa · Phải) + Hai bên · Khác — `CrossSectionField` (cả form Ghi nhận vấn đề). Native iOS/Android chưa áp. Chi tiết: `docs/plan/tuan-duong-tuan-kiem/ux-design.md` §6.

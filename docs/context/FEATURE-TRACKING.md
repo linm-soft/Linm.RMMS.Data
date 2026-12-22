@@ -3,7 +3,8 @@
 > **SSOT theo dõi.** Backlog mô tả: [`features/README.md`](features/README.md). Pipeline scan: [`implement-status.json`](implement-status.json) (có thể lệch — **ưu tiên** `specs/{slug}/STATUS.md`).  
 > **HĐ:** `37001-08/2026-LIC/LINM-JNET` · PL01 P1 CAPEX 900tr (A 450 + B 300 + C 150). Spec: [`Linm.RMMS.Contract/analy/PROMPT-SPEC-P1-P2-PHU-LUC-RELEASE.md`](../../../Linm.RMMS.Contract/analy/PROMPT-SPEC-P1-P2-PHU-LUC-RELEASE.md).  
 > **Demo hub:** `Linm.RMMS.Demo` · `npm run start:std` → http://localhost:5180 · catalog [`demoCatalog.ts`](../../../Linm.RMMS.Demo/src/demoCatalog.ts).  
-> **Cập nhật:** 2026-12-05 · `/hey-linm` `feature_context` `rmms-phan-quyen`: viết lại theo `ResolveAsync` — admin → tuyến quản lý → «Tôi là quản lý» + mức xem một nguồn (chức danh | tài khoản) → của mình · cộng người khai báo quản lý · luật LEAD/khối VP cũ không còn dùng · gap `GAP-PQ-01..04` (API phạm vi user, số người trên cây đơn vị) — [ctx](features/rmms-phan-quyen.md)  
+> **Cập nhật:** 2026-12-15 · `/hey-linm` `feature_context` `input-ly-trinh`: trần Khoảng cách (m) theo `Gis:KmResolve:MaxOffsetM` (mặc định 999) · 9 bảng lưu thêm cặp cột KM + mét cạnh số km · 2 migration **chưa apply** (`GAP-LT-01`) — [ctx](features/input-ly-trinh.md)  
+> **Prior:** 2026-12-05 · `/hey-linm` `feature_context` `rmms-phan-quyen`: viết lại theo `ResolveAsync` — admin → tuyến quản lý → «Tôi là quản lý» + mức xem một nguồn (chức danh | tài khoản) → của mình · cộng người khai báo quản lý · luật LEAD/khối VP cũ không còn dùng · gap `GAP-PQ-01..04` (API phạm vi user, số người trên cây đơn vị) — [ctx](features/rmms-phan-quyen.md)  
 > **Prior:** 2026-12-03 · `/hey-linm` `feature_context` `web-rmms-mobile-a` §7: shell phone — URL bỏ `/cuc`, ô Views chỉ admin, bảng back, ẩn tab màn có nút, giữ vị trí cuộn, thanh nút form dính đáy — [ctx](features/web-rmms-mobile-a.md)  
 > **Prior:** 2026-12-03 · `/hey-linm` `feature_context` `web-rmms-hub-hoat-dong`: hub «Hoạt động» `/cong-tac` bản final (phương án B, tab vai TĐ/TK/QL, tên sổ theo mẫu Cục 08/2026, hub cũ vẫn chạy) — [ctx](features/web-rmms-hub-hoat-dong.md) · harness `cong-tac`  
 > **Prior:** 2026-11-15 · `/hey-linm` `feature_context` `incident-create`: hạng mục kiểm tra hoặc Hư hỏng khác, một trong hai · dấu `*` còn luôn hiện (`GAP-MOB-INC-CREATE-CHK-02`) — [incident-create](features/incident-create.md)  
@@ -281,6 +282,7 @@
 | `web-rmms-bien-ban` | Đề nghị lập biên bản | — | support | `done` / `done` | none | [ctx](features/web-rmms-bien-ban.md) | [ST](../../specs/web-rmms-bien-ban/STATUS.md) |
 | `web-rmms-ui-align` | Align UI Home · tab · Field theo prototype iOS | — | support | `done` / `done` | none | [ctx](features/web-rmms-ui-align.md) | [ST](../../specs/web-rmms-ui-align/STATUS.md) |
 | `rmms-phan-quyen` | Phân quyền data tuần đường · phạm vi theo chức vụ | — | support | `dev` / `done` | `GAP-PQ-01..04` | [ctx](features/rmms-phan-quyen.md) | — |
+| `input-ly-trinh` | Ô nhập lý trình · trần mét theo config · lưu cặp cột KM + mét · cột KM kèm 1 chữ cái | — | support | no STATUS · code xong, chưa commit, migration mới apply DB local | `GAP-LT-01..14` | [ctx](features/input-ly-trinh.md) | — |
 | `gps-route-capture` | Fill tuyến theo GPS | — | P1 | `context` / `draft` | none | [ctx](features/gps-route-capture.md) | — |
 | `lin-image-view-capture` | LinImageView và capture ảnh | — | P1 | `context` / `draft` | none | [ctx](features/lin-image-view-capture.md) | — |
 | `train-capture-guide` | Hướng dẫn chụp ảnh train | — | P1 | `dev` / `in_progress` | none | [ctx](features/train-capture-guide.md) | [ST](../../specs/train-capture-guide/STATUS.md) |
@@ -941,6 +943,17 @@ Blocked / later — [STATUS](../../specs/rmms-task-integrate/STATUS.md) · [RMMS
 | Demo | none · checker [`phan-quyen/index.html`](../../../phan-quyen/index.html) |
 | Pipeline | `dev` / `done` |
 | Next | Apply `Schema_PatrolActorLink` + Auth `Schema_UserJobTitleCode`, restart import v6 / v4 |
+
+---
+
+#### `input-ly-trinh`
+
+| | |
+|--|--|
+| Release / implement | support · control chung phone + desktop · BE 9 bảng |
+| Demo | none |
+| Pipeline | no STATUS · code xong 14/12/2026, chưa commit · chưa thử trình duyệt |
+| Next | Apply 2 migration lên các môi trường còn lại (local xong 17/12) · sau khi tắt bản cũ chạy `UPDATE` đồng bộ cặp lệch (`GAP-LT-08`) · sửa project test để chạy `KmPartsTests` · quyết định `MaxOffsetM` từng môi trường |
 
 ---
 

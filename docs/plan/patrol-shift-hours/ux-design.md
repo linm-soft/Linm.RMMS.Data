@@ -28,7 +28,9 @@ Thay bằng: user khai **giờ bắt đầu – kết thúc** khi mở ca; ca ch
 1. **Loại ca** — tự suy, không có ô chọn:
    - `ShiftEnd > ShiftStart` → **Ca ngày**. `ShiftEnd < ShiftStart` → **Ca đêm** (qua hôm sau), hiển thị «(+1)». Bằng nhau → lỗi «Giờ kết thúc phải khác giờ bắt đầu».
    - **Mốc kết thúc tính theo giờ mở ca, không theo ô «Ngày»** (user chốt). Server lấy lần xuất hiện của `ShiftStart` (giờ ICT) **gần thời điểm mở ca nhất** (hôm trước / hôm nay / hôm sau), rồi `ShiftEndsAt = mốc bắt đầu đó + độ dài ca`. Ví dụ: ca 22:00–06:00 mở lúc 00:30 → bắt đầu 22:00 hôm trước, kết thúc 06:00 hôm nay.
-   - **Chặn mở ca đã hết giờ:** nếu `ShiftEndsAt <= now` lúc tạo → 400 «Giờ kết thúc ca đã qua, chọn lại giờ ca». Form B tính trước cùng công thức và báo lỗi tại chỗ, nút Mở ca bị khoá.
+   - **Ca đêm đã hết khung gần nhất → lấy ca đêm kế tiếp** (user chốt 2026-12-21). Ca đêm mà khung chọn ở trên đã kết thúc lúc mở ca thì cộng thêm 1 ngày: bắt đầu hôm nay, kết thúc hôm sau. Ví dụ: ca 22:00–06:00 mở lúc 10:00 ngày 21/12 → trước đây lấy khung đêm 20/12 (hoà 12 tiếng → chọn sớm hơn) và báo «đã qua»; nay là 22:00 ngày 21/12 → 06:00 ngày 22/12. Mở lúc 06:00 hay 06:30 cũng vậy. Ca đêm vì thế không bao giờ báo «đã qua». Cùng thuật toán ở BE `PatrolShiftRules.Window` và FE `shiftWindow`. Ca offline đồng bộ dùng chung hàm này, nên ca đêm bắt đầu từ ban ngày không còn bị coi là ca ghi lùi ngày (tự đóng sẵn).
+   - **Chặn mở ca đã hết giờ:** nếu `ShiftEndsAt <= now` lúc tạo → 400 «Giờ kết thúc ca đã qua, chọn lại giờ ca». Thực tế chỉ còn xảy ra với **ca ngày** (ví dụ 07:00–17:00 mở lúc 18:00). Form B tính trước cùng công thức và báo lỗi tại chỗ, nút Mở ca bị khoá.
+   - **Xác nhận khi mở ca đêm** (user chốt 2026-12-21): mỗi lần mở ca có giờ kết thúc thuộc ngày hôm sau (Tuần đường và Tuần kiểm), form hiện hộp «Mở ca đêm?» — «Ca bắt đầu HH:mm ngày dd/MM, kết thúc HH:mm ngày dd/MM (ngày hôm sau). Mở ca này?», nút **Mở ca** / **Chọn lại**; đóng hộp = huỷ. Chỉ ở UI (`confirmNightShift` trong `pages/shared/shift/shiftLabels.ts`, nhãn `shift.confirmNight*`), API không đổi.
    - Ô «Ngày» giữ nguyên nghĩa hiện tại (`PlannedDate`), không dùng để tính giờ kết thúc.
 2. **Gợi ý giờ ca (form B):**
    - Lấy **5 ca gần nhất có giờ ca** của caller (lọc `ShiftStart != null` trước, rồi `StartedAt` giảm dần, cùng `PatrolType`) — *quyết định của người viết:* tránh danh sách rỗng mấy tuần đầu sau release khi ca cũ chưa có giờ. Query riêng, không đi qua nhánh `FromProfile` của `GetStartOptionsAsync` (nhánh đó return sớm). Gom cặp `(start, end)` trùng; thứ tự = cặp dùng gần nhất trước; mỗi dòng ghi «n/5 ca gần nhất»; cặp đầu có nhãn «Lần trước» và được chọn sẵn.
@@ -71,7 +73,7 @@ Hệ quả: copy UI ghi «tự kết ca **từ** HH:mm», không hứa đúng ph
 |---|---|---|
 | `ShiftStart` | `TimeOnly?` | Giờ bắt đầu ca (ICT) |
 | `ShiftEnd` | `TimeOnly?` | Giờ kết thúc ca (ICT) |
-| `ShiftEndsAt` | `DateTime?` (UTC) | Tính khi tạo theo §3.1 (mốc bắt đầu gần giờ mở ca nhất + độ dài ca). Job + UI dùng cột này |
+| `ShiftEndsAt` | `DateTime?` (UTC) | Tính khi tạo theo §3.1 (mốc bắt đầu gần giờ mở ca nhất + độ dài ca; ca đêm đã hết khung → ca đêm kế tiếp). Job + UI dùng cột này |
 | `AutoEndEnabled` | `bool` (mặc định `false`) | Ô tick |
 | `OvertimeConfirmedAt` | `DateTime?` (UTC) | Lúc user bấm «Giữ ca mở» |
 | `AutoEndedAt` | `DateTime?` (UTC) | Job set khi tự kết ca — dùng để chặn mở lại (§4) |
@@ -99,7 +101,7 @@ Index cho job: `(IsActive, Status, PatrolType, AutoEndEnabled, ShiftEndsAt)`. Mi
 
 | Màn | File | Đổi (theo prototype) |
 |---|---|---|
-| Mở ca | `WebRmmsMobileA/OpenPatrolPage.tsx` · `OpenInspectPage.tsx` | Khối «Chọn ca» dạng danh sách radio (form B) hoặc 2 ô giờ khi chưa có lịch sử · nhãn Ca ngày/đêm + thời lượng · ô tick tự kết thúc. Dùng chung một component trong `pages/shared/` cho hai form |
+| Mở ca | `WebRmmsMobileA/OpenPatrolPage.tsx` · `OpenInspectPage.tsx` | Khối «Chọn ca» dạng danh sách radio (form B) hoặc 2 ô giờ khi chưa có lịch sử · nhãn Ca ngày/đêm + thời lượng · ô tick tự kết thúc · hộp xác nhận ca đêm trước khi lưu (§3.1). Dùng chung một component trong `pages/shared/` cho hai form |
 | Thẻ ca | `PatrolHubPage.tsx` · `InspectHubPage.tsx` | Eyebrow «Ca HH:mm – HH:mm(+1) · mở HH:mm» · 4 trạng thái (bình thường / quá giờ có tick + 2 nút / quá giờ không tick / tăng ca) · sau Kết ca: thẻ rỗng + «Mở ca» |
 | Chi tiết ca | `PatrolDetailPage.tsx` (nhánh `inspectRoute`) | Ô thống kê thứ 3 = «Giờ ca · mở HH:mm» · lưới thông tin thêm «Kết thúc ca», «Tự kết thúc», «Tăng ca» · dải cảnh báo trên chân + nút «Giữ ca mở» cạnh «Kết ca» khi đang hỏi |
 | Nhân sự quản lý | `StaffSessionsPanel` | Nhãn đỏ «Quá giờ +Nʼ» / cam «Tăng ca +Nʼ», viền thẻ cùng màu, dòng giờ ca, dòng trạng thái hỏi. Hàng tổng Đang tuần / Quá giờ / Tăng ca chỉ đếm từ dữ liệu đã tải |

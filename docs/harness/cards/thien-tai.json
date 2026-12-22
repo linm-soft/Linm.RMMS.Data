@@ -54,7 +54,7 @@
   },
   "integrate": [],
   "card": {
-    "summary": "Hub «Phòng chống thiên tai» (/thien-tai) cho người đã đăng nhập, mở từ ô storm trên /dbvn: ảnh banner + 4 dòng Văn bản chỉ đạo · Dự báo · Hoạt động · Kết quả. Cả 4 dòng đang là placeholder («Chưa có màn hình.»), không bấm được, không gọi API. ?focus=<key> làm nổi + cuộn tới một dòng. Màn đích (/thien-tai/van-ban|du-bao|ung-pho|ket-qua) chỉ là hằng listDeferred, chưa mount.",
+    "summary": "Hub «Phòng chống thiên tai» (/thien-tai) cho người đã đăng nhập, mở từ ô storm trên /dbvn: ảnh banner + 4 dòng Văn bản chỉ đạo · Dự báo · Hoạt động · Kết quả. Cả 4 dòng đang là placeholder («Tính năng đang phát triển.»), không bấm được, không gọi API. ?focus=<key> làm nổi + cuộn tới một dòng. Màn đích (/thien-tai/van-ban|du-bao|ung-pho|ket-qua) chỉ là hằng listDeferred, chưa mount.",
     "routes": [
       {
         "route": "/thien-tai",
@@ -104,7 +104,7 @@
       },
       {
         "kind": "state",
-        "text": "Cả 4 dòng không có to → hiện «Chưa có màn hình.» và render article placeholder",
+        "text": "Cả 4 dòng không có to → hiện «Tính năng đang phát triển.» và render article placeholder",
         "evidence": "src/pages/WebRmmsActivity/HubCards.tsx:190"
       },
       {
@@ -140,7 +140,7 @@
           "blocks": [
             "Header(back → /dbvn · tiêu đề «Phòng chống thiên tai»)",
             "Ảnh banner storm (ẩn khi lỗi tải)",
-            "List chồng lên ảnh (Row ×4: icon · tiêu đề · mô tả · «Chưa có màn hình.» · chevron — placeholder/disabled)",
+            "List chồng lên ảnh (Row ×4: icon · tiêu đề · mô tả · «Tính năng đang phát triển.» · chevron — placeholder/disabled)",
             "Deep link focus → highlight + cuộn tới dòng"
           ],
           "mapRef": "docs/html-to-native-map.md"

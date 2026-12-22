@@ -246,6 +246,8 @@ Ghi sự cố có ô «Đã giải quyết / xử lý tại chỗ». Bật thì 
 
 Trạng thái sự cố chỉ dùng mã BE ghi: `new`, `in_progress`, `completed`, `closed`. Bộ lọc đang mở gửi `open`.
 
+Chi tiết sự cố (phương án B, `docs/plan/web-rmms-incident/ux-design.md`): khối tóm tắt (mã, trạng thái, loại, tuyến · lý trình, vị trí đã ghim, nút «Lịch sử») → lưới thông tin 2 cột → ảnh → «Công việc xử lý» (thẻ có 5 mốc) → Trao đổi · Ước lượng → thanh đáy. Thanh đáy: «Đóng sự cố» + «Giao việc xử lý» khi chưa đóng, «Mở lại sự cố» khi đã đóng. Còn công việc chưa hoàn thành thì nút đóng khóa kèm dòng lý do. Đóng và mở lại đều hỏi xác nhận. Ai xem được sự cố thì đóng, mở lại và xem lịch sử được.
+
 ## Version meta
 
 `skillVersion=2026.09.05.03` · `schemaVersion=1` · `contentHash=sha256:d753df685c7334cda81339c1c6daccaa3463c4e8c6350eaff5562a6e41584015` · `rulesVersion=2026.09.25.2` · `updatedAt=2026-09-27T12:26:00.000Z` · `design_confirm=approve` · `autoApprove=ON` · `taskId=task_7da17034`

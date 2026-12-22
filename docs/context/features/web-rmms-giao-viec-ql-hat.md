@@ -48,29 +48,32 @@ Form **Giao việc xử lý** trên **chi tiết sự cố** và **báo cáo ca*
 
 ## 5. Form giao — fields
 
-| Ô | Rule |
-|---|------|
-| Nguồn | sự cố hoặc báo cáo ca · RO |
-| Người nhận (`AssigneeName`) | SearchInput users · **bắt buộc** |
-| Đơn vị (`TeamName`) | SearchInput đơn vị bảo dưỡng |
-| Hạng mục | Dropdown/Search → trigger hạn gợi ý |
-| Hạn `DueAt` | gợi ý bảng Phụ lục IV · **editable** trước khi giao |
+> Viết lại 2026-12-11 theo `docs/plan/web-rmms-giao-viec-ql-hat/ux-design-assign-form.md` §3 (luật đã chốt với user 11/12) và §7 (seed). **Trạng thái:** đã code ở MFE `Linm.Web.RMMS.Mobile` + BE `Linm.RMMS.WebService`, **chưa commit**, **chưa chạy thử trên trình duyệt**, migration `Schema_AssignFormChecks` **chưa áp vào DB nào**. Chưa phát hành.
+
+Form là một trang, tạo việc từ sự cố (`/cong-viec?mode=assign&incidentId=…`). Biến thể `?reportId=` (báo cáo ca) dùng chung form nhưng không có dòng kiểm tra: một thẻ hạng mục trống, không có khối «Cách giao».
+
+Giao trực tiếp (`/cong-viec?mode=assign`, không `incidentId` / `reportId`, từ 18/12/2026) có ô «Loại việc»: Kiểm tra (mặc định, chỉ nhập nội dung công việc, người giao tự nhập hạn) · Sửa chữa · Khẩn cấp (giữ thẻ hạng mục). Loại việc gửi lên máy chủ qua `workType`; giao từ sự cố luôn là sửa chữa.
+
+| Khối / ô | Rule |
+|----------|------|
+| 1 · Sự cố cần xử lý | Thẻ `IncidentListCard` (ảnh, tiêu đề, loại vấn đề · mã, tuyến · Km, lúc phát hiện, người báo). «Sửa tuyến, lý trình» mở `RouteChainageField` |
+| 2 · Cách giao | «Giao chung» (mặc định) \| «Giao riêng từng hạng mục». **Chỉ hiện khi sự cố có từ 2 hạng mục** |
+| 3 · Hạng mục cần làm | Mỗi dòng kiểm tra của sự cố một thẻ: Hạng mục (`DamageNameField`, điền sẵn từ seed; tìm · thêm · xóa) · Trường hợp (khi seed có nhiều mức; người giao phải chọn) · Thời gian cho phép |
+| Hạng mục seed | Sinh từ cặp (loại vấn đề, dòng kiểm tra) của sự cố, bảng nằm trong code `AssignSeedRules` (`api/src/RMMS.Service.Api/Domains/Maintenance/Services/AssignSeedRules.cs`); nội dung bảng xem `ux-design-assign-form.md` §7 — không chép lại ở đây. **Không** mặc định «Vá ổ gà». Dòng «bình thường» và dòng nhóm BDTX không sinh thẻ. Cặp chưa có mục TT41 vẫn seed, không có thời gian; người giao nhập hạn. Bản ghi user thêm gắn vào dòng kiểm tra đang mở (cột `LineCode`), không có thời gian cho phép |
+| Người nhận (`AssigneeName`) | SearchInput nhân sự, dòng có chức danh · phòng ban. Danh sách = người trong phạm vi dữ liệu của người giao, **không gồm người giao**. **Bắt buộc** |
+| Tổ/Đơn vị bảo dưỡng (`TeamName`) | Nhãn đúng «Tổ/Đơn vị bảo dưỡng». Chọn Người nhận → ô tự hiện phòng ban của nhân sự. Ô là SearchInput, danh sách là phòng ban của nhân sự người giao quản lý; hiện cài đặt = phòng ban của những người nằm trong phạm vi dữ liệu của người giao (quyết định D6, xem `ux-design-assign-form.md` § 8 GAP-GV-F-04). **Bắt buộc** |
+| Hạn `DueAt` | = lúc phát hiện + thời gian cho phép của hạng mục, **sửa được**. Lúc phát hiện = `requestedAt`, thiếu thì `createdAt`. Giao chung: lấy hạn **sớm nhất** trong các hạng mục. Hạng mục không có thời gian cho phép: người giao nhập. Hạn đã qua vẫn giao được, hiện «Quá hạn» |
 | `SlaHours` | **cấm** default 24 · SLA = hạn vừa chốt (SA map) |
+| Giao chung | Một khối Người nhận + Tổ/Đơn vị + Hạn cho cả sự cố → 1 việc |
+| Giao riêng từng hạng mục | Khối Người nhận + Tổ/Đơn vị + Hạn nằm trong từng thẻ → n việc |
+| Tuyến, lý trình | Lấy từ sự cố, gấp lại; khóa «Giao» nếu chưa chọn tuyến hoặc thiếu lý trình đầu (key `assign.lock.route`) |
 | Ghi chú | Text optional |
-| Submit | `POST maintenance/work-orders` (+ optional `POST incident/.../assign` cite estimate) · chỉ `QL_HAT` |
+| Thanh nút | «Hủy» (phụ, trái) · «Giao việc» / «Giao {n} việc» (chính, phải). Thiếu gì thì **khóa nút và hiện dòng lý do** trên thanh nút, không dùng toast sau khi bấm. Thứ tự lý do: chưa chọn hạng mục → chưa chọn «Trường hợp» → chưa chọn người nhận → chưa có Tổ/Đơn vị → chưa có hạn (giao riêng: theo từng hạng mục) → chưa chọn tuyến, lý trình |
+| Submit | `POST api/v1/maintenance/work-orders/assign` (một request, `mode` = `joint` \| `split`, `orders[]` mỗi việc kèm `checks[]` có `lineCode` · `damageName` · `caseLabel` · `allowedMinutes`). Có `incidentId` thì FE còn gọi `POST incident/incidents/{id}/assign` như trước. Chỉ `QL_HAT` |
 
-### Bảng hạn gợi ý (cite PLAN-3-VAI)
+API phía sau form (BE `WorkOrdersController`): `GET api/v1/maintenance/work-orders/assign-seed?incidentId=` · `GET …/assign-recipients?search&departmentId` · `GET …/assign-departments?search` · `POST …/assign`. `GET/POST api/v1/maintenance/damage-names` nhận thêm `lineCode`. `GET maintenance/work-orders/{id}` trả thêm `checks[]`. Bảng mới `rmms_work_order_checks`, cột mới `LineCode` trên `rmms_damage_names` (migration `Schema_AssignFormChecks`). Sự cố tạo mới gửi `checks[].typeCode` để lần sau dò đúng dòng.
 
-| Hạng mục | Thời hạn |
-|----------|----------|
-| Vá ổ gà | 3 ngày cấp I–II · 5 ngày cấp III–VI |
-| Nứt dọc/ngang/mai rùa | 7 ngày mùa mưa · 14 ngày mùa khô |
-| Lún lõm / sình lún vượt mức | 10 ngày (không tính ngày mưa ẩm) |
-| Vệ sinh / chướng ngại ATGT | 1 giờ nếu nguy hiểm · 7 ngày còn lại |
-| Nước đọng mặt đường | ≤ 24 giờ |
-| Biển cấm / hiệu lệnh | 1 ngày · biển khác 3 ngày |
-| Vạch sơn hư cục bộ | 28 ngày |
-| Tồn tại lúc nghiệm thu | ≤ 5 ngày từ văn bản yêu cầu |
+Các căn cứ thiết kế mà user chưa xác nhận riêng (D1–D7 trong `PLAN-assign-form.md`): seed nằm trong code; hạn «Cần xác nhận» (br-4, br-2, di-1, di-3, lt-2) dùng giá trị đề xuất.
 
 ## 5b. Cập nhật trạng thái — Bắt đầu / Kết thúc (HARD · bổ sung 2026-11-28)
 
@@ -128,3 +131,5 @@ Trạng thái: `new` → `in_progress` (Bắt đầu + ảnh) → `awaiting_revi
 |------|-------|--------|-----------|
 | web | `done` | `done` | `2026-09-30T20:54:10.053Z` |
 | mobile | — | — | — |
+
+> 2026-12-11 — § 5 viết lại theo form giao mới (`ux-design-assign-form.md`). Code đã có nhưng chưa commit, chưa chạy thử trên trình duyệt, migration chưa áp vào DB. Bảng `web` ở trên là mốc cũ 2026-09-30, chưa phản ánh đợt này.

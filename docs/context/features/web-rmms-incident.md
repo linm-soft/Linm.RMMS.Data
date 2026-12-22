@@ -85,6 +85,19 @@ Cite: `docs/plan/web-rmms-mobile/SUBMIT-VALIDATE.md` · file `IncidentCreatePage
 
 **Keep:** prior PO/Design/SA/implement artifacts · L/N/D screens · live APIs · useFormOptions · HasGps only.
 
+## § Việc tồn — sự cố chưa xong hiện vào hôm nay (2026-12-17)
+
+| Mục | Luật |
+|-----|------|
+| Khi nào áp | Client gửi `carry=1` **và** khoảng lọc `fromDate`–`toDate` chứa hôm nay (ICT). Khoảng nằm hẳn trong quá khứ / tương lai: không đổi. API quyết định, UI không tự lọc. |
+| Sự cố tồn | `Status` = `new` \| `in_progress` và `RequestedAt` trước `fromDate` → vẫn có trong list. DTO list thêm `carried: true`. |
+| Thẻ list | Dòng cuối thêm «Tồn từ dd/MM» (ngày phát hiện, ICT) — key `incident.card.carried`. |
+| Bản đồ sự cố | `GET gis/geojson/incidents` nhận cùng `carry=1` → pin khớp danh sách. |
+| Hub «Vấn đề và công việc» | `GET issue-hub/counts?fromDate&toDate&carry=1` — ô «Vấn đề đang mở» đếm cả sự cố tồn, khớp list khi bấm vào. |
+| Không áp | Danh sách theo đợt tuần kiểm (`?sessionId`) · Sổ nhật ký (`RoadJournalPage`) · bảng Khu (`CucBoardService`) — không gửi cờ. |
+| Phân trang | List tải trang 1 (50 dòng) + nút «Tải thêm (n)» (`incident.loadMore`) khi `totalCount` lớn hơn số đã tải. Sắp `RequestedAt` giảm dần nên sự cố tồn nằm sau sự cố hôm nay. |
+| Code | BE `Domains/IssueHub/CarryOverRules.cs` (`Applies` · `IncidentWindow`) · test `CarryOverRulesTests.cs` · FE `IncidentListPage.tsx` · `services/incident/endpoint.ts` · `services/gis/endpoint.ts`. |
+
 ## Implement tracking
 
 | lane | phase | status | updatedAt |

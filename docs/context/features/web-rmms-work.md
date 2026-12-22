@@ -60,6 +60,19 @@ GPS: **không** bắt buộc trên list. Peer progress: `navigator.geolocation` 
 - BFF chỉ Mobile.Bff `:5202` · forms/init-data + domain routes trên Mobile.Bff
 - **Cấm** invent path/controller theo slug `web-rmms-work`
 
+## § Việc tồn — công việc chưa xong hiện vào hôm nay (2026-12-17)
+
+| Mục | Luật |
+|-----|------|
+| Lọc ngày gốc | Việc khớp khi `DueAt >= fromDate` và `CreatedAt < toDate + 1` (ICT). |
+| Khi nào áp việc tồn | Client gửi `carry=1` **và** khoảng lọc chứa hôm nay (ICT). API quyết định. |
+| Việc tồn | Trạng thái khác `done` / `cancelled` → bỏ điều kiện `DueAt >= fromDate`. Việc quá hạn từ hôm trước hiện trong list, thẻ vẫn hiện «Quá hạn …» theo hạn. |
+| Chip «Quá hạn» | `overdue=1` + `carry=1` → mọi việc chưa xong có hạn trước cuối `toDate`, gồm cả hạn từ các ngày trước. |
+| Hub «Vấn đề và công việc» | `GET issue-hub/counts?…&carry=1` — «Việc đang xử lý» và «Việc quá hạn» đếm cùng luật. |
+| Không áp | Kế hoạch bảo trì (`PlanInfoListPage`) · bảng Khu (`CucBoardService`) · công việc của một sự cố (`IncidentDetailPage`) — không gửi cờ. |
+| Phân trang | List tải trang 1 (50 dòng) + nút «Tải thêm (n)» (`work.loadMore`). |
+| Code | BE `Domains/IssueHub/CarryOverRules.cs` (`Applies` · `WorkWindow`) · test `CarryOverRulesTests.cs` · FE `WorkListPage.tsx` · `services/patrol/endpoint.ts`. |
+
 ## Implement tracking
 
 | lane | phase | status | updatedAt |

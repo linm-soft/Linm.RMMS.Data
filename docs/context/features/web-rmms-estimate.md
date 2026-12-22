@@ -18,6 +18,7 @@
 | Entry | Incident detail «Ước lượng» · Work hub «Giao việc / Ước lượng» · std `/web-rmms-estimate` |
 | DoD P1 | Header SC live · `from-incident` · edit lines · draft · confirm · create WO · Mobile.Bff only · **cấm** auto WO |
 | Out P1 | Me* · fake GPS · invent Estimate*Controller theo slug · desktop Kind B list primary · UnitPriceCatalog UI P2 · SignalR |
+| Ghi chú (17/12/2026) | Web điện thoại **không còn nút nào dẫn tới** màn này: «Giao việc xử lý» ở chi tiết sự cố, chi tiết công việc và danh sách công việc nay mở form giao việc (`/cong-viec?incidentId=…&mode=assign`). Màn, route `/uoc-luong` và API giữ nguyên, chưa dùng. Cột Entry phía trên là mô tả cũ |
 
 ## 2. Routes / screens
 

@@ -6,7 +6,7 @@
 > Phạm vi card: hub `/ke-hoach` + danh sách / chi tiết «Thông tin chung» `/ke-hoach/thong-tin{,/:id}`. Lúc dựng, `src/pages/WebRmmsPhPlanInfo/paths.ts` đang có sửa chưa commit ở MFE (hash lấy theo working tree).
 
 ## 1. Tóm tắt
-Hub «Kế hoạch bảo trì» cho người đã đăng nhập, mở từ ô đầu của `/dbvn`. Dòng **Thông tin chung** mở danh sách chỉ đọc công việc bảo trì (work order) trong phạm vi người gọi, có tìm + phân trang, rồi tới chi tiết chỉ đọc. Bên dưới là 4 khu (Khu QLĐB 1–4) dạng accordion, mỗi khu 3 dòng Bảo dưỡng thường xuyên · Sửa chữa định kỳ · Sửa chữa đột xuất — **hiện đều là placeholder** «Chưa có màn hình.». Không có thao tác ghi.
+Hub «Kế hoạch bảo trì» cho người đã đăng nhập, mở từ ô đầu của `/dbvn`. Dòng **Thông tin chung** mở danh sách chỉ đọc công việc bảo trì (work order) trong phạm vi người gọi, có tìm + phân trang, rồi tới chi tiết chỉ đọc. Bên dưới là 4 khu (Khu QLĐB 1–4) dạng accordion, mỗi khu 3 dòng Bảo dưỡng thường xuyên · Sửa chữa định kỳ · Sửa chữa đột xuất — **hiện đều là placeholder** «Tính năng đang phát triển.». Không có thao tác ghi.
 
 ## 2. Màn & route
 Route dưới `WebRmmsShellLayout` — `src/index.tsx:791`–`:796` (lazy `PlanHubPage` `:152`, `PlanInfoListPage` `:315`, `PlanInfoDetailPage` `:321`). Lối vào: ô `plan` «Kế hoạch bảo trì» trên `/dbvn` — `src/pages/WebRmmsCuc/CucHomePage.tsx:13`.
@@ -56,7 +56,7 @@ State giữa màn: không store — chỉ URL (`?focus=` ở hub, `:id` ở chi 
 Bảng component web → native: xem [`docs/html-to-native-map.md`](../../html-to-native-map.md) (link, không copy).
 
 Cây block `PlanHubPage`:
-- Header (back → `/dbvn` · «Kế hoạch bảo trì») → RowLink «Thông tin chung» (icon info) → Accordion ×4 khu (1 mở) → mỗi khu PlaceholderRow ×3 (chấm · tiêu đề · «Chưa có màn hình.»)
+- Header (back → `/dbvn` · «Kế hoạch bảo trì») → RowLink «Thông tin chung» (icon info) → Accordion ×4 khu (1 mở) → mỗi khu PlaceholderRow ×3 (chấm · tiêu đề · «Tính năng đang phát triển.»)
 
 Cây block `PlanInfoListPage`:
 - Header (back → `/ke-hoach` · «Thông tin chung») → SearchBar + nút «Tìm» → List Card (mã · tiêu đề · chip loại · chip trạng thái · Tuyến · Hạn · Tiến độ %) → Empty / Error + «Thử lại» → Pager ‹ Trang x/y ›

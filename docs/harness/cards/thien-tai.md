@@ -6,7 +6,7 @@
 > Phạm vi card: màn hub `/thien-tai` (4 dòng, **cả 4 đều placeholder** — chưa có màn đích). `rpt-thien-tai` (báo cáo thiên tai, MFE `Linm.Web.RMMS.Report`, `/bao-cao/thien-tai`) là tính năng khác, ngoài card.
 
 ## 1. Tóm tắt
-Hub «Phòng chống thiên tai» cho người đã đăng nhập, mở từ ô `storm` trên `/dbvn`: ảnh banner bão + 4 dòng — **Văn bản chỉ đạo** · **Dự báo** · **Hoạt động** · **Kết quả**. Hiện mọi dòng là placeholder («Chưa có màn hình.»), không bấm được, không gọi API. `?focus=<key>` làm nổi + cuộn tới một dòng.
+Hub «Phòng chống thiên tai» cho người đã đăng nhập, mở từ ô `storm` trên `/dbvn`: ảnh banner bão + 4 dòng — **Văn bản chỉ đạo** · **Dự báo** · **Hoạt động** · **Kết quả**. Hiện mọi dòng là placeholder («Tính năng đang phát triển.»), không bấm được, không gọi API. `?focus=<key>` làm nổi + cuộn tới một dòng.
 
 ## 2. Màn & route
 Route `thien-tai` dưới `WebRmmsShellLayout` — `src/index.tsx:823` (shell cha `:774`, lazy import `:189`–`:190`). Lối vào: ô `storm` «Phòng chống thiên tai» trên `/dbvn` (`CucHomePage`) — `src/pages/WebRmmsCuc/CucHomePage.tsx:18`.
@@ -38,7 +38,7 @@ State giữa màn: không — chỉ query param `focus`.
 
 ## 4. Quyền & luật nghiệp vụ
 - Thấy màn: khách (không access token) → `Navigate` `/dang-nhap?next=/thien-tai…` (replace, giữ cả `?focus`) — `HubCards.tsx:62`–`:65`, `:145`–`:146`. FE **không** kiểm permission code / vai trên màn; mọi vai đã đăng nhập thấy giống nhau.
-- Dòng không có `to` → hiện dòng phụ «Chưa có màn hình.» (`placeholder`) — `HubCards.tsx:173`, `:190`; nhãn `lookupStatic.ts:8`.
+- Dòng không có `to` → hiện dòng phụ «Tính năng đang phát triển.» (`placeholder`) — `HubCards.tsx:173`, `:190`; nhãn `lookupStatic.ts:8`.
 - Shell: `/thien-tai` thuộc `ACTIVITY_ROOTS` → layout hoạt động, tab Trang chủ sáng — `src/pages/WebRmmsShell/WebRmmsShellLayout.tsx:65`–`:73`.
 - Lưu ý từ code (chưa có trong LEARNINGS):
   - `icon="cloud"` truyền vào `ActivityScreen` nhưng component không dùng prop `icon` (chỉ khai trong type) — `StormHubPage.tsx:31`, `HubCards.tsx:123`–`:132`.
@@ -49,7 +49,7 @@ State giữa màn: không — chỉ query param `focus`.
 Bảng component web → native: xem [`docs/html-to-native-map.md`](../../html-to-native-map.md) (link, không copy).
 
 Cây block `StormHubPage`:
-- Header (back → `/dbvn` · tiêu đề «Phòng chống thiên tai») → Ảnh banner `storm` (ẩn khi lỗi tải) → List chồng lên ảnh (Row ×4: icon · tiêu đề · mô tả · «Chưa có màn hình.» · chevron; trạng thái disabled/placeholder) · deep link `focus` → highlight + cuộn tới dòng
+- Header (back → `/dbvn` · tiêu đề «Phòng chống thiên tai») → Ảnh banner `storm` (ẩn khi lỗi tải) → List chồng lên ảnh (Row ×4: icon · tiêu đề · mô tả · «Tính năng đang phát triển.» · chevron; trạng thái disabled/placeholder) · deep link `focus` → highlight + cuộn tới dòng
 
 Native-only: không — màn điều hướng thuần, chưa có dữ liệu.
 

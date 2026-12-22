@@ -101,6 +101,18 @@ Nhận diện: `nativeCameraPreferred` = UA iPhone/iPad/iPod hoặc Macintosh + 
 Phạm vi: `RouteCaptureControl` (prop `nativeCapture`, mặc định `true` — check-in, sự cố, tuần kiểm, nhật ký, phát hiện, tiến độ, nghiệm thu) + `PhotoGeoPage`. `trainGuide` (chụp huấn luyện AI) luôn camera trong trang. Ngoài phạm vi: CamPatrol quét AI, `AssetAiDetectPage`; `AssetCollectPage` vốn dùng `capture`.
 Ảnh đi đúng luồng cũ (`onPick` → GPS, ghim, upload). **Thu nhỏ trước khi tải** (`src/shared/image/shrinkPhoto.ts`, `FIELD_PHOTO`: cạnh dài 2560 px, JPEG 0,85, JPEG/PNG ≤ 2 MB giữ nguyên) — takePhoto 12 MP chụp đêm > 5 MB bị FileService 422. Khung ảnh hiện dung lượng file gửi lên (`cap.size`). FileService từ chối (400/413/415/422) → hiện đúng `toastMessage`, ẩn Thử lại (`uploadError.ts`). Hướng máy đọc song song lúc bấm (iOS chặn mở camera nếu chờ async trước `click()`). Tỉ lệ ảnh đo trên chính ảnh (`readImageAspect`, takePhoto 4:3 ≠ khung xem 16:9). Design: `Linm.Web.RMMS.Mobile/docs/plan/camera-native-flash/`.
 
+## 9. Ngày trên màn — `dd/mm/yyyy` (2026-12-20)
+
+Mọi ngày trên phone web đọc `dd/mm/yyyy` (có giờ: `dd/mm/yyyy HH:mm`), không theo ngôn ngữ máy.
+
+| Việc | Dùng | Cấm |
+|------|------|-----|
+| Chữ hiển thị | `formatIctDisplay` (`src/shared/datetime/formatIctDisplay.ts`) — mặc định `dmy` | `order: 'ymd'` trên màn · in thẳng `yyyy-MM-dd` từ filter / DTO · `toLocaleString` |
+| Ô nhập ngày / ngày giờ | `DateInput` (`src/shared/datetime/DateInput.tsx`) — `value` / `onChange` vẫn `yyyy-MM-dd` / `yyyy-MM-ddTHH:mm`, bấm mở picker của máy | `<input type="date">` / `type="datetime-local"` trần (máy tiếng Anh hiện `mm/dd/yyyy`) |
+
+Ô dùng `Input` của common: `<DateInput as={Input} asProps={{ fullWidth: true }} />`. CSS nhắm ô ngày: `input[data-date-input]`.
+Giữ nguyên: nhãn ca `dd/MM` (`ictDayMonth`), ô giờ ca `type="time"`, bản in chính thức (`src/print/`), giá trị gửi API.
+
 ## Version meta
 
 | Field | Value |

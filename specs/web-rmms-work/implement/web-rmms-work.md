@@ -94,8 +94,14 @@
 ## Notes — scope sự cố (2026-09-27)
 
 - Query `incidentId` trên WORK-L: `GET maintenance/work-orders?incidentId=` exact + lọc client
-- Hub «Giao việc xử lý» → `/uoc-luong?incidentId=&entry=work`
+- Hub «Giao việc xử lý» → `/uoc-luong?incidentId=&entry=work` (cũ; từ 17/12/2026 mở form giao việc `/cong-viec?incidentId=&mode=assign`)
 - POST WO từ estimate: `incidentId` giữ · `workType=repair` (API chỉ nhận repair/inspect/emergency)
+
+## Notes — giao việc có khối lượng + đơn vị tính (2026-12-17)
+
+Form giao việc (`AssignItemCard`) thêm ô Khối lượng + Đơn vị tính (danh mục m, m², m³, km, cái, bộ, cột, tấm); chi tiết công việc thêm mục «Hạng mục cần làm». Nút «Ước lượng» đã bỏ khỏi chi tiết sự cố, chi tiết và danh sách công việc (đều dẫn tới form giao việc); màn `/uoc-luong` và API giữ, không còn nút nào dùng. Spec: `docs/plan/web-rmms-giao-viec-ql-hat/ux-design-qty-unit.md` · kế hoạch: `docs/plan/web-rmms-giao-viec-ql-hat/implement-plan-qty-unit.md`.
+
+18/12/2026: `POST maintenance/work-orders/assign` nhận thêm `workType` (`repair` · `inspect` · `emergency`); trống = `repair`; có `incidentId` thì chỉ nhận `repair`. Form giao trực tiếp gửi `workType`; việc `inspect` có tiêu đề = nội dung công việc, `checks` rỗng. Không migration.
 
 ## Debt / carry
 
@@ -106,3 +112,4 @@
 
 - `/agent-qa*` · e2eQa ON · roleOnly stop (GAP-PKT-ROLE-01)
 - Header list: Khu quản lý → Văn phòng → Phòng/Công ty. `summary` tính trước `group`. Thẻ hiện khu, văn phòng, tên phòng/công ty.
+- Việc tồn (2026-12-17): list gửi `carry=1`. Khoảng lọc chứa hôm nay ICT → BE bỏ điều kiện `DueAt >= fromDate` cho việc chưa `done` / `cancelled`, nên việc quá hạn từ hôm trước hiện ở list và ở chip «Quá hạn». Không có cờ (bảng Khu, Kế hoạch) giữ luật cũ. Luật: `Domains/IssueHub/CarryOverRules.cs`. Hub `issue-hub/counts` gửi cùng cờ. List có nút «Tải thêm (n)» theo `totalCount`. Verify: `dotnet test` (1114 pass) · `yarn typecheck`.
