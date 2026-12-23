@@ -255,5 +255,7 @@ OPEN→Dev: UNCLEAR-BANNER-VS-TOAST (migrate client toasts → banner; API toast
 | versionGate | ok |
 | contentHash | sha256:0275fe24159e04a2d1a70682880e26b3456de61e7cf74b9c3d9ac707cae30d7a |
 
+> **2026-12-23 — UX B (mở ca = chấm công):** hub bỏ hero / Chấm vào / GPS; «Hôm nay» theo ca + «6 ngày trước»; trạng thái ngày «Đã chấm công / Chưa chấm công». Chốt + prototype: `docs/plan/web-rmms-attendance/ux-design.md`.
+
 ---
 <!-- Version meta: skillId=agent-design skillVersion=2026.09.05.03 schemaVersion=1 workflowVersion=2026.09.19.02 rulesVersion=2026.09.25.2 versionGate=ok -->

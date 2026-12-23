@@ -1,0 +1,160 @@
+# RMMS tren VNPT Cloud - dat tai /opt/rmms/docker-compose.yml
+# Mat khau nam trong /opt/rmms/.env (setup-db.sh tu sinh), khong nam trong file nay.
+name: rmms
+services:
+  pg-app:
+    image: postgres:18
+    container_name: pg-app
+    restart: unless-stopped
+    command: postgres -c shared_buffers=1GB -c max_connections=100
+    environment:
+      POSTGRES_PASSWORD: ${PG_APP_PASSWORD}
+    volumes:
+      - pg-app-data:/var/lib/postgresql
+    ports:
+      - "127.0.0.1:5432:5432"
+    mem_limit: 3g
+    shm_size: 256m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks: [rmms-net]
+
+  pg-gis:
+    image: postgis/postgis:16-3.4-alpine
+    container_name: pg-gis
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: ${PG_GIS_PASSWORD}
+    volumes:
+      - pg-gis-data:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:5433:5432"
+    mem_limit: 1g
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks: [rmms-net]
+
+  osrm-backend:
+    image: ghcr.io/project-osrm/osrm-backend:v5.27.1
+    container_name: osrm-backend
+    restart: unless-stopped
+    command: osrm-routed --algorithm mld -p 8080 /data/current/vietnam-clipped.osrm
+    volumes:
+      - ./osrm-data:/data:ro
+    ports:
+      - "127.0.0.1:5000:8080"
+    mem_limit: 4500m
+    networks: [rmms-net]
+
+  # ---- Service .NET. Image do workflow "Deploy to VNPT" cua tung repo dua xuong. ----
+  # Cau hinh: env/<ten>.env (tao bang build-env.sh, khong sua tay).
+
+  auth:
+    image: ghcr.io/linm-soft-org/rmms-auth:current
+    pull_policy: never          # workflow deploy keo image theo commit roi gan the current
+    container_name: auth
+    restart: unless-stopped
+    env_file: ./env/auth.env
+    ports:
+      - "127.0.0.1:8083:8080"      # chi de kiem thu tren may chu; ra internet qua Caddy
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD-SHELL", "cat /proc/net/tcp6 | grep -q ':1F90 ' || cat /proc/net/tcp | grep -q ':1F90 ' || exit 1"]
+      interval: 15s
+      timeout: 5s
+      start_period: 90s
+      retries: 5
+    depends_on:
+      pg-app:
+        condition: service_healthy
+    networks: [rmms-net]
+
+  map-service:
+    image: ghcr.io/linm-soft-org/rmms-map-service:current
+    pull_policy: never          # workflow deploy keo image theo commit roi gan the current
+    container_name: map-service
+    restart: unless-stopped
+    env_file: ./env/map-service.env
+    ports:
+      - "127.0.0.1:8084:8080"      # chi de kiem thu tren may chu; ra internet qua Caddy
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD-SHELL", "cat /proc/net/tcp6 | grep -q ':1F90 ' || cat /proc/net/tcp | grep -q ':1F90 ' || exit 1"]
+      interval: 15s
+      timeout: 5s
+      start_period: 90s
+      retries: 5
+    depends_on:
+      pg-gis:
+        condition: service_healthy
+      osrm-backend:
+        condition: service_started
+    networks: [rmms-net]
+
+  rmms-api:
+    image: ghcr.io/linm-soft-org/rmms-api:current
+    pull_policy: never          # workflow deploy keo image theo commit roi gan the current
+    container_name: rmms-api
+    restart: unless-stopped
+    env_file: ./env/rmms-api.env
+    ports:
+      - "127.0.0.1:8085:8080"      # chi de kiem thu tren may chu; ra internet qua Caddy
+    mem_limit: 1536m
+    healthcheck:
+      test: ["CMD-SHELL", "cat /proc/net/tcp6 | grep -q ':1F90 ' || cat /proc/net/tcp | grep -q ':1F90 ' || exit 1"]
+      interval: 15s
+      timeout: 5s
+      start_period: 180s
+      retries: 5
+    depends_on:
+      pg-app:
+        condition: service_healthy
+    networks: [rmms-net]
+
+  rmms-web-bff:
+    image: ghcr.io/linm-soft-org/rmms-bff:current
+    pull_policy: never          # workflow deploy keo image theo commit roi gan the current
+    container_name: rmms-web-bff
+    restart: unless-stopped
+    env_file: ./env/rmms-web-bff.env
+    ports:
+      - "127.0.0.1:8081:8080"      # chi de kiem thu tren may chu; ra internet qua Caddy
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD-SHELL", "cat /proc/net/tcp6 | grep -q ':1F90 ' || cat /proc/net/tcp | grep -q ':1F90 ' || exit 1"]
+      interval: 15s
+      timeout: 5s
+      start_period: 60s
+      retries: 5
+    networks: [rmms-net]
+
+  rmms-mobile-bff:
+    image: ghcr.io/linm-soft-org/rmms-mobile-bff:current
+    pull_policy: never          # workflow deploy keo image theo commit roi gan the current
+    container_name: rmms-mobile-bff
+    restart: unless-stopped
+    env_file: ./env/rmms-mobile-bff.env
+    ports:
+      - "127.0.0.1:8082:8080"      # chi de kiem thu tren may chu; ra internet qua Caddy
+    mem_limit: 768m
+    healthcheck:
+      test: ["CMD-SHELL", "cat /proc/net/tcp6 | grep -q ':1F90 ' || cat /proc/net/tcp | grep -q ':1F90 ' || exit 1"]
+      interval: 15s
+      timeout: 5s
+      start_period: 60s
+      retries: 5
+    networks: [rmms-net]
+
+volumes:
+  pg-app-data:
+  pg-gis-data:
+
+networks:
+  rmms-net:
+    name: rmms-net

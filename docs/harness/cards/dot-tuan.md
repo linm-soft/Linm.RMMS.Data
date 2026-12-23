@@ -5,6 +5,8 @@
 > slug `web-rmms-mobile-d` (context `docs/context/features/web-rmms-mobile-d.md` · specs `specs/web-rmms-mobile-d`) · chưa có `hangMucCode` trong `features.json`.
 > Phạm vi card: mọi route dưới layout `WebRmmsMobileDLayout` — hub `/dot-tuan` + Sổ kiến nghị `/kien-nghi{,/moi,/:petitionId}` — và màn `CloseSessionPage` (TD-06) nằm trong thư mục `WebRmmsMobileD` nhưng được gắn ở `/tuan-duong/:id/ket-ca` · `/tuan-kiem/:id/ket-ca` (card `tuan-duong` / `tuan-kiem` cũng dẫn chứng màn này).
 
+> 🆕 **2026-12-22 — Đoạn tuyến đặt tên** (`docs/plan/doan-tuyen-dat-ten/`): màn `ket-ca` (`CloseSessionPage`) và `StaffSessionsPanel` hiện «{tên đoạn} — {tuyến}» từ `session.segmentName` (tên chụp lúc mở ca — đổi tên danh mục sau không đổi ca cũ).
+
 ## 1. Tóm tắt
 Hub đợt D cho nhân viên tuần đường: tìm ca tuần đường **đang mở của chính mình**, mở màn Kết ca / Bàn giao / Tạm dừng, và vào **Sổ kiến nghị** — danh sách (lọc trạng thái, tuyến), tạo kiến nghị (đơn vị gửi, tuyến + km, loại, nội dung, định vị hoặc «Không có mặt tại hiện trường»), xem chi tiết chỉ đọc. Tiêu đề shell «Kết ca». Chưa thấy route nào gắn cửa vào hub trong app (xem mục 6).
 

@@ -176,7 +176,7 @@ Ghi chú khi code:
 |---|---|---|
 | P3 | Dòng «Gửi tới» | Hiện và **cho đổi người nhận**. Cần API định tuyến theo đoạn (F3.1) + ô chọn người → làm cùng F3.1, không vào đợt 2. Khung P3 cần vẽ lại dòng này |
 | P6 | Nút «Đóng sự cố» | Ẩn khi phiếu còn mở; phiếu đóng khi việc được đánh giá Đạt. Giữ API, hộp xác nhận cho «xử lý tại chỗ» |
-| P7 | Nút chính hub tuần kiểm | «Thêm dòng» thay «Ghi điểm tuần» (vẫn còn trong đợt); bỏ «Tạm dừng» khỏi hub (vẫn còn trong đợt) |
+| P7 | Nút chính hub tuần kiểm | ~~«Thêm dòng» thay «Ghi điểm tuần»~~ — **user sửa 21/12: giữ «Ghi điểm tuần»** (nút trên cùng «Mở đợt», «Ghi điểm tuần»); bỏ «Tạm dừng» khỏi hub (vẫn còn trong đợt) |
 | P9 | Ngày in | In đúng Mẫu 2; hộp «In sổ» cho chọn **theo ca** hoặc **theo ngày**, **mặc định theo ca**. Máy chủ lấy ca theo giờ mở ca, không cắt ca qua nửa đêm. Cột 6 «Ghi chú» cần migration → để đợt có migration |
 | P1 | Bắt đầu tuần đường (mới) | Tuần đường bắt đầu từ «Mở ca»: «Ghi điểm tuần» khóa cho tới khi có ca đang mở, giống tuần kiểm khóa khi chưa có đợt mở. **Ngoại lệ mất sóng (chốt 20/12):** khi mất sóng mà chưa có ca, «Ghi điểm tuần» vẫn mở bản nháp như hiện tại |
 | D3 | Hạn xử lý | Gợi ý theo TT72 PL III Mẫu 05, người ghi sửa được (bảng hạn chờ Cục duyệt) |
@@ -234,6 +234,14 @@ Prototype (Design canvas, riêng tư): https://claude.ai/artifact/HZgQHyA8iCV9CM
 | Bộ | Trạng thái | Chốt |
 |---|---|---|
 | P3 «Gửi tới» (form ghi tồn tại) | **Duyệt 22/12** — theo khung `P3-de-xuat` | (1) Dòng «Gửi tới» ngay **dưới** ô ảnh hiện trường. (2) Chọn **một** người nhận (khung `P3-chon-nhieu` không làm). (3) Người gợi ý theo đoạn tuyến (F3.1 `PatrolFindingRouting`) có nhãn «Theo đoạn tuyến»; không có đoạn thì mặc định quản lý của người ghi; người ghi bấm «Đổi» mở bảng chọn (vai trò · đơn vị, như `work-orders/assign-recipients`). Thay khung «Hạt trưởng phụ trách đoạn» chỉ đọc ở `Ghi-A` cũ |
-| P4 khối thu gọn · «Gọi Hạt trưởng» · loại «Xe đi ngược chiều» | Chờ xác nhận | — |
-| P5 «Ghi bổ sung» sau kết ca | Chờ xác nhận | — |
+| P4 khối thu gọn · «Gọi Hạt trưởng» · loại «Xe đi ngược chiều» | Một phần — **khối thu gọn duyệt 22/12** | (1) Có khối thu gọn («Thông tin riêng · {loại}», «Xử lý và giao thông»), **mặc định mở**; bấm tiêu đề để thu; khi thu, tiêu đề giữ dòng tóm tắt («Đã nhập 4/10 · 1 xe · 2 người bị thương»). Còn chờ: vị trí và người thay của «Gọi Hạt trưởng»; nhóm loại sự cố (hàng «P4 — Loại sự cố theo nhóm» trên canvas) |
+| P4 Loại sự cố theo nhóm (khung «P4 — Bản chốt 22/12») | **Duyệt 22/12 — 3 nhóm + «Khác» ở hàng chính** | Hàng chính: **TNGT · Sự cố xe · Sự cố đường · Khác** («Khác» chọn thẳng mã `khac`, không hàng phụ — user sửa 22/12). Sự cố xe → Xe đi ngược chiều · Hỏng xe · Cháy xe. Sự cố đường → Chướng ngại vật · Ùn tắc · Sạt lở, ngập. Nhóm sáng khi đã chọn loại con; bấm nhóm chưa chọn loại thì nhắc «Chọn loại cụ thể»; khối «Thông tin riêng · loại» hiện sau khi có loại. Mã gửi API không đổi; nhóm là hằng `ROAD_INCIDENT_KIND_GROUPS` trong app; mã mới từ API rơi vào Sự cố đường. Bỏ nhãn «đề xuất» (theo yêu cầu 21/12). Nhãn loại giữ như API (chưa đổi «Vật cản», «Tắc đường») |
+| P5 «Ghi bổ sung» sau kết ca | **Đã duyệt 22/12** (luật + luồng đề nghị → quản lý duyệt hủy ký → ký lại) | (1) Trong **7 ngày từ giờ kết ca** thực tế. (2) Ca / đợt chưa có ý kiến, chưa ký sổ: người tuần ghi bổ sung thẳng (lý do bắt buộc, dòng nhãn «Bổ sung»). (3) Đã có ý kiến / người nhận đã ký sổ: **khóa**; người tuần gửi «Đề nghị ghi bổ sung» (lý do) → **báo quản lý** → quản lý duyệt = xác nhận **hủy ký** để bổ sung → người tuần được ghi bổ sung → người nhận / quản lý **ký lại**. Lịch sử ký, hủy ký, ký lại **giữ đầy đủ**. (4) Áp cho **cả tuần đường và tuần kiểm** (dòng Mẫu 01). |
 | P7 dải 7 ngày hub tuần kiểm | Chờ xác nhận | — |
+
+
+**Canvas phần còn lại (22/12):** https://claude.ai/artifact/KPgSgPdZc6arQGV2yZMsmu — chỉ các phần chưa thực hiện: F2.7 hub chỉ xem (một phần), P3 «Gửi tới» ở form Phản ánh (`/phan-anh`, `/van-de/moi`), P4 «Gọi Hạt trưởng», P5 «Ghi bổ sung», P7 dải 7 ngày, P2 + P10 13 nhóm (chờ dữ liệu).
+
+**Chốt 22/12 — P2 + P10 «Ghi theo 13 nhóm», kiểu danh sách:** dùng chung danh sách nhóm gập như màn «Chọn loại tài sản» phương án **C** (https://claude.ai/artifact/AFdWy8xogtLDskAtA4JLHG, đã code ở `WebRmmsIncident/assetTypeGroups.ts`): ô tìm trên toàn bộ quan sát · «Dùng nhiều nhất» · nhóm gập. Thay lưới nhóm ở khung `Ghi-nhom` cũ. Gom phần chung thành một module/component dùng cho cả hai màn, không đổi hành vi màn chọn loại tài sản. Vẫn chờ danh mục 13 nhóm / 49 quan sát của Khu II.
+
+**Canvas review còn lại sau đợt 11 (22/12):** https://claude.ai/artifact/4NxFnkqR4A5wg6QhPTDXiK — hàng 1–4 thiết kế đã vẽ chưa code (P3 «Gửi tới» form Phản ánh · P4 «Gọi Hạt trưởng» · P7 dải 7 ngày · P2+P10 13 nhóm), hàng 5–12 câu hỏi A/B (Gửi tới bắt buộc · người nhận inspect-line · chọn người nhận không quyền giao việc · danh sách đề nghị ghi bổ sung · khóa ghi điểm tuần sau kết ca · tài khoản chỉ xem mở link · giờ in điểm offline · D2). Chờ user chọn.

@@ -55,3 +55,5 @@
 ## Next
 
 `/agent-qa*` · e2eQa ON · roleOnly stop (GAP-PKT-ROLE-01)
+
+- 2026-12-23 — Mở ca = chấm công (BE `AttendanceFromSession` + `Schema_AttendanceLogSessionId`; FE hub B, `attendanceDays.ts`). Plan: `docs/plan/web-rmms-attendance/plan.md`.

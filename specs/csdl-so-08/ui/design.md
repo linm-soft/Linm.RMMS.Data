@@ -286,3 +286,6 @@ FE: reuse `BASE=/asset/csdl-records`. SA: `Schema_CsdlSo08` · typed DTO/UiSchem
 - [x] hash skip · **cấm** re-scan demo
 - [x] handoff compact ≤5KB
 - [x] **cấm** Dev/BE · e2e · start:std · yarn build
+
+
+> **2026-12-23 · /ux-design In sổ Mẫu 8 — phương án A:** bản in / Word theo Word mẫu (bìa khung viền + 6 cột, A4 dọc, TNR 14), mỗi tuyến một sổ, khối lượng ghép vào «Kết quả chủ yếu». Chốt: `docs/plan/csdl-so-08/ux-design.md` · code `WebRmmsQuanLy/bdtxBookPrint.ts` · `BdtxBookPrintModal.tsx`.

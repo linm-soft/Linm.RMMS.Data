@@ -84,3 +84,6 @@ BE:  dotnet build RMMS.Service.Api.csproj → PASS (0 errors)
 
 - QA: `/agent-qa*` · T-QA-* · mfeStdUrl
 - Review: after QA
+
+
+> **2026-12-23 · /ux-design In sổ Mẫu 8 — phương án A:** bản in / Word theo Word mẫu (bìa khung viền + 6 cột, A4 dọc, TNR 14), mỗi tuyến một sổ, khối lượng ghép vào «Kết quả chủ yếu». Chốt: `docs/plan/csdl-so-08/ux-design.md` · code `WebRmmsQuanLy/bdtxBookPrint.ts` · `BdtxBookPrintModal.tsx`.

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype in sổ Mẫu 8 BDTX</title>
+<meta name="claude:search" content="Prototype bản in sổ Ghi chép kết quả bảo dưỡng thường xuyên (Mẫu 8) theo đúng mẫu Word: trang bìa trong khung viền và bảng 6 cột trên giấy A4 dọc. Hai phương án đặt cạnh nhau trong khung điện thoại, kèm bảng Spec để lập trình viên đối chiếu.">
+<style>
+:root{color-scheme:light;--bg:#e9ebee;--ink:#1c1c1e;--muted:#5b616b;--chg:#f08a00}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1{font-size:26px;line-height:1.15;margin:0 0 4px}
+h2{font-size:18px;margin:0 0 8px}
+.top{padding:20px 20px 8px;max-width:1500px;margin:auto}
+.top p{margin:0;color:var(--muted)}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;padding:8px 20px 16px;max-width:1500px;margin:auto}
+.note{background:#fff;border-radius:10px;padding:14px 16px}
+.note ol,.note ul{margin:0;padding-left:20px}
+.note li{margin:3px 0}
+.boards{display:flex;gap:24px;overflow-x:auto;padding:8px 20px 28px;scroll-snap-type:x mandatory}
+.board{flex:none;scroll-snap-align:start;background:#fff;border-radius:12px;padding:14px}
+.board h2 small{font-weight:400;color:var(--muted);font-size:13px;display:block}
+.pair{display:flex;gap:18px;align-items:flex-start}
+.phone{width:390px;height:844px;border:10px solid #111;border-radius:44px;overflow:hidden;position:relative;background:#f2f3f5;flex:none}
+.cap{font-size:12px;color:var(--muted);margin:6px 0 0;max-width:390px}
+.chg{outline:2px dashed var(--chg);outline-offset:2px;position:relative}
+.tag{position:absolute;top:-10px;right:4px;background:var(--chg);color:#fff;font:600 10px/1 system-ui;padding:3px 6px;border-radius:4px;z-index:2;white-space:nowrap}
+
+/* patrolOfficialPrint.css — .pol-overlay .pol-overlayFrame .pol-modal .pol-header … (copy) */
+.pol-overlay{position:absolute;inset:0;z-index:30;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:8px}
+.pol-modal{background:#525659;display:flex;flex-direction:column;width:100%;max-width:100%;height:100%;overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,.5)}
+.pol-header{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px;padding:12px 16px;background:#3c3f41;color:#fff;flex-shrink:0}
+.pol-headerTitle{font-size:13px;font-weight:600}
+.pol-headerHint{font-weight:400;opacity:.75;margin-left:8px}
+.pol-headerActions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.pol-btnWord,.pol-btnPdf{padding:8px 16px;border-radius:4px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+.pol-btnWord{border:1px solid #2563eb;background:#fff;color:#1d4ed8}
+.pol-btnPdf{border:none;background:#0066cc;color:#fff}
+.pol-btnClose{width:30px;height:30px;border:none;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;font-size:16px}
+/* .pol-options — hộp chọn trước bản xem trước (F5.3) */
+.pol-options{background:#fff;color:#1c1c1e;padding:12px 14px 10px;flex-shrink:0}
+.pol-options label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+.pol-options select{width:100%;height:40px;font-size:16px;border:1px solid #c7cbd1;border-radius:8px;padding:0 10px;background:#fff}
+.pol-scroll{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;align-items:center;gap:12px}
+
+/* Trang A4 dọc theo Word mẫu: 210×297 mm · lề T20 P15 D20 Tr30 · Times New Roman 14pt */
+.sheetWrap{width:calc(210mm * var(--k));height:calc(297mm * var(--k));flex:none;position:relative}
+.sheet{width:210mm;height:297mm;background:#fff;color:#111;padding:20mm 15mm 20mm 30mm;font:14pt/1.3 "Times New Roman",Times,serif;transform:scale(var(--k));transform-origin:0 0;position:absolute;left:0;top:0;overflow:hidden}
+.k-phone{--k:.4}
+.k-big{--k:.62}
+.cover{border:1pt solid #000;padding:6mm 8mm;height:100%}
+.cover p{margin:6pt 0 14pt}
+.c{text-align:center}
+.b{font-weight:700}
+.dots{letter-spacing:.5px}
+.mau{text-align:right;font-weight:700;font-size:12pt;margin:0 0 4pt}
+table.m8{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13pt}
+.m8 th,.m8 td{border:1pt solid #000;padding:3pt 4pt;vertical-align:top;white-space:pre-wrap;overflow-wrap:anywhere}
+.m8 th{text-align:center;vertical-align:middle;font-weight:700}
+.m8 td:first-child{text-align:center}
+.qty{display:block;margin-top:3pt}
+.ph{color:#6b7280}
+
+/* Spec */
+.spec{border-collapse:collapse;font-size:13px;width:860px}
+.spec th,.spec td{border:1px solid #d6d9de;padding:6px 8px;text-align:left;vertical-align:top}
+.spec th{background:#f4f5f7}
+.spec code{font-size:12px;background:#f4f5f7;padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:1px 7px;border-radius:9px;background:#fde7c7;color:#8a4b00}
+.pill.keep{background:#e5e7eb;color:#374151}
+.nav{display:flex;gap:8px;padding:0 20px;max-width:1500px;margin:auto}
+.nav button{height:40px;padding:0 14px;border-radius:8px;border:1px solid #c7cbd1;background:#fff;font:inherit;cursor:pointer}
+.nav button:focus-visible{outline:2px solid #0066cc}
+@media (prefers-reduced-motion:reduce){.boards{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>In sổ Mẫu 8 — làm lại đúng mẫu Word</h1>
+  <p>Màn Quản lý › Ghi chép kết quả BDTX › «In sổ» · <code>pages/WebRmmsQuanLy/BdtxBookPrintModal.tsx</code> · mẫu gốc <code>docs/tai-lieu/02-so-sach-bieu-mau/8. Ghi chép kết quả bảo dưỡng thường xuyên (2).docx</code>. Chữ trong ngoặc vuông là chỗ điền dữ liệu thật từ API.</p>
+</div>
+
+<div class="notes">
+  <div class="note"><h2>Vấn đề hiện tại</h2><ol>
+    <li>Không có bìa: thiếu Quốc hiệu, tuyến, đoạn Km, nhà thầu, Văn phòng QLĐB, Khu QLĐB, ngày bắt đầu / hết quyển.</li>
+    <li>Giấy A4 ngang, lề 2 cm. Mẫu là A4 dọc, lề trái 3 / phải 1,5 / trên dưới 2 cm.</li>
+    <li>Bảng 7 cột (thêm Khối lượng), tên cột rút gọn. Mẫu 6 cột, tên cột đầy đủ.</li>
+    <li>Mọi tuyến gộp một bảng, trong khi bìa mẫu chỉ ghi một tuyến, một đoạn Km.</li>
+    <li>Bản Word cũng A4 ngang, không có bìa.</li>
+  </ol></div>
+  <div class="note"><h2>Sửa chung cho mọi phương án</h2><ul>
+    <li>A4 dọc, Times New Roman 14pt, lề như mẫu. In / PDF và Word ra cùng bố cục.</li>
+    <li>Bìa trong khung viền 1pt, đúng thứ tự dòng của mẫu; trường trống → dòng chấm để viết tay.</li>
+    <li>Bảng 6 cột, tỉ lệ cột lấy từ Word mẫu (711 · 1634 · 1658 · 1306 · 2751 · 1266 twips), hàng tiêu đề lặp mỗi trang.</li>
+    <li>Khối lượng in thành dòng cuối trong ô «Kết quả chủ yếu» (chốt 22/12).</li>
+    <li>Nguồn dòng giữ nguyên: sự cố BDTX đã ghi sổ + công việc giao từ sự cố BDTX.</li>
+  </ul></div>
+  <div class="note"><h2>Gap dữ liệu</h2><ul>
+    <li><b>GAP-M8-01</b> FE chưa map <code>zoneOrgName</code> · <code>vpOrgName</code> · <code>assigneeOrgName</code> (API sự cố đã trả).</li>
+    <li><b>GAP-M8-02</b> Dòng từ công việc: cần kiểm <code>BookWorkOrderDto</code> có Khu / Văn phòng / đơn vị thực hiện không; thiếu → lấy từ sự cố gốc ở BE.</li>
+    <li><b>GAP-M8-03</b> «Bắt đầu ngày / Hết quyển ngày»: đề xuất = Từ ngày / Đến ngày đang lọc. Nơi lập: chưa có trường → dòng chấm.</li>
+    <li><b>GAP-M8-04</b> Km trên bìa = Km nhỏ nhất → lớn nhất của các dòng cùng tuyến (tính ở client).</li>
+  </ul></div>
+</div>
+
+<div class="nav"><button type="button" data-go="0">A — Mỗi tuyến một sổ</button><button type="button" data-go="1">B — Chọn tuyến rồi in</button><button type="button" data-go="2">Trang in cỡ lớn</button><button type="button" data-go="3">Spec</button></div>
+
+<div class="boards" id="boards">
+  <section class="board" id="bA">
+    <h2>A — Mỗi tuyến một sổ <small>Bấm «In sổ» → mỗi tuyến trong khoảng ngày thành một bộ: bìa + trang ghi chép. Không thêm bước chọn.</small></h2>
+    <div class="phone"><div class="pol-overlay"><div class="pol-modal">
+      <div class="pol-header"><span class="pol-headerTitle">In sổ<span class="pol-headerHint">[từ ngày] – [đến ngày] · [n] tuyến</span></span>
+        <div class="pol-headerActions"><button class="pol-btnWord">Xuất Word</button><button class="pol-btnPdf">In / PDF</button><button class="pol-btnClose" aria-label="Đóng">×</button></div></div>
+      <div class="pol-scroll" id="scrollA"></div>
+    </div></div></div>
+    <p class="cap">Hint đầu modal thêm «· [n] tuyến» (đổi). Thứ tự: tuyến A bìa → tuyến A ghi chép → tuyến B bìa → …</p>
+  </section>
+
+  <section class="board" id="bB">
+    <h2>B — Chọn tuyến rồi in <small>Hộp <code>.pol-options</code> (đang dùng ở In sổ tuần đường) có ô Tuyến; mỗi lần in một sổ.</small></h2>
+    <div class="phone"><div class="pol-overlay"><div class="pol-modal">
+      <div class="pol-header"><span class="pol-headerTitle">In sổ<span class="pol-headerHint">[từ ngày] – [đến ngày]</span></span>
+        <div class="pol-headerActions"><button class="pol-btnWord">Xuất Word</button><button class="pol-btnPdf">In / PDF</button><button class="pol-btnClose" aria-label="Đóng">×</button></div></div>
+      <div class="pol-options chg"><span class="tag">Mới</span><label for="rt">Tuyến đường</label><select id="rt"><option>[tuyến 1] · [n] dòng</option><option>[tuyến 2] · [n] dòng</option></select></div>
+      <div class="pol-scroll" id="scrollB"></div>
+    </div></div></div>
+    <p class="cap">Kiểu ô Tuyến (SearchInput hay dropdown) hỏi <code>choice_control</code> trước khi code.</p>
+  </section>
+
+  <section class="board" id="bBig">
+    <h2>Trang in cỡ lớn <small>Cùng nội dung cho A và B — để soi chữ, khung, cột.</small></h2>
+    <div class="pair" id="big"></div>
+  </section>
+
+  <section class="board" id="bSpec">
+    <h2>Spec</h2>
+    <table class="spec"><thead><tr><th>Section</th><th>Markup / class · dữ liệu</th><th>Lookup key</th><th>testid</th><th>Đổi</th></tr></thead><tbody id="spec"></tbody></table>
+  </section>
+</div>
+
+<script>
+{
+const cover = (route) => `
+<div class="cover">
+  <p class="c b">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM<br>Độc lập - Tự do - Hạnh phúc<br>---------------</p>
+  <p class="c">&nbsp;</p>
+  <p class="c">GHI CHÉP KẾT QUẢ BẢO DƯỠNG THƯỜNG XUYÊN</p>
+  <p class="c b">TUYẾN ĐƯỜNG ${route} TỪ KM [km đầu] ĐẾN KM [km cuối]</p>
+  <p>&nbsp;</p>
+  <p class="b">Tên nhà thầu [đơn vị được giao]</p>
+  <p class="b">Văn phòng QLĐB [văn phòng]</p>
+  <p class="b">Khu QLĐB [khu]</p>
+  <p class="b">Bắt đầu ngày: [từ ngày]</p>
+  <p class="b">Hết quyển ngày: [đến ngày]</p>
+  <p class="c b"><span class="dots">...........</span>, năm [năm]</p>
+</div>`;
+const rows = [
+  ['1','[hạng mục BDTX đã chọn trên sự cố]','[lý trình ghi sổ, hoặc tuyến · Km đầu – Km cuối]','[tóm tắt giải pháp]','[kết quả chủ yếu]','Khối lượng: [số] [đơn vị]','[mã sự cố]'],
+  ['2','[tên công việc]','[lý trình ghi sổ]','[tóm tắt giải pháp]','[kết quả chủ yếu]','','[mã sự cố gốc]'],
+  ['3','[hạng mục BDTX]','[lý trình]','[tóm tắt giải pháp]','[kết quả chủ yếu]','Khối lượng: [số] [đơn vị]','[mã sự cố]'],
+];
+const W = [711,1634,1658,1306,2751,1266], T = W.reduce((a,b)=>a+b,0);
+const head = ['Số thứ tự','Công việc thực hiện','Ghi lý trình, vị trí công việc được thực hiện','Tóm tắt giải pháp thực hiện','Kết quả chủ yếu','Ghi chú'];
+const body = () => `
+<p class="mau">Mẫu số 08</p>
+<table class="m8"><colgroup>${W.map(w=>`<col style="width:${(w/T*100).toFixed(1)}%">`).join('')}</colgroup>
+<thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead>
+<tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}${r[5]?`<span class="qty">${r[5]}</span>`:''}</td><td>${r[6]}</td></tr>`).join('')}</tbody></table>`;
+const page = (k, html) => `<div class="sheetWrap ${k}"><div class="sheet">${html}</div></div>`;
+document.getElementById('scrollA').innerHTML =
+  page('k-phone', cover('[tuyến 1]')) + page('k-phone', body()) + page('k-phone', cover('[tuyến 2]')) + page('k-phone', body());
+document.getElementById('scrollB').innerHTML = page('k-phone', cover('[tuyến đã chọn]')) + page('k-phone', body());
+document.getElementById('big').innerHTML = page('k-big', cover('[tuyến]')) + page('k-big', body());
+
+const spec = [
+  ['Khổ giấy (PDF)','<code>PRINT_CSS</code> <code>@page bdtx { size: A4 portrait; margin: 20mm 15mm 20mm 30mm }</code> · font 14pt','—','giữ <code>bdtx-book-print</code>','Đổi'],
+  ['Khổ giấy (Word)','<code>bdtxDocumentXml</code> sectPr <code>pgSz 11907×16840</code>, <code>pgMar top1134 right851 bottom1134 left1701</code>; chữ 28 half-pt','—','—','Đổi'],
+  ['Bìa','Khối mới <code>.pol-cover</code> (viền 1pt) trong <code>[data-bdtx-print-root]</code>; Word: bảng 1 ô viền + <code>w:br type=page</code>. Dòng theo mẫu: Quốc hiệu · tiêu ngữ · gạch · tiêu đề · Tuyến/Km · Nhà thầu · VP · Khu · Bắt đầu · Hết quyển · nơi, năm','(mới) <code>ql.bdtx.coverNation</code> «CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM» · <code>ql.bdtx.coverMotto</code> «Độc lập - Tự do - Hạnh phúc» · <code>ql.bdtx.coverTitle</code> «GHI CHÉP KẾT QUẢ BẢO DƯỠNG THƯỜNG XUYÊN» · <code>ql.bdtx.coverRoute</code> «TUYẾN ĐƯỜNG {route} TỪ KM {from} ĐẾN KM {to}» · <code>ql.bdtx.coverContractor</code> «Tên nhà thầu» · <code>ql.bdtx.coverVp</code> «Văn phòng QLĐB» · <code>ql.bdtx.coverZone</code> «Khu QLĐB» · <code>ql.bdtx.coverStart</code> «Bắt đầu ngày:» · <code>ql.bdtx.coverEnd</code> «Hết quyển ngày:» · <code>ql.bdtx.coverPlace</code> «..........., năm {year}»','(mới) <code>bdtx-print-cover</code>','Nhóm mới'],
+  ['Dữ liệu bìa','Nhóm dòng theo <code>routeName</code> (hàm mới <code>bdtxBooksByRoute(rows)</code> trong <code>bdtxBookPrint.ts</code>). Nhà thầu = <code>assigneeOrgName</code> · VP = <code>vpOrgName</code> · Khu = <code>zoneOrgName</code> (giá trị đầu tiên khác rỗng của nhóm) · Km = min <code>kmStart</code> → max <code>kmEnd</code> · ngày = <code>from</code> / <code>to</code>. Rỗng → dòng chấm','—','—','Mới · GAP-M8-01/02/03/04'],
+  ['Nhãn «Mẫu số 08»','<code>.pol-mau</code> góc phải đầu trang ghi chép (như đang có)','giữ <code>ql.bdtx.printMau</code>','—','Giữ'],
+  ['Tiêu đề + khoảng ngày trên trang ghi chép','<code>.pol-log-title</code> · <code>.pol-book</code> → <b>bỏ</b> (thông tin đã lên bìa, mẫu không có)','<code>ql.bdtx.printTitle</code> · <code>printPeriod</code> còn dùng cho hint header','—','Đổi'],
+  ['Bảng','<code>bdtxPrintTable</code> → 6 cột; <code>COL_WIDTH</code> = 7,6 · 17,5 · 17,8 · 14,0 · 29,5 · 13,6 %; <code>BDTX_DOCX_WIDTHS</code> = 711 · 1634 · 1658 · 1306 · 2751 · 1266; tiêu đề in đậm giữa, lặp mỗi trang (<code>tblHeader</code>)','(mới) nhãn in đầy đủ: <code>ql.bdtx.printStt</code> «Số thứ tự» · <code>ql.bdtx.printPlace</code> «Ghi lý trình, vị trí công việc được thực hiện». Giữ <code>work</code> <code>solution</code> <code>result</code> <code>note</code>','giữ <code>data-col</code>','Đổi'],
+  ['Khối lượng','Bỏ cột; <code>bdtxQtyText</code> ≠ rỗng → thêm dòng cuối ô Kết quả chủ yếu (HTML <code>&lt;span class="pol-qty"&gt;</code>, Word đoạn mới)','(mới) <code>ql.bdtx.qtyLine</code> «Khối lượng: {qty}»','—','Đổi chỗ'],
+  ['Ghi chú','<code>incidentCode</code>','giữ','—','Giữ'],
+  ['Header modal','A: hint thêm «· {n} tuyến». B: thêm <code>.pol-options</code> + ô Tuyến','A: (mới) <code>ql.bdtx.printRoutes</code> «{n} tuyến» · B: (mới) <code>ql.bdtx.printRoute</code> «Tuyến đường»','B: (mới) <code>bdtx-print-route</code>','Đổi'],
+  ['Số đếm / gap API','Dòng in lấy từ <code>GET incidents/bdtx-book?bookRecorded=true&amp;pageSize=200</code> (đang có). &gt; 200 dòng sẽ thiếu → ghi nhận, không đổi ở việc này. Cần map thêm 3 trường tổ chức ở <code>incidentRow</code> / <code>workRow</code>','—','—','Gap'],
+];
+document.getElementById('spec').innerHTML = spec.map(r=>`<tr>${r.map((c,i)=>`<td>${i===4?`<span class="pill${c==='Giữ'?' keep':''}">${c}</span>`:c}</td>`).join('')}</tr>`).join('');
+
+const boards = [...document.querySelectorAll('.board')];
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>boards[+b.dataset.go].scrollIntoView({behavior:'smooth',inline:'start',block:'nearest'})));
+}
+</script>
+</body>
+</html>
